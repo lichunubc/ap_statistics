@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "2.7",
+  "title": "Independent Events and Unions of Events",
+  "rights": "Original teacher-authored public-safe practice; no secure homework.",
+  "revision": 2,
+  "items": [
+    {
+      "id": "MHS-U2-T27-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.7",
+      "tags": [
+        "intersection",
+        "sample space"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "Roll one fair die. Let $E$ mean even and $M$ mean a multiple of 3. What is $P(E\\cap M)$?",
+      "hint": "List the faces in $E$ and $M$. Which faces appear on both lists?",
+      "solution": "The even faces are $\\{2,4,6\\}$. The multiples of three are $\\{3,6\\}$. Only $6$ satisfies both descriptions. The six faces are equally likely, so $P(E\\cap M)=1/6$. Counting both $3$ and $6$ would count every multiple of three.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac16$"
+        },
+        {
+          "label": "B",
+          "text": "$\\frac26$"
+        },
+        {
+          "label": "C",
+          "text": "$\\frac36$"
+        },
+        {
+          "label": "D",
+          "text": "$\\frac56$"
+        }
+      ],
+      "answer": "A",
+      "essential_knowledge": [
+        "2.7.A.1",
+        "2.7.A.2"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.7",
+      "tags": [
+        "inclusive or",
+        "union probability"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "On one roll of a fair die, what is the chance of an even number or a multiple of 3?",
+      "hint": "Which face is counted twice if you add the sizes of the two groups?",
+      "solution": "Even contributes three faces and multiples of 3 contribute two. Both lists contain $6$, so the union contains $3+2-1=4$ faces. These are $\\{2,3,4,6\\}$. Thus $P(E\\cup M)=4/6=2/3$. Removing both copies of $6$ would exclude a winning roll.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac16$"
+        },
+        {
+          "label": "B",
+          "text": "$\\frac23$"
+        },
+        {
+          "label": "C",
+          "text": "$\\frac56$"
+        },
+        {
+          "label": "D",
+          "text": "$\\frac12$"
+        }
+      ],
+      "answer": "B",
+      "essential_knowledge": [
+        "2.7.A.2",
+        "2.7.A.3"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.7",
+      "tags": [
+        "independence",
+        "intersection"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "For one fair die, $E=\\{2,4,6\\}$ and $M=\\{3,6\\}$. Are these events independent?",
+      "hint": "Compare the share of all faces that are even with the share of the multiples of three that are even.",
+      "solution": "Among the two multiples of three, one is even. Hence $P(E\\mid M)=1/2$, the same as $P(E)=3/6$. Equivalently, the actual joint probability is $1/6$ and the product is $(3/6)(2/6)=1/6$. The events are independent even though they overlap at $6$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "No, because they overlap."
+        },
+        {
+          "label": "B",
+          "text": "No, because their union has probability $2/3$."
+        },
+        {
+          "label": "C",
+          "text": "Yes, because $P(E\\cap M)=P(E)P(M)$."
+        },
+        {
+          "label": "D",
+          "text": "Yes, because every pair of events on a fair die is independent."
+        }
+      ],
+      "answer": "C",
+      "essential_knowledge": [
+        "2.7.A.1"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.7",
+      "tags": [
+        "disjointness",
+        "independence"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "How are the events “even” and “odd” related on one fair die roll?",
+      "hint": "If someone tells you that the result is even, what happens to the probability of odd?",
+      "solution": "No face is both even and odd, so the events are mutually exclusive. Before the clue, the chance of odd is $3/6$. Given an even result, it is $0$. This change establishes dependence. The joint probability $0$ also differs from the product $(1/2)(1/2)=1/4$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Independent and mutually exclusive"
+        },
+        {
+          "label": "B",
+          "text": "Independent but not mutually exclusive"
+        },
+        {
+          "label": "C",
+          "text": "Neither independent nor mutually exclusive"
+        },
+        {
+          "label": "D",
+          "text": "Mutually exclusive but dependent"
+        }
+      ],
+      "answer": "D",
+      "essential_knowledge": [
+        "2.7.A.1"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.7",
+      "tags": [
+        "card counts",
+        "union probability"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "Draw one card uniformly from a standard 52-card deck. What is the probability of drawing a heart or a king?",
+      "hint": "Count the hearts first. How many kings have you already counted?",
+      "solution": "There are 13 hearts and 4 kings. The king of hearts appears in both counts. Include it once by subtracting a single copy. This gives $13+4-1=16$ winning cards, so the probability is $16/52=4/13$. A numerator of 17 counts the same card twice.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\frac4{13}$"
+        },
+        {
+          "label": "B",
+          "text": "$\\frac{17}{52}$"
+        },
+        {
+          "label": "C",
+          "text": "$\\frac1{52}$"
+        },
+        {
+          "label": "D",
+          "text": "$\\frac{13}{52}$"
+        }
+      ],
+      "answer": "A",
+      "essential_knowledge": [
+        "2.7.A.2",
+        "2.7.A.3"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.7",
+      "tags": [
+        "union probability",
+        "overlap"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "Suppose $P(A)=0.45$, $P(B)=0.40$ and $P(A\\cap B)=0.18$. What is $P(A\\cup B)$?",
+      "hint": "Split the overlap from the part of B that occurs alone. Which of those parts is already counted in A?",
+      "solution": "All of $A$ contributes $0.45$. The additional probability from $B$ alone is $0.40-0.18=0.22$. The total is $0.45+0.22=0.67$. The sum $0.85$ would count the shared $0.18$ twice. The addition rule works regardless of whether independence holds.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.85$"
+        },
+        {
+          "label": "B",
+          "text": "$0.67$"
+        },
+        {
+          "label": "C",
+          "text": "$0.18$"
+        },
+        {
+          "label": "D",
+          "text": "$0.22$"
+        }
+      ],
+      "answer": "B",
+      "essential_knowledge": [
+        "2.7.A.2",
+        "2.7.A.3"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.7",
+      "tags": [
+        "independence",
+        "union probability"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "Suppose $P(A)=0.60$, $P(B)=0.50$ and $P(A\\cap B)=0.20$. Which statement is correct?",
+      "hint": "First compare the observed overlap with the product. Then calculate the union using the observed overlap.",
+      "solution": "The actual joint probability is $0.20$, which exceeds zero, so the events can occur together. Independence would require $(0.60)(0.50)=0.30$. The mismatch shows dependence. For the union, start with $0.60+0.50=1.10$ and subtract the actual overlap $0.20$ once. The result is $0.90$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "The events are mutually exclusive."
+        },
+        {
+          "label": "B",
+          "text": "The events are independent and $P(A\\cup B)=0.80$."
+        },
+        {
+          "label": "C",
+          "text": "The events are dependent and $P(A\\cup B)=0.90$."
+        },
+        {
+          "label": "D",
+          "text": "$P(A\\cup B)=1.10$."
+        }
+      ],
+      "answer": "C",
+      "essential_knowledge": [
+        "2.7.A.1",
+        "2.7.A.2",
+        "2.7.A.3"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-008",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.7",
+      "tags": [
+        "independence",
+        "complements"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "prompt": "A fair die is rolled three times independently. What is the probability of at least one six?",
+      "hint": "Describe a three-roll outcome on which you lose. What has to happen on every roll?",
+      "solution": "The complement is no six in any of the three rolls. Each roll misses with probability $5/6$. By independence the chance of three misses is $(5/6)^3=125/216$. Subtract from one to get $91/216\\approx0.4213$. Adding $1/6$ three times would count outcomes with several sixes more than once.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, November 2026. Worked reasoning and notation revised December 2026.",
+      "options": [
+        {
+          "label": "A",
+          "text": "$(1/6)^3$"
+        },
+        {
+          "label": "B",
+          "text": "$3/6$"
+        },
+        {
+          "label": "C",
+          "text": "$(5/6)^3$"
+        },
+        {
+          "label": "D",
+          "text": "$91/216$"
+        }
+      ],
+      "answer": "D",
+      "essential_knowledge": [
+        "2.7.A.1"
+      ]
+    },
+    {
+      "id": "MHS-U2-T27-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "2.7",
+      "secondary_topics": [
+        "2.1",
+        "2.6"
+      ],
+      "tags": [
+        "café investigation",
+        "written reasoning"
+      ],
+      "objectives": [
+        "2.7.A"
+      ],
+      "essential_knowledge": [
+        "2.7.A.1",
+        "2.7.A.2",
+        "2.7.A.3"
+      ],
+      "prompt": "**The school café.** Choose one of 24 orders uniformly. Eight were placed by app, eight included coffee, and four were app orders with coffee. A student says, “I can add the two probabilities because ordering by app and buying coffee are independent.” Find the probability of app or coffee. Test both the independence claim and the reason given for adding.",
+      "hint": "Sketch the four disjoint regions. What would the share of coffee orders be among app users if the events were independent?",
+      "solution": "Let $A$ mean app and $C$ mean coffee. There are 4 orders in both groups, 4 in each group alone, and 12 in neither. There are $8+8-4=12$ qualifying orders, so $P(A\\cup C)=12/24=1/2$. Among app orders, $P(C\\mid A)=4/8=1/2$, compared with $P(C)=8/24=1/3$ overall. These events are dependent in this set. Simply adding would count the four shared orders twice. That shortcut requires zero overlap, even if a different pair of events happens to be independent.",
+      "rubric": "**Self-check.** Give the union, compare two probabilities that test independence, and identify exactly which orders would be double-counted.",
+      "rights": "original",
+      "provenance": "Original Maple Hill School café investigation. Uses the 24-order teaching dataset from Topic 2.1.",
+      "data_reference": "Unit 2/Topic 2.1/data/cafe_orders.csv"
+    }
+  ]
+}

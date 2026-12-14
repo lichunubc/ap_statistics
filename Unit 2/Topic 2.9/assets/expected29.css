@@ -1,0 +1,45 @@
+.expected29 { font-variant-numeric: tabular-nums; line-height: 1.5; overflow-wrap: anywhere; }
+.expected29[data-enhanced="true"] .expected29-static { display:none; }
+.expected29 .status { margin-bottom:0; }
+.expected29 button { min-height:44px; color:#16414e; }
+.expected29 button[aria-pressed="true"], .expected29 button[aria-pressed="true"]:hover:not(:disabled) {
+  background:#075d63; color:white; border-color:#075d63; font-weight:650;
+}
+.expected29 button:focus-visible, .expected29 input:focus-visible { outline:3px solid #8c4c09; outline-offset:3px; }
+.expected29-frequencies { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
+.expected29-frequencies span { text-align:center; padding:.45rem .2rem; border:1px solid #c0d4d5; border-radius:.4rem; font-size:.89em; }
+.expected29-frequencies strong { display:block; font-size:1.15em; }
+.expected29 label strong { margin-left:.35rem; color:#05565b; }
+.expected29 input[type="range"] { display:block; width:100%; margin:0; min-height:44px; }
+.expected29-axis { text-align:center; font-size:.9rem; font-weight:650; }
+.expected29-bars {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none;
+  padding:0; margin:.45rem 0 .3rem; font-size:.93rem; line-height:1.3;
+}
+.expected29-bars li { text-align:center; padding:0; margin:0; }
+.expected29-bars [data-bar29] {
+  display:block; height:8rem; position:relative; margin:1.6rem 0 .4rem;
+  border-bottom:2px solid #254e5b; background:linear-gradient(#d7e5e4 1px, transparent 1px) 0 0/100% 50%;
+}
+.expected29-bars [data-bar29]::before {
+  content:""; position:absolute; bottom:0; left:22%; width:56%; height:var(--prob29);
+  background:#08777b; box-shadow:0 0 0 1px #07575c inset;
+}
+.expected29-bars li:nth-child(3) [data-bar29]::before { background:#355e8b; }
+.expected29-bars b { position:absolute; bottom:var(--prob29); left:0; width:100%; padding-bottom:.14rem; }
+@media(max-width:520px) {
+  .expected29-frequencies { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .expected29-bars { font-size:.8rem; }
+  .expected29 .controls button { font-size:.93rem; }
+}
+@media print {
+  .expected29 .expected29-screen { display:none!important; }
+  .expected29[data-enhanced="true"] .expected29-static { display:block; }
+}
+@media(max-width:380px) {
+  :is(#mean29,#spread29,#payoff29) table { font-size:.8rem; }
+  :is(#mean29,#spread29,#payoff29) table :is(th,td) { padding-inline:.18rem; }
+  :is(#mean29,#spread29,#payoff29,#exam29,#packing29) math[display="block"] {
+    max-width:100%; overflow-x:auto; font-size:.88em;
+  }
+}

@@ -1,0 +1,68 @@
+.normal211 {
+  --line211: #b7ced0;
+  --ink211: #193c4b;
+  --accent211: #08666c;
+  border: 1px solid var(--line211);
+  border-radius: .65rem;
+  padding: clamp(.65rem, 3vw, 1.2rem);
+  background: #f2f8f7;
+  color: var(--ink211);
+  margin: 1rem 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.normal211 [hidden], .normal211:not([data-enhanced]) .normal211-live,
+.normal211[data-enhanced] .normal211-static { display: none; }
+.normal211 svg, .normal211-reference {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+  background: white;
+  border-radius: .45rem;
+  color: #193c4b;
+}
+.normal211 svg { margin: .8rem 0; }
+.normal211 .normal211-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem,100%), 1fr));
+  gap: .5rem 1rem;
+}
+.normal211 label { display: block; font-weight: 600; min-width: 0; font-size: .93rem; }
+.normal211 button, .normal211 select {
+  background: white;
+  border: 1px solid var(--accent211);
+  color: var(--accent211);
+  border-radius: .35rem;
+  font: inherit;
+  padding: .45rem .6rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+.normal211 select { display: block; width: 100%; margin-top: .15rem; }
+.normal211 input { display: block; width: 100%; margin: 0; accent-color: var(--accent211); min-height: 40px; }
+.normal211 input:focus-visible, .normal211 select:focus-visible,
+.normal211 button:focus-visible, .normal211 summary:focus-visible {
+  outline: 3px solid #884e0c;
+  outline-offset: 2px;
+}
+.normal211 details { margin-block: .65rem; }
+.normal211 details[open] summary { margin-bottom: .5rem; }
+.normal211 summary { color: var(--accent211); cursor: pointer; font-weight: 600; }
+.normal211 .normal211-reading {
+  padding: .65rem .85rem;
+  background: #fff;
+  border-left: .25rem solid var(--accent211);
+  font-variant-numeric: tabular-nums;
+}
+.normal211 .normal211-reading strong { color: var(--accent211); font-size: 1.1em; }
+.normal211 .normal211-reading span { display: block; }
+.normal211 .normal211-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; margin-top: .7rem; }
+.normal211 .normal211-foot span { font-size: .92rem; }
+.normal211 .normal211-static p { margin: .2rem 0; }
+@media print {
+  .normal211 { break-inside: avoid; background: white; }
+  .normal211 .normal211-live { display: none !important; }
+  .normal211[data-enhanced] .normal211-static { display: block; }
+  .normal211 svg, .normal211-reference { max-height: 65mm; print-color-adjust: exact; }
+}

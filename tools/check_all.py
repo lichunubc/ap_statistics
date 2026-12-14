@@ -44,6 +44,19 @@ CHECKS = [
     'Unit 2/Topic 2.5/tests/check_disjoint25_browser.py',
     'Unit 2/Topic 2.6/tests/check_condition26.py',
     'Unit 2/Topic 2.6/tests/check_condition26_browser.py',
+    'Unit 2/Topic 2.7/tests/check_event27.py',
+    'Unit 2/Topic 2.7/tests/check_event27_browser.py',
+    'Unit 2/Topic 2.8/tests/check_random28.py',
+    'Unit 2/Topic 2.8/tests/check_random28_browser.py',
+    'Unit 2/Topic 2.9/tests/check_expected29.py',
+    'Unit 2/Topic 2.9/tests/check_expected29_browser.py',
+    'Unit 2/Topic 2.10/tests/check_binomial210.py',
+    'Unit 2/Topic 2.10/tests/check_binomial210_browser.py',
+    'Unit 2/Topic 2.11/tests/check_normal211.py',
+    'Unit 2/Topic 2.11/tests/check_normal211_browser.py',
+    'Unit 2/Topic 2.12/tests/check_sampling212.py',
+    'Unit 2/Topic 2.12/tests/check_sampling212_browser.py',
+    'site/tests/check_unit2_sequence.py',
 ]
 
 

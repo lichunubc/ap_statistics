@@ -1,0 +1,274 @@
+# Topic 2.9 Parameters of Random Variables
+
+The repair shop can finish 0, 1, 2 or 3 repairs in an hour. Its manager plans staffing around **1.7 repairs per hour**. How can that be a sensible number when nobody ever completes 1.7 repairs?
+
+## From 100 hours to a weighted mean {#mean29}
+
+Let $X$ count the repairs completed in a randomly selected one-hour period. Take the model from Topic 2.8 and imagine 100 hours whose frequencies match its probabilities exactly.
+
+| Repairs $x$ | $P(X=x)$ | Hours | Repairs completed |
+|---:|---:|---:|---:|
+| 0 | 0.10 | 10 | 0 |
+| 1 | 0.30 | 30 | 30 |
+| 2 | 0.40 | 40 | 80 |
+| 3 | 0.20 | 20 | 60 |
+| **Total** | **1.00** | **100** | **170** |
+
+The 40 hours with two repairs each contribute 80 repairs. Add the last column and divide by the total hours, **including** the ten hours with zero repairs.
+
+$$
+\frac{0(10)+1(30)+2(40)+3(20)}{100}
+=\frac{170}{100}=1.7.
+$$
+
+Divide each frequency by 100 first and the same calculation becomes a **probability-weighted average**. This is the **expected value** or **mean** of $X$, written $E(X)$ or $\mu_X$. For a discrete random variable, multiply each possible value by its probability and add the products.
+
+$$
+\boxed{\mu_X=E(X)=\sum_x x\,P(X=x)}
+$$
+
+$$
+\begin{aligned}
+E(X)&=0(0.10)+1(0.30)\\
+&\quad+2(0.40)+3(0.20)\\
+&=0+0.30+0.80+0.60=1.70.
+\end{aligned}
+$$
+
+The weights already sum to one. Dividing again by four would shrink the result for no reason. A simple average of the four possible counts would give 1.5, assigning each count a probability of 0.25. That describes a different shop.
+
+**Interpretation.** Over many independent one-hour periods under this model, the shop expects to average about 1.7 completed repairs per hour. The **most likely** count in a single hour is 2, with probability 0.40. The expected value need not be possible in any one hour.
+
+<details class="solution" id="mean-why29">
+<summary>Why weight each value by its probability?</summary>
+
+Suppose $n_x$ of the $n$ observations have value $x$. Grouping identical values gives the exact sample average
+
+$$
+\bar x=\frac{\sum_x x\,n_x}{n}
+=\sum_x x\frac{n_x}{n}.
+$$
+
+For a finite model with independent repetitions, the relative frequency $n_x/n$ settles near $P(X=x)$ in the long run. Substituting the model proportions gives the definition of the model mean. The frequency weights also explain why a zero count still belongs in the denominator.
+
+</details>
+
+## Watch the average change {#simulate29}
+
+A **parameter** is a fixed numerical feature of a population or probability distribution. The mean of this model stays at 1.7. The average from a finite set of observations is a **statistic** and can vary from run to run.
+
+~~~{=html}
+<div class="interactive expected29" data-expected29="repairs">
+  <div class="expected29-screen" hidden>
+    <p>Simulate one hour, then add two batches of ten. Predict what another 1,000 hours will do to the average.</p>
+    <div class="controls" role="group" aria-label="Simulate independent repair-shop hours">
+      <button type="button" data-hours="1">Add 1 hour</button>
+      <button type="button" data-hours="10">Add 10</button>
+      <button type="button" data-hours="1000">Add 1,000</button>
+      <button type="button" data-reset29>Reset hours</button>
+    </div>
+    <div class="expected29-frequencies" aria-label="Number of hours with each repair count" role="group">
+      <span>0 repairs<strong data-count29>0 h</strong></span>
+      <span>1 repair<strong data-count29>0 h</strong></span>
+      <span>2 repairs<strong data-count29>0 h</strong></span>
+      <span>3 repairs<strong data-count29>0 h</strong></span>
+    </div>
+    <p class="status" role="status" aria-live="polite" aria-atomic="true" data-status29>No hours yet. The model mean is 1.7 repairs per hour.</p>
+  </div>
+  <div class="expected29-static"><strong>Try two runs on paper.</strong> The first five hourly counts are 0, 1, 2, 2, 3. A second run gives 3, 2, 1, 2, 2. The two runs total 8 and 10 repairs. Dividing by five hours gives averages of 1.6 and 2.0 repairs per hour. Both are possible under the same model.</div>
+</div>
+~~~
+
+Larger runs tend to give averages closer to 1.7, although individual updates can move the average further away. For ten hours the expected total is $10(1.7)=17$ repairs. **Exactly 17** is a prediction that the model cannot guarantee.
+
+<details class="solution" id="total-why29">
+<summary>Optional enrichment — why multiply the mean by ten?</summary>
+
+Imagine many rows of ten hours, one ten-hour run per row. The average of the row totals equals the sum of the ten column averages, since both calculations add every entry once and divide by the number of rows. In independent repetitions, each column averages about 1.7 in the long run. The ten-hour total therefore averages about 17.
+
+</details>
+
+## How far from 1.7 is a typical hour? {#spread29}
+
+The difference $x-\mu_X$ is the **deviation**. An hour with zero repairs falls 1.7 below the mean, while an hour with three repairs is 1.3 above. If we simply average the signed deviations with their probability weights, the negative and positive contributions cancel.
+
+**Worked example.** Square each deviation before applying its probability weight. Write $p=P(X=x)$ for each row.
+
+| $x$ | $p$ | $x-1.7$ | $(x-1.7)^2$ | $(x-1.7)^2p$ |
+|---:|---:|---:|---:|---:|
+| 0 | 0.10 | $-1.7$ | 2.89 | 0.289 |
+| 1 | 0.30 | $-0.7$ | 0.49 | 0.147 |
+| 2 | 0.40 | $0.3$ | 0.09 | 0.036 |
+| 3 | 0.20 | $1.3$ | 1.69 | 0.338 |
+
+The most common count, 2, contributes the least to this sum because it is so close to 1.7. Add the final column to get the **variance**, the probability-weighted mean of the squared deviations.
+
+$$
+\begin{aligned}
+\sigma_X^2=V(X)&=\sum_x (x-\mu_X)^2P(X=x)\\
+&=0.289+0.147+0.036+0.338\\
+&=0.810\text{ repairs}^2.
+\end{aligned}
+$$
+
+Taking the square root gives the **standard deviation** in the original units.
+
+$$
+\boxed{\sigma_X=\mathrm{SD}(X)=\sqrt{V(X)}}
+$$
+
+Here $\sigma_X=\sqrt{0.81}=0.9$ repair. Over many such hours the number of repairs completed in an hour typically differs from the mean of 1.7 by about 0.9 repair.
+
+Use the unrounded mean throughout. The given probabilities describe the whole model, so there is no sample correction involving $n-1$.
+
+<details class="solution" id="variance-why29">
+<summary>Why square the deviations and then take a square root?</summary>
+
+Let $p_x=P(X=x)$. Because $\sum_x p_x=1$, the weighted mean of the signed deviations is always zero.
+
+$$
+\begin{aligned}
+\sum_x(x-\mu_X)p_x
+&=\sum_x xp_x-\mu_X\sum_x p_x\\
+&=\mu_X-\mu_X=0.
+\end{aligned}
+$$
+
+Squaring is a choice of how to measure spread. It avoids cancellation and makes a deviation twice as large count four times as much at the same probability. By definition, the average of these squares is the variance. Its nonnegative square root restores the original units.
+
+</details>
+
+**Check your interpretation.** What fraction of hours fall within one standard deviation of the mean? The interval from $1.7-0.9=0.8$ to $1.7+0.9=2.6$ includes only 1 and 2. Their probabilities add to $0.30+0.40=0.70$. The other 30% of hours are further away. A standard deviation describes typical variation, with no guarantee about a particular hour.
+
+## Same average, different reliability {#packing29}
+
+Two packing methods have the same mean extra time per order. Let $A$ and $B$ measure the extra minutes a randomly selected order requires under the two methods. Method A takes 1, 2 or 3 extra minutes, and method B takes 0, 2 or 4. For each method the probabilities in order are 0.25, 0.50 and 0.25. **Which method would you choose if an order taking more than three extra minutes would miss the courier?**
+
+~~~{=html}
+<div class="interactive expected29" data-expected29="packing">
+  <div class="expected29-screen" hidden>
+    <div role="group" aria-label="Choose the two outer packing times" class="controls">
+      <button type="button" data-gap="1" aria-pressed="true">A · 1 and 3 min</button>
+      <button type="button" data-gap="2" aria-pressed="false">B · 0 and 4 min</button>
+      <button type="button" data-reset29>Reset model</button>
+    </div>
+    <label for="centre29">Orders taking exactly 2 extra minutes <strong data-percent29>50%</strong></label>
+    <input id="centre29" type="range" min="0" max="100" step="10" value="50" aria-valuetext="50 percent">
+    <p class="small-note">The remaining probability splits equally between the two outer times. Try 50% for both methods, then slide to 100%.</p>
+    <div class="expected29-axis">Probability</div>
+    <ol class="expected29-bars" aria-label="Probability distribution of extra minutes">
+      <li><span data-bar29><b>0%</b></span>0 min</li>
+      <li><span data-bar29><b>25%</b></span>1 min</li>
+      <li><span data-bar29><b>50%</b></span>2 min</li>
+      <li><span data-bar29><b>25%</b></span>3 min</li>
+      <li><span data-bar29><b>0%</b></span>4 min</li>
+    </ol>
+    <div class="expected29-axis">Extra time per order</div>
+    <p class="status" role="status" aria-live="polite" aria-atomic="true" data-status29></p>
+  </div>
+  <div class="expected29-static"><strong>Compare on paper.</strong> Draw both distributions on a common scale from 0 to 4 minutes. Keep the middle bar at 0.50 and move both outer bars one minute away from the centre. Finally, put all the probability at 2 minutes. Predict the mean and standard deviation at each step.</div>
+</div>
+~~~
+
+**Worked comparison.** Both distributions balance at 2 minutes. The middle outcome contributes zero to each variance. Each outer outcome for B is twice as far from the mean as for A.
+
+$$
+\begin{aligned}
+V(A)&=1^2(0.25)+1^2(0.25)=0.50,\\
+V(B)&=2^2(0.25)+2^2(0.25)=2.
+\end{aligned}
+$$
+
+The variance quadruples, so the standard deviation doubles from $\sqrt{0.50}\approx0.707$ minute to $\sqrt{2}\approx1.414$ minutes. **Choose A.** No order takes more than three extra minutes under A, while 25% do under B. The same average can hide an important difference in reliability.
+
+If every order takes exactly two extra minutes, every deviation is zero. Both the variance and standard deviation are then zero.
+
+## Can a player win and still expect a loss? {#payoff29}
+
+A game costs 3 dollars to play. Let $G$ be a player's **net winnings**, in dollars, on one play. Subtract the fee from every payout before calculating the mean.
+
+| Gross payout | Net winnings $g$ | $P(G=g)$ |
+|---:|---:|---:|
+| 0 | $-3$ | 0.70 |
+| 4 | 1 | 0.25 |
+| 20 | 17 | 0.05 |
+
+**Chance of a profit.** A payout of 4 or 20 dollars leaves a profit, so $P(G>0)=0.25+0.05=0.30$.
+
+**Average profit.** Weight the net results by their probabilities.
+
+$$
+\begin{aligned}
+E(G)&=(-3)(0.70)+1(0.25)+17(0.05)\\
+&=-2.10+0.25+0.85=-1.
+\end{aligned}
+$$
+
+Over many independent plays the player expects to lose about one dollar per play on average, even though a loss of exactly one dollar is impossible on a single play.
+
+**Variation.** Measure each result from the mean of $-1$. The deviations are $-2$, $2$ and $18$ dollars.
+
+$$
+\begin{aligned}
+V(G)&=4(0.70)+4(0.25)+324(0.05)\\
+&=20,\\
+\sigma_G&=\sqrt{20}\approx4.47\text{ dollars}.
+\end{aligned}
+$$
+
+A player's net winnings typically differ from the mean by about 4.47 dollars. The rare largest prize alone contributes $324(0.05)=16.2$ of the 20 squared dollars of variance.
+
+**What fee would make the game fair?** A fair game has expected net winnings of zero. The mean gross payout is $0(0.70)+4(0.25)+20(0.05)=2$ dollars. Charge **2 dollars** and the net outcomes become $-2$, $2$ and $18$. Their weighted mean is zero, even though a player still loses money on 70% of plays.
+
+<details class="solution" id="fee-why29">
+<summary>Optional derivation — why is the fair fee the mean payout?</summary>
+
+Let $Y$ be the gross payout and $f$ a fixed fee. A payout $y$ gives net winnings $y-f$ with the same probability $p_y$. Expand the weighted sum.
+
+$$
+\begin{aligned}
+E(G)&=\sum_y (y-f)p_y\\
+&=\sum_y yp_y-f\sum_y p_y\\
+&=E(Y)-f.
+\end{aligned}
+$$
+
+The fee is paid on every play, so its weights sum to one. Setting $E(G)=0$ gives $f=E(Y)$.
+
+</details>
+
+## Exam connection {#exam29}
+
+In [2025 AP Statistics, Question 5A](https://apcentral.collegeboard.org/media/pdf/ap25-frq-statistics.pdf#page=8), a researcher samples new houses. Let $X$ count bedrooms in a house chosen uniformly from that 2024 sample. The proportions for 1 through 6 bedrooms, in order, are $0.12$, $0.22$, $0.28$, $0.22$, $0.14$ and $0.02$.
+
+Try both parts. Find the chance of fewer than three bedrooms, then find the average bedroom count. **Which calculation uses only two of the six proportions?**
+
+<details class="solution" id="exam-answer29">
+<summary>Show the worked solution</summary>
+
+**A(i).** The count must be 1 or 2. Add the two corresponding weights to get $P(X<3)=0.12+0.22=0.34$.
+
+**A(ii).** Now every bedroom count contributes. For example, houses with four bedrooms contribute $4(0.22)=0.88$ bedroom per house to the overall mean.
+
+$$
+\begin{aligned}
+E(X)&=1(0.12)+2(0.22)+3(0.28)\\
+&\quad+4(0.22)+5(0.14)+6(0.02)\\
+&=3.10.
+\end{aligned}
+$$
+
+The sampled houses averaged **3.10 bedrooms per house**. This is the exact mean for a random draw from this sample. The corresponding population mean for all new houses in the country remains unknown.
+
+[College Board scoring guidelines, Question 5A](https://apcentral.collegeboard.org/media/pdf/ap25-sg-statistics.pdf#page=25)
+
+</details>
+
+**Before you calculate**, decide what the question asks. An event selects certain weights to add. A mean uses every value with its weight. A standard deviation uses every squared distance with its weight, followed by a square root. Finish by naming the quantity, units and population your answer describes.
+
+## Practice {#practice29}
+
+::: {.original-practice-host data-original-practice="2.9"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.9, printed pages 70–71. The repair shop, packing and game examples follow Chun Li’s Maple Hill School classroom materials.</p></details>

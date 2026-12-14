@@ -1,0 +1,299 @@
+# Topic 2.8 Introduction to Random Variables and Probability Distributions
+
+Toss a fair coin three times independently. You can get **zero, one, two or three heads**. A student argues that the probability of two heads must be $1/4$ because there are four possibilities. Which assumption did the student make?
+
+## One trial, one recorded value {#record28}
+
+Write the outcome of all three tosses in order. Now fold the paper so that only the **number of heads** is visible. If you see a 2, can you recover the original sequence?
+
+A **random variable** assigns a number to each outcome of a chance process. Let $X$ count heads in one complete set of three tosses. The sequence HHT gives $X=2$, but so do HTH and THH. Use uppercase $X$ for the variable and lowercase $x$ for a possible value. The expression $P(X=x)$ gives the chance of recording that value.
+
+The **sample space** consists of eight sequences. The possible values of $X$, called its **support**, are $\{0,1,2,3\}$. The choice of what to record matters. On the very same tosses we could record $Y=1$ if the first toss was heads and $Y=0$ otherwise. HHT and THH give the same $X$ but different $Y$.
+
+A **discrete** random variable has a finite or countably infinite list of possible values. A game's net gain in dollars could take just three values, $-2$, $0.50$ and $5$. The number of tosses until the first head could be $1,2,3,\ldots$ with no upper limit. Both are discrete. In contrast, exact elapsed time can be modelled as **continuous**, allowing any value in an interval.
+
+## Build the distribution from the outcomes {#model28}
+
+**Worked example 1.** Each sequence has probability $(1/2)^3=1/8$ by fairness and independence. Group sequences producing the same count. They are mutually exclusive, so add their probabilities within each group.
+
+| Heads $x$ | Sequences | $P(X=x)$ |
+|:----------|:----------|---------:|
+| 0 | TTT | $1/8$ |
+| 1 | HTT, THT, TTH | $3/8$ |
+| 2 | HHT, HTH, THH | $3/8$ |
+| 3 | HHH | $1/8$ |
+
+The student assumed the four counts were equally likely. There are **three ways to get two heads** and just one way to get three. That makes $P(X=2)=3/8$.
+
+A **discrete probability distribution** pairs every possible value with its probability. The table above and the following **probability mass function** (PMF) give the same model.
+
+$$
+p(x)=P(X=x)=
+\begin{cases}
+1/8 & x=0\text{ or }3,\\
+3/8 & x=1\text{ or }2,\\
+0 & \text{otherwise}.
+\end{cases}
+$$
+
+Check both rules. Every probability must be between 0 and 1, inclusive. Their sum must be 1 because each trial produces exactly one recorded value. Here the check is $(1+3+3+1)/8=1$.
+
+<details class="solution">
+<summary>Why do the probabilities add to one?</summary>
+
+Think of the sample space as a stack of cards, one for each outcome. Assign each card its own probability. Sort the cards into piles by the recorded value $x$. Each card lands in exactly one pile, so each pile has probability $p(x)$ and no probability gets counted twice. Adding all the piles gives the probability of the entire sample space $S$.
+
+$$
+\sum_x p(x)=P(S)=1.
+$$
+
+The same argument works when the cards have different probabilities. In that case add the weights on the cards instead of just counting them.
+
+</details>
+
+## Simulate sets of three tosses {#simulate28}
+
+Predict the proportion of trials with **at least two heads**. Start with one complete trial. Then add larger batches and compare the results with the model.
+
+~~~{=html}
+<div class="random28" data-random28="coins">
+  <div class="r28-live" hidden>
+    <div class="r28-actions" role="group" aria-label="Simulate three-toss trials">
+      <button type="button" data-add="1">One trial</button>
+      <button type="button" data-add="10">Add 10</button>
+      <button type="button" data-add="100">Add 100</button>
+      <button type="button" data-add="1000">Add 1,000</button>
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <p>Each bar shows an observed proportion on a scale from 0 to 1. A vertical line marks the exact probability.</p>
+    <table data-quarto-disable-processing="true" class="r28-sim">
+      <caption>Heads in three tosses</caption>
+      <thead><tr><th scope="col">Heads</th><th scope="col">Count</th><th scope="col">Exact</th><th scope="col">Observed</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>0</td><td>0.125</td><td>—</td></tr>
+        <tr><th scope="row">1</th><td>0</td><td>0.375</td><td>—</td></tr>
+        <tr><th scope="row">2</th><td>0</td><td>0.375</td><td>—</td></tr>
+        <tr><th scope="row">3</th><td>0</td><td>0.125</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p role="status" aria-live="polite" aria-atomic="true" data-trials>0 trials. Run a trial to start.</p>
+  </div>
+  <p class="r28-paper">Use a coin or a random digit generator. For each group of three digits, let 0–4 stand for heads and 5–9 for tails. Tally one head count per group. Divide each tally by the number of groups.</p>
+</div>
+~~~
+
+**Which denominator?** Imagine a run with 24, 72, 78 and 26 trials yielding 0, 1, 2 and 3 heads, respectively. Those 600 tosses produced **200 recorded counts**. The estimate is
+
+$$
+\widehat{P}(X\ge 2)=\frac{78+26}{200}=0.52.
+$$
+
+The exact probability is $3/8+1/8=0.50$. More independent trials usually make the estimates more stable, though any one additional batch can move an estimate farther from the target.
+
+<details class="solution">
+<summary>Why divide by complete trials?</summary>
+
+Each of the $n$ trials contributes one count. If $n_x$ of those trials give the value $x$, the relative frequency is $n_x/n$. Adding all the relative frequencies gives $n/n=1$, as a distribution requires. Dividing by the $3n$ individual tosses would give a total of only $1/3$.
+
+</details>
+
+## Choose the values before adding {#repairs28}
+
+**Worked example 2.** A shop can complete up to three repairs per hour. Let $X$ be the number completed in a randomly selected one-hour period. One entry in this model is missing.
+
+| Repairs $x$ | 0 | 1 | 2 | 3 |
+|:---|---:|---:|---:|---:|
+| $P(X=x)$ | 0.10 | 0.30 | $k$ | 0.20 |
+
+The known entries total $0.60$, leaving $k=1-0.60=0.40$. This is within the allowed range. If the known entries had totalled $1.10$, the missing probability would have to be negative, making the entire model invalid.
+
+Read each question and decide whether **two itself** qualifies. Removing the value 2 changes the probability by $0.40$.
+
+| Words | Event | Counts | Probability |
+|:---|:---|:---|---:|
+| Exactly two | $X=2$ | 2 | 0.40 |
+| At most two | $X\le 2$ | 0, 1, 2 | 0.80 |
+| Fewer than two | $X<2$ | 0, 1 | 0.40 |
+| At least two | $X\ge 2$ | 2, 3 | 0.60 |
+| More than two | $X>2$ | 3 | 0.20 |
+
+For example, the complement of *at least two* is *fewer than two*. Thus $P(X\ge 2)=1-P(X\le 1)=0.60$. Subtracting through 2 would remove the very group we want to keep.
+
+## A cumulative graph is a staircase {#cumulative28}
+
+The **cumulative distribution function** (CDF) gives the probability *up to and including* a cutoff. For each value of $x$, add every probability at or to its left.
+
+$$
+\boxed{F(x)=P(X\le x)}
+$$
+
+| Repairs $x$ | 0 | 1 | 2 | 3 |
+|:---|---:|---:|---:|---:|
+| $p(x)$ | 0.10 | 0.30 | 0.40 | 0.20 |
+| $F(x)$ | 0.10 | 0.40 | 0.80 | 1.00 |
+
+~~~{=html}
+<svg class="r28-step" viewBox="0 0 430 244" role="img" aria-label="Cumulative probability of repairs. Zero below 0, then 0.10 from 0 up to 1, 0.40 from 1 up to 2, 0.80 from 2 up to 3 and 1 from 3 onward. Each left endpoint is included.">
+  <g fill="#193c4b" font-size="14">
+    <text x="55" y="16">Cumulative probability</text>
+    <g text-anchor="end">
+      <text x="44" y="35">1.00</text><text x="44" y="67">0.80</text>
+      <text x="44" y="131">0.40</text><text x="44" y="179">0.10</text><text x="44" y="195">0</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="100" y="211">0</text><text x="185" y="211">1</text>
+      <text x="270" y="211">2</text><text x="355" y="211">3</text>
+      <text x="228" y="235">Repairs in one hour</text>
+    </g>
+  </g>
+  <path d="M55 30H401 M55 62H401 M55 126H401 M55 174H401 M100 30V190 M185 30V190 M270 30V190 M355 30V190" stroke="#ccdada" fill="none"/>
+  <path d="M55 24V190H401" stroke="#193c4b" fill="none"/>
+  <path d="M55 190H100 M100 174H185 M185 126H270 M270 62H355 M355 30H401" stroke="#076b70" stroke-width="3" fill="none"/>
+  <g stroke="#076b70" stroke-width="2" fill="white">
+    <circle cx="100" cy="190" r="4"/><circle cx="185" cy="174" r="4"/>
+    <circle cx="270" cy="126" r="4"/><circle cx="355" cy="62" r="4"/>
+  </g>
+  <g fill="#076b70">
+    <circle cx="100" cy="174" r="5"/><circle cx="185" cy="126" r="5"/>
+    <circle cx="270" cy="62" r="5"/><circle cx="355" cy="30" r="5"/>
+  </g>
+</svg>
+~~~
+
+<details class="solution">
+<summary>Why include the cutoff in a cumulative total?</summary>
+
+The symbol $F(x)$ uses the convention “at most $x$.” We could also keep a total for values strictly below $x$. There is no mathematical proof forcing one convention, but they answer different questions. Their difference is exactly the probability at $x$ because the only extra group in $P(X\le x)$ is $X=x$.
+
+</details>
+
+Read the **filled dot** at each endpoint. At 2, the open circle shows where the previous step ends. The filled dot gives $F(2)=0.80$. A cutoff of 1.7 includes just 0 and 1 repairs, so $F(1.7)=0.40$. There is no jump at 1.7 because $P(X=1.7)=0$.
+
+The **height** of the step at 2 includes all counts through 2. The **size of the jump** at 2 gives the probability of exactly 2. Remove everything through 1 to recover it.
+
+$$
+P(X=2)=F(2)-F(1)=0.80-0.40=0.40.
+$$
+
+## Shade an interval of reading days {#explorer28}
+
+**Worked example 3.** Let $X$ count the days a randomly chosen student reads for pleasure in one week. Use the model below. Each bar's height gives the probability of one value. The bottom row gives the running total.
+
+Which bars represent **more than two but at most five days**? Predict first. Try including 2 as well. By how much should the answer change?
+
+~~~{=html}
+<div class="random28" data-random28="days">
+  <div class="r28-live" hidden>
+    <div class="r28-actions" role="group" aria-label="Choose an interval of reading days">
+      <label>Lower end
+        <select data-low><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select>
+      </label>
+      <label><input type="checkbox" data-left> Include lower end</label>
+      <label>Upper end
+        <select data-high><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select>
+      </label>
+      <label><input type="checkbox" data-right> Include upper end</label>
+    </div>
+    <div class="r28-actions">
+      <button type="button" data-shade>Shade interval</button>
+      <button type="button" data-reset>Reset</button>
+    </div>
+  </div>
+  <table data-quarto-disable-processing="true" class="r28-mass">
+    <caption>Reading days in a week</caption>
+    <thead><tr><th scope="col">Days</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th></tr></thead>
+    <tbody>
+      <tr data-pmf><th scope="row">PMF</th>
+        <td>.08<span class="r28-day-bar" aria-hidden="true" style="height:40%"></span></td><td>.11<span class="r28-day-bar" aria-hidden="true" style="height:55%"></span></td>
+        <td>.14<span class="r28-day-bar" aria-hidden="true" style="height:70%"></span></td><td>.19<span class="r28-day-bar" aria-hidden="true" style="height:95%"></span></td>
+        <td>.17<span class="r28-day-bar" aria-hidden="true" style="height:85%"></span></td><td>.13<span class="r28-day-bar" aria-hidden="true" style="height:65%"></span></td>
+        <td>.10<span class="r28-day-bar" aria-hidden="true" style="height:50%"></span></td><td>.08<span class="r28-day-bar" aria-hidden="true" style="height:40%"></span></td>
+      </tr>
+      <tr data-cdf><th scope="row">CDF</th>
+        <td>.08</td><td>.19</td><td>.33</td><td>.52</td>
+        <td>.69</td><td>.82</td><td>.92</td><td>1</td>
+      </tr>
+    </tbody>
+  </table>
+  <p role="status" aria-live="polite" aria-atomic="true" data-interval hidden>No bars selected. Choose endpoints and shade the interval.</p>
+</div>
+~~~
+
+The first included value is 3 and the last is 5. Add the three bar heights, or start with all the days through 5 and remove the days through 2.
+
+$$
+\begin{aligned}
+P(2<X\le 5)&=0.19+0.17+0.13\\
+&=F(5)-F(2)\\
+&=0.82-0.33=\boxed{0.49}.
+\end{aligned}
+$$
+
+Including 2 adds $0.14$, so $P(2\le X\le 5)=0.63$. Now subtract only through day 1. For an integer-valued variable with integer endpoints $a\le b$,
+
+$$
+P(a\le X\le b)=F(b)-F(a-1).
+$$
+
+<details class="solution">
+<summary>Why subtract through the value just before the interval?</summary>
+
+For integer counts, everything through $b$ belongs to exactly one of two groups. The first ends at $a-1$ and the second runs from $a$ through $b$. Their probabilities add.
+
+$$
+F(b)=F(a-1)+P(a\le X\le b).
+$$
+
+Subtract $F(a-1)$ to isolate the desired interval. With $a=b$, only one bar remains, so $p(a)=F(a)-F(a-1)$. If the possible values include fractions, use the probability strictly below $a$ in place of $F(a-1)$.
+
+</details>
+
+**Check yourself.** Find the probability of reading on at least five days. Which value do you subtract from 1?
+
+<details class="solution">
+<summary>Check the bars and the complement</summary>
+
+Keep 5, 6 and 7. Their probabilities add to $0.13+0.10+0.08=0.31$. The excluded values run from 0 through 4, so the same result is $1-F(4)=1-0.69=0.31$. Using $1-F(5)$ gives $0.18$, the probability of reading on **more than** five days.
+
+</details>
+
+## Build one yourself {#construct28}
+
+Toss two fair coins independently. Let $T$ count tails. Make a table with rows for the possible counts, their probabilities and the cumulative probabilities. Sketch the probability bars. How can you tell from the sketch that getting at least one tail has probability $0.75$?
+
+<details class="solution">
+<summary>Compare your distribution</summary>
+
+Each sequence has probability $1/4$. HH gives 0 tails, HT and TH give 1, and TT gives 2. Add the probabilities for the middle two sequences before drawing the bar at 1.
+
+| Tails $t$ | 0 | 1 | 2 |
+|:---|---:|---:|---:|
+| $P(T=t)$ | 0.25 | 0.50 | 0.25 |
+| $P(T\le t)$ | 0.25 | 0.75 | 1.00 |
+
+The middle bar is twice as high as either outside bar. Keep the bars at 1 and 2 to get $0.50+0.25=0.75$. The cumulative value at 1 also happens to be $0.75$, but it includes **0 and 1**, a different pair of counts.
+
+</details>
+
+## A missing probability on the AP exam {#prizes28}
+
+In [2023 free-response question 3(a)](https://apcentral.collegeboard.org/media/pdf/ap23-frq-statistics.pdf#page=8), a bath product contains a cash prize. Let $X$ be the prize in dollars. The probabilities for prizes of 5, 10, 20, 50 and 100 dollars are $0.20$, $0.05$, $0.05$, $0.01$ and $0.01$, respectively. The only other prize is one dollar.
+
+**Part (i).** The listed prizes account for $0.32$ of the total probability. The remaining proportion must go to the one-dollar prize, so $P(X=1)=1-0.32=0.68$.
+
+**Part (ii).** Start with 10 itself when finding the proportion worth at least 10 dollars. This includes four values, even though the gaps between adjacent prizes are different.
+
+$$
+P(X\ge 10)=0.05+0.05+0.01+0.01=0.12.
+$$
+
+A check by complements gives $1-(0.68+0.20)=0.12$. Thus 12% of the products contain prizes of at least 10 dollars. Compare your supporting calculations with the [scoring guidelines](https://apcentral.collegeboard.org/media/pdf/ap23-sg-statistics.pdf#page=12).
+
+Return to the repair shop. Two repairs is the most likely hourly count. Should the **long-run average** also be two repairs per hour? Topic 2.9 starts with that question.
+
+## Practice {#practice28}
+
+::: {.original-practice-host data-original-practice="2.8"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=74">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.8, printed page 69. Classroom models adapted from Chun Li’s Maple Hill School lessons and study guide. The prize example uses data from the linked 2023 AP Statistics exam.</p></details>

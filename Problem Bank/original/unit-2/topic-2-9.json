@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "2.9",
+  "title": "Parameters of Random Variables",
+  "rights": "Original Maple Hill School practice for public use.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U2-T29-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "parameter",
+        "simulation"
+      ],
+      "objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.1",
+        "2.9.B.1"
+      ],
+      "prompt": "A café models the number of unsold muffins at closing. Its model mean is $2.4$ muffins with standard deviation $1.2$ muffins. Two independent simulations of 50 days give daily averages of $2.1$ and $2.7$. Which statement follows?",
+      "hint": "Separate the two numbers specified before the runs from the two numbers calculated after them.",
+      "solution": "**B.** The probability distribution fixes both parameters, $\\mu=2.4$ muffins and $\\sigma=1.2$ muffins. Different finite runs can contain different mixes of outcomes, so their averages can vary. The gap $2.7-2.1=0.6$ compares two run averages. It does not measure the typical deviation of individual daily counts from $2.4$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The model mean changed from $2.1$ to $2.7$."
+        },
+        {
+          "label": "B",
+          "text": "The model mean remains $2.4$ in both simulations."
+        },
+        {
+          "label": "C",
+          "text": "Every run of 50 days must produce an average of $2.4$."
+        },
+        {
+          "label": "D",
+          "text": "The two averages prove that the model standard deviation is $0.6$."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T29-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "weighted mean",
+        "unequal probabilities"
+      ],
+      "objectives": [
+        "2.9.A"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2"
+      ],
+      "prompt": "On a randomly selected morning, a driver waits $0$, $2$ or $5$ minutes for a gate to open with probabilities $0.50$, $0.30$ and $0.20$, respectively. What is the expected wait in minutes?",
+      "hint": "Imagine 100 mornings with exactly the model frequencies. How many total minutes would the driver spend waiting?",
+      "solution": "**C.** With the model proportions, 50 mornings contribute zero minutes, 30 contribute $30(2)=60$ and 20 contribute $20(5)=100$. That gives $160/100=1.6$ minutes per morning. Simply averaging the three times would treat them as equally likely.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0$"
+        },
+        {
+          "label": "B",
+          "text": "$0.8$"
+        },
+        {
+          "label": "C",
+          "text": "$1.6$"
+        },
+        {
+          "label": "D",
+          "text": "$7/3$"
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T29-003",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "expectation",
+        "interpretation"
+      ],
+      "objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2",
+        "2.9.B.1"
+      ],
+      "prompt": "The expected number of parcels returned on a day at a shop is $2.8$. Which statement interprets this parameter correctly?",
+      "hint": "Think about a total divided by the number of days. Must the resulting average be a whole number?",
+      "solution": "**A.** The model describes a long-run average of $2.8$ returns per day. Individual days have whole-number counts, yet their average can be fractional. Ten days have an expected total of $28$ without any guarantee about the observed total. To identify the most likely count we would need the individual probabilities.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Under this model, the daily average should be close to $2.8$ over many independent days."
+        },
+        {
+          "label": "B",
+          "text": "Exactly $28$ parcels will come back in the next ten days."
+        },
+        {
+          "label": "C",
+          "text": "The shop is most likely to receive three returns tomorrow because $2.8$ rounds to three."
+        },
+        {
+          "label": "D",
+          "text": "The model is invalid because individual return counts must be integers."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T29-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.9",
+      "secondary_topics": [
+        "2.8"
+      ],
+      "tags": [
+        "cumulative probability",
+        "weighted mean"
+      ],
+      "objectives": [
+        "2.9.A"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2"
+      ],
+      "prompt": "A student can miss $0$, $1$ or $2$ quiz questions. The cumulative probabilities are $P(X\\le 0)=0.25$, $P(X\\le 1)=0.65$ and $P(X\\le 2)=1$. What is the expected number of questions missed?",
+      "hint": "Find the jump at each possible count before multiplying by the count. Check that the resulting probabilities sum to one.",
+      "solution": "**D.** The first weight is $0.25$. The jump at 1 is $0.65-0.25=0.40$ and the jump at 2 is $1-0.65=0.35$. Weighting the counts by these probabilities gives contributions of $0$, $1(0.40)=0.40$ and $2(0.35)=0.70$. Their sum is $E(X)=1.10$ questions. Using the cumulative entries directly would count some outcomes more than once.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$2.65$"
+        },
+        {
+          "label": "B",
+          "text": "$1.00$"
+        },
+        {
+          "label": "C",
+          "text": "$0.90$"
+        },
+        {
+          "label": "D",
+          "text": "$1.10$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T29-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "variance",
+        "standard deviation"
+      ],
+      "objectives": [
+        "2.9.A"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2",
+        "2.9.A.3"
+      ],
+      "prompt": "Installation takes $1$, $3$ or $7$ hours with respective probabilities $0.50$, $0.25$ and $0.25$. What is the standard deviation of the installation time?",
+      "hint": "Compute the weighted mean first. Give the squared distances the same probability weights as the original values.",
+      "solution": "**B.** The three contributions to the mean are $1(0.50)=0.50$, $3(0.25)=0.75$ and $7(0.25)=1.75$. They sum to $3$ hours. The deviations are $-2$, $0$ and $4$ hours. Weight their squares to get $4(0.50)=2$, $0(0.25)=0$ and $16(0.25)=4$. The variance is $2+0+4=6$ hours squared. The standard deviation is $\\sqrt{6}\\approx2.449$ hours. The value $20$ is the sum of the unweighted squares.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$6$ hours"
+        },
+        {
+          "label": "B",
+          "text": "$\\sqrt{6}$ hours"
+        },
+        {
+          "label": "C",
+          "text": "$\\sqrt{20}$ hours"
+        },
+        {
+          "label": "D",
+          "text": "$3$ hours"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T29-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "standard deviation",
+        "interpretation",
+        "units"
+      ],
+      "objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.3",
+        "2.9.B.1"
+      ],
+      "prompt": "For a bus route, the number of empty seats on a randomly selected departure has mean $4$ seats and standard deviation $1.5$ seats. What does the $1.5$ tell us?",
+      "hint": "Identify which number describes the centre. The other measures variation about that centre in seats.",
+      "solution": "**D.** Standard deviation describes a typical distance of an individual empty-seat count from its mean of $4$. It gives no guaranteed bounds on any departure. The units are seats. Squaring the standard deviation gives a variance of $1.5^2=2.25$ seats squared.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Every departure has between $2.5$ and $5.5$ empty seats."
+        },
+        {
+          "label": "B",
+          "text": "The expected number of empty seats is $1.5$ per departure."
+        },
+        {
+          "label": "C",
+          "text": "The variance is $1.5$ seats squared."
+        },
+        {
+          "label": "D",
+          "text": "Over many departures, the empty-seat count typically differs from $4$ by about $1.5$ seats."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T29-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "net winnings",
+        "chance of profit"
+      ],
+      "objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2",
+        "2.9.B.1"
+      ],
+      "prompt": "A fundraiser ticket costs $4$ dollars. A ticket pays $0$, $6$ or $40$ dollars with probabilities $0.80$, $0.15$ and $0.05$ respectively. Which pair gives the chance of a positive net result and the player's expected net winnings per ticket?",
+      "hint": "Subtract the ticket price from all three payouts. Which net values are positive? Which values enter the weighted mean?",
+      "solution": "**A.** Net outcomes are $-4$, $2$ and $36$ dollars. The two positive outcomes have combined probability $0.15+0.05=0.20$. Weight the net outcomes to get $(-4)(0.80)=-3.20$, $2(0.15)=0.30$ and $36(0.05)=1.80$. Their sum is $-1.10$ dollars. The gross payout averages $2.90$ dollars, but the player pays $4$ dollars on every ticket.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.20$ and a loss of $1.10$ dollars"
+        },
+        {
+          "label": "B",
+          "text": "$0.05$ and a loss of $1.10$ dollars"
+        },
+        {
+          "label": "C",
+          "text": "$0.20$ and a gain of $2.90$ dollars"
+        },
+        {
+          "label": "D",
+          "text": "$0.80$ and a loss of $4.00$ dollars"
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T29-008",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.9",
+      "secondary_topics": [],
+      "tags": [
+        "comparing distributions",
+        "range",
+        "probability weights"
+      ],
+      "objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2",
+        "2.9.A.3",
+        "2.9.B.1"
+      ],
+      "prompt": "Route A adds $1$, $3$ or $5$ minutes to a trip with probabilities $0.25$, $0.50$ and $0.25$. Route B adds $0$, $3$ or $6$ minutes with probabilities $0.10$, $0.80$ and $0.10$. Both mean delays are $3$ minutes. Which route has the smaller standard deviation?",
+      "hint": "For each route, compare the sum of the two outer probabilities times the squared distance to the mean. The middle outcome contributes zero.",
+      "solution": "**C.** For A, half the probability lies two minutes from the mean, so $V(A)=0.50(2^2)=2$. For B, only one fifth lies three minutes away, so $V(B)=0.20(3^2)=1.8$. Their standard deviations are about $1.414$ and $1.342$ minutes, respectively. B has less typical variation despite the greater range.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "A, because it has a smaller range."
+        },
+        {
+          "label": "B",
+          "text": "A, because it has less probability at the mean."
+        },
+        {
+          "label": "C",
+          "text": "B, because the lower probabilities at its extremes more than offset their greater distances from three."
+        },
+        {
+          "label": "D",
+          "text": "The standard deviations must match because the means match."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T29-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "2.9",
+      "secondary_topics": [
+        "2.8"
+      ],
+      "tags": [
+        "café investigation",
+        "written reasoning"
+      ],
+      "objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.2",
+        "2.9.A.3",
+        "2.9.B.1"
+      ],
+      "prompt": "**The school café.** Choose an order uniformly from a file with 13 one-item orders, 8 two-item orders and 3 three-item orders. Let $X$ count the items. Calculate and interpret the mean and standard deviation of $X$. A manager says your mean cannot be correct because no order contains a fraction of an item. Respond.",
+      "hint": "Use the proportions of the 24 orders as weights. Keep the exact mean when finding squared deviations.",
+      "solution": "The 24 orders contain $13+16+9=38$ items, so $\\mu=38/24=19/12$. The three groups contribute $13(1-\\mu)^2=637/144$, $8(2-\\mu)^2=200/144$ and $3(3-\\mu)^2=867/144$ to the sum of squared deviations. Divide that sum, $1704/144$, by $24$ orders to obtain $\\sigma^2=71/144$ in squared items. Thus $\\sigma=\\sqrt{71}/12\\approx0.702$ item. Over many draws with replacement we expect about 1.58 items per order on average. A typical count differs from that mean by about 0.70 item. Each individual order has a whole-number count, but the average can be fractional.",
+      "rubric": "**Self-check.** Use probabilities as weights, take a square root to return to items, and distinguish the long-run average from a possible count on one order.",
+      "rights": "original",
+      "provenance": "Original Maple Hill School café investigation. Uses the 24-order teaching dataset from Topic 2.1.",
+      "data_reference": "Unit 2/Topic 2.1/data/cafe_orders.csv"
+    }
+  ]
+}

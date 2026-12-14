@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-17",
+  "updated": "2026-12-14",
   "titles_source": "Official unit titles supplied by Chun Li on 2026-10-13",
   "publication": "Landing pages are distinct from topic implementation. GitHub Actions and live checks establish publication.",
   "units": [
@@ -29,14 +29,20 @@
       "id": 2,
       "title": "Probability, Random Variables, and Probability Distributions",
       "landing": "Unit 2/unit-2.qmd",
-      "status": "preview_candidate",
+      "status": "implemented",
       "available_topics": [
         "2.1",
         "2.2",
         "2.3",
         "2.4",
         "2.5",
-        "2.6"
+        "2.6",
+        "2.7",
+        "2.8",
+        "2.9",
+        "2.10",
+        "2.11",
+        "2.12"
       ]
     },
     {

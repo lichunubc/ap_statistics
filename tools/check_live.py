@@ -1,4 +1,4 @@
-"""Verify the deployed revision, five unit pages, six topics, legacy URLs and data."""
+"""Verify the deployed revision, five unit pages, chapter resources, legacy URLs and data."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import quote,unquote,urlsplit
@@ -25,9 +25,32 @@ root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/'project/topic-status.json').read_text())
 units=json.loads((root/'project/unit-status.json').read_text())['units']
 checked=[]
+unit2_assets={
+    '2.7':'event27', '2.8':'random28', '2.9':'expected29',
+    '2.10':'binomial210', '2.11':'normal211', '2.12':'sampling212'
+}
+verified_practice={}
 for topic in manifest['topics']:
     path=topic['chapter'].replace('.qmd','.html')
-    fetch(path,'Topic '+topic['id']+' '+topic['title']);checked.append(path)
+    tid=topic['id']
+    label=topic.get('display_title',topic['title'])
+    page=fetch(path,'Topic '+tid+' '+label)
+    checked.append(path)
+    if tid in unit2_assets:
+        stem=unit2_assets[tid]
+        assert f'data-original-practice="{tid}"' in page, path
+        assert stem+'.css' in page, path
+        for ext in ('css','js'):
+            asset=topic['directory']+'/assets/'+stem+'.'+ext
+            assert fetch(asset).strip(), asset
+        bank_path='Problem Bank/original/unit-2/topic-'+tid.replace('.','-')+'.json'
+        bank=json.loads(fetch(bank_path))
+        assert bank['title']==topic['title'] and bank['topic']==tid, bank_path
+        assert len(bank['items'])==topic['practice_count'], bank_path
+        verified_practice[tid]=len(bank['items'])
+        if tid=='2.12':
+            assert 'id="theorem212"' in page and topic['title'] in page, path
+assert set(verified_practice)==set(unit2_assets)
 for name,entry in json.loads((root/'Unit 1/legacy-pages.json').read_text()).items():
     fetch(name,'<h1');checked.append(name)
 text=fetch('topic-1-2.html','data-variables="classify"')
@@ -57,5 +80,6 @@ shared=json.loads(fetch('Unit 1/Shared/data/foundations.json'))
 assert shared['school_a']['counts']==[8,6,18,8]
 fetch('Unit 1/Topic 1.2/data/illustrative-records.csv','A,Bus,24.0')
 report={'site':base,'source_commit':expected,'pages_checked':checked,'unit_landing_pages':5,'under_construction_units':[u['id'] for u in units if not u['available_topics']],'new_activity_markers':3,'dataset_verified':True}
+report['unit2_practice_counts']=verified_practice
 (root/'qa').mkdir(exist_ok=True);(root/'qa/live-validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

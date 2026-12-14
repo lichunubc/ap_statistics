@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Unit 2 through Topic 2.12
+
+Restored and extended Topic 2.7. Added Topics 2.8–2.12, original practice, six linked café investigations, interactive visualizations, objective maps and browser regression checks. Updated the landing pages, chapter sequence and source manifests. See [review notes](project/UNIT_2_REVIEW.md).
+
 ## 2026-10-19 — Topic 1.11 Random Sampling release
 
 - Published a self-contained Topic 1.11 chapter covering simple random, stratified, cluster, systematic and with-replacement sampling under the Fall 2026 five-unit CED.

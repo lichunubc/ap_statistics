@@ -1,0 +1,261 @@
+# Topic 2.7 Independent Events and Unions of Events
+
+A friend rolls a fair die behind a screen. You win if the number is even. She tells you the number is a multiple of three. Would you change your estimate of the chance of winning?
+
+Before the clue, three of the six outcomes win. After the clue, only $3$ and $6$ are possible, and one of them wins. Your chance is still $1/2$. **The clue cut down the list of outcomes without changing the proportion that win.**
+
+## Independence and new information {#independence27}
+
+Let $A$ and $B$ be events with positive probabilities. They are **independent** when learning that one occurred leaves the probability of the other unchanged. Using the conditional probabilities from [Topic 2.6](<../Topic 2.6/topic-2-6.qmd>), you can check either $P(A\mid B)=P(A)$ or $P(B\mid A)=P(B)$.
+
+A third, equivalent test compares the **joint probability** with the product of the two individual probabilities.
+
+$$
+\boxed{P(A\cap B)=P(A)P(B)}
+$$
+
+If you already know the events are independent, use the product to calculate the probability of both. If you are **testing** independence, first find the actual overlap from the data or model. Assuming the product gives the overlap would assume the answer.
+
+<details class="solution" id="why-product27">
+<summary>Why do all three tests agree?</summary>
+
+When $P(A)>0$, the definition of conditional probability gives
+
+$$
+P(B\mid A)=\frac{P(A\cap B)}{P(A)}.
+$$
+
+If the left side equals $P(B)$, multiplying both sides by $P(A)$ gives $P(A\cap B)=P(A)P(B)$. Conversely, divide the product equation by $P(A)$ to recover $P(B\mid A)=P(B)$. Dividing by $P(B)$ instead gives $P(A\mid B)=P(A)$ when $P(B)>0$.
+
+</details>
+
+**What if one event has probability zero?** If $P(A)=0$, then $P(B\mid A)$ is undefined. The product test still works because $A\cap B$ is contained in $A$, so both sides of the product equation are zero.
+
+**Worked example · Two coin tosses.** Model two fair, independent tosses. Let $A$ mean heads on the first toss and $B$ mean heads on the second. The four equally likely outcomes are $HH,HT,TH,TT$. Only $HH$ satisfies both events.
+
+$$
+P(A\cap B)=\frac14=\frac12\cdot\frac12.
+$$
+
+**Worked example · Same bag, different procedure.** Return to the bag of three red and two blue tokens from Topic 2.6. Let $R_1$ and $R_2$ mean drawing red on the first and second draws. Draw uniformly at each step. Before seeing either draw, the probability of red on the second draw is $3/5$ in both procedures. Each of the five original tokens is equally likely to be the second one drawn.
+
+- **Replace the first token and mix.** Even after a first red, all five tokens are available. Thus $P(R_2\mid R_1)=3/5=P(R_2)$. The events are independent and the chance of two reds is $(3/5)(3/5)=9/25$.
+- **Keep the first token out.** After a first red, only two of the four remaining tokens are red. Now $P(R_2\mid R_1)=2/4$, which differs from $3/5$. The events are dependent and the chance of two reds is $(3/5)(2/4)=3/10$.
+
+**Exam connection · A playlist.** In [2025 AP Statistics, Question 3A](https://apcentral.collegeboard.org/media/pdf/ap25-frq-statistics.pdf#page=6), 100 of 1,000 tracks are rock songs. The player makes a fresh random choice for each play and songs can repeat. What is the probability of rock on one play? On both of two plays?
+
+<details class="solution">
+<summary>Show the reasoning</summary>
+
+The first chance is $100/1000=0.10$. After a rock song, the same 100 rock tracks are available among all 1,000 tracks. The conditional chance remains $0.10$, so the probability of two rock songs is $(0.10)(0.10)=0.01$. In the long run, about one in a hundred such pairs has two rock songs. [Scoring guidelines, part A](https://apcentral.collegeboard.org/media/pdf/ap25-sg-statistics.pdf#page=13)
+
+</details>
+
+## Can both events happen? {#contrast27}
+
+Two events are **mutually exclusive (disjoint)** when they have no shared outcomes. Then $P(A\cap B)=0$. If both events have positive probability, their product is positive. So two such events **cannot be both disjoint and independent**.
+
+On one fair die, let $E=\{2,4,6\}$ mean even and $O=\{1,3,5\}$ mean odd. The two events are disjoint. Knowing the result is even changes the chance of odd from $1/2$ to $0$. So the events are dependent.
+
+Now return to your friend's clue. Let $M=\{3,6\}$ mean a multiple of three. Even and multiple of three overlap at $6$. Their actual joint probability equals the product.
+
+$$
+P(E\cap M)=\frac16=\frac36\cdot\frac26.
+$$
+
+The events are independent even though they describe the **same roll**. For the bag, two separate draws could be dependent. The test in both cases is whether the information changes a probability.
+
+**Exam connection · Athletes.** In [2026 AP Statistics, Question 5C](https://apcentral.collegeboard.org/media/pdf/ap26-frq-statistics.pdf#page=8), 1,216 of 4,193 athletes play baseball. Among the 121 athletes aged 35 or older, 61 play baseball. Imagine selecting one athlete uniformly. Are playing baseball and being at least 35 mutually exclusive? Are they independent?
+
+<details class="solution">
+<summary>Check both claims</summary>
+
+The 61 athletes in both groups establish overlap, so the events can occur together. For independence, let $B$ mean baseball and $A$ mean age 35 or older. Compare the chance of baseball within the older group with its chance among all athletes.
+
+$$
+\begin{aligned}
+P(B\mid A)&=\frac{61}{121}\approx0.504,\\
+P(B)&=\frac{1216}{4193}\approx0.290.
+\end{aligned}
+$$
+
+The age information changes the chance of baseball. The events are dependent. Notice that seeing 61 in the overlap settled only the first question. [Scoring guidelines, part C](https://apcentral.collegeboard.org/media/pdf/ap26-sg-statistics.pdf#page=27)
+
+</details>
+
+## Unions and the meaning of “or” {#union27}
+
+The union $A\cup B$ contains every outcome in $A$, in $B$, **or in both**. Adding $P(A)$ and $P(B)$ counts the intersection twice. Subtract it once.
+
+$$
+\begin{aligned}
+P(A\cup B)&=P(A)+P(B)\\
+&\quad-P(A\cap B).
+\end{aligned}
+$$
+
+This **general addition rule** works for any pair of events. For disjoint events the overlap is zero, so $P(A\cup B)=P(A)+P(B)$.
+
+<details class="solution" id="why-union27">
+<summary>Why subtract the intersection only once?</summary>
+
+Let $a$, $b$ and $c$ be the probabilities of $A$ only, $B$ only and both. These are disjoint regions, so $P(A)=a+c$ and $P(B)=b+c$. Adding gives $a+b+2c$. Subtracting one copy of $c$ leaves $a+b+c$, the probability of the entire union. Subtracting twice would give the probability of **exactly one** event.
+
+</details>
+
+What if you win when the die is even **or** a multiple of three? The outcomes in the union are $\{2,3,4,6\}$. The addition rule gives the same result as counting.
+
+$$
+P(E\cup M)=\frac36+\frac26-\frac16=\frac46=\frac23.
+$$
+
+## Explore events on one die {#explorer27}
+
+**Predict first.** Suppose your friend changes the clue to “at least 4.” Will your chance of winning the even-number game still be $1/2$? Compare the first and third pairs below. The first description defines $A$ and the second defines $B$. Each cell represents one equally likely face.
+
+~~~{=html}
+<div class="event27" data-event27>
+  <div class="event27-actions" role="group" aria-label="Select two events">
+    <button type="button" data-event27-choice="evenmultiple" aria-pressed="false">Even and multiple of 3</button>
+    <button type="button" data-event27-choice="evenodd" aria-pressed="false">Even and odd</button>
+    <button type="button" data-event27-choice="evengreater" aria-pressed="false">Even and at least 4</button>
+    <button type="button" data-event27-choice="lowhigh" aria-pressed="false">1–2 and 5–6</button>
+    <button type="button" data-event27-reset>Reset</button>
+  </div>
+  <ol class="event27-die" aria-label="Outcomes of one fair six-sided die">
+    <li data-event27-face="1"><strong>1</strong><small>Choose events</small></li>
+    <li data-event27-face="2"><strong>2</strong><small>Choose events</small></li>
+    <li data-event27-face="3"><strong>3</strong><small>Choose events</small></li>
+    <li data-event27-face="4"><strong>4</strong><small>Choose events</small></li>
+    <li data-event27-face="5"><strong>5</strong><small>Choose events</small></li>
+    <li data-event27-face="6"><strong>6</strong><small>Choose events</small></li>
+  </ol>
+  <p class="event27-status" data-event27-status role="status" aria-live="polite" aria-atomic="true">No pair selected. Choose a pair to compare independence and overlap.</p>
+  <div class="event27-results">
+    <p>Chance of A <strong data-event27-marginal>—</strong></p>
+    <p>Chance of A given B <strong data-event27-conditional>—</strong></p>
+    <p>Intersection <strong data-event27-intersection>—</strong></p>
+    <p>Joint probability <strong data-event27-joint>—</strong></p>
+    <p>Product of probabilities <strong data-event27-product>—</strong></p>
+    <p>Union probability <strong data-event27-union>—</strong></p>
+    <p>Independent? <strong data-event27-independent>—</strong></p>
+    <p>Disjoint? <strong data-event27-disjoint>—</strong></p>
+  </div>
+  <div class="event27-static">
+    <p>For even and multiple of 3, only 6 is in both events. The table compares all four clues.</p>
+    <table class="compact-table">
+      <caption>One die · probabilities before and after a clue</caption>
+      <thead><tr><th scope="col">Events A and B</th><th scope="col">A</th><th scope="col">A given B</th><th scope="col">Both</th><th scope="col">Union</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Even and multiple of 3</th><td>3/6</td><td>1/2</td><td>1/6</td><td>4/6</td></tr>
+        <tr><th scope="row">Even and odd</th><td>3/6</td><td>0/3</td><td>0/6</td><td>6/6</td></tr>
+        <tr><th scope="row">Even and at least 4</th><td>3/6</td><td>2/3</td><td>2/6</td><td>4/6</td></tr>
+        <tr><th scope="row">1–2 and 5–6</th><td>2/6</td><td>0/2</td><td>0/6</td><td>4/6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+~~~
+
+<details class="solution">
+<summary>Check your prediction</summary>
+
+The new clue leaves $\{4,5,6\}$. Two of the three outcomes are even, so your chance rises to $2/3$. Both clues overlap with even, yet only the first leaves its probability unchanged. The union probability is $4/6$ in both cases, so the union alone cannot settle independence.
+
+</details>
+
+## A Venn diagram in an ordinary deck {#cards27}
+
+Choose a card uniformly from a standard 52-card deck. Let $H$ mean hearts and $K$ mean kings. There are 13 hearts and 4 kings. **Where does the king of hearts belong?** Place that one card in the overlap first. That leaves 12 other hearts, 3 other kings and 36 cards in neither group.
+
+~~~{=html}
+<div class="event27 event27-cards" data-cards27>
+  <div class="event27-actions" role="group" aria-label="Highlight an event in the deck">
+    <button type="button" data-cards27-choice="either" aria-pressed="false">Heart or king</button>
+    <button type="button" data-cards27-choice="both" aria-pressed="false">Both</button>
+    <button type="button" data-cards27-choice="one" aria-pressed="false">Exactly one</button>
+    <button type="button" data-cards27-choice="neither" aria-pressed="false">Neither</button>
+    <button type="button" data-cards27-reset>Reset</button>
+  </div>
+  <svg viewBox="0 0 420 256" role="img" aria-labelledby="cards27-title cards27-desc">
+    <title id="cards27-title">Hearts and kings in 52 cards</title>
+    <desc id="cards27-desc">The left circle has 12 hearts that are not kings. The two circles overlap at the king of hearts. The right circle has 3 other kings. The remaining 36 cards lie outside the circles.</desc>
+    <rect x="2" y="2" width="416" height="252" rx="9" fill="#fff" stroke="#79949d" stroke-width="2"/>
+    <g fill="#173b49" text-anchor="middle" font-weight="650" font-size="18">
+      <text x="130" y="29">Hearts</text>
+      <text x="290" y="29">Kings</text>
+    </g>
+    <circle cx="155" cy="128" r="88" fill="#bce3e0" stroke="#0b7075" stroke-width="2"/>
+    <circle cx="265" cy="128" r="88" fill="#fbe4c5" stroke="#98621d" stroke-width="2"/>
+    <path d="M210 59.305 A88 88 0 0 1 210 196.695 A88 88 0 0 1 210 59.305Z" fill="#d9d1f3" stroke="#5b4f97" stroke-width="2"/>
+    <g text-anchor="middle" fill="#173b49" font-size="24" font-weight="700">
+      <g data-cards27-region="heart"><circle cx="124" cy="128" r="23"/><text x="124" y="136">12</text></g>
+      <g data-cards27-region="shared"><circle cx="210" cy="128" r="23"/><text x="210" y="136">1</text></g>
+      <g data-cards27-region="king"><circle cx="296" cy="128" r="23"/><text x="296" y="136">3</text></g>
+      <g data-cards27-region="outside"><circle cx="381" cy="219" r="23"/><text x="381" y="227">36</text></g>
+    </g>
+  </svg>
+  <p class="event27-caption">Read the card counts in each region. The areas are schematic.</p>
+  <p class="event27-status" data-cards27-status role="status" aria-live="polite" aria-atomic="true">Choose an event to mark the counts that belong to it.</p>
+</div>
+~~~
+
+The union contains the king of hearts **once**. The intersection is just that one card.
+
+$$
+\begin{aligned}
+P(H\cup K)&=\frac{13}{52}+\frac4{52}-\frac1{52}\\
+&=\frac{16}{52}=\frac4{13},\\[5pt]
+P(H\cap K)&=\frac1{52}=\frac{13}{52}\cdot\frac4{52}.
+\end{aligned}
+$$
+
+Since the joint probability equals the product, hearts and kings are independent. The king of hearts shows they can occur together. **Exactly one** includes only the $12+3=15$ cards in the two outer parts of the circles, giving $15/52$. **Neither** means outside both circles, giving $36/52$.
+
+## At least one success by using a complement {#complement27}
+
+Which is easier to count in three independent rolls of a fair die, **at least one six** or **no six**? The first event includes one, two or three sixes. For the second, all three rolls must miss. Each miss has probability $5/6$.
+
+$$
+\begin{aligned}
+P(\text{at least one six})&=1-\left(\frac56\right)^3\\
+&=\frac{91}{216}\approx0.4213.
+\end{aligned}
+$$
+
+For four independent prize spins with a $0.30$ chance of winning on each spin, the chance of **at least one prize in the entire group** is
+
+$$
+1-(0.70)^4=0.7599.
+$$
+
+The class simulation recorded 755 wins in 1,000 **groups of four spins**. That gives an estimate of $0.755$, close to the exact probability $0.7599$. Both numbers describe a group. The one-spin probability remains $0.30$.
+
+<details class="solution" id="why-complement27">
+<summary>Why raise the miss probability to a power?</summary>
+
+Let $p$ be the chance of a success on each of $n$ independent trials. A miss has probability $1-p$. Independence means each successive miss still has probability $1-p$ after all previous misses, so the probability of missing every time is the product of $n$ identical factors, $(1-p)^n$. The events “no successes” and “at least one success” are disjoint and cover all outcomes. Their probabilities therefore sum to 1, giving
+
+$$
+P(\text{at least one})=1-(1-p)^n.
+$$
+
+If a trial changes the chance of success on the next one, the complement method still applies. Use the conditional probabilities along the all-miss path.
+
+</details>
+
+## Choose the appropriate rule {#routine27}
+
+1. For **both**, multiply the chance of the first event by the conditional chance of the second given the first. Use the two individual probabilities when independence is established.
+2. For **either or both**, add the two probabilities and subtract the overlap once.
+3. For **independence**, compare the actual joint probability with $P(A)P(B)$. For **disjointness**, look for shared outcomes.
+4. For **at least one**, consider finding the probability of none first. Check what counts as a complete trial before interpreting your answer.
+
+In the four-spin game we only asked whether a prize appeared. What if we record **how many prizes** appeared in each group? That count is a random variable, the subject of the next topic.
+
+## Practice {#practice27}
+
+::: {.original-practice-host data-original-practice="2.7"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=73">AP Statistics Course and Exam Description</a>, effective Fall 2026, p. 68, <a href="https://apcentral.collegeboard.org/media/pdf/ap25-frq-statistics.pdf#page=6">2025 AP Statistics, Question 3A</a>, and <a href="https://apcentral.collegeboard.org/media/pdf/ap26-frq-statistics.pdf#page=8">2026 AP Statistics, Question 5C</a>. The four-spin result comes from the simulated trials in the Maple Hill School probability slides.</p></details>

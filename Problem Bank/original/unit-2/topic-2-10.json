@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "2.10",
+  "title": "The Binomial Distribution",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U2-T210-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.10",
+      "secondary_topics": [],
+      "tags": [
+        "binomial conditions",
+        "independence"
+      ],
+      "objectives": [
+        "2.10.A"
+      ],
+      "essential_knowledge": [
+        "2.10.A.1"
+      ],
+      "prompt": "Which variable has a binomial distribution under the stated conditions?",
+      "hint": "Can you name the fixed number of trials and the yes-or-no outcome counted on each one?",
+      "solution": "**B.** Label each roll “six” or “other.” There are 12 fixed, independent rolls with the same success probability $1/6$. Counting sixes gives a $\\operatorname{Bin}(12,1/6)$ variable. In A the number of rolls varies. In C the total adds face values. In D removing a card changes the probabilities on later draws.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The number of rolls needed to obtain two sixes with a fair die"
+        },
+        {
+          "label": "B",
+          "text": "The number of sixes in twelve independent rolls of a fair die"
+        },
+        {
+          "label": "C",
+          "text": "The sum of the numbers in twelve independent rolls of a fair die"
+        },
+        {
+          "label": "D",
+          "text": "The number of red cards in twelve draws without replacement from a shuffled standard deck"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T210-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.6"
+      ],
+      "tags": [
+        "one order",
+        "combinations"
+      ],
+      "objectives": [
+        "2.10.E"
+      ],
+      "essential_knowledge": [
+        "2.10.E.1"
+      ],
+      "prompt": "Each of six independent seedlings survives with probability $0.40$. What is the probability that exactly two survive?",
+      "hint": "Count how many pairs of positions the survivors could occupy.",
+      "solution": "**D.** Any specified pair survives while the other four die with probability $(0.4)^2(0.6)^4=0.020736$. There are $\\binom{6}{2}=15$ possible pairs and their events are disjoint. Adding their probabilities gives $15(0.020736)=0.31104$. The first choice counts only one particular pair.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.020736"
+        },
+        {
+          "label": "B",
+          "text": "0.138240"
+        },
+        {
+          "label": "C",
+          "text": "0.544320"
+        },
+        {
+          "label": "D",
+          "text": "0.311040"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T210-003",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.3"
+      ],
+      "tags": [
+        "simulation",
+        "relative frequency"
+      ],
+      "objectives": [
+        "2.10.D"
+      ],
+      "essential_knowledge": [
+        "2.10.D.1"
+      ],
+      "prompt": "A simulation models eight independent deliveries per day. Each delivery has the same chance of arriving late. Among 500 simulated days, 56 have exactly three late deliveries and 21 have more than three. Estimate the chance that at least three deliveries arrive late on a day.",
+      "hint": "Which complete days meet the event? What unit should appear in the denominator?",
+      "solution": "**A.** The event includes the 56 days with exactly three late deliveries and the 21 days with more. These two groups cannot overlap. The estimated probability is $(56+21)/500=0.154$. Dividing by $8(500)$ would use individual deliveries even though the event describes an entire day.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.154"
+        },
+        {
+          "label": "B",
+          "text": "0.112"
+        },
+        {
+          "label": "C",
+          "text": "0.042"
+        },
+        {
+          "label": "D",
+          "text": "0.01925"
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T210-004",
+      "type": "mc",
+      "difficulty": "Core",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.8"
+      ],
+      "tags": [
+        "CDF",
+        "interval subtraction"
+      ],
+      "objectives": [
+        "2.10.E"
+      ],
+      "essential_knowledge": [
+        "2.10.E.1"
+      ],
+      "prompt": "A technician counts failed checks in a batch of eight, with $X\\sim\\operatorname{Bin}(8,0.25)$. Let $F(k)=P(X\\le k)$. Which expression gives the probability of **two through four** failures, including both endpoints?",
+      "hint": "Start by keeping the counts 0 through 4. Which of those should you now remove?",
+      "solution": "**C.** The target bars are 2, 3 and 4. $F(4)$ includes 0 through 4. Remove only 0 and 1 by subtracting $F(1)$. The probability is approximately $0.972702-0.367081=0.605621$. Subtracting $F(2)$ would discard the first desired bar.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$F(4)-F(2)$"
+        },
+        {
+          "label": "B",
+          "text": "$F(5)-F(1)$"
+        },
+        {
+          "label": "C",
+          "text": "$F(4)-F(1)$"
+        },
+        {
+          "label": "D",
+          "text": "$1-F(1)$"
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T210-005",
+      "type": "mc",
+      "difficulty": "Core",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.8"
+      ],
+      "tags": [
+        "complement",
+        "interpretation"
+      ],
+      "objectives": [
+        "2.10.C",
+        "2.10.E"
+      ],
+      "essential_knowledge": [
+        "2.10.C.1",
+        "2.10.E.1"
+      ],
+      "prompt": "A fair spinner has four equal sectors, one blue. Let $Y$ count blue results in eight independent spins. Which gives the probability of **at least three** blues, rounded to four decimal places?",
+      "hint": "Write out the counts in the complement of the event.",
+      "solution": "**B.** Here $Y\\sim\\operatorname{Bin}(8,0.25)$. Fewer than three blues means 0, 1 or 2. Use $P(Y\\ge3)=1-P(Y\\le2)$. The cumulative probability through 2 is about $0.678543$, leaving $1-0.678543=0.321457$. About 32.1% of eight-spin sets should give three or more blues. The chance of exactly three is only about 0.2076.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.2076"
+        },
+        {
+          "label": "B",
+          "text": "0.3215"
+        },
+        {
+          "label": "C",
+          "text": "0.1138"
+        },
+        {
+          "label": "D",
+          "text": "0.6785"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T210-006",
+      "type": "mc",
+      "difficulty": "Core",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.9"
+      ],
+      "tags": [
+        "mean",
+        "standard deviation",
+        "units"
+      ],
+      "objectives": [
+        "2.10.B",
+        "2.10.C"
+      ],
+      "essential_knowledge": [
+        "2.10.B.1",
+        "2.10.C.1"
+      ],
+      "prompt": "Each of 12 independently sent messages arrives within a second with probability $0.80$. Let $X$ count messages that arrive within a second. Which description fits the distribution of $X$?",
+      "hint": "Use the probability of the event being counted. Check the units after finding the variance.",
+      "solution": "**D.** The mean is $12(0.8)=9.6$ quick arrivals per batch in the long run. The variance is $12(0.8)(0.2)=1.92$ in squared counts, so $\\sigma_X=\\sqrt{1.92}\\approx1.39$ messages. A count typically differs from 9.6 by about 1.39 messages. The mean need not occur in any one batch.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "A typical batch must have exactly 9.6 quick arrivals."
+        },
+        {
+          "label": "B",
+          "text": "The mean is 9.6 quick arrivals and the standard deviation is 1.92 quick arrivals."
+        },
+        {
+          "label": "C",
+          "text": "The mean is 2.4 quick arrivals and the standard deviation is about 1.39 quick arrivals."
+        },
+        {
+          "label": "D",
+          "text": "The mean is 9.6 quick arrivals and the standard deviation is about 1.39 quick arrivals."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T210-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.3",
+        "2.9"
+      ],
+      "tags": [
+        "simulation",
+        "sampling variability"
+      ],
+      "objectives": [
+        "2.10.C",
+        "2.10.D"
+      ],
+      "essential_knowledge": [
+        "2.10.C.1",
+        "2.10.D.1"
+      ],
+      "prompt": "A class models $X\\sim\\operatorname{Bin}(10,0.30)$. Each student plots the relative frequencies of the counts 0 through 10. What should they expect when increasing the number of simulated sets from 100 to 100,000?",
+      "hint": "What changes when you simulate more sets? Distinguish the variability of an estimate from the variability of one count.",
+      "solution": "**C.** The number of trials in each set stays at 10. Repetition gives more observations of the same count distribution, whose standard deviation is $\\sqrt{10(0.30)(0.70)}\\approx1.45$. Estimates generally become more precise, but individual updates can move a bar farther from its theoretical height.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The count distribution concentrates at 3 with standard deviation nearly zero."
+        },
+        {
+          "label": "B",
+          "text": "Every relative frequency must be closer to its target after each added set."
+        },
+        {
+          "label": "C",
+          "text": "The bar heights usually stabilize near the model probabilities while the spread of the counts stays near 1.45."
+        },
+        {
+          "label": "D",
+          "text": "The distribution changes to a binomial model with 100,000 trials per set."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T210-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.9"
+      ],
+      "tags": [
+        "recovering parameters",
+        "variance"
+      ],
+      "objectives": [
+        "2.10.B"
+      ],
+      "essential_knowledge": [
+        "2.10.B.1"
+      ],
+      "prompt": "A binomial count has mean $4$ and variance $2.4$. Which pair of parameters produces those values?",
+      "hint": "Divide the variance by the nonzero mean. Which factor remains?",
+      "solution": "**A.** Dividing $np(1-p)=2.4$ by $np=4$ gives $1-p=0.6$, so $p=0.4$. Then $n=4/0.4=10$. The count has ten trials and a valid probability. Check both conditions numerically, $10(0.4)=4$ and $10(0.4)(0.6)=2.4$. Choices C and D give the right mean but a different variance.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$n=10,\\ p=0.40$"
+        },
+        {
+          "label": "B",
+          "text": "$n=10,\\ p=0.60$"
+        },
+        {
+          "label": "C",
+          "text": "$n=8,\\ p=0.50$"
+        },
+        {
+          "label": "D",
+          "text": "$n=16,\\ p=0.25$"
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T210-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "2.10",
+      "secondary_topics": [
+        "2.7",
+        "2.8"
+      ],
+      "tags": [
+        "café investigation",
+        "written reasoning"
+      ],
+      "objectives": [
+        "2.10.A",
+        "2.10.C",
+        "2.10.E"
+      ],
+      "essential_knowledge": [
+        "2.10.A.1",
+        "2.10.C.1",
+        "2.10.E.1"
+      ],
+      "prompt": "**The school café.** Three of 24 café orders contain three items. Randomly draw an order, record whether it has three items, and put it back. Repeat independently until you have eight draws. Find the probability that at least two draws show a three-item order. Would the same binomial model apply if eight different orders were drawn without replacement? Explain.",
+      "hint": "Write the two counts excluded by “at least two.” Then think about the probability on draw two after drawing a three-item order first.",
+      "solution": "Counting three-item orders gives $Y\\sim\\operatorname{Bin}(8,1/8)$. We have eight independent yes-or-no trials with $p=3/24$ each. The complement contains 0 or 1 success. For no successes, $P(Y=0)=(7/8)^8$. For one success, $P(Y=1)=8(1/8)(7/8)^7$. Subtract their sum from 1 to get $P(Y\\ge2)\\approx0.2637$. About 26.4% of such eight-draw batches would include at least two successes in the long run. Without replacement, a success on the first draw leaves only two successes in 23 orders, giving $2/23$ on the next draw. The probability changes and the draws are dependent.",
+      "rubric": "**Self-check.** Specify the counted event and model, include both 0 and 1 in the complement, interpret the result per batch, and show why the second design changes the model.",
+      "rights": "original",
+      "provenance": "Original Maple Hill School café investigation. Uses the 24-order teaching dataset from Topic 2.1.",
+      "data_reference": "Unit 2/Topic 2.1/data/cafe_orders.csv"
+    }
+  ]
+}

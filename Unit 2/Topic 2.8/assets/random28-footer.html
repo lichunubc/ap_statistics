@@ -1,0 +1,11 @@
+<script>
+(() => {
+  if (!document.querySelector('[data-random28]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/random28.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('random28.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>

@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "2.8",
+  "title": "Introduction to Random Variables and Probability Distributions",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U2-T28-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.8",
+      "tags": [
+        "possible values",
+        "trial"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.1"
+      ],
+      "prompt": "Two buses arrive one after the other. Record E for early or L for late for each bus. Let $X$ count the early buses. Which statement is true?",
+      "hint": "Write the four ordered pairs, then write a number beneath each one.",
+      "solution": "The sample space is EE, EL, LE and LL. The counts of early buses are $2,1,1,0$ in that order. EL and LE tell us different things about the first bus, but both give $X=1$. The random variable has three possible values.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "EL and LE are the same ordered outcome."
+        },
+        {
+          "label": "B",
+          "text": "$X$ has four possible values."
+        },
+        {
+          "label": "C",
+          "text": "EL and LE are different outcomes with the same value of $X$."
+        },
+        {
+          "label": "D",
+          "text": "The only possible values of $X$ are E and L."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T28-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.8",
+      "tags": [
+        "discrete values",
+        "indicators"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.1",
+        "2.8.A.2"
+      ],
+      "prompt": "A ticket costs 2 dollars. Its prize is 0, 2.50 or 8 dollars. Let $G$ be the prize minus the ticket cost, in dollars. How should we describe $G$?",
+      "hint": "Subtract the fee from every prize. Could the net gain be 1.37 dollars?",
+      "solution": "Subtracting the cost gives $0-2=-2$, $2.50-2=0.50$ and $8-2=6$. These are the only possible gains. A list of three values is finite, so the variable is discrete even though one value is negative and another is a decimal.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Discrete with values $-2,0.50,6$"
+        },
+        {
+          "label": "B",
+          "text": "Continuous from $-2$ to $6$"
+        },
+        {
+          "label": "C",
+          "text": "Discrete with values $0,2.50,8$"
+        },
+        {
+          "label": "D",
+          "text": "Continuous because one possible gain has a fractional part"
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T28-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.8",
+      "tags": [
+        "outcome grouping",
+        "unequal probabilities"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.2",
+        "2.8.A.3"
+      ],
+      "prompt": "A spinner lands on blue with probability $0.30$ and white otherwise. Spin twice independently. For $X=0,1,2$ blue results, which list gives the probabilities in order?",
+      "hint": "There are two orders that give exactly one blue result. Find the probability of each order.",
+      "solution": "White twice gives $P(X=0)=0.70^2=0.49$. Both BW and WB give one blue, so $P(X=1)=2(0.30)(0.70)=0.42$. Blue twice gives $P(X=2)=0.30^2=0.09$. The three entries sum to 1. Counting sequences as equally likely would require equally likely colours.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.25,0.50,0.25$"
+        },
+        {
+          "label": "B",
+          "text": "$0.09,0.42,0.49$"
+        },
+        {
+          "label": "C",
+          "text": "$0.49,0.21,0.09$"
+        },
+        {
+          "label": "D",
+          "text": "$0.49,0.42,0.09$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T28-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.8",
+      "tags": [
+        "validity",
+        "probability mass"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.2"
+      ],
+      "prompt": "A machine returns 0, 1, 2 or 3 coins. In that order, a proposed model gives probabilities $0.36$, $k$, $0.46$ and $0.22$. Which conclusion follows?",
+      "hint": "First add the three known entries. Then check the range of the missing entry.",
+      "solution": "The known probabilities sum to $0.36+0.46+0.22=1.04$. To get a total of 1 we would need $k=-0.04$. A probability cannot be negative, so even the only value that fixes the sum fails the individual probability check.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The model works with $k=0.04$."
+        },
+        {
+          "label": "B",
+          "text": "No value of $k$ can make the model valid."
+        },
+        {
+          "label": "C",
+          "text": "The model works with $k=-0.04$."
+        },
+        {
+          "label": "D",
+          "text": "The model works with $k=0$."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T28-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.8",
+      "tags": [
+        "simulation",
+        "relative frequency"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.3",
+        "2.8.A.4"
+      ],
+      "prompt": "In 150 simulations of a four-shot drill, the counts of trials with 0, 1, 2, 3 and 4 hits were 6, 24, 48, 54 and 18. On a graph of the estimated distribution of hits per drill, how high should the bar at 3 be?",
+      "hint": "Identify the unit represented by one count in the table and whether the bar is for exactly three or at least three.",
+      "solution": "The height estimates $P(X=3)$ for a complete four-shot drill. Exactly 54 of the 150 drills had three hits, so use $54/150=0.36$. The 600 individual shots give the wrong denominator. Adding the 18 perfect drills would instead estimate $P(X\\ge 3)$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.09$"
+        },
+        {
+          "label": "B",
+          "text": "$0.36$"
+        },
+        {
+          "label": "C",
+          "text": "$0.48$"
+        },
+        {
+          "label": "D",
+          "text": "$0.88$"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T28-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.8",
+      "tags": [
+        "cumulative table",
+        "jump"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.4",
+        "2.8.A.5"
+      ],
+      "prompt": "A mailbox has room for three parcels. For the count $X$ of parcels inside, $F(0)=0.16$, $F(1)=0.43$, $F(2)=0.91$ and $F(3)=1$. What is the probability of exactly two parcels?",
+      "hint": "What counts are already included in the cumulative total just before 2?",
+      "solution": "The cumulative total through 2 includes 0, 1 and 2 parcels. Removing the total through 1 leaves exactly two parcels. Use $P(X=2)=F(2)-F(1)$. Subtracting gives $0.91-0.43=0.48$. This is the size of the jump at 2.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.91$"
+        },
+        {
+          "label": "B",
+          "text": "$0.57$"
+        },
+        {
+          "label": "C",
+          "text": "$0.75$"
+        },
+        {
+          "label": "D",
+          "text": "$0.48$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T28-007",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "2.8",
+      "tags": [
+        "step function",
+        "noninteger threshold"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.4",
+        "2.8.A.5"
+      ],
+      "prompt": "A game score $S$ takes values $0,2,5,8$ with probabilities $0.20,0.35,0.30,0.15$. Which statement describes its cumulative graph from 2 up to 5?",
+      "hint": "List all scores at most 2, then at most 4.99, then at most 5.",
+      "solution": "Both cutoffs 2 and 4.99 include exactly the scores 0 and 2. Their total probability is $0.20+0.35=0.55$. No scores are possible strictly between 2 and 5. At 5 the graph includes the new mass of $0.30$, giving $0.85$ at the filled dot.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "It stays at $0.55$ for $2\\le s<5$ and reaches $0.85$ at 5."
+        },
+        {
+          "label": "B",
+          "text": "It rises steadily from $0.55$ to $0.85$."
+        },
+        {
+          "label": "C",
+          "text": "It stays at $0.35$ for $2\\le s<5$ and reaches $0.30$ at 5."
+        },
+        {
+          "label": "D",
+          "text": "It stays at $0.55$ through 5 and reaches $0.85$ just after 5."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T28-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "2.8",
+      "tags": [
+        "interval probability",
+        "inclusive endpoints"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.2",
+        "2.8.A.5"
+      ],
+      "prompt": "A studio can receive up to five bookings a day. For the count $X$, the cumulative probabilities through 0, 1, 2, 3, 4 and 5 are $0.06,0.21,0.43,0.70,0.92,1$. What is the probability of at least two but fewer than five bookings?",
+      "hint": "Circle the first and last included whole numbers. Which cumulative total stops just before the first one?",
+      "solution": "The included counts are 2, 3 and 4. Take all counts through 4 and remove 0 and 1. This gives $F(4)-F(1)=0.92-0.21=0.71$. Subtracting through 2 would also remove the probability of exactly two bookings, giving only $0.49$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.49$"
+        },
+        {
+          "label": "B",
+          "text": "$0.57$"
+        },
+        {
+          "label": "C",
+          "text": "$0.71$"
+        },
+        {
+          "label": "D",
+          "text": "$0.79$"
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T28-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "2.8",
+      "secondary_topics": [
+        "2.1",
+        "2.7"
+      ],
+      "tags": [
+        "café investigation",
+        "written reasoning"
+      ],
+      "objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.1",
+        "2.8.A.2",
+        "2.8.A.4",
+        "2.8.A.5"
+      ],
+      "prompt": "**The school café.** Among the 24 orders, 13 contain one item, 8 contain two, and 3 contain three. Select one order uniformly and let $X$ count its items. Make a table with $x$, $P(X=x)$ and $F(x)=P(X\\le x)$. A tray holds two items. What fraction of orders fit? Explain why your answer differs from $P(X=2)$.",
+      "hint": "For each row, mark the orders counted in that row alone. Then include all previous rows for the cumulative column.",
+      "solution": "For $x=1,2,3$ the probability column is $13/24,\\ 8/24,\\ 3/24$. The cumulative column is $13/24,\\ 21/24,\\ 24/24$. The individual probabilities add to 1. A tray fits one or two items, so the required probability is $F(2)=21/24=0.875$. Using $8/24$ counts only full two-item trays, leaving out the 13 smaller orders.",
+      "rubric": "**Self-check.** Check for three possible values, probabilities summing to 1 and a nondecreasing cumulative column ending at 1. Justify the inclusive boundary.",
+      "rights": "original",
+      "provenance": "Original Maple Hill School café investigation. Uses the 24-order teaching dataset from Topic 2.1.",
+      "data_reference": "Unit 2/Topic 2.1/data/cafe_orders.csv"
+    }
+  ]
+}

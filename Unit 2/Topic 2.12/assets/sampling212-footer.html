@@ -1,0 +1,10 @@
+<script>
+(function(){
+ if(!document.querySelector("[data-sampling212]"))return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sampling212.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>

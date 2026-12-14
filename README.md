@@ -6,9 +6,13 @@ Student site: **https://lichunubc.github.io/ap_statistics/**
 
 ## Five-unit course entrance
 
-The welcome page (`index.qmd`) shows the five officially named units. Each card opens its own `Unit N/unit-N.qmd` landing page. **Unit 1** contains independently linked topic cards and its dataset introduction; **Units 2–5 are under construction**, with no unpublished topics presented as finished lessons.
+The welcome page (`index.qmd`) shows the five officially named units. Each card opens its own `Unit N/unit-N.qmd` landing page. **Unit 1** has thirteen topics. **Unit 2** has twelve topics. Units 3–5 remain under construction.
 
 Sidebar topic lists start collapsed on every page load. A unit title opens its landing page; the adjacent keyboard-accessible arrow button shows/hides its topics. Whole-book navigation assets and tests live in `site/`, not inside any one topic. [Unit status](project/unit-status.json) records the five landing pages independently of the detailed topic manifest.
+
+## Unit 2 through Topic 2.12
+
+[Unit 2](<Unit 2/README.md>) now reaches sampling distributions. Each of the six chapters from 2.7 through 2.12 has a simulation or interactive display, worked examples, eight multiple-choice problems, and one written café investigation with a model answer. See the [review notes](project/UNIT_2_REVIEW.md) for the curriculum mapping, sources and validation scope. The publication notes below describe earlier releases.
 
 ## Unit 1: one independently named chapter per topic
 
@@ -32,7 +36,7 @@ The workflow pins Quarto **1.9.38**. `tools/prepare.py` regenerates browser data
 
 A Pandoc-only preview is also available with `python tools/preview.py`. It does not replace a genuine Quarto render. `CHROMIUM_PATH` selects a browser binary. In network-restricted sandboxes, `INLINE_BROWSER=1` exercises already-local rendered assets without navigation; native HTTP navigation/search are still required in CI. Reports and screenshots go in ignored `qa/`.
 
-The complete test gate retains the foundations, variables, categorical-table and categorical-chart regressions; native search/navigation; all legacy URLs; desktop/tablet/mobile layouts; keyboard, neutral/reset, print and no-JavaScript behavior; and the private/local homework boundary. Topics 1.7–1.11 add dedicated mathematical and browser tests for their visual laboratories, released-question images and centralized original practice. The new runner includes **22 checks**, including Topic 1.12 native browser validation. GitHub Actions checks actual HTTP navigation, full-text search, the mobile menu and live topic-specific interactions before publication is recorded as verified.
+The complete test gate retains the foundations, variables, categorical-table and categorical-chart regressions; native search/navigation; all legacy URLs; desktop/tablet/mobile layouts; keyboard, neutral/reset, print and no-JavaScript behavior; and the private/local homework boundary. Topics 1.7–1.11 add dedicated mathematical and browser tests for their visual laboratories, released-question images and centralized original practice. The runner includes the six additional topic suites, their browser tests and a cross-chapter check. GitHub Actions checks actual HTTP navigation, full-text search, the mobile menu and live topic-specific interactions before publication is recorded as verified.
 
 ## Publish and verify
 
@@ -46,7 +50,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md), [topic status](project/topic-status.jso
 
 Do not publish real student records, credentials, private notes, secure AP Classroom questions or font files. Label hypothetical examples and distinguish the School A sample of 40 from the separate 24 quantitative commute values and 24 study-location responses. Original public dataset attributions remain in the source and book's resource chapter. There are no accounts, submissions, analytics or persistent quiz tracking. AP is a College Board trademark; this independent course book is not endorsed by the College Board.
 
-## Authorized finite expansion
+## Historical expansion record
 
 The authorized nineteen-topic expansion covers the remaining Unit 1 topics (1.7–1.13) and all revised five-unit CED Unit 2 topics (2.1–2.12). Topics **1.7–1.11 are verified live**. Topic 1.11 was integrated by an expected-head, non-force fast-forward; [production workflow 39300078519](https://github.com/lichunubc/ap_statistics/actions/runs/39300078519) passed Quarto rendering, all 19 suites, Pages deployment and revision-matched live chapter, navigation, problem-bank, presentation and Random Sampling checks.
 

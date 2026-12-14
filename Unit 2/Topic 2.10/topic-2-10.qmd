@@ -1,0 +1,297 @@
+# Topic 2.10 The Binomial Distribution
+
+A player takes five free throws. Assume each shot goes in with probability $0.70$, independently of the other shots. **How often will the player make exactly three?** Write down an estimate before you calculate anything. Would you expect three makes or four makes to be more common?
+
+Use the counting idea from Topic 2.8 to build a simulation, then explain its results with a probability model. The weighted averages from Topic 2.9 will help you interpret the model.
+
+## What counts as one outcome? {#model210}
+
+Write S for a make and F for a miss. The sequence SSFSF tells us exactly what happened. The **random variable** $X$ records just the number of makes, so SSFSF and FFSSS both give $X=3$. One set of five shots produces **one** count from $0$ through $5$.
+
+A **binomial random variable** counts successes when four conditions hold. Use **BINS** to check the situation in words.
+
+- **Binary outcomes.** Each shot is a make or a miss. A success is the outcome we choose to count.
+- **Independent trials.** Knowing the results of earlier shots leaves the probability on the next shot unchanged.
+- **Number of trials fixed.** The player takes exactly $n=5$ shots. Shooting until the third make would let the number of attempts vary.
+- **Same probability.** Every shot has $p=0.70$. If fatigue lowers the chance on later shots, this condition fails.
+
+We write $X\sim\operatorname{Bin}(5,0.70)$. The two inputs give the number of trials and the probability of success **on one trial**. The chance of a miss is $1-p=0.30$.
+
+**Check the assumption.** A box holds 10 working bulbs and 10 faulty ones. You select five at random without replacement and count working bulbs. Is that count binomial?
+
+<details class="solution">
+<summary>Check your reasoning</summary>
+
+The first bulb works with probability $10/20$. After a working bulb comes out, the probability becomes $9/19$. The draws are dependent. For a simple random sample of at most $10\%$ of a finite population, approximate independence is often reasonable. Here we take $5/20=25\%$ of the bulbs, so even that approximation is questionable.
+
+</details>
+
+## Simulate before calculating {#simulate210}
+
+Use a random digit from 0 through 9 for each shot. Digits **0–6** give a make and **7–9** give a miss. Generate five digits independently, allowing repeats. For example, $1,6,9,2,7$ gives SSFSF. Record a single $3$.
+
+Try one set, then build up to thousands. Watch the fraction of sets that land on the bar for **three**. Keep the model comparison off until you have an estimate.
+
+~~~{=html}
+<div class="interactive binomial210" data-b210-sim hidden>
+  <div class="controls" role="group" aria-label="Simulate independent sets of five shots">
+    <button type="button" data-add="1">One set</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" data-add="10000">Add 10,000</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <p data-last>Each set produces one count.</p>
+  <div class="b210-chart" data-chart aria-hidden="true"></div>
+  <p class="b210-key">Makes per set · Bars show relative frequencies. The underlined count is the event.</p>
+  <label class="b210-compare"><input type="checkbox" data-compare> Mark the exact probabilities with horizontal lines</label>
+  <div class="status" role="status" aria-live="polite" aria-atomic="true" data-result></div>
+  <details><summary>Read the frequencies as a table</summary>
+    <table class="compact-table"><caption>Simulated five-shot sets</caption>
+      <thead><tr><th scope="col">Makes</th><th scope="col">Sets</th><th scope="col">Fraction of sets</th><th scope="col" data-exact hidden>Model</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+  <p class="small-note">Reset replays the same random digits so you can compare your results with a classmate’s.</p>
+</div>
+~~~
+
+**Worked example.** The first 100 sets in this simulation give the following frequencies. You can use this table to work through the experiment on paper.
+
+| Makes in five shots | Sets | Relative frequency |
+|---:|---:|---:|
+| 0 | 0 | 0.00 |
+| 1 | 4 | 0.04 |
+| 2 | 8 | 0.08 |
+| 3 | 28 | 0.28 |
+| 4 | 37 | 0.37 |
+| 5 | 23 | 0.23 |
+
+The estimate for exactly three makes is $28/100=0.28$. For at least four, combine the last two rows to get $(37+23)/100=0.60$. The denominator is the number of **sets**, $M=100$. Dividing by 500 would mix up sets and individual shots.
+
+At $M=1{,}000$, this same run has 306 sets with exactly three makes. At $M=10{,}000$, it has 3,029. Keep the estimates $0.306$ and $0.3029$ for comparison. Increasing $M$ leaves $n=5$ and $p=0.70$ unchanged.
+
+<details class="solution">
+<summary>Why divide by the number of sets?</summary>
+
+Give each complete set a 1 if exactly three shots go in and a 0 otherwise. The average of these scores is the fraction of qualifying sets. For independent repetitions of the same experiment, the law of large numbers says this average approaches the mean score, which is the probability we want.
+
+The simulator also treats the recorded counts as a distribution, weighting each count by its fraction of the $M$ sets. Its **empirical SD** uses $M$ as the divisor in the variance. The usual **sample SD** uses $M-1$ and requires at least two sets.
+
+</details>
+
+## From one order to every order {#orders210}
+
+Independence lets us multiply the five shot probabilities. For one particular order,
+
+$$
+P(\mathrm{SSSFF})=(0.70)^3(0.30)^2=0.03087.
+$$
+
+That seems far below the simulation estimate. **Which outcomes did we leave out?** Every choice of three success positions gives another order with the same probability.
+
+<details class="solution">
+<summary>List the orders with three makes</summary>
+
+Group the orders by the position of the first make.
+
+- First shot made — SSSFF, SSFSF, SSFFS, SFSSF, SFSFS, SFFSS.
+- First make on shot two — FSSSF, FSSFS, FSFSS.
+- First make on shot three — FFSSS.
+
+There are $6+3+1=10$ orders. No two orders can happen in the same set.
+
+</details>
+
+Choose three of the five positions. There are $5\cdot4\cdot3$ ways to pick them in sequence, but each set of positions appears $3\cdot2\cdot1$ times. For example, choosing positions 1, 3, 5 or 5, 1, 3 gives the same SFSFS. So
+
+$$
+\binom{5}{3}=\frac{5\cdot4\cdot3}{3\cdot2\cdot1}=10.
+$$
+
+Add the probabilities of those ten mutually exclusive orders.
+
+$$
+P(X=3)=10(0.03087)=\boxed{0.30870}.
+$$
+
+Why does $10/32$ give a different answer? The $2^5=32$ possible sequences have **unequal probabilities**. For instance, five makes are much more likely than five misses. Counting favourable outcomes over total outcomes requires equal likelihood.
+
+Compare the estimates above. The error at 1,000 sets is $0.0027$, while the error at 10,000 sets is $0.0058$. The law of large numbers predicts long-run stability near $0.30870$. A particular update can still move the estimate farther away.
+
+## The binomial probability formula {#formula210}
+
+For $X\sim\operatorname{Bin}(n,p)$ and $k=0,1,\ldots,n$,
+
+$$
+\boxed{P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}}.
+$$
+
+The powers give the probability of **one order** with $k$ successes and $n-k$ failures. The coefficient $\binom{n}{k}=n!/[k!(n-k)!]$ counts how many such orders there are. For example, $5!=5\cdot4\cdot3\cdot2\cdot1$ and $0!=1$.
+
+<details class="solution">
+<summary>Why does the formula count each order once?</summary>
+
+Arrange $n$ distinct position numbers in a list. Use the first $k$ for successes and the rest for failures. There are $n!$ lists. Rearranging the first $k$ entries in $k!$ ways or the remaining entries in $(n-k)!$ ways leaves the same shot pattern. Divide by both repetition factors. Independence gives each resulting pattern probability $p^k(1-p)^{n-k}$, and disjointness lets us add over patterns.
+
+With $p=0$ all the mass lies at zero. With $p=1$ all of it lies at $n$. A factor for a group containing no trials contributes 1.
+
+</details>
+
+**Worked example.** Exactly four makes means the single miss can occur in any of five positions. Consequently $P(X=4)=5(0.70)^4(0.30)=0.36015$. Four makes are more likely than three, even though fewer orders give four.
+
+## Shade the counts before using the CDF {#cdf210}
+
+Let $F(k)=P(X\leq k)$. The middle column gives one bar at a time. The last column adds the bars from zero through the current row.
+
+| Makes $k$ | $P(X=k)$ | $F(k)$ |
+|---:|---:|---:|
+| 0 | 0.00243 | 0.00243 |
+| 1 | 0.02835 | 0.03078 |
+| 2 | 0.13230 | 0.16308 |
+| 3 | 0.30870 | 0.47178 |
+| 4 | 0.36015 | 0.83193 |
+| 5 | 0.16807 | 1.00000 |
+
+**At least three** includes 3, 4 and 5. Remove only 0, 1 and 2. That gives $1-F(2)=0.83692$. **More than three** also removes 3, leaving $1-F(3)=0.52822$. Their difference is exactly the probability of the bar at 3.
+
+**Two through four, inclusive.** Start with bars 0 through 4 and subtract 0 and 1.
+
+$$
+\begin{aligned}
+P(2\le X\le4)&=F(4)-F(1)\\
+&=0.83193-0.03078\\
+&=\boxed{0.80115}.
+\end{aligned}
+$$
+
+For integer endpoints $a\le b$, the same idea gives $P(a\le X\le b)=F(b)-F(a-1)$. Subtract through the count **just before** the first bar you want to keep.
+
+<details class="solution">
+<summary>Why shift an endpoint by one?</summary>
+
+Among integer counts, those at most $b$ split into two disjoint groups, those below $a$ and those from $a$ through $b$. The last count below $a$ is $a-1$. Thus $F(b)=F(a-1)+P(a\le X\le b)$. Rearrange to obtain the interval rule. Setting $b=n$ gives the upper tail $P(X\ge a)=1-F(a-1)$.
+
+</details>
+
+In the [Desmos Graphing Calculator](https://www.desmos.com/calculator), enter `D=binomialdist(5,0.7)`. For a discrete distribution, `.pdf` gives the probability at one count and `.cdf` gives the cumulative probability through a count.
+
+| Event | Desmos | Probability |
+|:---|:---|---:|
+| $X=3$ | `D.pdf(3)` | 0.30870 |
+| $X\le3$ | `D.cdf(3)` | 0.47178 |
+| $X<3$ | `D.cdf(2)` | 0.16308 |
+| $X\ge3$ | `1-D.cdf(2)` | 0.83692 |
+| $X>3$ | `1-D.cdf(3)` | 0.52822 |
+| $2\le X\le4$ | `D.cdf(4)-D.cdf(1)` | 0.80115 |
+
+**Try it.** Predict which bar changes when you switch from *at least* to *more than*. Then find the probability of at least one make, first by shading and then by using the complement of zero makes.
+
+~~~{=html}
+<div class="interactive binomial210" data-b210-model hidden>
+  <div class="controls" role="group" aria-label="Set the binomial model">
+    <label>Trials per set, n <select data-n></select></label>
+    <label>Success probability, p <select data-p></select></label>
+  </div>
+  <div class="controls" role="group" aria-label="Choose the event">
+    <label>Event <select data-event>
+      <option value="eq">Exactly</option><option value="le">At most</option>
+      <option value="lt">Fewer than</option><option value="ge" selected>At least</option>
+      <option value="gt">More than</option><option value="range">Between, inclusive</option>
+    </select></label>
+    <label>Count <select data-k></select></label>
+    <label data-end hidden>Through <select data-b></select></label>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div class="b210-chart" data-chart aria-hidden="true"></div>
+  <p class="b210-key">Successes per set · Bars show probabilities. Shaded bars with underlined counts are included.</p>
+  <div class="status" role="status" aria-live="polite" aria-atomic="true" data-result></div>
+  <p class="b210-code">Desmos <code data-desmos></code></p>
+  <details><summary>Read the shaded counts and cumulative probabilities</summary>
+    <table class="compact-table"><caption>Model probabilities by count</caption>
+      <thead><tr><th scope="col">Count</th><th scope="col">Included?</th><th scope="col">Point</th><th scope="col">CDF</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+</div>
+~~~
+
+<details class="solution">
+<summary>Check the complement</summary>
+
+For five shots, the only way to make none is FFFFF. Therefore $P(X\ge1)=1-(0.30)^5=0.99757$. Under this model about $99.76\%$ of five-shot sets contain a make.
+
+</details>
+
+## What do the mean and standard deviation tell us? {#spread210}
+
+The weighted sums from Topic 2.9 still work. A binomial count also has a shortcut.
+
+$$
+\mu_X=np,\qquad \sigma_X^2=np(1-p).
+$$
+
+In the five-shot model, $\mu_X=5(0.70)=3.5$. Over many sets of five shots, the player averages about **3.5 makes per set**. One set can never give 3.5 makes. The most likely single count is 4.
+
+The variance is $5(0.70)(0.30)=1.05$ in squared makes. Take its square root to return to the original units.
+
+$$
+\sigma_X=\sqrt{np(1-p)}=\sqrt{1.05}\approx1.0247.
+$$
+
+The number made per set typically differs from 3.5 by about **one made shot**. Running more simulations improves our estimate of this spread. It leaves the spread of the underlying five-shot counts unchanged.
+
+<details class="solution">
+<summary>Optional derivation</summary>
+
+Give shot $i$ a score $Y_i$ of 1 for a make and 0 for a miss. Then $E(Y_i)=p$. Its variance is
+
+$$
+(1-p)^2p+(0-p)^2(1-p)=p(1-p).
+$$
+
+The count $X$ is the sum of the $n$ scores. Their means add, and independence lets us add their variances. This gives $np$ and $np(1-p)$ respectively. Take the square root after adding the variances.
+
+</details>
+
+**Change the model.** Keep five shots and compare $p=0.30$, $0.50$ and $0.70$ in the graph. Which two distributions have the same spread? What happens if you double the number of shots?
+
+<details class="solution">
+<summary>Compare your predictions</summary>
+
+At $p=0.30$ and $p=0.70$, the product $p(1-p)$ is the same. The graphs are mirror images with means 1.5 and 3.5, both with variance 1.05. At $p=0.50$ the graph is symmetric and the variance is larger, $5(0.25)=1.25$. For fixed $p$, doubling $n$ doubles the mean and the variance, so the standard deviation is multiplied by $\sqrt{2}$.
+
+</details>
+
+## Is the playlist really random? {#playlist210}
+
+**2025 AP Statistics, [Question 3, parts B and C](https://apcentral.collegeboard.org/media/pdf/ap25-frq-statistics.pdf#page=6).** A restaurant’s music service draws a song independently from its library for each of 20 plays per hour. The 1,000 available songs include 100 rock titles, and repeats are allowed. How many rock selections should the manager expect per hour? Would hearing four in one hour make you doubt the selection process?
+
+<details class="solution">
+<summary>Work through the model and the evidence</summary>
+
+**Part B.** Let $R$ count the rock selections in one hour. Each play counts as rock or other. All 20 draws use the full library, so the independent selections each have probability $100/1000=0.10$ of rock. Hence $R\sim\operatorname{Bin}(20,0.10)$ and $E(R)=20(0.10)=2$ rock selections per hour.
+
+**Part C.** Four is twice the expected count, but the relevant question is how often a random playlist would produce **at least** that many. In the graph above, set $n=20$, $p=0.10$ and choose *At least 4*. The shaded tail includes counts 4 through 20.
+
+$$
+\begin{aligned}
+P(R\ge4)&=1-P(R\le3)\\
+&\approx1-0.86705\\
+&\approx0.133.
+\end{aligned}
+$$
+
+Random selection would produce this many or more in about 13 of every 100 hours. That is common enough that one such hour gives little reason to doubt the process. It also cannot prove the service selects songs randomly.
+
+[College Board scoring guidelines, Question 3](https://apcentral.collegeboard.org/media/pdf/ap25-sg-statistics.pdf#page=14)
+
+</details>
+
+When you write your own answer, define what you count and over what interval. Justify the model, list the counts the event includes, and explain the result in the original units.
+
+## Practice {#practice210}
+
+::: {.original-practice-host data-original-practice="2.10"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>Chun Li, Maple Hill School, Topic 2.10 free-throw investigation and Topics 2.8–2.10 study guide. College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, pp. 72–73. Desmos, <a href="https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions">Probability Distributions</a>.</p></details>

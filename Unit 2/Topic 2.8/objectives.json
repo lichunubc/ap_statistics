@@ -1,0 +1,90 @@
+{
+  "topic": "2.8",
+  "title": "Introduction to Random Variables and Probability Distributions",
+  "official_title": "Introduction to Random Variables and Probability Distributions",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf",
+  "ced_printed_pages": [
+    69
+  ],
+  "pdf_zero_index_pages": [
+    73
+  ],
+  "learning_objectives": [
+    "2.8.A"
+  ],
+  "essential_knowledge": [
+    "2.8.A.1",
+    "2.8.A.2",
+    "2.8.A.3",
+    "2.8.A.4",
+    "2.8.A.5"
+  ],
+  "skills": [
+    "3.A"
+  ],
+  "coverage": [
+    {
+      "section": "#record28",
+      "ids": [
+        "2.8.A.1"
+      ]
+    },
+    {
+      "section": "#model28",
+      "ids": [
+        "2.8.A.1",
+        "2.8.A.2",
+        "2.8.A.3",
+        "2.8.A.4"
+      ]
+    },
+    {
+      "section": "#simulate28",
+      "ids": [
+        "2.8.A.3",
+        "2.8.A.4"
+      ]
+    },
+    {
+      "section": "#repairs28",
+      "ids": [
+        "2.8.A.2",
+        "2.8.A.3",
+        "2.8.A.4"
+      ]
+    },
+    {
+      "section": "#cumulative28",
+      "ids": [
+        "2.8.A.4",
+        "2.8.A.5"
+      ]
+    },
+    {
+      "section": "#explorer28",
+      "ids": [
+        "2.8.A.4",
+        "2.8.A.5"
+      ]
+    },
+    {
+      "section": "#construct28",
+      "ids": [
+        "2.8.A.1",
+        "2.8.A.2",
+        "2.8.A.3",
+        "2.8.A.4",
+        "2.8.A.5"
+      ]
+    },
+    {
+      "section": "#prizes28",
+      "ids": [
+        "2.8.A.2",
+        "2.8.A.3"
+      ]
+    }
+  ],
+  "rights": "Original examples and practice. Separate walkthrough of the linked 2023 free-response question 3(a)."
+}

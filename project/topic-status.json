@@ -585,6 +585,191 @@
       ],
       "implemented_on": "2026-11-17",
       "rights": "original public-safe"
+    },
+    {
+      "id": "2.7",
+      "title": "Independent Events and Unions of Events",
+      "status": "implemented",
+      "chapter": "Unit 2/Topic 2.7/topic-2-7.qmd",
+      "directory": "Unit 2/Topic 2.7",
+      "ced_printed_pages": "68",
+      "learning_objectives": [
+        "2.7.A"
+      ],
+      "essential_knowledge": [
+        "2.7.A.1",
+        "2.7.A.2",
+        "2.7.A.3"
+      ],
+      "skills": [
+        "3.C"
+      ],
+      "practice_count": 9,
+      "interactions": [
+        "Can events overlap and still be independent? Test four pairs on a die, then count the regions in a deck of cards."
+      ],
+      "implemented_on": "2026-12-14",
+      "rights": "Original lessons and practice with links to public released questions"
+    },
+    {
+      "id": "2.8",
+      "title": "Introduction to Random Variables and Probability Distributions",
+      "status": "implemented",
+      "chapter": "Unit 2/Topic 2.8/topic-2-8.qmd",
+      "directory": "Unit 2/Topic 2.8",
+      "ced_printed_pages": "69",
+      "learning_objectives": [
+        "2.8.A"
+      ],
+      "essential_knowledge": [
+        "2.8.A.1",
+        "2.8.A.2",
+        "2.8.A.3",
+        "2.8.A.4",
+        "2.8.A.5"
+      ],
+      "skills": [
+        "3.A"
+      ],
+      "practice_count": 9,
+      "interactions": [
+        "Turn outcomes into numbers. Compare the chance of exactly two with the chance of at most two using bars and a cumulative graph."
+      ],
+      "implemented_on": "2026-12-14",
+      "rights": "Original lessons and practice with links to public released questions"
+    },
+    {
+      "id": "2.9",
+      "title": "Parameters of Random Variables",
+      "status": "implemented",
+      "chapter": "Unit 2/Topic 2.9/topic-2-9.qmd",
+      "directory": "Unit 2/Topic 2.9",
+      "ced_printed_pages": "70–71",
+      "learning_objectives": [
+        "2.9.A",
+        "2.9.B"
+      ],
+      "essential_knowledge": [
+        "2.9.A.1",
+        "2.9.A.2",
+        "2.9.A.3",
+        "2.9.B.1"
+      ],
+      "skills": [
+        "3.B",
+        "4.D"
+      ],
+      "practice_count": 9,
+      "interactions": [
+        "Predict a long-run average and measure typical deviations. Compare distributions that have the same mean but different spreads."
+      ],
+      "implemented_on": "2026-12-14",
+      "rights": "Original lessons and practice with links to public released questions"
+    },
+    {
+      "id": "2.10",
+      "title": "The Binomial Distribution",
+      "status": "implemented",
+      "chapter": "Unit 2/Topic 2.10/topic-2-10.qmd",
+      "directory": "Unit 2/Topic 2.10",
+      "ced_printed_pages": "72–73",
+      "learning_objectives": [
+        "2.10.A",
+        "2.10.B",
+        "2.10.C",
+        "2.10.D",
+        "2.10.E"
+      ],
+      "essential_knowledge": [
+        "2.10.A.1",
+        "2.10.B.1",
+        "2.10.C.1",
+        "2.10.D.1",
+        "2.10.E.1"
+      ],
+      "skills": [
+        "4.B",
+        "3.D",
+        "4.D",
+        "3.C"
+      ],
+      "practice_count": 9,
+      "interactions": [
+        "Simulate free throws, test the conditions for a binomial model, and check the boundaries of a shaded probability."
+      ],
+      "implemented_on": "2026-12-14",
+      "rights": "Original lessons and practice with links to public released questions"
+    },
+    {
+      "id": "2.11",
+      "title": "The Normal Distribution",
+      "status": "implemented",
+      "chapter": "Unit 2/Topic 2.11/topic-2-11.qmd",
+      "directory": "Unit 2/Topic 2.11",
+      "ced_printed_pages": "74–75–76",
+      "learning_objectives": [
+        "2.11.A",
+        "2.11.B",
+        "2.11.C",
+        "2.11.D",
+        "2.11.E",
+        "2.11.F"
+      ],
+      "essential_knowledge": [
+        "2.11.A.1",
+        "2.11.A.2",
+        "2.11.A.3",
+        "2.11.A.4",
+        "2.11.A.5",
+        "2.11.B.1",
+        "2.11.C.1",
+        "2.11.D.1",
+        "2.11.E.1",
+        "2.11.E.2",
+        "2.11.E.2.i",
+        "2.11.E.2.ii",
+        "2.11.E.2.iii",
+        "2.11.E.2.iv",
+        "2.11.F.1"
+      ],
+      "skills": [
+        "3.C",
+        "3.D",
+        "4.C"
+      ],
+      "practice_count": 9,
+      "interactions": [
+        "Change the mean and standard deviation of a normal curve. Find a shaded area, then work backward from a percentile to a score."
+      ],
+      "implemented_on": "2026-12-14",
+      "rights": "Original lessons and practice with links to public released questions"
+    },
+    {
+      "id": "2.12",
+      "title": "Sampling Distributions and the Central Limit Theorem",
+      "status": "implemented",
+      "chapter": "Unit 2/Topic 2.12/topic-2-12.qmd",
+      "directory": "Unit 2/Topic 2.12",
+      "ced_printed_pages": "77",
+      "learning_objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.1",
+        "2.12.A.2",
+        "2.12.A.3",
+        "2.12.A.4"
+      ],
+      "skills": [
+        "4.C"
+      ],
+      "practice_count": 9,
+      "interactions": [
+        "Collect one mean per sample. Investigate what changes with sample size, then compare random sampling with shuffling treatment labels."
+      ],
+      "implemented_on": "2026-12-14",
+      "rights": "Original lessons and practice with links to public released questions",
+      "display_title": "Sampling Distributions"
     }
   ]
 }

@@ -1,0 +1,85 @@
+{
+  "topic": "2.9",
+  "title": "Parameters of Random Variables",
+  "official_title": "Parameters of Random Variables",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf",
+  "ced_printed_pages": [
+    70,
+    71
+  ],
+  "pdf_zero_index_pages": [
+    74,
+    75
+  ],
+  "learning_objectives": [
+    "2.9.A",
+    "2.9.B"
+  ],
+  "essential_knowledge": [
+    "2.9.A.1",
+    "2.9.A.2",
+    "2.9.A.3",
+    "2.9.B.1"
+  ],
+  "skills": [
+    "3.B",
+    "4.D"
+  ],
+  "coverage": [
+    {
+      "section": "#mean29",
+      "ids": [
+        "2.9.A.2",
+        "2.9.B.1"
+      ]
+    },
+    {
+      "section": "#simulate29",
+      "ids": [
+        "2.9.A.1",
+        "2.9.A.2",
+        "2.9.B.1"
+      ]
+    },
+    {
+      "section": "#spread29",
+      "ids": [
+        "2.9.A.1",
+        "2.9.A.3",
+        "2.9.B.1"
+      ]
+    },
+    {
+      "section": "#packing29",
+      "ids": [
+        "2.9.A.2",
+        "2.9.A.3",
+        "2.9.B.1"
+      ]
+    },
+    {
+      "section": "#payoff29",
+      "ids": [
+        "2.9.A.2",
+        "2.9.A.3",
+        "2.9.B.1"
+      ]
+    },
+    {
+      "section": "#exam29",
+      "ids": [
+        "2.9.A.1",
+        "2.9.A.2",
+        "2.9.B.1"
+      ]
+    }
+  ],
+  "disclosures": {
+    "weighted mean": "#mean-why29",
+    "expected total": "#total-why29",
+    "variance and standard deviation": "#variance-why29",
+    "fair fee": "#fee-why29"
+  },
+  "rights": "Original lesson, simulations and practice. The exam connection uses the published 2025 Question 5A data in an independently written walkthrough with links to the official documents."
+}

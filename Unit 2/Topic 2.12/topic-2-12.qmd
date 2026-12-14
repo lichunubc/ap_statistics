@@ -1,0 +1,262 @@
+# Topic 2.12 Sampling Distributions
+
+Five visitors wait **1, 2, 3, 3 and 11 minutes**. Their mean wait is 4 minutes. Nobody in this group waited 4 minutes. So if we put a dot at 4 on a graph, what exactly would that dot represent?
+
+## Build a dataset one sample at a time {#build212}
+
+Imagine a visitor centre with 100,000 waiting times on file. The population mean is 4 minutes and the median is 3 minutes. Draw a simple random sample of five records. Record **one row** with two summaries. For the group above, the middle value is 3 and
+
+$$
+\bar x=\frac{1+2+3+3+11}{5}=4\text{ minutes}.
+$$
+
+Return to the full file before taking each new sample. Here are three possible rows.
+
+| Sample | Waits in minutes | Mean | Median |
+|:--|:--|--:|--:|
+| 1 | 1, 2, 3, 3, 11 | 4.0 | 3 |
+| 2 | 1, 1, 2, 4, 5 | 2.6 | 2 |
+| 3 | 2, 3, 4, 5, 8 | 4.4 | 4 |
+
+**Try it.** Draw one sample. Check the mean by hand. Add 100 rows, then 1,000 more. Switch from means to medians. Which numbers changed in the table? Which column did the graph use?
+
+~~~{=html}
+<div class="sampling212" data-sampling212="build">
+  <div class="s212-live" hidden>
+    <div class="s212-controls">
+      <label>Sample size n <select data-size><option>3</option><option selected>5</option><option>10</option><option>20</option></select></label>
+      <label>Plot <select data-column><option value="mean">Sample means</option><option value="median">Sample medians</option></select></label>
+    </div>
+    <div class="s212-controls">
+      <button type="button" data-rows="1">Draw sample</button>
+      <button type="button" data-rows="100">Add 100 rows</button>
+      <button type="button" data-rows="1000">Add 1,000 rows</button>
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <p data-status role="status" aria-live="polite"></p>
+    <div data-results hidden>
+      <p data-raw></p>
+      <table class="compact-table">
+        <caption>Latest rows in minutes</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div data-plot></div>
+    </div>
+    <p class="s212-note">Changing the sample size starts a new table. Changing the column keeps every row.</p>
+  </div>
+  <p class="s212-static">On paper, mark 2.6, 4 and 4.4 on a number line for the three means. On a second line mark 2, 3 and 4 for the medians. The two graphs use exactly the same samples.</p>
+</div>
+~~~
+
+A dot on the **population** graph represents one visit from the file. A dot on the graph of **one sample** represents one of the five selected visits. Our dot at 4 on the **graph of sample means** represents a whole sample summarized by a single number.
+
+## From a simulation to an exact distribution {#exact212}
+
+The **sampling distribution** of a statistic describes its values over **all possible samples** of a given size from a population, weighted by how likely those samples are under the sampling procedure. Our table approximates two different sampling distributions. The mean and median columns each use one value per sample.
+
+Can we ever see all the possibilities? Take a tiny population $\{2,4,6\}$. Draw twice **with replacement**, choosing each value with probability $1/3$ on each independent draw. Each cell gives the **mean** for that ordered pair.
+
+| First draw | Second draw 2 | Second draw 4 | Second draw 6 |
+|:--|--:|--:|--:|
+| 2 | 2 | 3 | 4 |
+| 4 | 3 | 4 | 5 |
+| 6 | 4 | 5 | 6 |
+
+**Check your reasoning.** Are the five possible means equally likely? Find $P(\bar X\ge 5)$.
+
+<details class="solution">
+<summary>Count the outcomes</summary>
+
+Each of the nine cells has probability $(1/3)(1/3)=1/9$. The means $2,3,4,5,6$ appear $1,2,3,2,1$ times respectively. The middle value 4 can come from $(2,6)$, $(4,4)$ or $(6,2)$, while only $(6,6)$ gives 6. Counting the three cells at or above 5 gives
+
+$$
+P(\bar X\ge 5)=\frac29+\frac19=\frac13.
+$$
+
+</details>
+
+<details class="solution">
+<summary>Why specify how samples are drawn?</summary>
+
+Drawing twice from $\{2,4,6\}$ without replacement would remove the diagonal cells. Only six equally likely ordered samples would remain. Two give a mean of 4, so this particular probability happens to stay at $2/6=1/3$. But a mean of 2 would become impossible. The sampling **procedure** is part of the definition because it determines which samples can occur and their probabilities.
+
+</details>
+
+## Change one thing at a time {#compare212}
+
+- **Sample size $n$** counts the observations going into one row. Changing it changes the sampling distribution we are studying.
+- **Repetitions $B$** count the rows. Increasing $B$ gives us a clearer picture of the same sampling distribution when the sampling rule, population, statistic and $n$ stay fixed.
+
+Start a **new experiment**. The right-skewed model describes waits with a mean of 10 minutes and a standard deviation of 10 minutes. Each observation is an independent draw from this model. For $n=1$ each mean is simply one wait.
+
+**Predict first.** Sketch the distributions of 2,000 means for each of $n=1,5,30$. Where will the centre be? How far will the means spread out? What might happen to the long right tail?
+
+~~~{=html}
+<div class="sampling212" data-sampling212="compare">
+  <div class="s212-live" hidden>
+    <div class="s212-controls">
+      <label>Population <select data-model><option value="skew">Right-skewed</option><option value="flat">Uniform</option><option value="peaks">Two peaks</option><option value="normal">Normal</option></select></label>
+      <label>Rows per graph <select data-runs><option value="200">200</option><option value="2000" selected>2,000</option><option value="10000">10,000</option></select></label>
+      <label>Last graph n <select data-size><option>10</option><option selected>30</option><option>100</option></select></label>
+    </div>
+    <div class="s212-controls">
+      <button type="button" data-run>Simulate</button>
+      <button type="button" data-reset>Reset</button>
+      <label><input type="checkbox" data-overlay> Show normal curves</label>
+    </div>
+    <p data-status role="status" aria-live="polite"></p>
+    <div data-plot></div>
+    <p class="s212-note">All three graphs use the same horizontal scale. Check the vertical percentages on each. The dashed line marks the population mean. Each optional curve uses the theoretical centre and spread for that sample size.</p>
+  </div>
+  <div class="s212-static">
+    <table class="compact-table">
+      <caption>One run with 2,000 means per row, using the right-skewed model</caption>
+      <thead><tr><th scope="col">Size</th><th scope="col">Mean of means</th><th scope="col">SD of means</th><th scope="col">Means of 20 min or more</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>10.13</td><td>9.72</td><td>284</td></tr>
+        <tr><th scope="row">5</th><td>9.76</td><td>4.41</td><td>55</td></tr>
+        <tr><th scope="row">30</th><td>9.99</td><td>1.86</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>With one wait per sample, the graph has a long right tail. At size 30 the graph of means is roughly bell-shaped. A count of zero in this run leaves open the possibility of a mean above 20 in another run.</p>
+  </div>
+</div>
+~~~
+
+Repeat with **Two peaks**, then **Normal**. These models describe measurements in generic units. Try the normal curves after describing the shapes yourself. Which population starts with a good fit? For which populations does the fit improve as you average more observations?
+
+In the right-skewed experiment, means usually cluster near 10 more tightly as $n$ increases. The distribution of means looks increasingly bell-shaped even though long waits are still possible. With two peaks, averaging observations from both clusters tends to fill the gap in the middle.
+
+## A one-minute search {#search212}
+
+Pause here. Search Google for **“what is the most important theorem in statistics”**. Compare results with a partner. Which name keeps appearing? Write one sentence predicting which part of the experiment it explains.
+
+Results can vary. If you are offline, use your sketches to finish the sentence “Even when individual values are skewed, the distribution of sample means …” before reading on.
+
+## What explains the pattern? {#explain212}
+
+<details class="solution" id="theorem212">
+<summary>Reveal the theorem and check your prediction</summary>
+
+**The central limit theorem (CLT).** For independent observations drawn from the same population with finite mean and finite, positive standard deviation, the sampling distribution of the **sample mean** becomes approximately normal as **sample size** grows.
+
+Look back at the three graphs. We held $B$ fixed at 2,000 and changed the number of observations in each mean. The theorem explains why a normal curve can eventually fit the **means** even when it fits individual waits poorly. A normal model for sample means lets us judge how surprising an observed average would be under a proposed population model.
+
+</details>
+
+- For independent draws from a normal population, the mean is exactly normal for **any** $n$.
+- Strong skew or rare extreme observations may require a very large sample. The guideline $n=30$ offers no guarantee.
+- Generating 10,000 samples of size 3 still gives means of **three** observations. A large $B$ can reveal the skew of that sampling distribution very clearly.
+- The median column also has a sampling distribution. The result above applies to sample means. We would need a separate justification to use a normal model for medians.
+
+<details class="solution">
+<summary>Why does averaging help?</summary>
+
+Compare two samples of size $n$ that differ by one wait. Increasing that wait by 20 minutes increases the sum by 20, so the mean goes up by $20/n$ minutes. The change is 4 minutes when $n=5$ and just 0.2 minutes when $n=100$. This tells us how much one observation can move a mean. The simulation offers evidence about the shape. Neither observation by itself proves the theorem.
+
+</details>
+
+The visitor file used distinct records within each sample. For simple random sampling **without** replacement, a sample of at most 10% of the population usually makes the independence approximation reasonable for calculating spread. The largest sample here uses only 20 of 100,000 records. A large sample drawn from a biased selection process can still miss the target.
+
+<details class="solution">
+<summary>Optional enrichment</summary>
+
+This argument uses expected value and variance from Topic 2.9. For independent draws with population mean $\mu$ and standard deviation $\sigma$, the mean and standard deviation of sample means are
+
+$$
+\mu_{\bar X}=\mu,\qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n}.
+$$
+
+Why does the square root appear? Add the $n$ observations. The expected sum is $n\mu$. Independence means their variances add, giving variance $n\sigma^2$ for the sum. Dividing the sum by $n$ divides its expectation by $n$ and its variance by $n^2$. Taking the square root gives
+
+$$
+\operatorname{SD}(\bar X)
+=\sqrt{\frac{n\sigma^2}{n^2}}
+=\frac{\sigma}{\sqrt n}.
+$$
+
+These formulas describe centre and spread for **every** $n$ under this model. The normal approximation concerns **shape**. In our second experiment a single wait has SD 10 minutes. For a mean of 25 independent waits, the SD is $10/\sqrt{25}=2$ minutes. To halve this to 1 minute, use $n=100$. Quadrupling the sample size halves the SD. Increasing $B$ leaves both theoretical values unchanged.
+
+</details>
+
+## What if we shuffle instead of sampling? {#shuffle212}
+
+Eight students are randomly assigned to two practice methods, four per group. Their quiz-score improvements in points are $5,6,7,8$ for A and $1,2,3,4$ for B. The observed difference is
+
+$$
+D=\bar x_A-\bar x_B=6.5-2.5=4\text{ points}.
+$$
+
+Could assignment alone produce a difference **at least this large in favour of A**? Assume the method makes no difference to any student's improvement. Keep the eight responses fixed and shuffle the group labels, preserving four spots per group.
+
+For example, A might get $1,4,6,7$ and B might get $2,3,5,8$. Each group then averages 4.5, so we record $D=0$. Every shuffle contributes **one difference** to a **randomization distribution**. This distribution describes how the statistic varies under repeated random assignments with the no-effect assumption.
+
+~~~{=html}
+<div class="sampling212" data-sampling212="shuffle">
+  <div class="s212-live" hidden>
+    <div class="s212-controls">
+      <button type="button" data-draw="1">Shuffle labels</button>
+      <button type="button" data-draw="1000">Add 1,000 shuffles</button>
+      <button type="button" data-exact>All 70 allocations</button>
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <p data-status role="status" aria-live="polite"></p>
+    <p data-raw></p>
+    <div data-plot></div>
+    <p class="s212-note">The dashed line marks the observed 4 points. Exact enumeration replaces the simulation. Shuffling again starts a fresh simulation.</p>
+  </div>
+  <p class="s212-static">Write the eight scores on slips of paper, mix thoroughly and deal four to each group. Record the difference, return all eight slips and repeat. Pool the class results and count differences of at least 4 points.</p>
+</div>
+~~~
+
+**Check the simulation.** There are $\binom{8}{4}=70$ equally likely ways to choose the four students in A. Each choice fixes group B. Swapping group labels reverses the sign of $D$, so the distribution is centred at zero. Only assigning the four highest scores to A gives $D\ge 4$. The exact one-sided probability under the no-effect model is
+
+$$
+P(D\ge 4)=\frac{1}{70}\approx 0.0143.
+$$
+
+A difference this large in favour of A would be unusual under that model. If the question had asked about a difference this large **in either direction**, we would also count the opposite allocation, giving $2/70$.
+
+<details class="solution">
+<summary>Why count 70 allocations?</summary>
+
+Choosing A one student at a time gives $8\cdot7\cdot6\cdot5$ ordered lists. Each group of four appears in $4\cdot3\cdot2\cdot1=24$ different orders. Dividing the list count by 24 gives 70 groups. The remaining students form B automatically. This counts the groups as labelled, which matters because we subtract B from A.
+
+</details>
+
+**Choose the random process.** To model the mean of 25 fresh waits, draw 25 new values per row and record their mean. To investigate the practice methods, reuse all eight scores each time and record the difference after reassigning labels. In either problem, identify what stays fixed, what changes and what one row represents.
+
+## Exam example · A different statistic {#exam212}
+
+[2023 AP Statistics, Question 6(c)](https://apcentral.collegeboard.org/media/pdf/ap23-frq-statistics.pdf#page=18) uses gold amounts on pairs of necklaces. Each pair comes from a normal model. The simulation records the **range** of the pair in milligrams. Describe the graph of ranges when the population SD is 5 mg, then predict how the graph changes for population SDs of 8 and 12 mg.
+
+For an independent check, the table below gives rounded model percentages for each range interval. Each column describes the range of a pair. Read down one column before comparing across columns.
+
+| Range $R$ in mg | SD 5 mg | SD 8 mg | SD 12 mg |
+|:--|--:|--:|--:|
+| $0\le R<5$ | 52.0% | 34.1% | 23.2% |
+| $5\le R<10$ | 32.2% | 28.2% | 21.3% |
+| $10\le R<15$ | 12.3% | 19.2% | 17.9% |
+| $15\le R<20$ | 2.9% | 10.8% | 13.8% |
+| $R\ge 20$ | 0.5% | 7.7% | 23.9% |
+
+<details class="solution">
+<summary>Work through the graphs</summary>
+
+**Identify one value.** A pair with 297 mg and 305 mg of gold contributes a range of $305-297=8$ mg. The mean of this pair would be 301 mg. Recording the range gives us a different distribution.
+
+**Describe Graph I.** The graph is right-skewed with a single peak near zero. The mean range is roughly 6 mg, and nearly all ranges lie between 0 and 20 mg. Even though the individual amounts follow a normal model, a range cannot be negative.
+
+**Compare all three.** Both the centre and spread of the ranges increase. More than half the ranges are below 5 mg in the first column, while nearly a quarter reach 20 mg in the last. The larger population SD stretches the distances between measurements. The number of necklaces per pair stays fixed.
+
+[Compare with the 2023 scoring guidelines, Question 6(c).](https://apcentral.collegeboard.org/media/pdf/ap23-sg-statistics.pdf#page=35)
+
+</details>
+
+## Practice {#practice212}
+
+::: {.original-practice-host data-original-practice="2.12"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=82">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.12, Sampling Distributions and the Central Limit Theorem, printed page 77. The visitor file, model populations and practice-method scores are constructed examples adapted from Chun Li’s Topic 2.12 classroom activities.</p></details>

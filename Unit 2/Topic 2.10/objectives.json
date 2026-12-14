@@ -1,0 +1,87 @@
+{
+  "topic": "2.10",
+  "title": "The Binomial Distribution",
+  "official_title": "The Binomial Distribution",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf",
+  "ced_printed_pages": [
+    72,
+    73
+  ],
+  "pdf_zero_index_pages": [
+    76,
+    77
+  ],
+  "learning_objectives": [
+    "2.10.A",
+    "2.10.B",
+    "2.10.C",
+    "2.10.D",
+    "2.10.E"
+  ],
+  "essential_knowledge": [
+    "2.10.A.1",
+    "2.10.B.1",
+    "2.10.C.1",
+    "2.10.D.1",
+    "2.10.E.1"
+  ],
+  "skills": [
+    "4.B",
+    "3.D",
+    "4.D",
+    "3.C"
+  ],
+  "coverage": [
+    {
+      "section": "#model210",
+      "ids": [
+        "2.10.A.1"
+      ]
+    },
+    {
+      "section": "#simulate210",
+      "ids": [
+        "2.10.C.1",
+        "2.10.D.1"
+      ]
+    },
+    {
+      "section": "#orders210",
+      "ids": [
+        "2.10.C.1",
+        "2.10.E.1"
+      ]
+    },
+    {
+      "section": "#formula210",
+      "ids": [
+        "2.10.E.1"
+      ]
+    },
+    {
+      "section": "#cdf210",
+      "ids": [
+        "2.10.C.1",
+        "2.10.E.1"
+      ]
+    },
+    {
+      "section": "#spread210",
+      "ids": [
+        "2.10.B.1",
+        "2.10.C.1"
+      ]
+    },
+    {
+      "section": "#playlist210",
+      "ids": [
+        "2.10.A.1",
+        "2.10.B.1",
+        "2.10.C.1",
+        "2.10.E.1"
+      ]
+    }
+  ],
+  "rights": "Original public practice and classroom-derived lesson. The linked 2025 Question 3 walkthrough has separate attribution."
+}

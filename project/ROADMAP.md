@@ -4,7 +4,11 @@
 
 Maintain one reusable, expandable Quarto course book for Chun Li's Maple Hill School AP Statistics course. Preserve editable chapters, original practice, datasets/provenance, activity code, objective mappings and reproducible tests across course iterations.
 
-## Current release — October 19, 2026
+## December 14, 2026 — Unit 2 through Topic 2.12
+
+Topics 2.7–2.12 complete the Unit 2 reading sequence in the book. See [coverage and checks](UNIT_2_REVIEW.md). Source readiness and public release remain separate. The timeline below records earlier work.
+
+## October 19, 2026 release
 
 Topic **1.11 Random Sampling** is now `published_verified`. The validated preview source `1698e719ff80015908ea16959ad5f160fb9b3ac5` was integrated into `main` by an expected-head, non-force fast-forward. Production workflow [39300078519](https://github.com/lichunubc/ap_statistics/actions/runs/39300078519) passed the pinned Quarto render, all **19** regression suites, generated-site commit, GitHub Pages deployment, revision-matched chapter verification, live unit navigation, live original problem bank, student-presentation checks and the Topic 1.11 random-sampling browser gate.
 

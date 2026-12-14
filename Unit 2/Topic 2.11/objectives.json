@@ -1,0 +1,125 @@
+{
+  "topic": "2.11",
+  "title": "The Normal Distribution",
+  "official_title": "The Normal Distribution",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf",
+  "ced_printed_pages": [
+    74,
+    75,
+    76
+  ],
+  "pdf_zero_index_pages": [
+    78,
+    79,
+    80
+  ],
+  "learning_objectives": [
+    "2.11.A",
+    "2.11.B",
+    "2.11.C",
+    "2.11.D",
+    "2.11.E",
+    "2.11.F"
+  ],
+  "essential_knowledge": [
+    "2.11.A.1",
+    "2.11.A.2",
+    "2.11.A.3",
+    "2.11.A.4",
+    "2.11.A.5",
+    "2.11.B.1",
+    "2.11.C.1",
+    "2.11.D.1",
+    "2.11.E.1",
+    "2.11.E.2",
+    "2.11.E.2.i",
+    "2.11.E.2.ii",
+    "2.11.E.2.iii",
+    "2.11.E.2.iv",
+    "2.11.F.1"
+  ],
+  "skills": [
+    "3.C",
+    "3.D",
+    "4.C"
+  ],
+  "coverage": [
+    {
+      "section": "#density211",
+      "ids": [
+        "2.11.A.1",
+        "2.11.D.1"
+      ]
+    },
+    {
+      "section": "#model211",
+      "ids": [
+        "2.11.A.2",
+        "2.11.A.3",
+        "2.11.A.4",
+        "2.11.A.5"
+      ]
+    },
+    {
+      "section": "#rule211",
+      "ids": [
+        "2.11.C.1"
+      ]
+    },
+    {
+      "section": "#standard211",
+      "ids": [
+        "2.11.B.1",
+        "2.11.D.1"
+      ]
+    },
+    {
+      "section": "#explorer211",
+      "ids": [
+        "2.11.A.5",
+        "2.11.B.1",
+        "2.11.C.1",
+        "2.11.D.1",
+        "2.11.E.1",
+        "2.11.E.2",
+        "2.11.E.2.i",
+        "2.11.E.2.ii",
+        "2.11.E.2.iii",
+        "2.11.E.2.iv"
+      ]
+    },
+    {
+      "section": "#rank211",
+      "ids": [
+        "2.11.F.1"
+      ]
+    },
+    {
+      "section": "#inverse211",
+      "ids": [
+        "2.11.E.1",
+        "2.11.E.2",
+        "2.11.E.2.i",
+        "2.11.E.2.ii",
+        "2.11.E.2.iii",
+        "2.11.E.2.iv"
+      ]
+    },
+    {
+      "section": "#recover211",
+      "ids": [
+        "2.11.A.5",
+        "2.11.B.1",
+        "2.11.E.1"
+      ]
+    },
+    {
+      "section": "#exam211",
+      "ids": [
+        "2.11.D.1"
+      ]
+    }
+  ],
+  "rights": "Original classroom examples and practice. SAT figures attributed to College Board. Released 2026 Q3 A–B is paraphrased and worked with links to the original and scoring guide."
+}

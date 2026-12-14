@@ -1,0 +1,73 @@
+{
+  "topic": "2.12",
+  "title": "Sampling Distributions and the Central Limit Theorem",
+  "official_title": "Sampling Distributions and the Central Limit Theorem",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=82",
+  "ced_printed_pages": [
+    77
+  ],
+  "pdf_zero_index_pages": [
+    81
+  ],
+  "learning_objectives": [
+    "2.12.A"
+  ],
+  "essential_knowledge": [
+    "2.12.A.1",
+    "2.12.A.2",
+    "2.12.A.3",
+    "2.12.A.4"
+  ],
+  "skills": [
+    "4.C"
+  ],
+  "coverage": [
+    {
+      "section": "#build212",
+      "ids": [
+        "2.12.A.1",
+        "2.12.A.2"
+      ]
+    },
+    {
+      "section": "#exact212",
+      "ids": [
+        "2.12.A.1"
+      ]
+    },
+    {
+      "section": "#compare212",
+      "ids": [
+        "2.12.A.2",
+        "2.12.A.4"
+      ]
+    },
+    {
+      "section": "#search212",
+      "ids": [
+        "2.12.A.4"
+      ]
+    },
+    {
+      "section": "#explain212",
+      "ids": [
+        "2.12.A.4"
+      ]
+    },
+    {
+      "section": "#shuffle212",
+      "ids": [
+        "2.12.A.3"
+      ]
+    },
+    {
+      "section": "#exam212",
+      "ids": [
+        "2.12.A.1",
+        "2.12.A.2"
+      ]
+    }
+  ],
+  "rights": "Original educational activities adapted from Chun Li\u2019s Topic 2.12 classroom materials. Constructed data only."
+}

@@ -53,6 +53,12 @@ book:
         - "Unit 2/Topic 2.4/topic-2-4.qmd"
         - "Unit 2/Topic 2.5/topic-2-5.qmd"
         - "Unit 2/Topic 2.6/topic-2-6.qmd"
+        - "Unit 2/Topic 2.7/topic-2-7.qmd"
+        - "Unit 2/Topic 2.8/topic-2-8.qmd"
+        - "Unit 2/Topic 2.9/topic-2-9.qmd"
+        - "Unit 2/Topic 2.10/topic-2-10.qmd"
+        - "Unit 2/Topic 2.11/topic-2-11.qmd"
+        - "Unit 2/Topic 2.12/topic-2-12.qmd"
     - "Unit 3/unit-3.qmd"
     - "Unit 4/unit-4.qmd"
     - "Unit 5/unit-5.qmd"
@@ -92,6 +98,12 @@ format:
       - "Unit 2/Topic 2.4/assets/intro24.css"
       - "Unit 2/Topic 2.5/assets/disjoint25.css"
       - "Unit 2/Topic 2.6/assets/condition26.css"
+      - "Unit 2/Topic 2.7/assets/event27.css"
+      - "Unit 2/Topic 2.8/assets/random28.css"
+      - "Unit 2/Topic 2.9/assets/expected29.css"
+      - "Unit 2/Topic 2.10/assets/binomial210.css"
+      - "Unit 2/Topic 2.11/assets/normal211.css"
+      - "Unit 2/Topic 2.12/assets/sampling212.css"
     toc: true
     toc-depth: 2
     number-sections: false
@@ -116,4 +128,10 @@ format:
       - "Unit 2/Topic 2.4/assets/intro24-footer.html"
       - "Unit 2/Topic 2.5/assets/disjoint25-footer.html"
       - "Unit 2/Topic 2.6/assets/condition26-footer.html"
+      - "Unit 2/Topic 2.7/assets/event27-footer.html"
+      - "Unit 2/Topic 2.8/assets/random28-footer.html"
+      - "Unit 2/Topic 2.9/assets/expected29-footer.html"
+      - "Unit 2/Topic 2.10/assets/binomial210-footer.html"
+      - "Unit 2/Topic 2.11/assets/normal211-footer.html"
+      - "Unit 2/Topic 2.12/assets/sampling212-footer.html"
 lang: en

@@ -274,8 +274,10 @@
       "ced_printed_pages": [
         68
       ],
-      "status": "queued",
-      "attempts": 0
+      "status": "source_ready",
+      "attempts": 1,
+      "chapter": "Unit 2/Topic 2.7/topic-2-7.qmd",
+      "review": "Publication approved on December 14, 2026. Check the GitHub Actions deployment for the live revision."
     },
     {
       "order": 15,
@@ -283,8 +285,10 @@
       "ced_printed_pages": [
         69
       ],
-      "status": "queued",
-      "attempts": 0
+      "status": "source_ready",
+      "attempts": 1,
+      "chapter": "Unit 2/Topic 2.8/topic-2-8.qmd",
+      "review": "Publication approved on December 14, 2026. Check the GitHub Actions deployment for the live revision."
     },
     {
       "order": 16,
@@ -293,8 +297,10 @@
         70,
         71
       ],
-      "status": "queued",
-      "attempts": 0
+      "status": "source_ready",
+      "attempts": 1,
+      "chapter": "Unit 2/Topic 2.9/topic-2-9.qmd",
+      "review": "Publication approved on December 14, 2026. Check the GitHub Actions deployment for the live revision."
     },
     {
       "order": 17,
@@ -303,8 +309,10 @@
         72,
         73
       ],
-      "status": "queued",
-      "attempts": 0
+      "status": "source_ready",
+      "attempts": 1,
+      "chapter": "Unit 2/Topic 2.10/topic-2-10.qmd",
+      "review": "Publication approved on December 14, 2026. Check the GitHub Actions deployment for the live revision."
     },
     {
       "order": 18,
@@ -314,8 +322,10 @@
         75,
         76
       ],
-      "status": "queued",
-      "attempts": 0
+      "status": "source_ready",
+      "attempts": 1,
+      "chapter": "Unit 2/Topic 2.11/topic-2-11.qmd",
+      "review": "Publication approved on December 14, 2026. Check the GitHub Actions deployment for the live revision."
     },
     {
       "order": 19,
@@ -323,8 +333,10 @@
       "ced_printed_pages": [
         77
       ],
-      "status": "queued",
-      "attempts": 0
+      "status": "source_ready",
+      "attempts": 1,
+      "chapter": "Unit 2/Topic 2.12/topic-2-12.qmd",
+      "review": "Publication approved on December 14, 2026. Check the GitHub Actions deployment for the live revision."
     }
   ],
   "run_log": [
@@ -385,6 +397,20 @@
       "live_url": "https://lichunubc.github.io/ap_statistics/Unit%201/Topic%201.12/topic-1-12.html",
       "verified_on": "2026-11-17",
       "note": "Corrected deterministic-reset browser test after failed first preview; 22/22 full preview regression passed, non-force main fast-forward, native production render and full 22-suite gate passed, Pages deployment plus exact live revision, navigation, bank, presentation and Topic 1.12 browser checks all passed. Privacy boundary preserved."
+    },
+    {
+      "topics": [
+        "2.7",
+        "2.8",
+        "2.9",
+        "2.10",
+        "2.11",
+        "2.12"
+      ],
+      "status": "source_ready",
+      "date": "2026-12-14",
+      "base": "6c9577e6744d3629a5788db263c665a9cdea318d",
+      "note": "Integrated the Topic 2.7 lesson from preview/overnight-20261117-topic-2-7 and authored 2.8–2.12 locally. See project/UNIT_2_REVIEW.md. Publication approved after review."
     }
   ],
   "last_build_repair": {
