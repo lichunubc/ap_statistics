@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "2.12",
+  "title": "Sampling Distributions and the Central Limit Theorem",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U2-T212-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "1.7"
+      ],
+      "tags": [
+        "one sample",
+        "statistic"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.1",
+        "2.12.A.2"
+      ],
+      "prompt": "A computer draws 800 independent samples of 12 bus trips from a travel-time model and plots one dot for the median of each sample. What does one dot at 18 minutes mean?",
+      "hint": "Mark the middle two positions among twelve sorted times. Which number is recorded after one sample?",
+      "solution": "**C.** The computer records one median for each set of 12 trips. The sixth and seventh times, once sorted, average to 18 minutes for this dot. They could be 17 and 19, so no individual trip needs to last exactly 18 minutes. All 800 dots together describe simulated sample medians.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "One randomly selected trip lasted exactly 18 minutes."
+        },
+        {
+          "label": "B",
+          "text": "The population median is 18 minutes."
+        },
+        {
+          "label": "C",
+          "text": "One group of 12 trips had a median time of 18 minutes."
+        },
+        {
+          "label": "D",
+          "text": "The mean time for all 9,600 trips was 18 minutes."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T212-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "2.4"
+      ],
+      "tags": [
+        "ordered samples",
+        "exact distribution"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.1"
+      ],
+      "prompt": "A spinner shows $1$, $3$ or $7$ with equal probability. Spin it twice independently. What is the probability that the mean of the two numbers is at least $5$?",
+      "hint": "A mean of at least 5 requires a sum of at least 10. Check both possible orders for different outcomes.",
+      "solution": "**D.** There are $3\\cdot3=9$ equally likely ordered pairs. The qualifying pairs are $(3,7)$, $(7,3)$ and $(7,7)$, which have means of $5,5,7$. Thus $P(\\bar X\\ge 5)=3/9=1/3$. Counting only the last pair would answer a strictly-greater-than question.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1/9$"
+        },
+        {
+          "label": "B",
+          "text": "$2/9$"
+        },
+        {
+          "label": "C",
+          "text": "$1/2$"
+        },
+        {
+          "label": "D",
+          "text": "$1/3$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T212-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.12",
+      "secondary_topics": [],
+      "tags": [
+        "sample size",
+        "repetitions"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.2",
+        "2.12.A.4"
+      ],
+      "prompt": "A running app estimates the fraction of sample means exceeding 35 minutes using 200 samples of size 8. The analyst repeats the simulation with 20,000 samples of size 8 from the same model. What should improve?",
+      "hint": "The analyst changed $B$ while keeping $n$ fixed. What does each row still summarize?",
+      "solution": "**A.** Each simulated value is still a mean of eight times. Its theoretical distribution, including its spread and shape, stays fixed. With more independent rows the simulated fraction generally fluctuates less from run to run. A particular estimate can still miss the target.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The precision of the simulated fraction over repeated runs."
+        },
+        {
+          "label": "B",
+          "text": "The probability that any one sample contains all population values."
+        },
+        {
+          "label": "C",
+          "text": "The closeness of the theoretical distribution of means to a normal curve."
+        },
+        {
+          "label": "D",
+          "text": "The variability of individual observations in the population."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T212-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "2.11"
+      ],
+      "tags": [
+        "shape",
+        "sampling distribution"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.4"
+      ],
+      "prompt": "A model for repair bills has a long right tail and finite, positive standard deviation. Two graphs each show 5,000 means from independent samples. Graph I has a long right tail and large spread. Graph II is nearly symmetric and much narrower. Which explanation best fits?",
+      "hint": "Imagine a single unusually expensive repair in a small sample and then in a much larger sample.",
+      "solution": "**B.** One extreme bill carries weight $1/n$ in a sample mean. Larger samples generally give less variable means. With independent draws from this model, the CLT also predicts a more nearly normal shape for means as $n$ grows. Both graphs use the same number of repetitions.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Graph I uses the larger sample size."
+        },
+        {
+          "label": "B",
+          "text": "Graph II uses the larger sample size."
+        },
+        {
+          "label": "C",
+          "text": "Graph II has more repetitions."
+        },
+        {
+          "label": "D",
+          "text": "Graph II proves that individual repair bills are normally distributed."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T212-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "2.11"
+      ],
+      "tags": [
+        "conditions",
+        "normal population"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.4"
+      ],
+      "prompt": "Which statement is justified for independent draws from the specified population?",
+      "hint": "Separate the special case of a normal population from a large-sample approximation.",
+      "solution": "**A.** The sum of independent normal measurements is normal. Dividing their sum by 4 preserves the normal shape. A skewed population can still yield skewed means at $n=30$. The mean CLT does not guarantee normality for a maximum, and repeating a small sample many times leaves its theoretical sampling distribution unchanged.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "For a normal population, the mean of four draws is exactly normal."
+        },
+        {
+          "label": "B",
+          "text": "For every skewed population with finite variance, the mean of 30 draws is exactly normal."
+        },
+        {
+          "label": "C",
+          "text": "For a uniform population, the maximum of 100 draws must be approximately normal."
+        },
+        {
+          "label": "D",
+          "text": "After 10,000 repetitions the distribution of means of two draws from any population must be normal."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T212-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "1.13"
+      ],
+      "tags": [
+        "randomization distribution",
+        "no effect"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.3"
+      ],
+      "prompt": "Twelve plants are randomly assigned to a new fertilizer and eight to the standard one. Growth is recorded for all 20 plants. How should one simulation trial model random assignment under no effect on any plant?",
+      "hint": "What can stay attached to each plant if its growth would have been the same under either fertilizer?",
+      "solution": "**C.** Under the stated assumption we keep all 20 observed growth values. The original assignment divided the plants 12 to 8, so we reassign labels in exactly those counts and record one difference in means. Drawing replacement values changes the responses, and a 10–10 split changes the design.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Draw 20 fresh values from a normal model, then form two groups."
+        },
+        {
+          "label": "B",
+          "text": "Shuffle the observed growth values into two groups of ten and compare means."
+        },
+        {
+          "label": "C",
+          "text": "Shuffle the 12 new and 8 standard labels over the observed growth values and compare means."
+        },
+        {
+          "label": "D",
+          "text": "Resample within each original group with replacement and compare means."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T212-007",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "1.13",
+        "2.4"
+      ],
+      "tags": [
+        "exact randomization",
+        "tail area"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.3"
+      ],
+      "prompt": "Four runners were assigned completely at random to two warm-ups, two runners per group. Their time gains are $1,2,5,8$ seconds. Group A received $5,8$ and group B received $1,2$. Under no effect, what fraction of the equally likely assignments has $\\bar x_A-\\bar x_B$ at least as large as observed?",
+      "hint": "Choose the two runners for A first. That choice determines who is left for B. Keep the direction of the difference.",
+      "solution": "**B.** The observed difference is $(5+8)/2-(1+2)/2=5$ seconds. Of the $\\binom{4}{2}=6$ possible pairs for A, only $(5,8)$ puts both largest gains there and yields this maximum. The chance is $1/6$. Swapping the groups gives $-5$, which falls outside the requested upper tail.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1/4$"
+        },
+        {
+          "label": "B",
+          "text": "$1/6$"
+        },
+        {
+          "label": "C",
+          "text": "$1/3$"
+        },
+        {
+          "label": "D",
+          "text": "$1/2$"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T212-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "1.7"
+      ],
+      "tags": [
+        "sampling procedure",
+        "without replacement"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.1",
+        "2.12.A.2"
+      ],
+      "prompt": "Three labelled boxes hold $2,5,8$ marbles respectively. A researcher chooses a simple random sample of two different boxes and records the mean count. Which list gives every possible sample mean, each appearing once for each unordered sample?",
+      "hint": "Cross off any sample that uses the same box twice. How many ways are there to leave one box out?",
+      "solution": "**D.** The possible pairs are $(2,5)$, $(2,8)$ and $(5,8)$. Their means are $3.5$, $5$ and $6.5$. Each pair is equally likely. Although 2 and 8 occur in the population, recording either as a mean would require choosing the same box twice.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "2, 5, 8"
+        },
+        {
+          "label": "B",
+          "text": "2, 3.5, 5, 6.5, 8"
+        },
+        {
+          "label": "C",
+          "text": "3.5, 6.5"
+        },
+        {
+          "label": "D",
+          "text": "3.5, 5, 6.5"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T212-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "2.12",
+      "secondary_topics": [
+        "2.8",
+        "2.9",
+        "1.13"
+      ],
+      "tags": [
+        "café investigation",
+        "written reasoning"
+      ],
+      "objectives": [
+        "2.12.A"
+      ],
+      "essential_knowledge": [
+        "2.12.A.1",
+        "2.12.A.2",
+        "2.12.A.3",
+        "2.12.A.4"
+      ],
+      "prompt": "**The school café.** A café file has 13 one-item, 8 two-item and 3 three-item orders. A student samples 4 orders independently with replacement and records the mean item count. She repeats this 500 times. She wants the means to cluster more tightly. Should she make 5,000 repetitions or use 36 orders per sample? Explain what each dot represents and predict the change in shape. If the café randomly assigned 24 customers to two layouts, 12 per layout, how would you instead simulate a difference in mean waits under no layout effect?",
+      "hint": "Which change alters the amount of information in one dot? For the layout experiment, identify what was randomly assigned and keep the original group sizes.",
+      "solution": "One dot represents the mean item count in one sample. Increasing to 5,000 repetitions at size 4 gives a more stable picture of the same distribution. Using size 36 averages more independent orders per dot. Means still centre near $38/24$ items, but they cluster more tightly and their distribution should look more nearly normal. Individual order sizes still take only the values 1, 2 and 3. For the experiment, hold the 24 waits fixed, randomly permute them into two labelled groups of 12, and record the mean for layout A minus the mean for layout B. Repeat that shuffle many times. The resulting distribution shows chance variation under the assumption that changing layout affects no customer’s wait.",
+      "rubric": "**Self-check.** Distinguish sample size from repetitions, describe the distribution of means, and specify the fixed observations, reassignment rule, group sizes and signed statistic for the experiment.",
+      "rights": "original",
+      "provenance": "Original Maple Hill School café investigation. Uses the 24-order teaching dataset from Topic 2.1.",
+      "data_reference": "Unit 2/Topic 2.1/data/cafe_orders.csv"
+    }
+  ]
+}

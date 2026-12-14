@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Topic 2.11 The Normal Distribution – AP Statistics: Learning from Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../Topic%202.12/topic-2-12.html" rel="next">
+<link href="../Topic%202.10/topic-2-10.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../Unit%201/Shared/assets/site.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.1/assets/foundations.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.3/assets/categorical-tables.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.4/assets/categorical-charts.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.2/assets/variables.css">
+<link rel="stylesheet" href="../../site/assets/navigation.css">
+<link rel="stylesheet" href="../../site/assets/student-presentation.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/practice.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/original-practice.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.7/assets/summary17.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.8/assets/box18.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.9/assets/compare19.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.10/assets/study110.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.11/assets/sampling111.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.12/assets/bias112.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.13/assets/experiment113.css">
+<link rel="stylesheet" href="../Topic%202.1/assets/cafe21.css">
+<link rel="stylesheet" href="../Topic%202.2/assets/relative22.css">
+<link rel="stylesheet" href="../Topic%202.3/assets/sim23.css">
+<link rel="stylesheet" href="../Topic%202.4/assets/intro24.css">
+<link rel="stylesheet" href="../Topic%202.5/assets/disjoint25.css">
+<link rel="stylesheet" href="../Topic%202.6/assets/condition26.css">
+<link rel="stylesheet" href="../Topic%202.7/assets/event27.css">
+<link rel="stylesheet" href="../Topic%202.8/assets/random28.css">
+<link rel="stylesheet" href="../Topic%202.9/assets/expected29.css">
+<link rel="stylesheet" href="../Topic%202.10/assets/binomial210.css">
+<link rel="stylesheet" href="assets/normal211.css">
+<link rel="stylesheet" href="../Topic%202.12/assets/sampling212.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-2.html">Unit 2: Probability, Random Variables, and Probability Distributions</a></li><li class="breadcrumb-item"><a href="topic-2-11.html"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../..">Maple Hill School</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%201/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 1: Exploring One-Variable Data and Collecting Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.1/topic-1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.1 Introducing Statistics: What Can We Learn from Data?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.2/topic-1-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.2 Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.3/topic-1-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.3 Tabular Representation and Summary Statistics for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.4/topic-1-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.4 Graphical Representations for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.5/topic-1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.5 Graphical Representations for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.6/topic-1-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.6 Descriptions for One Quantitative Variable Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.7/topic-1-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.7 Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.8/topic-1-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.8 Graphical Representations of Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.9/topic-1-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.9 Comparisons of the Distributions for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.10/topic-1-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.10 The Investigative Question Revisited and Data Collection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.11/topic-1-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.11 Random Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.12/topic-1-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.12 Potential Problems with Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.13/topic-1-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.13 Experimental Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Shared/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practice and solutions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 2: Probability, Random Variables, and Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.1/topic-2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.1 Tabular and Graphical Representations for the Distributions of Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.2/topic-2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.2 Summary Statistics for Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.3/topic-2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.3 Estimating Probabilities Using Simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.4/topic-2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.4 Introduction to Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.5/topic-2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.5 Mutually Exclusive Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.6/topic-2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.6 Conditional Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.7/topic-2-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.7 Independent Events and Unions of Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.8/topic-2-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.8 Introduction to Random Variables and Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.9/topic-2-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.9 Parameters of Random Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.10/topic-2-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.10 The Binomial Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="topic-2-11.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%202.12/topic-2-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.12 Sampling Distributions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%203/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 3: Inference for Categorical Data: Proportions</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%204/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 4: Inference for Quantitative Data: Means</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%205/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 5: Regression Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Problem%20Bank/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problem Bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources and study resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#density211" id="toc-density211" class="nav-link active" data-scroll-target="#density211">From counts to measurements</a></li>
+  <li><a href="#model211" id="toc-model211" class="nav-link" data-scroll-target="#model211">When does a bell curve fit?</a></li>
+  <li><a href="#rule211" id="toc-rule211" class="nav-link" data-scroll-target="#rule211">Estimate an area by counting standard deviations</a></li>
+  <li><a href="#standard211" id="toc-standard211" class="nav-link" data-scroll-target="#standard211">Measure a distance, then find an area</a></li>
+  <li><a href="#explorer211" id="toc-explorer211" class="nav-link" data-scroll-target="#explorer211">Explore the shaded area</a></li>
+  <li><a href="#rank211" id="toc-rank211" class="nav-link" data-scroll-target="#rank211">A percentile needs a comparison group</a></li>
+  <li><a href="#inverse211" id="toc-inverse211" class="nav-link" data-scroll-target="#inverse211">Work backward from area to cutoffs</a></li>
+  <li><a href="#recover211" id="toc-recover211" class="nav-link" data-scroll-target="#recover211">Recover the model from two percentiles</a></li>
+  <li><a href="#exam211" id="toc-exam211" class="nav-link" data-scroll-target="#exam211">From one measurement to a count</a></li>
+  <li><a href="#practice211" id="toc-practice211" class="nav-link" data-scroll-target="#practice211">Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-2.html">Unit 2: Probability, Random Variables, and Probability Distributions</a></li><li class="breadcrumb-item"><a href="topic-2-11.html"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A machine fills juice bottles. The display reads <strong>500 mL</strong>. Did the machine put exactly 500 mL in the bottle? Could 500 be the most common reading even if the probability of exactly 500 mL is zero?</p>
+<section id="density211" class="level2">
+<h2 class="anchored" data-anchor-id="density211">From counts to measurements</h2>
+<p>In Topic 2.10, the number of successful free throws in five attempts could take just six values. In a probability bar chart, the height of the bar at 3 gave the probability of exactly three successes.</p>
+<p>Now let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> be the actual fill volume, in millilitres, of a randomly chosen bottle. Between 499.9 and 500, we can imagine 499.93, 499.931 and finer measurements. We model <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> as a <strong>continuous random variable</strong>. It can take any value in an interval, even if the display has limited precision.</p>
+<p>A <strong>density curve</strong> assigns probability by <strong>area</strong>. The whole area is 1. The area between two values gives the probability of landing between them. The curve can be tall at 500, but a single point has no width, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>500</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(X=500)=0</annotation></semantics></math>. This also explains why <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>&lt;</mo><mn>500</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mn>500</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(X&lt;500)=P(X\le 500)</annotation></semantics></math>.</p>
+<p><strong>Check the display.</strong> If the machine rounds to the nearest millilitre, what event produces a reading of 500?</p>
+<details class="solution">
+<summary>
+Check the interval and explain the point probability
+</summary>
+<p>Rounding halves upward gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>499.5</mn><mo>≤</mo><mi>X</mi><mo>&lt;</mo><mn>500.5</mn></mrow><annotation encoding="application/x-tex">499.5\le X&lt;500.5</annotation></semantics></math>. This interval is one millilitre wide. Its probability can be positive even though each exact value has probability zero. Changing the convention at the two endpoints leaves the area unchanged.</p>
+<p>To see why, draw a narrow rectangle around 500 as high as the peak of the density curve. The probability at 500 cannot exceed the area of this rectangle. Its width can be made arbitrarily small while its height stays fixed, so the probability at 500 must be zero.</p>
+</details>
+</section>
+<section id="model211" class="level2">
+<h2 class="anchored" data-anchor-id="model211">When does a bell curve fit?</h2>
+<p>Imagine a histogram of fill volumes. A single mound, roughly matching left and right tails, and fewer bottles as you move away from the centre support trying a <strong>normal model</strong>. Two separated peaks might point to machines with different settings. Check each machine before fitting one curve to the combined data. A long tail on only one side also warrants a different model.</p>
+<p>A normal curve is continuous, unimodal, symmetric and bell-shaped. Two parameters determine the entire curve.</p>
+<ul>
+<li>The <strong>mean</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> locates its peak. It is also the median, with half the probability on either side.</li>
+<li>The <strong>standard deviation</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma&gt;0</annotation></semantics></math> measures spread in the original units. The curve changes its bend one standard deviation from the mean on each side. Increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> spreads the same total area across a wider interval and lowers the peak.</li>
+</ul>
+<p>For the bottling examples, suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> is approximately normal with mean 500 mL and standard deviation 12 mL. We write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>=</mo><mn>500</mn><mo>,</mo><mi>σ</mi><mo>=</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X\sim N(\mu=500,\sigma=12)</annotation></semantics></math> for the model.</p>
+</section>
+<section id="rule211" class="level2">
+<h2 class="anchored" data-anchor-id="rule211">Estimate an area by counting standard deviations</h2>
+<p>The <strong>68–95–99.7 rule</strong>, or empirical rule, gives three useful benchmarks for a normal distribution. Read the volume scale and the standard deviation scale together.</p>
+<img class="normal211-reference" src="assets/normal211-rule.svg" width="600" height="310" alt="Normal fill volumes centred at 500 mL. The first shaded band runs from 488 to 512. Lighter bands extend to 476 and 524, then to 464 and 536 mL. Each step is one standard deviation.">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Distance from mean</th>
+<th style="text-align: left;">Fill volume (mL)</th>
+<th style="text-align: right;">Approximate area</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">1\sigma</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>488</mn><annotation encoding="application/x-tex">488</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>512</mn><annotation encoding="application/x-tex">512</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>68</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">68\%</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">2\sigma</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>476</mn><annotation encoding="application/x-tex">476</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>524</mn><annotation encoding="application/x-tex">524</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">3\sigma</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>464</mn><annotation encoding="application/x-tex">464</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>536</mn><annotation encoding="application/x-tex">536</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99.7</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99.7\%</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked example.</strong> What fraction of bottles hold between 488 and 524 mL? Start with the middle 68%. The strip from 512 to 524 contributes half the difference between 95% and 68%, or 13.5%. Together these give <strong>about 81.5%</strong>. Above 524 mL, the remaining right tail has about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>%</mi><mi>/</mi><mn>2</mn><mo>=</mo><mn>2.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">5\%/2=2.5\%</annotation></semantics></math>.</p>
+<details class="solution">
+<summary>
+Why do we split the difference in half?
+</summary>
+<p>For a normal variable, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>k</mi></msub><annotation encoding="application/x-tex">A_k</annotation></semantics></math> be the probability within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> standard deviations of the mean. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">j&lt;k</annotation></semantics></math>, the difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>k</mi></msub><mo>−</mo><msub><mi>A</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">A_k-A_j</annotation></semantics></math> consists of two strips mirrored around the mean. Symmetry makes their areas equal, so each has area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>k</mi></msub><mo>−</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(A_k-A_j)/2</annotation></semantics></math>. Likewise each tail beyond <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> standard deviations has area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>A</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-A_k)/2</annotation></semantics></math>.</p>
+<p>The rule rounds the actual central areas of the normal curve, about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.68269</mn><annotation encoding="application/x-tex">0.68269</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.95450</mn><annotation encoding="application/x-tex">0.95450</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.99730</mn><annotation encoding="application/x-tex">0.99730</annotation></semantics></math>. Its percentages are estimates. Other shapes need not follow them.</p>
+</details>
+</section>
+<section id="standard211" class="level2">
+<h2 class="anchored" data-anchor-id="standard211">Measure a distance, then find an area</h2>
+<p>A <strong>z-score</strong> tells you the signed distance from the mean in standard deviations. For an observed volume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>x</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>z</mi><mi>σ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+z=\frac{x-\mu}{\sigma},\qquad x=\mu+z\sigma.
+</annotation></semantics></math></p>
+<p>A fill of 518 mL is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>12</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">18/12=1.5</annotation></semantics></math> standard deviations above the mean. A fill of 488 mL is one standard deviation below it, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">z=-1</annotation></semantics></math>. The units cancel.</p>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> follows a normal model, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">Z=(X-\mu)/\sigma</annotation></semantics></math> follows the <strong>standard normal distribution</strong> with mean 0 and standard deviation 1. Standardizing a skewed distribution would preserve its skewness.</p>
+<details class="solution">
+<summary>
+Why does standardization preserve probability?
+</summary>
+<p>Subtracting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> puts the centre at zero. Dividing every distance by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> makes one original standard deviation equal to one unit. This leaves the bell shape intact. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma&gt;0</annotation></semantics></math>, the inequality <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">X\le x</annotation></semantics></math> is equivalent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">(X-\mu)/\sigma\le (x-\mu)/\sigma</annotation></semantics></math>. These are the same outcomes measured on different scales. Multiplying by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> and adding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> recovers the original measurement.</p>
+</details>
+<p>The standard normal cumulative distribution function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Phi(z)=P(Z\le z)</annotation></semantics></math> gives area <strong>to the left</strong>. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.93319</mn></mrow><annotation encoding="application/x-tex">\Phi(1.5)\approx0.93319</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.15866</mn></mrow><annotation encoding="application/x-tex">\Phi(-1)\approx0.15866</annotation></semantics></math> below. Keep extra digits until the last step.</p>
+<p><strong>Worked example.</strong> A quality inspector asks three questions about the same production line.</p>
+<ol type="1">
+<li><strong>Below 518 mL.</strong> The left area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.9332</mn></mrow><annotation encoding="application/x-tex">\Phi(1.5)\approx0.9332</annotation></semantics></math>.</li>
+<li><strong>Above 518 mL.</strong> Take the complement, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.0668</mn></mrow><annotation encoding="application/x-tex">1-\Phi(1.5)\approx0.0668</annotation></semantics></math>. About 6.68% of bottles exceed 518 mL.</li>
+<li><strong>Between 488 and 518 mL.</strong> Start with everything below 518, then remove everything below 488. The area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.7745</mn></mrow><annotation encoding="application/x-tex">\Phi(1.5)-\Phi(-1)\approx0.7745</annotation></semantics></math>. About 77.45% fall in that interval.</li>
+</ol>
+<details class="solution">
+<summary>
+Why does subtracting two cumulative probabilities work?
+</summary>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)=P(X\le x)</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math>, the event <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">X\le b</annotation></semantics></math> splits into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">X\le a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>X</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;X\le b</annotation></semantics></math>. These parts cannot overlap. Their probabilities add, so the interval has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(b)-F(a)</annotation></semantics></math>. The area to the right of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1-F(b)</annotation></semantics></math> because the two sides exhaust all outcomes. For a continuous variable, including or excluding either endpoint gives the same result.</p>
+</details>
+<p><strong>In Desmos</strong>, enter <code>D=normaldist(500,12)</code>. Use <code>D.cdf(518)</code> for the left side, <code>1-D.cdf(518)</code> for the right, and <code>D.cdf(488,518)</code> for the interval. The second model parameter is the standard deviation. For the right tail, starting at 519 would lose every volume between 518 and 519.</p>
+</section>
+<section id="explorer211" class="level2">
+<h2 class="anchored" data-anchor-id="explorer211">Explore the shaded area</h2>
+<p>First predict which is larger, the area <strong>between</strong> 488 and 518 or the area <strong>outside</strong> those cutoffs. Switch regions to check. Then move the boundaries to 499.5 and 500.5, and finally to 500 and 500. How does that explain the bottle display?</p>
+<div class="normal211" data-normal211="" role="group" aria-label="Normal fill volume explorer">
+  <div class="normal211-live">
+    <div class="normal211-pair">
+      <label>Find
+        <select data-n211="mode">
+          <option value="area">Area from cutoffs</option>
+          <option value="inverse">Cutoffs from area</option>
+        </select>
+      </label>
+      <label>Shaded region
+        <select data-n211="region">
+          <option value="left">Left tail</option>
+          <option value="right">Right tail</option>
+          <option value="between" selected="">Between</option>
+          <option value="outside">Outside</option>
+        </select>
+      </label>
+    </div>
+    <svg data-n211="chart" role="img" aria-label="Normal fill volumes" viewbox="0 0 600 295"></svg>
+    <div class="normal211-pair">
+      <label>Cutoff A · <span data-n211="a-display" aria-hidden="true"></span>
+        <input type="range" data-n211="a" min="464" max="536" step="0.5" value="488">
+      </label>
+      <label>Cutoff B · <span data-n211="b-display" aria-hidden="true"></span>
+        <input type="range" data-n211="b" min="464" max="536" step="0.5" value="518">
+      </label>
+      <label hidden="">Area to shade · <span data-n211="pct-display" aria-hidden="true"></span>
+        <input type="range" data-n211="pct" min="1" max="99" step="0.5" value="90">
+      </label>
+    </div>
+    <details>
+      <summary>Change the normal model</summary>
+      <div class="normal211-pair">
+        <label>Mean · <span data-n211="mean-display" aria-hidden="true"></span>
+          <input type="range" data-n211="mean" min="494" max="506" value="500">
+        </label>
+        <label>Standard deviation · <span data-n211="sd-display" aria-hidden="true"></span>
+          <input type="range" data-n211="sd" min="8" max="16" value="12">
+        </label>
+      </div>
+    </details>
+    <div class="normal211-reading" role="status" aria-live="polite" aria-atomic="true">
+      <strong data-n211="result"></strong>
+      <span data-n211="explain"></span>
+    </div>
+    <div class="normal211-foot">
+      <span data-n211="model"></span>
+      <button type="button" data-n211="reset">Reset</button>
+    </div>
+  </div>
+  <div class="normal211-static">
+    <img class="normal211-reference" src="assets/normal211-shading.svg" width="600" height="310" alt="The shaded region starts at 488 mL, crosses the mean of 500 and ends at 518 mL. Both tails are left unshaded.">
+    <p>The middle region shown covers about 77.45% of bottles. The two unshaded tails together cover about 22.55%. For a display reading of 500 mL, the interval from 499.5 to 500.5 covers about 3.32%. At a single exact volume the area vanishes.</p>
+  </div>
+</div>
+<p><strong>Change one parameter at a time.</strong> Set the cutoffs to 488 and 512. Predict what will happen to that area as the standard deviation increases. Try it, then reset and move only the mean. Explain what happens to the peak in each case.</p>
+<details class="solution">
+<summary>
+Check the predictions
+</summary>
+<p>The interval 499.5 to 500.5 captures about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0332</mn><annotation encoding="application/x-tex">0.0332</annotation></semantics></math> of the area. A single exact value captures zero. With the original model, 488 to 512 covers about 68.27%. Increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> spreads the curve and lowers its peak, putting more area outside those fixed limits. Increasing only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> slides the entire curve right without changing its height. The total area stays 1 in either experiment.</p>
+</details>
+</section>
+<section id="rank211" class="level2">
+<h2 class="anchored" data-anchor-id="rank211">A percentile needs a comparison group</h2>
+<p>A percentile rank describes the percentage of a reference group at or below a value. The <a href="https://research.collegeboard.org/reports/sat-suite/understanding-scores/sat">College Board SAT table</a> places <strong>1390</strong> at the <strong>92nd percentile</strong> among SAT users and the <strong>97th percentile</strong> in its nationally representative group. About 92% of the SAT user group scored at or below 1390. The other comparison uses a group weighted to represent U.S. students in grades 11 and 12. The score stayed fixed while the comparison group changed.</p>
+<p><strong>Worked example.</strong> How can a score of 82 rank higher than a score of 620? Suppose each of the following assessments has an approximately normal distribution.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: right;">Test A</th>
+<th style="text-align: right;">Test B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standard deviation</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Score</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">620</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-score</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.50</mn><annotation encoding="application/x-tex">1.50</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.20</mn><annotation encoding="application/x-tex">1.20</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Area below</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9332</mn><annotation encoding="application/x-tex">0.9332</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8849</mn><annotation encoding="application/x-tex">0.8849</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For example, the score on A gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>82</mn><mo>−</mo><mn>70</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>8</mn><mo>=</mo><mn>1.50</mn></mrow><annotation encoding="application/x-tex">z=(82-70)/8=1.50</annotation></semantics></math>. It is near the 93rd percentile, compared with the 88th on B. Both models have the same shape after standardization, so the larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> corresponds to the larger left area. If shapes differ, compare percentile ranks directly. A higher rank also need not be more desirable, as in a race timed in seconds.</p>
+</section>
+<section id="inverse211" class="level2">
+<h2 class="anchored" data-anchor-id="inverse211">Work backward from area to cutoffs</h2>
+<p>The <strong>inverse CDF</strong> takes a left area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> and returns the cutoff. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mi>p</mi></msub><annotation encoding="application/x-tex">z_p</annotation></semantics></math> be the standard normal value with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mi>p</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\Phi(z_p)=p</annotation></semantics></math>. The corresponding fill volume is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>p</mi></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mi>z</mi><mi>p</mi></msub><mi>σ</mi></mrow><annotation encoding="application/x-tex">x_p=\mu+z_p\sigma</annotation></semantics></math>.</p>
+<p><strong>Highest 10%.</strong> A right tail of 10% leaves 90% on the left. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.90</mn></msub><mo>≈</mo><mn>1.28155</mn></mrow><annotation encoding="application/x-tex">z_{0.90}\approx1.28155</annotation></semantics></math>, the cutoff is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mo>+</mo><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mn>1.28155</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>515.38</mn></mrow><annotation encoding="application/x-tex">500+12(1.28155)\approx515.38</annotation></semantics></math> mL. In Desmos use <code>D.inversecdf(0.90)</code>. Using 0.10 instead would give the lowest 10% cutoff, about 484.62 mL.</p>
+<p><strong>Middle 90%.</strong> Leave 5% in each tail. The 5th and 95th percentiles have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-scores about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.64485</mn></mrow><annotation encoding="application/x-tex">-1.64485</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.64485</mn><annotation encoding="application/x-tex">1.64485</annotation></semantics></math>. Converting back gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>480.26</mn><mo>&lt;</mo><mi>X</mi><mo>&lt;</mo><mn>519.74</mn></mrow><annotation encoding="application/x-tex">480.26&lt;X&lt;519.74</annotation></semantics></math> in mL.</p>
+<p><strong>Most extreme 10%.</strong> The boundaries are identical, but now flag <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&lt;</mo><mn>480.26</mn></mrow><annotation encoding="application/x-tex">X&lt;480.26</annotation></semantics></math> <strong>or</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&gt;</mo><mn>519.74</mn></mrow><annotation encoding="application/x-tex">X&gt;519.74</annotation></semantics></math>. A bottle can be flagged for either underfilling or overfilling.</p>
+<details class="solution">
+<summary>
+How do the two left areas follow from the selected percentage?
+</summary>
+<p>Write the requested percentage as a proportion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. For the lowest fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> directly. For the highest fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, the left area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-p</annotation></semantics></math>.</p>
+<p>A centred fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">1-p</annotation></semantics></math> in total outside. By symmetry the lower cutoff has left area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1-p)/2</annotation></semantics></math> and the upper cutoff has left area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1-(1-p)/2</annotation></semantics></math>. If the selected fraction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> instead lies in the two extremes, the tails each have area <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p/2</annotation></semantics></math>. Use left areas <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p/2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1-p/2</annotation></semantics></math>.</p>
+</details>
+<p><strong>Try it.</strong> Reset the explorer. Choose <strong>Cutoffs from area</strong>. Compare the middle 90% with the most extreme 10%. Then find a cutoff exceeded by only 2.5% of bottles. It should be close to the empirical rule’s two-standard-deviation mark of 524 mL.</p>
+<details class="solution">
+<summary>
+Check the 2.5% cutoff
+</summary>
+<p>The area below the cutoff is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.025</mn><mo>=</mo><mn>0.975</mn></mrow><annotation encoding="application/x-tex">1-0.025=0.975</annotation></semantics></math>. The corresponding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-score is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.96</mn><annotation encoding="application/x-tex">1.96</annotation></semantics></math>. Converting back gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>500</mn><mo>+</mo><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mn>1.96</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>523.52</mn></mrow><annotation encoding="application/x-tex">500+12(1.96)=523.52</annotation></semantics></math> mL. The small difference from 524 mL comes from using the actual normal area instead of the empirical rule.</p>
+</details>
+</section>
+<section id="recover211" class="level2">
+<h2 class="anchored" data-anchor-id="recover211">Recover the model from two percentiles</h2>
+<p>Suppose the 25th percentile of normally distributed repair times is 84 minutes and the 90th percentile is 102 minutes. Use the supplied standard normal scores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.674</mn></mrow><annotation encoding="application/x-tex">-0.674</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.282</mn><annotation encoding="application/x-tex">1.282</annotation></semantics></math>. Each percentile gives one equation in the same unknown mean and standard deviation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>84</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>μ</mi><mo>−</mo><mn>0.674</mn><mi>σ</mi><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>102</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>μ</mi><mo>+</mo><mn>1.282</mn><mi>σ</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+84&amp;=\mu-0.674\sigma,\\
+102&amp;=\mu+1.282\sigma.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Subtract the first equation from the second. The means cancel, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo>=</mo><mn>1.956</mn><mi>σ</mi></mrow><annotation encoding="application/x-tex">18=1.956\sigma</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>≈</mo><mn>9.20</mn></mrow><annotation encoding="application/x-tex">\sigma\approx9.20</annotation></semantics></math> minutes. Substitution gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>≈</mo><mn>84</mn><mo>+</mo><mn>0.674</mn><mo stretchy="false" form="prefix">(</mo><mn>9.20</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>90.20</mn></mrow><annotation encoding="application/x-tex">\mu\approx84+0.674(9.20)\approx90.20</annotation></semantics></math> minutes. The mean lies between the two reported percentiles, closer to the 25th as expected from the two <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-scores.</p>
+</section>
+<section id="exam211" class="level2">
+<h2 class="anchored" data-anchor-id="exam211">From one measurement to a count</h2>
+<p><strong>Released example · <a href="https://apcentral.collegeboard.org/media/pdf/ap26-frq-statistics.pdf#page=6">2026 AP Statistics, Question 3, parts A and B</a>.</strong> A team’s song takes a normally distributed time with mean 109 seconds and standard deviation 16 seconds. Performances are independent. How likely is one to exceed two minutes? How likely are at least three such performances in ten?</p>
+<p>For one performance, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> be its duration in seconds. Two minutes is 120 seconds. Standardize that boundary and shade the right tail.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>120</mn><mo>−</mo><mn>109</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>16</mn><mo>=</mo><mn>0.6875</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>p</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>&gt;</mo><mn>120</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>0.6875</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.2459</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+z&amp;=(120-109)/16=0.6875,\\
+p&amp;=P(T&gt;120)\\
+ &amp;=1-\Phi(0.6875)\approx0.2459.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>For ten performances, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> count those over 120 seconds. Each performance is either over the cutoff or within it. The count has ten independent trials and the same success probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> each time, giving a binomial model as in Topic 2.10. Using the unrounded <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>≥</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo>≤</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≈</mo><mn>1</mn><mo>−</mo><mn>0.5380</mn><mo>=</mo><mn>0.4620</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P(K\ge3)&amp;=1-P(K\le2)\\
+&amp;\approx1-0.5380=0.4620.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>About 46.2% of such sets of ten would have at least three long performances. Notice where you changed the boundary. For the continuous time you kept 120. For the integer count the last excluded value was 2. <a href="https://apcentral.collegeboard.org/media/pdf/ap26-sg-statistics.pdf#page=11">Scoring guidelines</a></p>
+<p><strong>Before calculating</strong>, sketch the region and ask what the answer should measure. A probability is an area between 0 and 1. A cutoff carries the original units. A percentile needs a stated comparison group. If a second variable counts cases that meet the cutoff, check the binomial conditions again.</p>
+</section>
+<section id="practice211" class="level2">
+<h2 class="anchored" data-anchor-id="practice211">Practice</h2>
+<section class="original-practice" data-original-practice="2.11" data-bank-url="../../Problem%20Bank/original/unit-2/topic-2-11.json">
+<p class="original-loading">Loading practice…</p>
+<template data-practice-rich="" data-bank-revision="1.0">
+<article data-practice-id="MHS-U2-T211-001">
+<div data-field="prompt"><p>A scale rounds the mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+of a peach to the nearest gram. A normal model describes actual mass.
+Which event corresponds to the scale showing 160 g, with half grams
+rounded upward?</p></div>
+<div data-field="hint"><p>Try weights a little below and a little above 160 g. Which ones round
+to the displayed value?</p></div>
+<div data-field="solution"><p>The first mass that rounds up to 160 is 159.5 g. At 160.5 g the
+display changes to 161. All values in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>159.5</mn><mo>≤</mo><mi>M</mi><mo>&lt;</mo><mn>160.5</mn></mrow><annotation encoding="application/x-tex">159.5\le M&lt;160.5</annotation></semantics></math>
+display as 160. The exact point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">M=160</annotation></semantics></math>
+has zero area, while the rounding interval has positive width and
+positive probability.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">M=160</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>159.5</mn><mo>≤</mo><mi>M</mi><mo>&lt;</mo><mn>160.5</mn></mrow><annotation encoding="application/x-tex">159.5\le M&lt;160.5</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>159</mn><mo>&lt;</mo><mi>M</mi><mo>≤</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">159&lt;M\le160</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>160</mn><mo>≤</mo><mi>M</mi><mo>&lt;</mo><mn>161</mn></mrow><annotation encoding="application/x-tex">160\le M&lt;161</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-002">
+<div data-field="prompt"><p>Two machines make screws. Both length distributions are approximately
+normal with mean 30 mm. Machine A has SD 0.2 mm and B has SD 0.5 mm.
+What would you see on common density axes?</p></div>
+<div data-field="hint"><p>Which parameter locates the peak? Think about how the same total area
+fits into a narrower region.</p></div>
+<div data-field="solution"><p>Both means are 30 mm, so both symmetric curves reach their peaks at
+30 mm. Machine A has the smaller standard deviation. Its observations
+cluster more tightly near 30, and its peak is taller. The total area
+under each curve is 1.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>B has a peak farther to the right.</p></div>
+<div data-field="option-B"><p>B encloses more total area.</p></div>
+<div data-field="option-C"><p>A has a wider, lower curve.</p></div>
+<div data-field="option-D"><p>A has a taller peak at the same location as B.</p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-003">
+<div data-field="prompt"><p>Trip times on a route are approximately normal with mean 32 minutes
+and SD 4 minutes. According to the empirical rule, about what percentage
+take between 24 and 36 minutes?</p></div>
+<div data-field="hint"><p>Locate both endpoints in standard deviation units. Separate the
+central band from the extra strip.</p></div>
+<div data-field="solution"><p>The endpoints are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">z=-2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>.
+The central interval from 28 to 36 minutes contains about 68%. The strip
+from 24 to 28 contributes half the difference between the two-SD and
+one-SD percentages,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>95</mn><mo>−</mo><mn>68</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>13.5</mn></mrow><annotation encoding="application/x-tex">(95-68)/2=13.5</annotation></semantics></math>
+percentage points. Together these give about 81.5%.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">81.5\%</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">47.5\%</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>68</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">68\%</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-004">
+<div data-field="prompt"><p>A graph of normally distributed download times shades only the region
+from 8 to 15 seconds. The mean is 12 seconds and SD is 2 seconds. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.02275</mn></mrow><annotation encoding="application/x-tex">\Phi(-2)=0.02275</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.93319</mn></mrow><annotation encoding="application/x-tex">\Phi(1.5)=0.93319</annotation></semantics></math>
+to five decimals, what is the shaded probability?</p></div>
+<div data-field="hint"><p>Convert each time into a standard normal score. Which left area is
+included in both cumulative probabilities?</p></div>
+<div data-field="solution"><p>The lower score is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>−</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(8-12)/2=-2</annotation></semantics></math>,
+and the upper score is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo>−</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">(15-12)/2=1.5</annotation></semantics></math>.
+The area below 15 includes the part below 8. Remove that part once,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.93319</mn><mo>−</mo><mn>0.02275</mn><mo>=</mo><mn>0.91044</mn></mrow><annotation encoding="application/x-tex">0.93319-0.02275=0.91044</annotation></semantics></math>.
+About 91% of downloads are in this interval.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06681</mn><annotation encoding="application/x-tex">0.06681</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.95594</mn><annotation encoding="application/x-tex">0.95594</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.91044</mn><annotation encoding="application/x-tex">0.91044</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08956</mn><annotation encoding="application/x-tex">0.08956</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-005">
+<div data-field="prompt"><p>Normally distributed light output has mean 820 lumens and SD 30
+lumens. A label identifies the brightest 8%. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.92</mn></msub><mo>≈</mo><mn>1.405</mn></mrow><annotation encoding="application/x-tex">z_{0.92}\approx1.405</annotation></semantics></math>,
+what is the output cutoff to the nearest lumen?</p></div>
+<div data-field="hint"><p>Decide whether the requested cutoff is above or below 820. Convert
+the right-tail proportion to a left area.</p></div>
+<div data-field="solution"><p>The right tail contains 0.08, which leaves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.08</mn><mo>=</mo><mn>0.92</mn></mrow><annotation encoding="application/x-tex">1-0.08=0.92</annotation></semantics></math>
+below the cutoff. Convert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.405</mn></mrow><annotation encoding="application/x-tex">z=1.405</annotation></semantics></math>
+to the original scale. The threshold is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>820</mn><mo>+</mo><mn>30</mn><mo stretchy="false" form="prefix">(</mo><mn>1.405</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>862.15</mn></mrow><annotation encoding="application/x-tex">820+30(1.405)=862.15</annotation></semantics></math>
+lumens, about 862 lumens. Using a negative score would select the
+dimmest 8%.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>778 lumens</p></div>
+<div data-field="option-B"><p>862 lumens</p></div>
+<div data-field="option-C"><p>844 lumens</p></div>
+<div data-field="option-D"><p>905 lumens</p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-006">
+<div data-field="prompt"><p>A sensor reading
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+has a normal model with mean 40 and SD 3. An alarm flags the most
+extreme 4% of readings, divided equally between the two tails. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.98</mn></msub><mo>≈</mo><mn>2.054</mn></mrow><annotation encoding="application/x-tex">z_{0.98}\approx2.054</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.96</mn></msub><mo>≈</mo><mn>1.751</mn></mrow><annotation encoding="application/x-tex">z_{0.96}\approx1.751</annotation></semantics></math>,
+which rule should it use?</p></div>
+<div data-field="hint"><p>Split 4% into two equal tails. Find the cumulative proportion at the
+upper boundary before choosing a score.</p></div>
+<div data-field="solution"><p>Each tail has area
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.04</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">0.04/2=0.02</annotation></semantics></math>.
+The left areas at the two cutoffs are 0.02 and 0.98, so symmetry gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>±</mi><mn>2.054</mn></mrow><annotation encoding="application/x-tex">z=\pm2.054</annotation></semantics></math>.
+The bounds are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>±</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>2.054</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">40\pm3(2.054)</annotation></semantics></math>,
+about 33.84 and 46.16. The alarm selects readings outside these bounds.
+Selecting the interval between them would flag about 96%.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34.75</mn><mo>&lt;</mo><mi>R</mi><mo>&lt;</mo><mn>45.25</mn></mrow><annotation encoding="application/x-tex">34.75&lt;R&lt;45.25</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>45.25</mn></mrow><annotation encoding="application/x-tex">R&gt;45.25</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>33.84</mn><mo>&lt;</mo><mi>R</mi><mo>&lt;</mo><mn>46.16</mn></mrow><annotation encoding="application/x-tex">33.84&lt;R&lt;46.16</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&lt;</mo><mn>33.84</mn></mrow><annotation encoding="application/x-tex">R&lt;33.84</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>46.16</mn></mrow><annotation encoding="application/x-tex">R&gt;46.16</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-007">
+<div data-field="prompt"><p>Lena scores 74 on an assessment with mean 65 and SD 6. Ravi scores 88
+on another with mean 78 and SD 8. Both distributions are approximately
+normal. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.25</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.8944</mn></mrow><annotation encoding="application/x-tex">\Phi(1.25)\approx0.8944</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.50</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.9332</mn></mrow><annotation encoding="application/x-tex">\Phi(1.50)\approx0.9332</annotation></semantics></math>,
+which comparison is justified?</p></div>
+<div data-field="hint"><p>Find the number of standard deviations each student is above the mean
+on their own assessment.</p></div>
+<div data-field="solution"><p>Lena has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>74</mn><mo>−</mo><mn>65</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>6</mn><mo>=</mo><mn>1.50</mn></mrow><annotation encoding="application/x-tex">z=(74-65)/6=1.50</annotation></semantics></math>.
+Ravi has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>88</mn><mo>−</mo><mn>78</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>8</mn><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">z=(88-78)/8=1.25</annotation></semantics></math>.
+Under these normal models, about 93.32% of scores on Lena’s assessment
+and 89.44% on Ravi’s fall at or below their respective scores. The
+difference is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>93.32</mn><mo>−</mo><mn>89.44</mn><mo>=</mo><mn>3.88</mn></mrow><annotation encoding="application/x-tex">93.32-89.44=3.88</annotation></semantics></math>
+percentile points in Lena’s favour.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>Lena ranks higher by about 3.9 percentile points.</p></div>
+<div data-field="option-B"><p>Ravi ranks higher by 14 percentile points.</p></div>
+<div data-field="option-C"><p>Ravi ranks higher by about 3.9 percentile points.</p></div>
+<div data-field="option-D"><p>Both students are at the same percentile.</p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-008">
+<div data-field="prompt"><p>The cutting lengths of a machine follow a normal distribution. The
+10th percentile is 42 cm and the 90th percentile is 58 cm. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.90</mn></msub><mo>≈</mo><mn>1.282</mn></mrow><annotation encoding="application/x-tex">z_{0.90}\approx1.282</annotation></semantics></math>.
+Which pair estimates the mean and standard deviation?</p></div>
+<div data-field="hint"><p>Find the point halfway between the percentiles. How many standard
+deviations separate that point from the upper percentile?</p></div>
+<div data-field="solution"><p>The 10th and 90th percentiles are equally far from the mean by
+symmetry. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>42</mn><mo>+</mo><mn>58</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=(42+58)/2=50</annotation></semantics></math>
+cm. The upper cutoff is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58</mn><mo>−</mo><mn>50</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">58-50=8</annotation></semantics></math>
+cm above the mean, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.282</mn><annotation encoding="application/x-tex">1.282</annotation></semantics></math>
+standard deviations. Solving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.282</mn><mi>σ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1.282\sigma=8</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>≈</mo><mn>6.24</mn></mrow><annotation encoding="application/x-tex">\sigma\approx6.24</annotation></semantics></math>
+cm. The full width of 16 cm spans twice that many standard
+deviations.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=50</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\sigma=8</annotation></semantics></math>
+cm</p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">\mu=42</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>12.48</mn></mrow><annotation encoding="application/x-tex">\sigma=12.48</annotation></semantics></math>
+cm</p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=50</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>6.24</mn></mrow><annotation encoding="application/x-tex">\sigma=6.24</annotation></semantics></math>
+cm</p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=50</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>12.48</mn></mrow><annotation encoding="application/x-tex">\sigma=12.48</annotation></semantics></math>
+cm</p></div>
+</article>
+<article data-practice-id="MHS-U2-T211-009">
+<div data-field="prompt"><p><strong>The school café.</strong> For a new lunch service, assume
+counter waits are approximately normal with mean 4.2 minutes and
+standard deviation 0.6 minute. The manager hopes at least 90% of
+customers will wait no more than 4.8 minutes. Does the model meet that
+target? What wait should the manager quote to cover 90% of customers,
+rounded <strong>up</strong> to the next tenth of a minute?</p></div>
+<div data-field="hint"><p>First use 4.8 as a boundary and find the area on its left. Then start
+with a left area of 0.90 and find the corresponding boundary.</p></div>
+<div data-field="solution"><p>The proposed wait has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4.8</mn><mo>−</mo><mn>4.2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.6</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=(4.8-4.2)/0.6=1</annotation></semantics></math>.
+The area on its left is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8413</mn><annotation encoding="application/x-tex">0.8413</annotation></semantics></math>,
+so only about 84.1% of waits meet that mark. For a left area of 0.90 the
+standard normal cutoff is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.2816</mn><annotation encoding="application/x-tex">1.2816</annotation></semantics></math>.
+Convert to minutes with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.2</mn><mo>+</mo><mn>0.6</mn><mo stretchy="false" form="prefix">(</mo><mn>1.2816</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>4.969</mn></mrow><annotation encoding="application/x-tex">4.2+0.6(1.2816)\approx4.969</annotation></semantics></math>.
+Quoting 5.0 minutes covers about 90.9% of waits under the model.
+Rounding down to 4.9 would miss the target.</p></div>
+<div data-field="rubric"><p><strong>Self-check.</strong> Identify which tail matters, compare the
+first area with 0.90, and give the inverse calculation and quoted cutoff
+in minutes.</p></div>
+</article>
+</template><noscript><div class="original-nojs"><ol>
+<li><strong>Question 1</strong><p>A scale rounds the mass
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+of a peach to the nearest gram. A normal model describes actual mass.
+Which event corresponds to the scale showing 160 g, with half grams
+rounded upward?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">M=160</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>159.5</mn><mo>≤</mo><mi>M</mi><mo>&lt;</mo><mn>160.5</mn></mrow><annotation encoding="application/x-tex">159.5\le M&lt;160.5</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>159</mn><mo>&lt;</mo><mi>M</mi><mo>≤</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">159&lt;M\le160</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>160</mn><mo>≤</mo><mi>M</mi><mo>&lt;</mo><mn>161</mn></mrow><annotation encoding="application/x-tex">160\le M&lt;161</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>The first mass that rounds up to 160 is 159.5 g. At 160.5 g the
+display changes to 161. All values in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>159.5</mn><mo>≤</mo><mi>M</mi><mo>&lt;</mo><mn>160.5</mn></mrow><annotation encoding="application/x-tex">159.5\le M&lt;160.5</annotation></semantics></math>
+display as 160. The exact point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">M=160</annotation></semantics></math>
+has zero area, while the rounding interval has positive width and
+positive probability.</p>
+</details></li>
+<li><strong>Question 2</strong><p>Two machines make screws. Both length distributions are approximately
+normal with mean 30 mm. Machine A has SD 0.2 mm and B has SD 0.5 mm.
+What would you see on common density axes?</p>
+<div><strong>A.</strong> <p>B has a peak farther to the right.</p></div>
+<div><strong>B.</strong> <p>B encloses more total area.</p></div>
+<div><strong>C.</strong> <p>A has a wider, lower curve.</p></div>
+<div><strong>D.</strong> <p>A has a taller peak at the same location as B.</p></div>
+<details><summary>Show solution</summary><p>Both means are 30 mm, so both symmetric curves reach their peaks at
+30 mm. Machine A has the smaller standard deviation. Its observations
+cluster more tightly near 30, and its peak is taller. The total area
+under each curve is 1.</p>
+</details></li>
+<li><strong>Question 3</strong><p>Trip times on a route are approximately normal with mean 32 minutes
+and SD 4 minutes. According to the empirical rule, about what percentage
+take between 24 and 36 minutes?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">81.5\%</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">47.5\%</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>68</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">68\%</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>The endpoints are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">z=-2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>.
+The central interval from 28 to 36 minutes contains about 68%. The strip
+from 24 to 28 contributes half the difference between the two-SD and
+one-SD percentages,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>95</mn><mo>−</mo><mn>68</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>13.5</mn></mrow><annotation encoding="application/x-tex">(95-68)/2=13.5</annotation></semantics></math>
+percentage points. Together these give about 81.5%.</p>
+</details></li>
+<li><strong>Question 4</strong><p>A graph of normally distributed download times shades only the region
+from 8 to 15 seconds. The mean is 12 seconds and SD is 2 seconds. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.02275</mn></mrow><annotation encoding="application/x-tex">\Phi(-2)=0.02275</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.93319</mn></mrow><annotation encoding="application/x-tex">\Phi(1.5)=0.93319</annotation></semantics></math>
+to five decimals, what is the shaded probability?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06681</mn><annotation encoding="application/x-tex">0.06681</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.95594</mn><annotation encoding="application/x-tex">0.95594</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.91044</mn><annotation encoding="application/x-tex">0.91044</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08956</mn><annotation encoding="application/x-tex">0.08956</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>The lower score is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>−</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(8-12)/2=-2</annotation></semantics></math>,
+and the upper score is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo>−</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">(15-12)/2=1.5</annotation></semantics></math>.
+The area below 15 includes the part below 8. Remove that part once,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.93319</mn><mo>−</mo><mn>0.02275</mn><mo>=</mo><mn>0.91044</mn></mrow><annotation encoding="application/x-tex">0.93319-0.02275=0.91044</annotation></semantics></math>.
+About 91% of downloads are in this interval.</p>
+</details></li>
+<li><strong>Question 5</strong><p>Normally distributed light output has mean 820 lumens and SD 30
+lumens. A label identifies the brightest 8%. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.92</mn></msub><mo>≈</mo><mn>1.405</mn></mrow><annotation encoding="application/x-tex">z_{0.92}\approx1.405</annotation></semantics></math>,
+what is the output cutoff to the nearest lumen?</p>
+<div><strong>A.</strong> <p>778 lumens</p></div>
+<div><strong>B.</strong> <p>862 lumens</p></div>
+<div><strong>C.</strong> <p>844 lumens</p></div>
+<div><strong>D.</strong> <p>905 lumens</p></div>
+<details><summary>Show solution</summary><p>The right tail contains 0.08, which leaves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.08</mn><mo>=</mo><mn>0.92</mn></mrow><annotation encoding="application/x-tex">1-0.08=0.92</annotation></semantics></math>
+below the cutoff. Convert
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1.405</mn></mrow><annotation encoding="application/x-tex">z=1.405</annotation></semantics></math>
+to the original scale. The threshold is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>820</mn><mo>+</mo><mn>30</mn><mo stretchy="false" form="prefix">(</mo><mn>1.405</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>862.15</mn></mrow><annotation encoding="application/x-tex">820+30(1.405)=862.15</annotation></semantics></math>
+lumens, about 862 lumens. Using a negative score would select the
+dimmest 8%.</p>
+</details></li>
+<li><strong>Question 6</strong><p>A sensor reading
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+has a normal model with mean 40 and SD 3. An alarm flags the most
+extreme 4% of readings, divided equally between the two tails. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.98</mn></msub><mo>≈</mo><mn>2.054</mn></mrow><annotation encoding="application/x-tex">z_{0.98}\approx2.054</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.96</mn></msub><mo>≈</mo><mn>1.751</mn></mrow><annotation encoding="application/x-tex">z_{0.96}\approx1.751</annotation></semantics></math>,
+which rule should it use?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34.75</mn><mo>&lt;</mo><mi>R</mi><mo>&lt;</mo><mn>45.25</mn></mrow><annotation encoding="application/x-tex">34.75&lt;R&lt;45.25</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>45.25</mn></mrow><annotation encoding="application/x-tex">R&gt;45.25</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>33.84</mn><mo>&lt;</mo><mi>R</mi><mo>&lt;</mo><mn>46.16</mn></mrow><annotation encoding="application/x-tex">33.84&lt;R&lt;46.16</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&lt;</mo><mn>33.84</mn></mrow><annotation encoding="application/x-tex">R&lt;33.84</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>&gt;</mo><mn>46.16</mn></mrow><annotation encoding="application/x-tex">R&gt;46.16</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Each tail has area
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.04</mn><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">0.04/2=0.02</annotation></semantics></math>.
+The left areas at the two cutoffs are 0.02 and 0.98, so symmetry gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>±</mi><mn>2.054</mn></mrow><annotation encoding="application/x-tex">z=\pm2.054</annotation></semantics></math>.
+The bounds are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>±</mo><mn>3</mn><mo stretchy="false" form="prefix">(</mo><mn>2.054</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">40\pm3(2.054)</annotation></semantics></math>,
+about 33.84 and 46.16. The alarm selects readings outside these bounds.
+Selecting the interval between them would flag about 96%.</p>
+</details></li>
+<li><strong>Question 7</strong><p>Lena scores 74 on an assessment with mean 65 and SD 6. Ravi scores 88
+on another with mean 78 and SD 8. Both distributions are approximately
+normal. Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.25</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.8944</mn></mrow><annotation encoding="application/x-tex">\Phi(1.25)\approx0.8944</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Φ</mi><mo stretchy="false" form="prefix">(</mo><mn>1.50</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.9332</mn></mrow><annotation encoding="application/x-tex">\Phi(1.50)\approx0.9332</annotation></semantics></math>,
+which comparison is justified?</p>
+<div><strong>A.</strong> <p>Lena ranks higher by about 3.9 percentile points.</p></div>
+<div><strong>B.</strong> <p>Ravi ranks higher by 14 percentile points.</p></div>
+<div><strong>C.</strong> <p>Ravi ranks higher by about 3.9 percentile points.</p></div>
+<div><strong>D.</strong> <p>Both students are at the same percentile.</p></div>
+<details><summary>Show solution</summary><p>Lena has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>74</mn><mo>−</mo><mn>65</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>6</mn><mo>=</mo><mn>1.50</mn></mrow><annotation encoding="application/x-tex">z=(74-65)/6=1.50</annotation></semantics></math>.
+Ravi has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>88</mn><mo>−</mo><mn>78</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>8</mn><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">z=(88-78)/8=1.25</annotation></semantics></math>.
+Under these normal models, about 93.32% of scores on Lena’s assessment
+and 89.44% on Ravi’s fall at or below their respective scores. The
+difference is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>93.32</mn><mo>−</mo><mn>89.44</mn><mo>=</mo><mn>3.88</mn></mrow><annotation encoding="application/x-tex">93.32-89.44=3.88</annotation></semantics></math>
+percentile points in Lena’s favour.</p>
+</details></li>
+<li><strong>Question 8</strong><p>The cutting lengths of a machine follow a normal distribution. The
+10th percentile is 42 cm and the 90th percentile is 58 cm. Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mn>0.90</mn></msub><mo>≈</mo><mn>1.282</mn></mrow><annotation encoding="application/x-tex">z_{0.90}\approx1.282</annotation></semantics></math>.
+Which pair estimates the mean and standard deviation?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=50</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\sigma=8</annotation></semantics></math>
+cm</p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>42</mn></mrow><annotation encoding="application/x-tex">\mu=42</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>12.48</mn></mrow><annotation encoding="application/x-tex">\sigma=12.48</annotation></semantics></math>
+cm</p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=50</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>6.24</mn></mrow><annotation encoding="application/x-tex">\sigma=6.24</annotation></semantics></math>
+cm</p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=50</annotation></semantics></math>
+cm,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>12.48</mn></mrow><annotation encoding="application/x-tex">\sigma=12.48</annotation></semantics></math>
+cm</p></div>
+<details><summary>Show solution</summary><p>The 10th and 90th percentiles are equally far from the mean by
+symmetry. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>42</mn><mo>+</mo><mn>58</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">\mu=(42+58)/2=50</annotation></semantics></math>
+cm. The upper cutoff is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>58</mn><mo>−</mo><mn>50</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">58-50=8</annotation></semantics></math>
+cm above the mean, or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.282</mn><annotation encoding="application/x-tex">1.282</annotation></semantics></math>
+standard deviations. Solving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.282</mn><mi>σ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1.282\sigma=8</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>≈</mo><mn>6.24</mn></mrow><annotation encoding="application/x-tex">\sigma\approx6.24</annotation></semantics></math>
+cm. The full width of 16 cm spans twice that many standard
+deviations.</p>
+</details></li>
+<li><strong>Question 9</strong><p><strong>The school café.</strong> For a new lunch service, assume
+counter waits are approximately normal with mean 4.2 minutes and
+standard deviation 0.6 minute. The manager hopes at least 90% of
+customers will wait no more than 4.8 minutes. Does the model meet that
+target? What wait should the manager quote to cover 90% of customers,
+rounded <strong>up</strong> to the next tenth of a minute?</p>
+<details><summary>Show solution</summary><p>The proposed wait has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4.8</mn><mo>−</mo><mn>4.2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.6</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=(4.8-4.2)/0.6=1</annotation></semantics></math>.
+The area on its left is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8413</mn><annotation encoding="application/x-tex">0.8413</annotation></semantics></math>,
+so only about 84.1% of waits meet that mark. For a left area of 0.90 the
+standard normal cutoff is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.2816</mn><annotation encoding="application/x-tex">1.2816</annotation></semantics></math>.
+Convert to minutes with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.2</mn><mo>+</mo><mn>0.6</mn><mo stretchy="false" form="prefix">(</mo><mn>1.2816</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>4.969</mn></mrow><annotation encoding="application/x-tex">4.2+0.6(1.2816)\approx4.969</annotation></semantics></math>.
+Quoting 5.0 minutes covers about 90.9% of waits under the model.
+Rounding down to 4.9 would miss the target.</p>
+<p><strong>Self-check.</strong> Identify which tail matters, compare the
+first area with 0.90, and give the inverse calculation and quoted cutoff
+in minutes.</p>
+</details></li>
+</ol></div></noscript></section>
+<details class="lesson-sources">
+<summary>
+Sources
+</summary>
+<p>
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=79">AP Statistics Course and Exam Description</a>, Fall 2026, pp.&nbsp;74–76. <a href="https://research.collegeboard.org/reports/sat-suite/understanding-scores/sat">SAT percentile data</a>. <a href="https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions">Desmos probability distributions</a>. The song example summarizes the linked 2026 released question. The other models are classroom examples.
+</p>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../../Unit%201/Shared/assets/data.js"></script>
+<script src="../../Unit%201/Shared/assets/site.js"></script>
+<script src="../../Unit%201/Topic%201.1/assets/foundations.js"></script>
+<script src="../../Unit%201/Topic%201.3/assets/categorical-tables.js"></script>
+<script src="../../Unit%201/Topic%201.4/assets/categorical-charts.js"></script>
+<script src="../../Unit%201/Shared/assets/foundations-data.js"></script>
+<script src="../../Unit%201/Topic%201.2/assets/variables.js"></script>
+<script src="../../site/assets/navigation.js"></script>
+<script src="../../site/assets/student-presentation.js" defer=""></script>
+<script src="../../Problem%20Bank/assets/catalog.js"></script>
+<script src="../../Problem%20Bank/assets/practice.js"></script>
+<script src="../../Problem%20Bank/assets/original-practice.js"></script>
+<script src="../../Unit%201/Topic%201.7/assets/summary17.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18-math.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19-math.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19.js"></script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/study110.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/study110\.css(?:\?.*)?$/, 'study110.js');
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/sampling111.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/sampling111\.css(?:\?.*)?$/, 'sampling111.js');
+  script.defer = true;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/bias112.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/bias112\.css(?:\?.*)?$/,'bias112.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/experiment113.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/experiment113\.css(?:\?.*)?$/,'experiment113.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>(function(){const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(x=>x.href.includes('/cafe21.css'));if(!css)return;const s=document.createElement('script');s.src=css.href.replace(/cafe21\.css(?:\?.*)?$/,'cafe21.js');s.defer=true;document.body.appendChild(s)})();</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/relative22.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/relative22\.css(?:\?.*)?$/,'relative22.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sim23.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sim23\.css(?:\?.*)?$/,'sim23.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/intro24.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/intro24\.css(?:\?.*)?$/,'intro24.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/disjoint25.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/disjoint25\.css(?:\?.*)?$/,'disjoint25.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/condition26.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/condition26\.css(?:\?.*)?$/,'condition26.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const root=document.querySelector('[data-event27],[data-cards27]');
+ if(!root)return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/event27.css'));
+ if(!css)return;
+ const s=document.createElement('script');
+ s.src=new URL('event27.js',css.href).href;
+ s.defer=true;document.body.appendChild(s);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-random28]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/random28.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('random28.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector("[data-expected29]")) return;
+  const css = Array.from(document.styleSheets).find(sheet => sheet.href && /\/expected29\.css(?:\?.*)?$/.test(sheet.href));
+  if (!css) return;
+  const script = document.createElement("script");
+  script.src = new URL("expected29.js", css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-b210-sim]')) return;
+  const css = Array.from(document.styleSheets).find(s => s.href && s.href.includes('/binomial210.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('binomial210.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('[data-normal211]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/normal211.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('normal211.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ if(!document.querySelector("[data-sampling212]"))return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sampling212.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lichunubc\.github\.io\/ap_statistics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Topic%202.10/topic-2-10.html" class="pagination-link" aria-label="Topic 2.10 The Binomial Distribution">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Topic 2.10 The Binomial Distribution</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Topic%202.12/topic-2-12.html" class="pagination-link" aria-label="Topic 2.12 Sampling Distributions">
+        <span class="nav-page-text"><span class="chapter-title">Topic 2.12 Sampling Distributions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Maple Hill School · Chun Li</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AP Statistics · Interactive course book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,11 @@
+<script>
+(function(){
+ const root=document.querySelector('[data-event27],[data-cards27]');
+ if(!root)return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/event27.css'));
+ if(!css)return;
+ const s=document.createElement('script');
+ s.src=new URL('event27.js',css.href).href;
+ s.defer=true;document.body.appendChild(s);
+})();
+</script>

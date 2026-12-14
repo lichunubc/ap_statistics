@@ -1,0 +1,10 @@
+<script>
+(() => {
+  if (!document.querySelector("[data-expected29]")) return;
+  const css = Array.from(document.styleSheets).find(sheet => sheet.href && /\/expected29\.css(?:\?.*)?$/.test(sheet.href));
+  if (!css) return;
+  const script = document.createElement("script");
+  script.src = new URL("expected29.js", css.href).href;
+  document.body.appendChild(script);
+})();
+</script>

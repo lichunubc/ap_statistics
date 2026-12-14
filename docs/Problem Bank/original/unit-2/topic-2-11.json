@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "2.11",
+  "title": "The Normal Distribution",
+  "rights": "Original public classroom practice.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U2-T211-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "continuous measurements",
+        "density",
+        "rounding"
+      ],
+      "objectives": [
+        "2.11.A",
+        "2.11.D"
+      ],
+      "essential_knowledge": [
+        "2.11.A.1",
+        "2.11.D.1"
+      ],
+      "prompt": "A scale rounds the mass $M$ of a peach to the nearest gram. A normal model describes actual mass. Which event corresponds to the scale showing 160 g, with half grams rounded upward?",
+      "hint": "Try weights a little below and a little above 160 g. Which ones round to the displayed value?",
+      "solution": "The first mass that rounds up to 160 is 159.5 g. At 160.5 g the display changes to 161. All values in $159.5\\le M<160.5$ display as 160. The exact point $M=160$ has zero area, while the rounding interval has positive width and positive probability.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$M=160$"
+        },
+        {
+          "label": "B",
+          "text": "$159.5\\le M<160.5$"
+        },
+        {
+          "label": "C",
+          "text": "$159<M\\le160$"
+        },
+        {
+          "label": "D",
+          "text": "$160\\le M<161$"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T211-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "model choice",
+        "parameters",
+        "normal curves"
+      ],
+      "objectives": [
+        "2.11.A"
+      ],
+      "essential_knowledge": [
+        "2.11.A.2",
+        "2.11.A.3",
+        "2.11.A.4",
+        "2.11.A.5"
+      ],
+      "prompt": "Two machines make screws. Both length distributions are approximately normal with mean 30 mm. Machine A has SD 0.2 mm and B has SD 0.5 mm. What would you see on common density axes?",
+      "hint": "Which parameter locates the peak? Think about how the same total area fits into a narrower region.",
+      "solution": "Both means are 30 mm, so both symmetric curves reach their peaks at 30 mm. Machine A has the smaller standard deviation. Its observations cluster more tightly near 30, and its peak is taller. The total area under each curve is 1.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "B has a peak farther to the right."
+        },
+        {
+          "label": "B",
+          "text": "B encloses more total area."
+        },
+        {
+          "label": "C",
+          "text": "A has a wider, lower curve."
+        },
+        {
+          "label": "D",
+          "text": "A has a taller peak at the same location as B."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T211-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "empirical rule",
+        "intervals"
+      ],
+      "objectives": [
+        "2.11.C"
+      ],
+      "essential_knowledge": [
+        "2.11.C.1"
+      ],
+      "prompt": "Trip times on a route are approximately normal with mean 32 minutes and SD 4 minutes. According to the empirical rule, about what percentage take between 24 and 36 minutes?",
+      "hint": "Locate both endpoints in standard deviation units. Separate the central band from the extra strip.",
+      "solution": "The endpoints are $z=-2$ and $z=1$. The central interval from 28 to 36 minutes contains about 68%. The strip from 24 to 28 contributes half the difference between the two-SD and one-SD percentages, $(95-68)/2=13.5$ percentage points. Together these give about 81.5%.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$81.5\\%$"
+        },
+        {
+          "label": "B",
+          "text": "$47.5\\%$"
+        },
+        {
+          "label": "C",
+          "text": "$68\\%$"
+        },
+        {
+          "label": "D",
+          "text": "$95\\%$"
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T211-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "standard normal",
+        "cumulative area",
+        "shading"
+      ],
+      "objectives": [
+        "2.11.B",
+        "2.11.D"
+      ],
+      "essential_knowledge": [
+        "2.11.B.1",
+        "2.11.D.1"
+      ],
+      "prompt": "A graph of normally distributed download times shades only the region from 8 to 15 seconds. The mean is 12 seconds and SD is 2 seconds. Given $\\Phi(-2)=0.02275$ and $\\Phi(1.5)=0.93319$ to five decimals, what is the shaded probability?",
+      "hint": "Convert each time into a standard normal score. Which left area is included in both cumulative probabilities?",
+      "solution": "The lower score is $(8-12)/2=-2$, and the upper score is $(15-12)/2=1.5$. The area below 15 includes the part below 8. Remove that part once, giving $0.93319-0.02275=0.91044$. About 91% of downloads are in this interval.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.06681$"
+        },
+        {
+          "label": "B",
+          "text": "$0.95594$"
+        },
+        {
+          "label": "C",
+          "text": "$0.91044$"
+        },
+        {
+          "label": "D",
+          "text": "$0.08956$"
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T211-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "inverse CDF",
+        "highest percentage"
+      ],
+      "objectives": [
+        "2.11.E"
+      ],
+      "essential_knowledge": [
+        "2.11.E.1",
+        "2.11.E.2",
+        "2.11.E.2.iii"
+      ],
+      "prompt": "Normally distributed light output has mean 820 lumens and SD 30 lumens. A label identifies the brightest 8%. Given $z_{0.92}\\approx1.405$, what is the output cutoff to the nearest lumen?",
+      "hint": "Decide whether the requested cutoff is above or below 820. Convert the right-tail proportion to a left area.",
+      "solution": "The right tail contains 0.08, which leaves $1-0.08=0.92$ below the cutoff. Convert $z=1.405$ to the original scale. The threshold is $820+30(1.405)=862.15$ lumens, about 862 lumens. Using a negative score would select the dimmest 8%.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "778 lumens"
+        },
+        {
+          "label": "B",
+          "text": "862 lumens"
+        },
+        {
+          "label": "C",
+          "text": "844 lumens"
+        },
+        {
+          "label": "D",
+          "text": "905 lumens"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U2-T211-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "inverse CDF",
+        "extreme tails",
+        "inequalities"
+      ],
+      "objectives": [
+        "2.11.E"
+      ],
+      "essential_knowledge": [
+        "2.11.E.1",
+        "2.11.E.2",
+        "2.11.E.2.i",
+        "2.11.E.2.ii",
+        "2.11.E.2.iii",
+        "2.11.E.2.iv"
+      ],
+      "prompt": "A sensor reading $R$ has a normal model with mean 40 and SD 3. An alarm flags the most extreme 4% of readings, divided equally between the two tails. Given $z_{0.98}\\approx2.054$ and $z_{0.96}\\approx1.751$, which rule should it use?",
+      "hint": "Split 4% into two equal tails. Find the cumulative proportion at the upper boundary before choosing a score.",
+      "solution": "Each tail has area $0.04/2=0.02$. The left areas at the two cutoffs are 0.02 and 0.98, so symmetry gives $z=\\pm2.054$. The bounds are $40\\pm3(2.054)$, about 33.84 and 46.16. The alarm selects readings outside these bounds. Selecting the interval between them would flag about 96%.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$34.75<R<45.25$"
+        },
+        {
+          "label": "B",
+          "text": "$R>45.25$"
+        },
+        {
+          "label": "C",
+          "text": "$33.84<R<46.16$"
+        },
+        {
+          "label": "D",
+          "text": "$R<33.84$ or $R>46.16$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U2-T211-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "relative position",
+        "percentiles"
+      ],
+      "objectives": [
+        "2.11.B",
+        "2.11.F"
+      ],
+      "essential_knowledge": [
+        "2.11.F.1",
+        "2.11.B.1"
+      ],
+      "prompt": "Lena scores 74 on an assessment with mean 65 and SD 6. Ravi scores 88 on another with mean 78 and SD 8. Both distributions are approximately normal. Given $\\Phi(1.25)\\approx0.8944$ and $\\Phi(1.50)\\approx0.9332$, which comparison is justified?",
+      "hint": "Find the number of standard deviations each student is above the mean on their own assessment.",
+      "solution": "Lena has $z=(74-65)/6=1.50$. Ravi has $z=(88-78)/8=1.25$. Under these normal models, about 93.32% of scores on Lena’s assessment and 89.44% on Ravi’s fall at or below their respective scores. The difference is $93.32-89.44=3.88$ percentile points in Lena’s favour.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Lena ranks higher by about 3.9 percentile points."
+        },
+        {
+          "label": "B",
+          "text": "Ravi ranks higher by 14 percentile points."
+        },
+        {
+          "label": "C",
+          "text": "Ravi ranks higher by about 3.9 percentile points."
+        },
+        {
+          "label": "D",
+          "text": "Both students are at the same percentile."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U2-T211-008",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "2.11",
+      "secondary_topics": [],
+      "tags": [
+        "recover parameters",
+        "normal quantiles"
+      ],
+      "objectives": [
+        "2.11.A",
+        "2.11.B",
+        "2.11.E"
+      ],
+      "essential_knowledge": [
+        "2.11.A.5",
+        "2.11.B.1",
+        "2.11.E.1"
+      ],
+      "prompt": "The cutting lengths of a machine follow a normal distribution. The 10th percentile is 42 cm and the 90th percentile is 58 cm. Use $z_{0.90}\\approx1.282$. Which pair estimates the mean and standard deviation?",
+      "hint": "Find the point halfway between the percentiles. How many standard deviations separate that point from the upper percentile?",
+      "solution": "The 10th and 90th percentiles are equally far from the mean by symmetry. Thus $\\mu=(42+58)/2=50$ cm. The upper cutoff is $58-50=8$ cm above the mean, or $1.282$ standard deviations. Solving $1.282\\sigma=8$ gives $\\sigma\\approx6.24$ cm. The full width of 16 cm spans twice that many standard deviations.",
+      "rights": "original",
+      "provenance": "Maple Hill School original classroom practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\mu=50$ cm, $\\sigma=8$ cm"
+        },
+        {
+          "label": "B",
+          "text": "$\\mu=42$ cm, $\\sigma=12.48$ cm"
+        },
+        {
+          "label": "C",
+          "text": "$\\mu=50$ cm, $\\sigma=6.24$ cm"
+        },
+        {
+          "label": "D",
+          "text": "$\\mu=50$ cm, $\\sigma=12.48$ cm"
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U2-T211-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "2.11",
+      "secondary_topics": [
+        "1.9"
+      ],
+      "tags": [
+        "café investigation",
+        "written reasoning"
+      ],
+      "objectives": [
+        "2.11.A",
+        "2.11.D",
+        "2.11.E"
+      ],
+      "essential_knowledge": [
+        "2.11.A.5",
+        "2.11.D.1",
+        "2.11.E.1",
+        "2.11.E.2"
+      ],
+      "prompt": "**The school café.** For a new lunch service, assume counter waits are approximately normal with mean 4.2 minutes and standard deviation 0.6 minute. The manager hopes at least 90% of customers will wait no more than 4.8 minutes. Does the model meet that target? What wait should the manager quote to cover 90% of customers, rounded **up** to the next tenth of a minute?",
+      "hint": "First use 4.8 as a boundary and find the area on its left. Then start with a left area of 0.90 and find the corresponding boundary.",
+      "solution": "The proposed wait has $z=(4.8-4.2)/0.6=1$. The area on its left is about $0.8413$, so only about 84.1% of waits meet that mark. For a left area of 0.90 the standard normal cutoff is about $1.2816$. Convert to minutes with $4.2+0.6(1.2816)\\approx4.969$. Quoting 5.0 minutes covers about 90.9% of waits under the model. Rounding down to 4.9 would miss the target.",
+      "rubric": "**Self-check.** Identify which tail matters, compare the first area with 0.90, and give the inverse calculation and quoted cutoff in minutes.",
+      "rights": "original",
+      "provenance": "Original Maple Hill School café investigation. Separate illustrative model for counter waits."
+    }
+  ]
+}

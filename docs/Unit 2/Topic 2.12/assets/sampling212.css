@@ -1,0 +1,71 @@
+.sampling212 {
+  margin:1.2rem 0;
+  padding:clamp(.65rem,2vw,1.15rem);
+  box-sizing:border-box;
+  max-width:100%;
+  border:1px solid #b8d2d2;
+  border-top:4px solid #087e83;
+  border-radius:10px;
+  background:#f4f9f8;
+  color:#193c4b;
+  font-variant-numeric:tabular-nums;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.sampling212 [hidden],
+.sampling212[data-enhanced=true] .s212-static {display:none}
+.sampling212 .s212-controls {display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch;margin-bottom:.75rem}
+.sampling212 .s212-controls label {min-width:0;max-width:100%;font-size:.95em;font-weight:600}
+.sampling212 select,.sampling212 button {
+  border:1px solid #0a7074;
+  border-radius:6px;
+  font:inherit;
+  font-weight:500;
+  background:#fff;
+  color:#07565a;
+  padding:.45rem .65rem;
+  max-width:100%;
+  min-height:44px;
+  cursor:pointer;
+}
+.sampling212 select {display:block;margin-top:.25rem}
+.sampling212 input {height:1.1rem;width:1.1rem;accent-color:#086a6e;vertical-align:middle}
+.sampling212 label:has(input) {align-self:center;cursor:pointer}
+.sampling212 button:first-of-type {background:#086a6e;color:white}
+.sampling212 button:focus-visible,.sampling212 select:focus-visible,
+.sampling212 input:focus-visible,.sampling212 summary:focus-visible {outline:3px solid #994400;outline-offset:3px}
+.sampling212 button:hover {box-shadow:0 0 0 1px #086a6e}
+.sampling212 summary {color:#07565a;font-weight:600;cursor:pointer;font-size:.9em}
+.sampling212 [data-status] {font-weight:600;margin:.5rem 0}
+.sampling212 [data-raw],.sampling212 .s212-note,.sampling212 .s212-metrics {font-size:.92em;margin:.45rem 0}
+.sampling212 .s212-note {color:#425d65;margin:.8rem 0 0}
+.sampling212 .s212-panel {background:#fff;border:1px solid #cadae0;border-radius:6px;padding:.7rem;margin-top:.75rem}
+.sampling212 .s212-metrics {margin:.1rem 0}
+.sampling212 .s212-chart {position:relative;height:8rem;margin:1.15rem .8rem 1.85rem 2.8rem;font-size:.8rem}
+.sampling212 .s212-x,.sampling212 .s212-y {position:absolute;white-space:nowrap;font-weight:500;line-height:1}
+.sampling212 .s212-x {top:calc(100% + .35rem);transform:translateX(-50%)}
+.sampling212 .s212-y {right:calc(100% + .35rem);transform:translateY(-50%)}
+.sampling212 svg {display:block;width:100%;height:100%;overflow:visible;border-left:1px solid #697b86;border-bottom:1px solid #697b86}
+.sampling212 .s212-grid {stroke:#c9d8dc;stroke-width:1}
+.sampling212 .s212-bar {fill:#117e83;stroke:#07585b;stroke-width:.5}
+.sampling212 .s212-ref {stroke:#80320f;stroke-dasharray:5 3;stroke-width:2.5}
+.sampling212 .s212-curve {stroke:#4a226d;stroke-width:2.5;fill:none;stroke-linejoin:round}
+.sampling212 .compact-table {width:100%;table-layout:fixed;overflow-wrap:anywhere;margin:.4rem 0}
+.sampling212 .compact-table th,.sampling212 .compact-table td {padding:.38rem .15rem;text-align:center}
+.sampling212 .compact-table .s212-selected {background:#cee8e5;font-weight:700}
+.sampling212 .compact-table caption {text-align:left}
+@media (max-width:480px) {
+  .sampling212 .s212-controls>* {flex:1 1 42%}
+  .sampling212 .s212-controls label select {width:100%}
+  .sampling212 .s212-panel {padding:.45rem}
+  .sampling212 .s212-chart {margin-left:2.6rem}
+  .sampling212 .s212-static .compact-table {font-size:.78rem}
+}
+@media print {
+  .sampling212 .s212-live {display:none!important}
+  .sampling212[data-enhanced=true] .s212-static {display:block}
+  .sampling212 {break-inside:avoid;background:white;color:black}
+}
+@media print {
+  #theorem212::details-content {display:block;content-visibility:visible}
+}
