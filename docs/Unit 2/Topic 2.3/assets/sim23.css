@@ -9,3 +9,11 @@
 .sim23-plot svg{width:100%;height:auto;display:block}
 .sim23-static{font-size:.95em;color:#435f6c}
 @media(max-width:540px){.sim23{padding:.7rem}.sim23-metrics{grid-template-columns:1fr}.sim23 button{flex:1 0 45%;font-size:.95em}}
+.sim23 .sim23-event{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.3rem;margin:0 0 .75rem;min-width:0}
+.sim23 .sim23-event legend{font:inherit;font-weight:650;float:none;margin:0}
+.sim23 .sim23-event label{cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 0}
+.sim23 .sim23-event input{width:1.05rem;height:1.05rem;accent-color:#006a70}
+.sim23 button:focus-visible,.sim23 input:focus-visible{outline:3px solid #865211;outline-offset:2px}
+.sim23[data-enhanced=true] .sim23-static,.sim23:not([data-enhanced]) :is(.sim23-controls,.sim23-event,.sim23-metrics,.sim23-plot,[data-sim23-last]){display:none}
+.sim23 [data-sim23-difference]:empty{display:none}
+@media print{.sim23 .sim23-controls,.sim23 .sim23-event,.sim23 :is([data-sim23-status],.sim23-metrics,.sim23-plot,[data-sim23-last],[data-sim23-difference]){display:none}.sim23 .sim23-static{display:block!important}}

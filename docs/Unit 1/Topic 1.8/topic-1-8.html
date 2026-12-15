@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -381,8 +381,8 @@ math[display=block] { display:block; max-width:100%; overflow-x:auto; overflow-y
 <section id="five-18" class="level2">
 <h2 class="anchored" data-anchor-id="five-18">1 · The five-number summary</h2>
 <p><strong>Sort the data first.</strong> Record the <em>minimum</em>, <em>first quartile</em> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">Q_1</annotation></semantics></math>), <em>median</em>, <em>third quartile</em> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>3</mn></msub><annotation encoding="application/x-tex">Q_3</annotation></semantics></math>), and <em>maximum</em> <strong>in that order</strong>:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">minimum</mtext><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>Q</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">median</mtext><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>Q</mi><mn>3</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">maximum</mtext><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
-(\text{minimum},\ Q_1,\ \text{median},\ Q_3,\ \text{maximum}).
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">min</mi><mo>⁡</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>Q</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>Q</mi><mn>2</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>Q</mi><mn>3</mn></msub><mo>,</mo><mspace width="0.222em"></mspace><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(\min,\ Q_1,\ Q_2,\ Q_3,\ \max).
 </annotation></semantics></math></p>
 <p>The middle observation of our nine sorted travel times is the <strong>fifth</strong>, 12 minutes, so the median is 12. We use the <em>median-of-halves</em> convention from <a href="../Topic%201.7/topic-1-7.html">Topic 1.7</a>: for odd sample sizes, <strong>exclude the overall median</strong> when forming the two halves. The lower half <strong>5, 8, 10, 12</strong> has quartile <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>+</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">Q_1=(8+10)/2=9</annotation></semantics></math> minutes. The upper half <strong>14, 15, 16, 18</strong> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>15</mn><mo>+</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>15.5</mn></mrow><annotation encoding="application/x-tex">Q_3=(15+16)/2=15.5</annotation></semantics></math> minutes. Therefore,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>9</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>12</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>15.5</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>18</mn><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">minutes</mtext></mrow></menclose><mi>.</mi></mrow><annotation encoding="application/x-tex">
@@ -398,8 +398,12 @@ The extremes locate the endpoints, and the three quartiles divide an ordered sam
 </p>
 </details>
 <p>The <strong>interquartile range (IQR)</strong> is the length of the interval occupied by the middle half:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mi>Q</mi><mi>R</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>15.5</mn><mo>−</mo><mn>9</mn><mo>=</mo><menclose notation="box"><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> minutes</mtext></mrow></mrow></menclose><mi>.</mi></mrow><annotation encoding="application/x-tex">
-IQR=Q_3-Q_1=15.5-9=\boxed{6.5\text{ minutes}}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>15.5</mn><mo>−</mo><mn>9</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><menclose notation="box"><mrow><mn>6.5</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> minutes</mtext></mrow></mrow></menclose><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\mathrm{IQR}&amp;=Q_3-Q_1\\
+&amp;=15.5-9\\
+&amp;=\boxed{6.5\text{ minutes}}.
+\end{aligned}
 </annotation></semantics></math></p>
 <p>This is a difference in <strong>minutes</strong>, not the number of students between the quartiles. It is a measure of <em>spread</em> (introduced in Topic 1.7), whereas the median measures <em>center</em>.</p>
 <details class="math-note">
@@ -426,8 +430,11 @@ The length of any numerical interval from a to b is b−a. Because the box exten
 <li>Draw <strong>whiskers from the box to the most extreme actual non-outlying data values</strong> and mark any outliers with separate points or asterisks.</li>
 </ol>
 <p>For a <em>modified</em> (Tukey-style) boxplot, the lower and upper <strong>1.5-IQR fences</strong> are</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mi>Q</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mi>Q</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
-L=Q_1-1.5(IQR),\qquad U=Q_3+1.5(IQR).
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>U</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+L&amp;=Q_1-1.5(\mathrm{IQR}),\\
+U&amp;=Q_3+1.5(\mathrm{IQR}).
+\end{aligned}
 </annotation></semantics></math></p>
 <p>An observation is flagged only if it lies <strong>strictly outside</strong> the interval from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>. Without outliers, the whiskers reach the actual minimum and maximum. With outliers, the <strong>five-number summary still retains the original minimum and maximum</strong>, but the modified boxplot whiskers stop earlier.</p>
 <details class="math-note">
@@ -442,9 +449,11 @@ The 1.5 multiplier is a widely used rule of thumb for observations distant from 
 <section id="worked-construction-one-unusually-long-trip" class="level3">
 <h3 class="anchored" data-anchor-id="worked-construction-one-unusually-long-trip">Worked construction · one unusually long trip</h3>
 <p>Change the last journey from 18 to <strong>50 minutes</strong>. The sorted sample becomes <strong>5, 8, 10, 12, 12, 14, 15, 16, 50</strong>. Its five-number summary is <strong>(5, 9, 12, 15.5, 50)</strong>. The IQR is still <strong>6.5 minutes</strong>, and the fences are</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>9</mn><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>6.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>0.75</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><mn>15.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>6.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25.25</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
-L=9-1.5(6.5)=-0.75,\qquad
-U=15.5+1.5(6.5)=25.25.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>9</mn><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>6.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>0.75</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>U</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>15.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>6.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25.25</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+L&amp;=9-1.5(6.5)=-0.75,\\
+U&amp;=15.5+1.5(6.5)=25.25.
+\end{aligned}
 </annotation></semantics></math></p>
 <p>Because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>&gt;</mo><mn>25.25</mn></mrow><annotation encoding="application/x-tex">50&gt;25.25</annotation></semantics></math>, <strong>50 minutes is a potential outlier</strong>. In a modified boxplot, draw the box from <strong>9 to 15.5</strong> with the median at <strong>12</strong>; draw the left whisker to <strong>5</strong> and the right whisker to <strong>16</strong>, the largest observed <em>non-outlier</em>. Then draw a separate outlier marker at <strong>50</strong>. The right whisker goes to <strong>16</strong>, <strong>not 25.25</strong> and <strong>not 50</strong>.</p>
 <details class="math-note">
@@ -463,9 +472,9 @@ List all observations at or below the upper fence: 5, 8, 10, 12, 12, 14, 15, 16.
 </section>
 <section id="lab-18" class="level2">
 <h2 class="anchored" data-anchor-id="lab-18">3 · Interactive boxplot construction studio</h2>
-<p>The tool below connects the original observations to the five-number summary and modified boxplot. Predict which features change before using the buttons. The reader has a text explanation and a numerical table alongside the graph.</p>
+<p>Build a modified boxplot from the journey times. Before each step, predict which mark will appear and where it belongs. Then try Samples A and B. If two groups share all five landmarks, must they have the same peaks and gaps? Use the dotplots to check your prediction.</p>
 <div class="box18" data-box18="">
-<label for="box18-scenario">Sample <select id="box18-scenario" data-box18-scenario=""><option value="typical">Ordinary workshop journeys</option><option value="extreme">One 50-minute journey</option><option value="left">One unusually short journey</option><option value="bimodal">Two separated clusters</option></select></label> <label for="box18-style">Whisker rule <select id="box18-style" data-box18-style=""><option value="modified">Modified (no outliers at whisker ends)</option><option value="unmodified">Unmodified (min to max)</option></select></label> <label for="box18-values">Your measurements (3–40 values from 0 to 60), comma-separated:
+<label for="box18-scenario">Sample <select id="box18-scenario" data-box18-scenario=""><option value="typical">Workshop journeys</option><option value="extreme">One 50-minute journey</option><option value="left">One short trip</option><option value="bimodal">Two separated clusters</option><option value="pairA">Sample A</option><option value="pairB">Sample B</option><option value="custom" disabled="">Your measurements</option></select></label> <label for="box18-style">Whisker rule <select id="box18-style" data-box18-style=""><option value="modified">Modified · exclude outliers</option><option value="unmodified">Min to max</option></select></label> <label for="box18-values">Your measurements (3–40 values from 0 to 60), comma-separated:
 <textarea id="box18-values" data-box18-values="" rows="2">5, 8, 10, 12, 12, 14, 15, 16, 18</textarea>
 </label>
 <div class="box18-buttons">
@@ -485,17 +494,48 @@ Reset studio
 <p data-box18-step="" role="status" aria-live="polite">
 Step 1 of 5
 </p>
-<div class="box18-chart" data-box18-chart="" aria-label="Dotplot linked to boxplot">
+<div class="box18-chart" data-box18-chart="">
 
 </div>
-<p data-box18-explanation="">
+<p data-box18-explanation="" aria-live="polite" aria-atomic="true">
 Observe how each part appears, then describe its interpretation.
 </p>
-<div class="box18-table-wrap">
+<div class="box18-table-wrap" role="region" aria-label="Numerical summaries" tabindex="0">
 <table class="box18-summary">
 <caption>
 Linked summaries in minutes
 </caption>
+<thead>
+<tr>
+<th scope="col">
+Min
+</th>
+<th scope="col">
+Q1
+</th>
+<th scope="col">
+Median
+</th>
+<th scope="col">
+Q3
+</th>
+<th scope="col">
+Max
+</th>
+<th scope="col">
+Mean
+</th>
+<th scope="col">
+IQR
+</th>
+<th scope="col">
+Fences
+</th>
+<th scope="col">
+Whiskers
+</th>
+</tr>
+</thead>
 <tbody>
 <tr data-box18-row="">
 <td>
@@ -529,14 +569,27 @@ Linked summaries in minutes
 </tbody>
 </table>
 </div>
+<noscript>
 <p>
-Without scripts: the ordinary data have five-number summary (5, 9, 12, 15.5, 18). In the 50-minute scenario, 50 is an outlier and 16 is the observed right whisker endpoint.
+In the 50-minute scenario, 50 is flagged and the right whisker ends at 16 minutes.
 </p>
+</noscript>
 </div>
+<p><strong>Can you change a dotplot without moving the boxplot?</strong> Select <em>Sample A</em> and go to the last step. Predict which parts of the boxplot will move when you switch to <em>Sample B</em>. Compare the two dotplots and explain the result.</p>
+<details class="math-note">
+<summary>
+Compare the ordered times in minutes
+</summary>
+<ul>
+<li><strong>Sample A</strong> has 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25.</li>
+<li><strong>Sample B</strong> has 5, 9, 9, 9, 9, 15, 21, 21, 21, 21, 25.</li>
+</ul>
+<p>Only the dots change. In both lists, positions 1, 3, 6, 9 and 11 give the same five values, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>15</mn><mo>,</mo><mn>21</mn><mo>,</mo><mn>25</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5,9,15,21,25)</annotation></semantics></math>. Neither sample has flagged observations. Sample A is evenly spaced. Sample B has two clear peaks at 9 and 21 minutes. The boxplot keeps the five landmarks and loses that difference.</p>
+</details>
 </section>
 <section id="reading-18" class="level2">
 <h2 class="anchored" data-anchor-id="reading-18">4 · Reading and interpreting boxplots</h2>
-<p>The <strong>median stroke</strong> locates the middle ranked observation; it is <em>not</em> the mean. The box length on the numerical axis equals the IQR. A longer box means greater spread among roughly the middle half of the measured values. A longer right whisker or a right-side outlier may indicate a long right tail; the evidence should be checked with the underlying distribution.</p>
+<p>The <strong>median stroke</strong> marks the middle value or, for an even sample size, the average of the two middle values. A longer box on a common numerical scale means a larger IQR. A longer right whisker or a right-side outlier may indicate a long right tail. Check the underlying distribution to see what produced the pattern.</p>
 <p><strong>Equal percentages do not mean equal distances.</strong> The quarters of an ordered sample may lie within numerical intervals of different widths. A boxplot does <strong>not</strong> show the sample size unless it is supplied in a label. It usually cannot reveal whether the original values form one cluster, two distinct clusters, or a gap.</p>
 <p>Two datasets with the <strong>same five-number summary</strong> can look very different as dotplots because the five landmarks do not specify where <em>every</em> observation lies. A boxplot is useful for compact comparisons of position and spread, whereas the <a href="../Topic%201.5/topic-1-5.html">dotplots and histograms in Topic 1.5</a> are better for detecting modes and gaps.</p>
 <p>In the studio, the <em>two separated journey clusters</em> scenario places several values at low times and another group at higher times. The finished box contains no direct label for “two peaks.” The dotplot should still be consulted.</p>
@@ -602,8 +655,46 @@ Determine whether the data contain outliers and construct a boxplot. Identify a 
 </p>
 </details>
 </figure>
-<section id="worked-solution-parts-b-and-c" class="level3">
-<h3 class="anchored" data-anchor-id="worked-solution-parts-b-and-c">Worked solution: parts (b) and (c)</h3>
+<details class="math-note">
+<summary>
+Read the histogram as a table
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Room size in square feet</th>
+<th style="text-align: right;">Number of rooms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">100 \le x &lt; 150</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>200</mn></mrow><annotation encoding="application/x-tex">150 \le x &lt; 200</annotation></semantics></math></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>250</mn></mrow><annotation encoding="application/x-tex">200 \le x &lt; 250</annotation></semantics></math></td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>250</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">250 \le x &lt; 300</annotation></semantics></math></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>300</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>350</mn></mrow><annotation encoding="application/x-tex">300 \le x &lt; 350</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</details>
+<section id="worked-solution" class="level3">
+<h3 class="anchored" data-anchor-id="worked-solution">Worked solution</h3>
+<p><strong>(a) Read the histogram first.</strong> The room sizes are roughly symmetric and <strong>bimodal</strong>, with peaks in the 150–200 and 250–300 square foot intervals. Only one room lies in the interval between the peaks. All 20 room sizes fall between 100 and 350 square feet, with a center near 250 square feet and no obvious isolated extreme.</p>
+<p>How can we estimate the center from bars alone? The first two bars contain nine rooms, so the 10th room lies in the 200–250 interval and the 11th in the 250–300 interval. Their average, the median, must lie between 225 and 275 square feet. We need the table in part (b) for its exact value.</p>
+<p><strong>(b) Decide where the whiskers end.</strong></p>
 <p>The five-number summary, in square feet, is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>134</mn><mo>,</mo><mn>174</mn><mo>,</mo><mn>253.5</mn><mo>,</mo><mn>292</mn><mo>,</mo><mn>315</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(134,174,253.5,292,315)</annotation></semantics></math>. Calculate the middle-half spread and the two fences:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>292</mn><mo>−</mo><mn>174</mn><mo>=</mo><mn>118</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>174</mn><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>118</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>3</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>U</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>292</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>118</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>469</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
@@ -613,7 +704,15 @@ U&amp;=292+1.5(118)=469.
 \end{aligned}
 </annotation></semantics></math></p>
 <p>Both extremes lie between the fences, so there are no potential outliers. Draw the box from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>174</mn><annotation encoding="application/x-tex">174</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>292</mn><annotation encoding="application/x-tex">292</annotation></semantics></math>, the median at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>253.5</mn><annotation encoding="application/x-tex">253.5</annotation></semantics></math>, and whiskers at the observed minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>134</mn><annotation encoding="application/x-tex">134</annotation></semantics></math> and maximum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>315</mn><annotation encoding="application/x-tex">315</annotation></semantics></math>.</p>
-<p>The histogram shows two clusters that the boxplot does not reveal. A boxplot summarizes ranks and spread, while a histogram shows where observations are concentrated.</p>
+<figure class="figure">
+<svg viewbox="0 0 600 162" width="100%" role="img" aria-label="Room size in square feet. Whiskers end at 134 and 315. The box spans 174 to 292 and the median is 253.5.">
+<g fill="none" stroke="#164865" stroke-width="2"> <path d="M108 58 H470 M108 46 V70 M470 46 V70"></path> <rect x="188" y="38" width="236" height="40" fill="#d9edf4"></rect> <path d="M347 38 V78" stroke="#9b3f16" stroke-width="4"></path> <path d="M40 100H560 M40 100v7 M140 100v7 M240 100v7 M340 100v7 M440 100v7 M540 100v7"></path> </g> <g font-size="17" font-weight="600" text-anchor="middle" fill="#153a51"> <text x="108" y="30">134</text><text x="188" y="30">174</text><text x="347" y="30" fill="#9b3f16">253.5</text><text x="424" y="30">292</text><text x="470" y="30">315</text> <text x="40" y="125">100</text><text x="140" y="125">150</text><text x="240" y="125">200</text><text x="340" y="125">250</text><text x="440" y="125">300</text><text x="540" y="125">350</text> <text x="300" y="152">Room size (square feet)</text> </g>
+</svg>
+<figcaption>
+Check your sketch against this scale. The median is closer to the upper quartile.
+</figcaption>
+</figure>
+<p><strong>(c) Compare the displays.</strong> The histogram shows two peaks, separated by a bar with just one room. The boxplot gives the middle 50% a single box, so it cannot show how the observations cluster within it.</p>
 </section>
 </section>
 <section id="takeaway-18" class="level2">
@@ -625,7 +724,7 @@ U&amp;=292+1.5(118)=469.
 <p>Try each question before opening its solution.</p>
 <section class="original-practice" data-original-practice="1.8" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-8.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="2.0">
+<template data-practice-rich="" data-bank-revision="4.0">
 <article data-practice-id="MHS-U1-T18-001">
 <div data-field="prompt"><p>Seven ordered practice scores are 4, 6, 8, 8, 9, 12, 14. Under the
 median-of-halves convention excluding the overall median, which is the
@@ -722,12 +821,11 @@ or entire shape can be inferred.</p></div>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mi>A</mi></msub><mo>=</mo><mn>8</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\mathrm{IQR}_A=8-4=4</annotation></semantics></math>
 minutes, whereas Group B has
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mi>B</mi></msub><mo>=</mo><mn>9</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathrm{IQR}_B=9-3=6</annotation></semantics></math>
-minutes. Group B’s middle half is more variable by 2 minutes. These
-summaries compare the observed groups; dotplots would provide additional
-evidence about modes and gaps.</p></div>
-<div data-field="rubric"><p>Award credit for the equal median (6 minutes), both correctly
-computed IQRs (4 and 6 minutes), an in-context comparison, and an
-explicit valid limitation.</p></div>
+minutes. Group B’s middle half is more variable by 2 minutes. The
+summaries alone cannot tell us which group has more peaks. We would need
+more detail, such as the two dotplots.</p></div>
+<div data-field="rubric"><p>Did you give the common median, compare the IQRs in minutes and
+explain a limitation of the summaries?</p></div>
 </article>
 <article data-practice-id="MHS-U1-T18-008">
 <div data-field="prompt"><p>Construct a modified boxplot on a number line for 3, 4, 5, 6, 7, 8,
@@ -747,15 +845,17 @@ minutes. The fences are
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>9.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">U=9.5+1.5(5)=17</annotation></semantics></math>
 minutes. Draw the box from 4.5 to 9.5 and the median at 7. Extend
-whiskers to observed values 3 and 10, and mark 30 separately. The
-boundary 17 is not a whisker endpoint.</p></div>
-<div data-field="rubric"><p>Include all five numbers; calculate IQR/fences accurately; label axis
-in minutes; show whiskers at 3 and 10, not −3 and 17; plot outlier 30
-separately; explain the distinction.</p></div>
+whiskers to observed values 3 and 10, and mark 30 separately. The upper
+fence of 17 is a calculated threshold. The whisker stops at 10 because
+it is the largest recorded time within the fences.</p></div>
+<div data-field="rubric"><p>Check the axis units and all five summary values. Show your fence
+calculations and label the two observed whisker endpoints and the
+separate outlier.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T18-009">
-<div data-field="prompt"><p>travel times in minutes are 1, 32, 33, 34, 35, 36, 37, 38, 39. What
-is the sample mean in minutes? Enter your answer to two decimals.</p></div>
+<div data-field="prompt"><p>Nine travel times in minutes are 1, 32, 33, 34, 35, 36, 37, 38, 39.
+What is the sample mean in minutes? Enter your answer to two decimal
+places.</p></div>
 <div data-field="hint"><p>Sum all nine observations and divide by nine. Compare the result with
 median 35.</p></div>
 <div data-field="solution"><p>The total is 285 minutes and
@@ -838,12 +938,11 @@ that is NOT justified by these summaries.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mi>A</mi></msub><mo>=</mo><mn>8</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\mathrm{IQR}_A=8-4=4</annotation></semantics></math>
 minutes, whereas Group B has
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mi>B</mi></msub><mo>=</mo><mn>9</mn><mo>−</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\mathrm{IQR}_B=9-3=6</annotation></semantics></math>
-minutes. Group B’s middle half is more variable by 2 minutes. These
-summaries compare the observed groups; dotplots would provide additional
-evidence about modes and gaps.</p>
-<p>Award credit for the equal median (6 minutes), both correctly
-computed IQRs (4 and 6 minutes), an in-context comparison, and an
-explicit valid limitation.</p>
+minutes. Group B’s middle half is more variable by 2 minutes. The
+summaries alone cannot tell us which group has more peaks. We would need
+more detail, such as the two dotplots.</p>
+<p>Did you give the common median, compare the IQRs in minutes and
+explain a limitation of the summaries?</p>
 </details></li>
 <li><strong>Question 8</strong><p>Construct a modified boxplot on a number line for 3, 4, 5, 6, 7, 8,
 9, 10, 30 minutes. State the five-number summary, IQR, numerical fences,
@@ -860,14 +959,16 @@ minutes. The fences are
 and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>9.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">U=9.5+1.5(5)=17</annotation></semantics></math>
 minutes. Draw the box from 4.5 to 9.5 and the median at 7. Extend
-whiskers to observed values 3 and 10, and mark 30 separately. The
-boundary 17 is not a whisker endpoint.</p>
-<p>Include all five numbers; calculate IQR/fences accurately; label axis
-in minutes; show whiskers at 3 and 10, not −3 and 17; plot outlier 30
-separately; explain the distinction.</p>
+whiskers to observed values 3 and 10, and mark 30 separately. The upper
+fence of 17 is a calculated threshold. The whisker stops at 10 because
+it is the largest recorded time within the fences.</p>
+<p>Check the axis units and all five summary values. Show your fence
+calculations and label the two observed whisker endpoints and the
+separate outlier.</p>
 </details></li>
-<li><strong>Question 9</strong><p>travel times in minutes are 1, 32, 33, 34, 35, 36, 37, 38, 39. What
-is the sample mean in minutes? Enter your answer to two decimals.</p>
+<li><strong>Question 9</strong><p>Nine travel times in minutes are 1, 32, 33, 34, 35, 36, 37, 38, 39.
+What is the sample mean in minutes? Enter your answer to two decimal
+places.</p>
 <details><summary>Show solution</summary><p>The total is 285 minutes and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n=9</annotation></semantics></math>,
 so

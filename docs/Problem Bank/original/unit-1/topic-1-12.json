@@ -4,7 +4,7 @@
   "topic": "1.12",
   "title": "Potential Problems with Sampling",
   "rights": "Original public teacher-authored practice; no secure homework or copied assessment questions.",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "id": "MHS-U1-T112-001",
@@ -25,7 +25,8 @@
       "options": [
         {
           "label": "A",
-          "text": "This alone proves selection bias."
+          "text": "This alone proves selection bias.",
+          "feedback": "Bias concerns the direction of results over repeated samples. What can one low estimate show?"
         },
         {
           "label": "B",
@@ -33,11 +34,13 @@
         },
         {
           "label": "C",
-          "text": "The responses must be inaccurate."
+          "text": "The responses must be inaccurate.",
+          "feedback": "Even perfectly measured responses vary from sample to sample."
         },
         {
           "label": "D",
-          "text": "The sample must be voluntary."
+          "text": "The sample must be voluntary.",
+          "feedback": "The question already specifies random selection. Can a random draw happen to include more low values?"
         }
       ],
       "answer": "B"
@@ -133,11 +136,13 @@
       "options": [
         {
           "label": "A",
-          "text": "It is necessarily unbiased because n is large."
+          "text": "It is necessarily unbiased because n is large.",
+          "feedback": "More volunteers can make an estimate stable while leaving the same groups underrepresented."
         },
         {
           "label": "B",
-          "text": "It is an SRS because anyone may join."
+          "text": "It is an SRS because anyone may join.",
+          "feedback": "Being allowed to join differs from being chosen by a random process."
         },
         {
           "label": "C",
@@ -145,7 +150,8 @@
         },
         {
           "label": "D",
-          "text": "The estimate must be too high."
+          "text": "The estimate must be too high.",
+          "feedback": "Which group is more likely to volunteer? Without that information the direction is uncertain."
         }
       ],
       "answer": "C"
@@ -182,10 +188,10 @@
       ],
       "prompt": "A school obtains a complete roster and selects students at random, but asks: 'You agree our brilliant new schedule helps, right?' Identify a possible bias and a correction.",
       "hint": "Random selection does not guarantee neutral measurements.",
-      "solution": "The leading wording creates potential **response bias**, even with a complete random frame. Use a neutral, balanced question such as 'Which schedule do you prefer: the new schedule, the previous schedule, or neither?'",
+      "solution": "The praise and request for agreement could inflate reported support, a form of **response bias**. Ask the same students, “Compared with the old schedule, how has the new schedule affected your schoolwork?” Offer “helped,” “made no difference,” “made it harder” and “unsure.”",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
-      "rubric": "Identify the mechanism and justify in context, then give an appropriate correction when requested."
+      "rubric": "Did you explain how the wording could influence answers? Your neutral replacement should still measure perceived helpfulness."
     },
     {
       "id": "MHS-U1-T112-007",
@@ -203,7 +209,7 @@
       "solution": "**Undercoverage** happens before selection because online students cannot enter the sample. **Nonresponse** happens after selection because 12 selected students are not observed. Both can affect a study.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
-      "rubric": "Identify the mechanism and justify in context, then give an appropriate correction when requested."
+      "rubric": "Name the students missing from the frame and the students missing after selection. Can the counts alone show which way the estimate will shift?"
     },
     {
       "id": "MHS-U1-T112-008",
@@ -221,7 +227,7 @@
       "solution": "The frame excludes all 60 bus riders. Every sampled walker has a 10-minute commute, while the population mean is 22. The downward gap of 12 minutes remains because the systematic exclusion is not repaired. Draw a probability sample from the **complete** roster instead, with neutral measurement and nonresponse follow-up.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
-      "rubric": "Identify the mechanism and justify in context, then give an appropriate correction when requested."
+      "rubric": "Identify the excluded group, compare the gate estimate with the population mean, and explain why interviewing more walkers cannot change the gap."
     }
   ]
 }

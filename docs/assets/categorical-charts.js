@@ -113,9 +113,14 @@
       root.dataset.total=String(sum(group.counts));
       plot.innerHTML=type==='pie'?pie(group,step):singleBars(group,type,step);
       table.innerHTML=groupTable(group);
+      const focused = document.activeElement;
       root.querySelector('[data-next]').disabled=step===4;
       root.querySelector('[data-full]').disabled=step===4;
       root.querySelector('[data-reset]').disabled=step===0;
+      // When the activated button disables itself, keep keyboard focus in the activity.
+      if (root.contains(focused) && focused.disabled) {
+        root.querySelector(step === 4 ? '[data-reset]' : '[data-next]').focus();
+      }
       const typeText=type==='pie'?'pie-chart slice':type==='percent'?'percentage bar':'count bar';
       status.textContent=step===0?
         'Ready: no slices or bars drawn. The table lists all '+group.n+' recorded responses.':

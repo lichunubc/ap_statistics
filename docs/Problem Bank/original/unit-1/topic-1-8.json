@@ -4,7 +4,7 @@
   "topic": "1.8",
   "title": "Graphical Representations of Summary Statistics for One Quantitative Variable",
   "rights": "Original instructor-authored material; no College Board copyrighted questions or answer keys.",
-  "revision": 2,
+  "revision": 4,
   "items": [
     {
       "id": "MHS-U1-T18-001",
@@ -25,15 +25,18 @@
         },
         {
           "label": "B",
-          "text": "(4, 8, 8, 9, 14)"
+          "text": "(4, 8, 8, 9, 14)",
+          "feedback": "After removing the middle score, find the central score of each three-score half."
         },
         {
           "label": "C",
-          "text": "(4, 6, 8, 9, 14)"
+          "text": "(4, 6, 8, 9, 14)",
+          "feedback": "For the upper half, choose its middle score rather than its first score."
         },
         {
           "label": "D",
-          "text": "(4, 8, 9, 12, 14)"
+          "text": "(4, 8, 9, 12, 14)",
+          "feedback": "Place a marker at the fourth observation. The two 8s occupy different positions."
         }
       ],
       "answer": "A",
@@ -119,11 +122,13 @@
       "options": [
         {
           "label": "A",
-          "text": "The median"
+          "text": "The median",
+          "feedback": "Look for the line inside the box. Which statistic does it locate?"
         },
         {
           "label": "B",
-          "text": "The interquartile range"
+          "text": "The interquartile range",
+          "feedback": "The length of the box measures a difference between two quartiles."
         },
         {
           "label": "C",
@@ -131,7 +136,8 @@
         },
         {
           "label": "D",
-          "text": "The approximate location of the quartiles"
+          "text": "The approximate location of the quartiles",
+          "feedback": "Identify what the two edges of the box represent. What cannot be reconstructed between them?"
         }
       ],
       "answer": "C",
@@ -193,8 +199,8 @@
       ],
       "prompt": "Two groups' travel times are in minutes. Group A has five-number summary (2, 4, 6, 8, 10); Group B has (2, 3, 6, 9, 10). Compare medians and middle-half variability using numbers, and explain one conclusion that is NOT justified by these summaries.",
       "hint": "Compare both medians, then subtract Q1 from Q3. Ask whether a cause or entire shape can be inferred.",
-      "solution": "Both groups have median 6 minutes. Group A has $\\mathrm{IQR}_A=8-4=4$ minutes, whereas Group B has $\\mathrm{IQR}_B=9-3=6$ minutes. Group B’s middle half is more variable by 2 minutes. These summaries compare the observed groups; dotplots would provide additional evidence about modes and gaps.",
-      "rubric": "Award credit for the equal median (6 minutes), both correctly computed IQRs (4 and 6 minutes), an in-context comparison, and an explicit valid limitation.",
+      "solution": "Both groups have median 6 minutes. Group A has $\\mathrm{IQR}_A=8-4=4$ minutes, whereas Group B has $\\mathrm{IQR}_B=9-3=6$ minutes. Group B’s middle half is more variable by 2 minutes. The summaries alone cannot tell us which group has more peaks. We would need more detail, such as the two dotplots.",
+      "rubric": "Did you give the common median, compare the IQRs in minutes and explain a limitation of the summaries?",
       "rights": "original",
       "provenance": "Original Maple Hill School hypothetical question, 2026-10-14",
       "primary_topic": "1.8"
@@ -213,8 +219,8 @@
       ],
       "prompt": "Construct a modified boxplot on a number line for 3, 4, 5, 6, 7, 8, 9, 10, 30 minutes. State the five-number summary, IQR, numerical fences, actual whisker endpoints, and any separate outlier marker. Explain the difference between fence and whisker.",
       "hint": "The median is 7; halves are 3,4,5,6 and 8,9,10,30. Check whether 30 crosses the upper fence.",
-      "solution": "The five-number summary is 3, $Q_1=\\frac{4+5}{2}=4.5$, 7, $Q_3=\\frac{9+10}{2}=9.5$, 30 minutes. Thus $\\mathrm{IQR}=9.5-4.5=5$ minutes. The fences are $L=4.5-1.5(5)=-3$ and $U=9.5+1.5(5)=17$ minutes. Draw the box from 4.5 to 9.5 and the median at 7. Extend whiskers to observed values 3 and 10, and mark 30 separately. The boundary 17 is not a whisker endpoint.",
-      "rubric": "Include all five numbers; calculate IQR/fences accurately; label axis in minutes; show whiskers at 3 and 10, not −3 and 17; plot outlier 30 separately; explain the distinction.",
+      "solution": "The five-number summary is 3, $Q_1=\\frac{4+5}{2}=4.5$, 7, $Q_3=\\frac{9+10}{2}=9.5$, 30 minutes. Thus $\\mathrm{IQR}=9.5-4.5=5$ minutes. The fences are $L=4.5-1.5(5)=-3$ and $U=9.5+1.5(5)=17$ minutes. Draw the box from 4.5 to 9.5 and the median at 7. Extend whiskers to observed values 3 and 10, and mark 30 separately. The upper fence of 17 is a calculated threshold. The whisker stops at 10 because it is the largest recorded time within the fences.",
+      "rubric": "Check the axis units and all five summary values. Show your fence calculations and label the two observed whisker endpoints and the separate outlier.",
       "rights": "original",
       "provenance": "Original Maple Hill School hypothetical question, 2026-10-14",
       "primary_topic": "1.8"
@@ -230,9 +236,9 @@
       "objectives": [
         "1.8.B"
       ],
-      "prompt": "travel times in minutes are 1, 32, 33, 34, 35, 36, 37, 38, 39. What is the sample mean in minutes? Enter your answer to two decimals.",
+      "prompt": "Nine travel times in minutes are 1, 32, 33, 34, 35, 36, 37, 38, 39. What is the sample mean in minutes? Enter your answer to two decimal places.",
       "answer": 31.67,
-      "tolerance": 0.015,
+      "tolerance": 1e-09,
       "hint": "Sum all nine observations and divide by nine. Compare the result with median 35.",
       "solution": "The total is 285 minutes and $n=9$, so $\\bar{x}=\\frac{285}{9}\\approx31.67$ minutes, below the median of 35. The low observation contributes to the long left tail. The graph, rather than the mean–median ordering alone, establishes the tail pattern.",
       "rights": "original",

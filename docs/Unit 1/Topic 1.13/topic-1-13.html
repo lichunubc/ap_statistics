@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -420,7 +420,7 @@ Optional enrichment: SD versus SE
 <section id="extraneous-113" class="level2">
 <h2 class="anchored" data-anchor-id="extraneous-113">Extraneous variables and confounding</h2>
 <p>An <strong>extraneous variable</strong> is a variable other than the explanatory variable of interest that may affect the response. In the coating study, the production batch and initial surface roughness could influence wear.</p>
-<p>A <strong>confounding variable</strong> is related to the explanatory variable in a way that makes it difficult to distinguish the explanatory variable’s effect from the confounder’s effect. For example, if <strong>all</strong> Batch 1 panels receive A and <strong>all</strong> Batch 2 panels receive B, a measured difference could reflect either coating or batch.</p>
+<p>A <strong>confounding variable</strong> is associated with the explanatory variable and can itself influence the response. Their effects can be difficult to separate. For example, if <strong>all</strong> Batch 1 panels receive A and <strong>all</strong> Batch 2 panels receive B, a measured difference could reflect either coating or batch.</p>
 <p>Not every extraneous variable is automatically a confounder. Random assignment reduces systematic connections between treatments and other variables; it does not physically remove all variation or guarantee perfectly equal groups in a single experiment. Direct control keeps feasible non-treatment conditions constant.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -442,12 +442,13 @@ Optional enrichment: SD versus SE
 <p>Blinding can reduce expectation-driven behavior and assessment bias. A <strong>placebo</strong> is an inactive treatment designed to resemble the treatment of interest. The <strong>placebo effect</strong> is the difference between the average response to a placebo and the average response to no treatment, under comparable conditions.</p>
 <p><strong>A placebo is not the same thing as blinding</strong>: placebos can make blinding practical, but an experiment can include a placebo without successfully masking assignments.</p>
 <p>Consider a <em>hypothetical add-on</em> cancer-treatment trial. Every consenting patient continues to receive established standard care. A random allocation compares <strong>standard care plus Drug X</strong> with <strong>standard care plus a matching placebo</strong>. Nothing in this example replaces effective care with an inactive pill. The outcome might be change in a measured tumor response after 12 weeks. Any real trial also requires appropriate consent, oversight, and safety review.</p>
+<p><strong>Which effect does this trial estimate?</strong> It compares the active addition with the placebo addition. To estimate a placebo effect itself, a researcher would also need a comparable group receiving standard care alone.</p>
 </section>
 <section id="designs-113" class="level2">
 <h2 class="anchored" data-anchor-id="designs-113">Three designs to recognize</h2>
 <section id="completely-randomized-design" class="level3">
 <h3 class="anchored" data-anchor-id="completely-randomized-design">Completely randomized design</h3>
-<p>Start with one pool of experimental units. Assign the treatments to units entirely at random. For 24 panels, label the panels 01–24, randomly select 12 distinct labels for A, and assign B to the remaining 12. This is a <strong>completely randomized design (CRD)</strong> with fixed group sizes. No blocks are formed.</p>
+<p>Start with one pool of experimental units. Assign the treatments to units entirely at random. For 24 panels, label the panels 01–24, randomly select 12 distinct labels for A, and assign B to the remaining 12. This is a <strong>completely randomized design (CRD)</strong> with fixed group sizes. No blocks are formed. Equal group sizes are convenient but optional. Choosing 10 random labels for A and assigning the other 14 to B would still be a completely randomized design.</p>
 </section>
 <section id="randomized-block-design" class="level3">
 <h3 class="anchored" data-anchor-id="randomized-block-design">Randomized block design</h3>
@@ -469,21 +470,26 @@ Optional enrichment: SD versus SE
 </section>
 <section id="matched-pairs-design" class="level3">
 <h3 class="anchored" data-anchor-id="matched-pairs-design">Matched pairs design</h3>
-<p>A <strong>matched pairs design</strong> is a special randomized block design with two treatments. Each block is a pair of similar units, and one member is randomly assigned to each treatment. Alternatively, each unit can receive both treatments, with the order randomized when appropriate.</p>
+<p>A <strong>matched pairs design</strong> is a special randomized block design with two treatments. Each block is a pair of similar units, and one member is randomly assigned to each treatment. Alternatively, each unit can receive both treatments, with the order randomized.</p>
 <p>Suppose 20 typists test Keyboard A and Keyboard B using comparable passages. Randomly assign 10 typists to try A then B and 10 to try B then A. Each typist provides a paired comparison; differences in baseline typing speed are largely controlled by the matching. <strong>Order effects</strong> are a separate concern: practice or fatigue may affect the second trial, and residual carryover cannot always be removed simply by randomizing the order.</p>
 <p>For paired numerical responses, calculate one difference per pair. If the question asks about B minus A, consistently define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub><mo>=</mo><msub><mi>B</mi><mi>i</mi></msub><mo>−</mo><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i=B_i-A_i</annotation></semantics></math>, then describe the mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>d</mi><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline d</annotation></semantics></math>. Do not treat the two observations on a person as two independent experimental units.</p>
 </section>
 </section>
 <section id="lab-113" class="level2">
 <h2 class="anchored" data-anchor-id="lab-113">Interactive assignment lab</h2>
-<p>Explore two legitimate methods of randomly allocating the <strong>same 24 panels</strong>. Twelve panels come from each manufacturing batch. Under the constructed model, Batch 2 tends to have greater wear; Coating B reduces wear by 8 mg on every panel. The simulation reveals what different random allocations can do to an <em>observed treatment difference</em>.</p>
+<p>Explore two legitimate methods of randomly allocating the <strong>same 24 panels</strong>. Twelve panels come from each manufacturing batch. Coating B reduces wear by 8 mg on every panel in this model. Each panel also varies slightly from its batch average. Start with Batch 2 wearing 32 mg more on average than Batch 1 under the same coating.</p>
+<p><strong>Predict first.</strong> If more Batch 2 panels receive B than A, will B look more effective or less effective? Try one assignment and check the counts. Then compare 200 assignments under each design. Set the batch difference to zero and compare the <strong>same assignments</strong> again. The comparison replays a fixed set of 200 simulated assignments per design. When does blocking help most?</p>
 <div class="experiment113" data-experiment113="">
   <div class="experiment113-controls">
     <label for="e113-method">Allocation method
-      <select id="e113-method" data-e113-method=""><option value="crd">Completely randomized: 12 A and 12 B overall</option><option value="block">Randomized blocks: 6 A and 6 B per batch</option></select>
+      <select id="e113-method" data-e113-method=""><option value="crd">Completely randomized</option><option value="block">Blocked by batch</option></select>
+    </label>
+    <label for="e113-gap">Extra wear in Batch 2
+      <select id="e113-gap" data-e113-gap=""><option value="32">32 mg</option><option value="0">0 mg</option></select>
     </label>
     <div class="experiment113-buttons">
       <button type="button" data-e113-run="">Randomly assign</button>
+      <button type="button" data-e113-compare="">Compare 200 assignments</button>
       <button type="button" data-e113-reset="">Reset</button>
     </div>
   </div>
@@ -492,12 +498,25 @@ Optional enrichment: SD versus SE
     <p>No assignment yet. Each panel will receive exactly one coating.</p>
   </div>
   <p data-e113-interpret="">For each random allocation, compute the mean wear in the B group minus the mean wear in the A group. The simulated causal effect is -8 mg, but the observed difference can vary.</p>
+  <div data-e113-comparison="" hidden=""></div>
 </div>
-<p><strong>Without JavaScript:</strong> a valid blocked assignment could give 6 A and 6 B panels in Batch 1 and the same in Batch 2. A completely randomized assignment could by chance put 8 Batch 2 panels in A and only 4 in B, making treatment and batch appear less balanced.</p>
+<p><strong>Without JavaScript, try this by hand.</strong> Ignore small differences within batches. Under A, panels from the two batches lose 38 and 70 mg. Under B, they lose 30 and 62 mg. Suppose B gets eight Batch 2 panels and four Batch 1 panels, leaving the reverse mix in A. Which coating <em>appears</em> better?</p>
+<details>
+<summary>
+Check how an imbalance can reverse the comparison
+</summary>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>B</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>62</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>12</mn></mfrac><mo>≈</mo><mn>51.33</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mg</mtext></mrow></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>A</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>38</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mn>70</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>12</mn></mfrac><mo>≈</mo><mn>48.67</mn><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> mg</mtext></mrow></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\bar x_B&amp;=\frac{4(30)+8(62)}{12}\approx 51.33\text{ mg}\\
+\bar x_A&amp;=\frac{8(38)+4(70)}{12}\approx 48.67\text{ mg}
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Using the unrounded means gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>B</mi></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">‾</mo></mover><mi>A</mi></msub><mo>≈</mo><mi>+</mi><mn>2.67</mn></mrow><annotation encoding="application/x-tex">\bar x_B-\bar x_A\approx +2.67</annotation></semantics></math> mg. B appears to wear <strong>more</strong>, even though it reduces wear by 8 mg on every panel. With six panels from each batch in each group, the means are 46 mg for B and 54 mg for A. The difference is now <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math> mg. Real panels can vary within each batch, so even a balanced allocation may miss the exact effect.</p>
+</details>
 </section>
 <section id="scope-113" class="level2">
 <h2 class="anchored" data-anchor-id="scope-113">What conclusions can we make?</h2>
-<p>A well-implemented, randomized experiment reduces the potential for confounding and allows a <strong>cause-and-effect conclusion</strong> for the experimental units and the specific treatment conditions studied. Replication, direct control, and appropriate masking improve the quality of the evidence.</p>
+<p>A well-implemented, randomized experiment reduces the potential for confounding and allows a <strong>cause-and-effect conclusion</strong> for the experimental units and the specific treatment conditions studied. The design makes a causal comparison possible. To claim evidence of an effect, we still need to judge whether chance assignment alone could plausibly explain the result.</p>
 <p><strong>Generalization is a separate question.</strong> If the tested panels came only from one supplier, random assignment does not prove the coating behaves identically on every possible metal or in every environment. Similarly, human clinical trials often enroll consenting volunteers rather than a random sample of all people; results must be applied cautiously beyond participants.</p>
 <p>A study can therefore support a treatment effect among its participants without proving a population-wide effect. Conversely, a random survey can describe a population without assigning a treatment or demonstrating causation.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -529,7 +548,7 @@ Optional enrichment: SD versus SE
 <h2 class="anchored" data-anchor-id="practice-113">Practice</h2>
 <section class="original-practice" data-original-practice="1.13" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-13.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U1-T113-001">
 <div data-field="prompt"><p>An engineer compares a new coating with the current standard coating,
 assigning 20 panels to each. Which statement best describes the
@@ -587,9 +606,9 @@ factory.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T113-005">
 <div data-field="prompt"><p>In a trial comparing standard care plus an active capsule with
-standard care plus a matching inactive capsule, both participants and
-staff who assess outcomes are unaware of assignments. What is this
-called?</p></div>
+standard care plus a matching inactive capsule, neither participants nor
+the staff interacting with them and assessing outcomes know the
+assignments. What is this called?</p></div>
 <div data-field="hint"><p>Identify both groups who do not know.</p></div>
 <div data-field="solution"><p>Double-blind: the participants and interacting/assessing research
 staff are masked. Both arms retain standard care.</p></div>
@@ -610,14 +629,15 @@ seconds.</p></div>
 <div data-field="rubric"></div>
 </article>
 <article data-practice-id="MHS-U1-T113-007">
-<div data-field="prompt"><p>A study compares two typing layouts. Explain why a matched-pairs
-design may be more useful than assigning all typists to just one layout,
-and state what must be randomized.</p></div>
+<div data-field="prompt"><p>A study compares two typing layouts. Explain why having each typist
+try both layouts may be more useful than randomly assigning each typist
+to just one. Describe how to randomize the matched-pairs design.</p></div>
 <div data-field="hint"><p>Think about typists’ different baseline typing speeds and order.</p></div>
-<div data-field="solution"><p>Each typist serves as their own matched comparison, removing much
-variation due to baseline typing speed. Randomize the order A-then-B
-versus B-then-A, and consider practice/fatigue and carryover; random
-order does not automatically eliminate carryover.</p></div>
+<div data-field="solution"><p>Each typist serves as their own comparison, reducing variation due to
+baseline speed. Flip a fair coin independently for each typist. On heads
+use A then B, and on tails use B then A. Practice or fatigue may still
+affect the second trial, and lasting effects of the first layout can
+persist.</p></div>
 <div data-field="rubric"><p>Describe pairing, a concrete randomization step and at least one
 qualified advantage or limitation.</p></div>
 </article>
@@ -626,11 +646,11 @@ qualified advantage or limitation.</p></div>
 helmets. The test shows lower impact scores under one model. What can
 the investigator conclude about causation and about all cyclists?</p></div>
 <div data-field="hint"><p>Distinguish treatment assignment from recruitment.</p></div>
-<div data-field="solution"><p>If the experiment was well conducted, random assignment supports a
-causal comparison under the tested conditions for the volunteers.
-Because volunteers were not randomly sampled from all cyclists,
-generalization to every cyclist, fit or impact condition is not
-guaranteed.</p></div>
+<div data-field="solution"><p>Random assignment supports a causal comparison for the volunteers
+under the test conditions. A lower observed score alone does not rule
+out chance variation. Because the volunteers were not randomly sampled
+from all cyclists, the result need not extend to all cyclists or
+conditions.</p></div>
 <div data-field="rubric"><p>Credit an appropriate causal claim from randomized assignment and an
 explicit limitation on population generalization.</p></div>
 </article>
@@ -679,9 +699,9 @@ factory.</p></div>
 to A and the remaining 5 in each factory to B.</p>
 </details></li>
 <li><strong>Question 5</strong><p>In a trial comparing standard care plus an active capsule with
-standard care plus a matching inactive capsule, both participants and
-staff who assess outcomes are unaware of assignments. What is this
-called?</p>
+standard care plus a matching inactive capsule, neither participants nor
+the staff interacting with them and assessing outcomes know the
+assignments. What is this called?</p>
 <div><strong>A.</strong> <p>A double-blind design.</p></div>
 <div><strong>B.</strong> <p>A simple random sample.</p></div>
 <div><strong>C.</strong> <p>A nonrandomized matched-pairs design.</p></div>
@@ -696,24 +716,25 @@ A in seconds.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo>−</mo><mn>3</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn><mo>=</mo><menclose notation="box"><mrow><mi>−</mi><mn>2.75</mn></mrow></menclose></mrow><annotation encoding="application/x-tex">(-3-3-4-1)/4=\boxed{-2.75}</annotation></semantics></math>
 seconds.</p>
 </details></li>
-<li><strong>Question 7</strong><p>A study compares two typing layouts. Explain why a matched-pairs
-design may be more useful than assigning all typists to just one layout,
-and state what must be randomized.</p>
-<details><summary>Show solution</summary><p>Each typist serves as their own matched comparison, removing much
-variation due to baseline typing speed. Randomize the order A-then-B
-versus B-then-A, and consider practice/fatigue and carryover; random
-order does not automatically eliminate carryover.</p>
+<li><strong>Question 7</strong><p>A study compares two typing layouts. Explain why having each typist
+try both layouts may be more useful than randomly assigning each typist
+to just one. Describe how to randomize the matched-pairs design.</p>
+<details><summary>Show solution</summary><p>Each typist serves as their own comparison, reducing variation due to
+baseline speed. Flip a fair coin independently for each typist. On heads
+use A then B, and on tails use B then A. Practice or fatigue may still
+affect the second trial, and lasting effects of the first layout can
+persist.</p>
 <p>Describe pairing, a concrete randomization step and at least one
 qualified advantage or limitation.</p>
 </details></li>
 <li><strong>Question 8</strong><p>Forty volunteer cyclists are randomly assigned to one of two bicycle
 helmets. The test shows lower impact scores under one model. What can
 the investigator conclude about causation and about all cyclists?</p>
-<details><summary>Show solution</summary><p>If the experiment was well conducted, random assignment supports a
-causal comparison under the tested conditions for the volunteers.
-Because volunteers were not randomly sampled from all cyclists,
-generalization to every cyclist, fit or impact condition is not
-guaranteed.</p>
+<details><summary>Show solution</summary><p>Random assignment supports a causal comparison for the volunteers
+under the test conditions. A lower observed score alone does not rule
+out chance variation. Because the volunteers were not randomly sampled
+from all cyclists, the result need not extend to all cyclists or
+conditions.</p>
 <p>Credit an appropriate causal claim from randomized assignment and an
 explicit limitation on population generalization.</p>
 </details></li>

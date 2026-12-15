@@ -4,7 +4,7 @@
   "topic": "2.6",
   "title": "Conditional Probability",
   "rights": "Original teacher-authored public-safe practice; no secure homework.",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "id": "MHS-U2-T26-001",
@@ -19,27 +19,30 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "A café records 8 app orders, of which 2 are tea. What is P(tea | app)?",
-      "hint": "Given app means the denominator is the eight app orders.",
-      "solution": "Two of the eight app orders are tea, so P(tea|app)=2/8=1/4.",
+      "prompt": "Select one of 24 café orders uniformly. Eight were app orders, including two tea orders. What is $P(\\text{tea}\\mid\\text{app})$?",
+      "hint": "Read the condition first. Keep just the orders placed through the app.",
+      "solution": "The condition retains eight app orders. Two of the eight are for tea, so the conditional probability is $2/8=1/4$. The fraction $2/24$ would describe both events among all orders.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "2/8"
+          "text": "$\\frac{2}{8}$"
         },
         {
           "label": "B",
-          "text": "2/24"
+          "text": "$\\frac{2}{24}$",
+          "feedback": "That fraction counts orders that are both app and tea out of all orders. Which orders remain once you know the channel?"
         },
         {
           "label": "C",
-          "text": "8/24"
+          "text": "$\\frac{8}{24}$",
+          "feedback": "You calculated the app share of all orders. Among app orders, which ones meet the tea condition?"
         },
         {
           "label": "D",
-          "text": "2/10"
+          "text": "$\\frac{2}{10}$",
+          "feedback": "That answers the reverse question. Read the condition to the right of the bar first."
         }
       ],
       "answer": "A"
@@ -57,27 +60,30 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "The same café has 10 tea orders, 2 of which came through the app. What is P(app | tea)?",
-      "hint": "Given tea restricts the sample space to the 10 tea orders.",
-      "solution": "Two of ten tea orders used the app, giving 2/10=1/5.",
+      "prompt": "Select one of 24 café orders uniformly. Ten were for tea, including two placed through the app. What is $P(\\text{app}\\mid\\text{tea})$?",
+      "hint": "Which orders remain after you are told the drink was tea?",
+      "solution": "Ten orders remain. Two used the app, so the probability is $2/10=1/5$. Changing the condition to app would give a different denominator.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "2/8"
+          "text": "$\\frac{2}{8}$",
+          "feedback": "Eight counts app orders. Read the condition to the right of the bar and choose the group it names."
         },
         {
           "label": "B",
-          "text": "2/10"
+          "text": "$\\frac{2}{10}$"
         },
         {
           "label": "C",
-          "text": "10/24"
+          "text": "$\\frac{10}{24}$",
+          "feedback": "You found the tea share of all orders. Which tea orders also satisfy the app condition?"
         },
         {
           "label": "D",
-          "text": "2/24"
+          "text": "$\\frac{2}{24}$",
+          "feedback": "A denominator of 24 includes non-tea orders. Can those orders still be selected?"
         }
       ],
       "answer": "B"
@@ -95,27 +101,27 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "Two of 24 café orders were both app and tea. What is P(app and tea) for one uniformly selected order?",
-      "hint": "This is a joint, not conditional, probability.",
-      "solution": "P(app∩tea)=2/24=1/12 because the reference group is all 24 orders.",
+      "prompt": "Two of 24 café orders were both app and tea. What is the probability of both events for one uniformly selected order?",
+      "hint": "Check whether the question imposes a condition.",
+      "solution": "No order has been ruled out. Use all 24 as the denominator and the two in the overlap as the numerator. The probability is $2/24=1/12$.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "2/8"
+          "text": "$\\frac{2}{8}$"
         },
         {
           "label": "B",
-          "text": "2/10"
+          "text": "$\\frac{2}{10}$"
         },
         {
           "label": "C",
-          "text": "2/24"
+          "text": "$\\frac{2}{24}$"
         },
         {
           "label": "D",
-          "text": "10/24"
+          "text": "$\\frac{10}{24}$"
         }
       ],
       "answer": "C"
@@ -133,27 +139,30 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "A bag has 3 red and 2 blue marbles. Two are drawn without replacement. What is P(red then red)?",
-      "hint": "After drawing red, only 2 of the 4 remaining marbles are red.",
-      "solution": "P(R1∩R2)=P(R1)P(R2|R1)=(3/5)(2/4)=3/10.",
+      "prompt": "Draw two marbles uniformly without replacement from a bag of 3 red and 2 blue marbles. What is the probability of two reds?",
+      "hint": "After a red first draw, how many reds and how many marbles remain?",
+      "solution": "The chance of red first is $3/5$. Given red first, two of the four remaining marbles are red. Multiply along this path to get $(3/5)(2/4)=3/10$. Using $3/5$ again would describe replacement.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "9/25"
+          "text": "$\\frac{9}{25}$",
+          "feedback": "That assumes the bag is restored. Remove the first red marble before forming the next fraction."
         },
         {
           "label": "B",
-          "text": "3/5"
+          "text": "$\\frac{3}{5}$",
+          "feedback": "This is just the first draw. What else must happen?"
         },
         {
           "label": "C",
-          "text": "6/25"
+          "text": "$\\frac{6}{25}$",
+          "feedback": "You adjusted the number of red marbles. Does the total number of marbles change too?"
         },
         {
           "label": "D",
-          "text": "3/10"
+          "text": "$\\frac{3}{10}$"
         }
       ],
       "answer": "D"
@@ -171,27 +180,27 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "The same bag has 3 red and 2 blue marbles. What is P(blue then red) without replacement?",
-      "hint": "After blue is removed, 3 of the remaining 4 marbles are red.",
-      "solution": "P(B1∩R2)=(2/5)(3/4)=6/20=3/10.",
+      "prompt": "Draw two marbles uniformly without replacement from a bag of 3 red and 2 blue marbles. What is the probability of blue followed by red?",
+      "hint": "After a blue first draw, count the red marbles left.",
+      "solution": "The first draw is blue with probability $2/5$. All three red marbles remain among four, so the second factor is $3/4$. The probability of this particular order is $(2/5)(3/4)=3/10$.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "2/5"
+          "text": "$\\frac{2}{5}$"
         },
         {
           "label": "B",
-          "text": "3/5"
+          "text": "$\\frac{3}{5}$"
         },
         {
           "label": "C",
-          "text": "3/10"
+          "text": "$\\frac{3}{10}$"
         },
         {
           "label": "D",
-          "text": "1/2"
+          "text": "$\\frac{1}{2}$"
         }
       ],
       "answer": "C"
@@ -209,27 +218,30 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "Suppose P(A)=0.30 and P(B | A)=0.40. What is P(A and B)?",
-      "hint": "Multiply the marginal chance of A by the conditional chance of B after A.",
-      "solution": "P(A∩B)=0.30×0.40=0.12.",
+      "prompt": "Suppose $P(A)=0.30$ and $P(B\\mid A)=0.40$. What is $P(A\\cap B)$?",
+      "hint": "Find the fraction of all outcomes that first satisfy A and then also satisfy B.",
+      "solution": "Of the $30\\%$ in $A$, a share of $40\\%$ also belongs to $B$. The joint probability is $(0.30)(0.40)=0.12$. This uses the given conditional probability and requires no assumption of independence.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "0.70"
+          "text": "$0.70$",
+          "feedback": "Adding cannot work here. Can a subset of A be more probable than A?"
         },
         {
           "label": "B",
-          "text": "0.12"
+          "text": "$0.12$"
         },
         {
           "label": "C",
-          "text": "0.40"
+          "text": "$0.40$",
+          "feedback": "This is the fraction within A. How large is A as a fraction of the whole?"
         },
         {
           "label": "D",
-          "text": "0.10"
+          "text": "$0.10$",
+          "feedback": "Think of 100 cases. How many fall in A, and what fraction of those are also in B?"
         }
       ],
       "answer": "B"
@@ -247,9 +259,9 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "Why might P(A | B) and P(B | A) differ even though both use the same intersection?",
-      "hint": "The two formulas share P(A∩B) but have different denominators.",
-      "solution": "P(A|B)=P(A∩B)/P(B) and P(B|A)=P(A∩B)/P(A). Different conditioning-group sizes can produce different values.",
+      "prompt": "Suppose $P(A\\cap B)>0$. Why might $P(A\\mid B)$ and $P(B\\mid A)$ differ even though both use the same intersection?",
+      "hint": "Identify the denominator in each direction.",
+      "solution": "The same positive numerator is divided by $P(B)$ in the first direction and $P(A)$ in the second. A change in these denominators changes the answer. If the denominators match, the answers agree.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
@@ -285,9 +297,9 @@
       "objectives": [
         "2.6.A"
       ],
-      "prompt": "When P(B)=0, which statement about P(A | B) is correct?",
-      "hint": "The conditional rule divides by P(B).",
-      "solution": "P(A|B)=P(A∩B)/P(B) requires P(B)>0; dividing by zero is undefined.",
+      "prompt": "When $P(B)=0$, which statement about $P(A\\mid B)$ is correct?",
+      "hint": "Check the denominator required by the conditional probability formula.",
+      "solution": "The denominator is $P(B)=0$. The numerator also equals zero because the intersection is contained in $B$. The ratio $0/0$ is undefined. A zero joint probability alone cannot determine a conditional probability.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [

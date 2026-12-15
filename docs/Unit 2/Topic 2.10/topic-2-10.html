@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -519,7 +519,14 @@ Why does the formula count each order once?
 <p>Arrange <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> distinct position numbers in a list. Use the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> for successes and the rest for failures. There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">n!</annotation></semantics></math> lists. Rearranging the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> entries in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">k!</annotation></semantics></math> ways or the remaining entries in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow><annotation encoding="application/x-tex">(n-k)!</annotation></semantics></math> ways leaves the same shot pattern. Divide by both repetition factors. Independence gives each resulting pattern probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">p^k(1-p)^{n-k}</annotation></semantics></math>, and disjointness lets us add over patterns.</p>
 <p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p=0</annotation></semantics></math> all the mass lies at zero. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math> all of it lies at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. A factor for a group containing no trials contributes 1.</p>
 </details>
-<p><strong>Worked example.</strong> Exactly four makes means the single miss can occur in any of five positions. Consequently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mn>0.70</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>0.30</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.36015</mn></mrow><annotation encoding="application/x-tex">P(X=4)=5(0.70)^4(0.30)=0.36015</annotation></semantics></math>. Four makes are more likely than three, even though fewer orders give four.</p>
+<p><strong>Worked example.</strong> Exactly four makes means the single miss can occur in any of five positions. The probability is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>=</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>5</mn><mo stretchy="false" form="prefix">(</mo><mn>0.70</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>4</mn></msup><mo stretchy="false" form="prefix">(</mo><mn>0.30</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.36015</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P(X=4)&amp;=5(0.70)^4(0.30)\\
+      &amp;=0.36015.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Four makes are more likely than three, even though fewer orders give four.</p>
 </section>
 <section id="cdf210" class="level2">
 <h2 class="anchored" data-anchor-id="cdf210">Shade the counts before using the CDF</h2>
@@ -665,7 +672,14 @@ Why shift an endpoint by one?
 <summary>
 Check the complement
 </summary>
-<p>For five shots, the only way to make none is FFFFF. Therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≥</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>0.30</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup><mo>=</mo><mn>0.99757</mn></mrow><annotation encoding="application/x-tex">P(X\ge1)=1-(0.30)^5=0.99757</annotation></semantics></math>. Under this model about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99.76</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99.76\%</annotation></semantics></math> of five-shot sets contain a make.</p>
+<p>For five shots, the only way to make none is FFFFF. Use the complement to find the probability of at least one make.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>X</mi><mo>≥</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>0.30</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>5</mn></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.99757</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+P(X\ge1)&amp;=1-(0.30)^5\\
+        &amp;=0.99757.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>Under this model about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99.76</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99.76\%</annotation></semantics></math> of five-shot sets contain a make.</p>
 </details>
 </section>
 <section id="spread210" class="level2">

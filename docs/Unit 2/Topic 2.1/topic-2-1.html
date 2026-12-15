@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -366,44 +366,46 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>A café records the <strong>ordering channel</strong> (App or Counter) and <strong>drink type</strong> (Coffee, Tea, or Smoothie) for 24 orders. Both are <strong>categorical variables</strong>, and the observational unit is one order. Our question is: <em>Does the mix of drinks differ between App and Counter orders?</em></p>
+<p>A café records the <strong>ordering channel</strong> (App or Counter) and <strong>drink type</strong> (Coffee, Tea, or Smoothie) for 24 orders. Both are <strong>categorical variables</strong>, and the observational unit is one order. Both channels sold four coffees. <em>Does that mean coffee was equally popular in each channel?</em></p>
 <section id="table21" class="level2">
 <h2 class="anchored" data-anchor-id="table21">Construct a two-way table</h2>
-<p>A <strong>two-way table</strong>, or contingency table, summarizes counts for two categorical variables. Each interior cell counts observations in <strong>both</strong> its row and column category. Row totals and column totals are called <strong>margins</strong>.</p>
-<table class="caption-top table">
+<p>A <strong>two-way table</strong>, or contingency table, summarizes counts for two categorical variables. Each interior cell counts observations in <strong>both</strong> its row and column category. Row totals and column totals are called <strong>margins</strong>. A table can also display proportions. Check the heading to see what each entry measures.</p>
+<div class="cafe21-data">
+<table class="table caption-top" aria-label="Café orders by channel and drink">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Ordering channel</th>
-<th style="text-align: right;">Coffee</th>
-<th style="text-align: right;">Tea</th>
-<th style="text-align: right;">Smoothie</th>
-<th style="text-align: right;">Total</th>
+<th data-quarto-table-cell-role="th" scope="col">Ordering channel</th>
+<th data-quarto-table-cell-role="th" scope="col">Coffee</th>
+<th data-quarto-table-cell-role="th" scope="col">Tea</th>
+<th data-quarto-table-cell-role="th" scope="col">Smoothie</th>
+<th data-quarto-table-cell-role="th" scope="col">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">App</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">8</td>
+<th data-quarto-table-cell-role="th" scope="row">App</th>
+<td class="text-end">4</td>
+<td class="text-end">2</td>
+<td class="text-end">2</td>
+<td class="text-end">8</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Counter</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">16</td>
+<th data-quarto-table-cell-role="th" scope="row">Counter</th>
+<td class="text-end">4</td>
+<td class="text-end">8</td>
+<td class="text-end">4</td>
+<td class="text-end">16</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;"><strong>8</strong></td>
-<td style="text-align: right;"><strong>10</strong></td>
-<td style="text-align: right;"><strong>6</strong></td>
-<td style="text-align: right;"><strong>24</strong></td>
+<th data-quarto-table-cell-role="th" scope="row"><strong>Total</strong></th>
+<td class="text-end"><strong>8</strong></td>
+<td class="text-end"><strong>10</strong></td>
+<td class="text-end"><strong>6</strong></td>
+<td class="text-end"><strong>24</strong></td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>To construct this table, draw the categories, start each interior cell at zero, tally every raw order exactly once, then compute margins. Both sets of margins must add to 24. The cell App–Tea means two orders were <strong>both</strong> from the App and Tea categories, not that the entire café received two tea orders.</p>
 </section>
 <section id="denominators21" class="level2">
@@ -416,11 +418,12 @@ ul.task-list li input[type="checkbox"] {
 \text{App among Tea orders}&amp;=\frac{2}{10}=20\%.
 \end{aligned}
 </annotation></semantics></math></p>
-<p>The first is a <strong>joint relative frequency</strong>; it divides an interior cell by the grand total. A <strong>marginal relative frequency</strong> divides a row or column total by the grand total (e.g., App is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">8/24</annotation></semantics></math>). A <strong>conditional relative frequency</strong> restricts the denominator to one particular group. To compare <em>drink mix by channel</em>, compare percentages within each channel: App is (50%,25%,25%); Counter is (25%,50%,25%).</p>
+<p>The first is a <strong>joint relative frequency</strong>. It divides an interior cell by the grand total. A <strong>marginal relative frequency</strong> divides a row or column total by the grand total, as in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">8/24</annotation></semantics></math> for App. A <strong>conditional relative frequency</strong> restricts the denominator to one particular group. Which of the three calculations above would you use to describe the drink mix on the App?</p>
 </section>
 <section id="bars21" class="level2">
 <h2 class="anchored" data-anchor-id="bars21">Side-by-side bars: counts or percentages?</h2>
-<p>A side-by-side bar chart is useful for comparing the same categories in different groups. A shared zero baseline and clearly named units are essential. Because the groups have different sizes—8 App and 16 Counter orders—compare <strong>within-channel percentages</strong>, not merely raw counts, when describing their drink mixes.</p>
+<p>A side-by-side bar chart pairs the two channels for each drink. The bars share a zero baseline. <strong>Counts</strong> tell the manager how many drinks to prepare. <strong>Percent within channel</strong> tells the manager how the two drink mixes compare.</p>
+<p><strong>Predict before switching scales.</strong> Which drink has a larger count at the Counter but the same share in both channels? Which two bars will stop being equal?</p>
 <div class="cafe21" data-cafe21="">
   <div class="cafe21-controls" role="group" aria-label="Bar-chart scale">
     <button type="button" data-view="counts" aria-pressed="true">Counts</button>
@@ -428,9 +431,15 @@ ul.task-list li input[type="checkbox"] {
   </div>
   <p role="status" aria-live="polite" data-cafe21-status="">Counts: App 8 orders; Counter 16 orders.</p>
   <div data-cafe21-bars="" class="cafe21-bars"></div>
-  <p class="cafe21-fallback">Without JavaScript, the counts are App (Coffee 4, Tea 2, Smoothie 2) and Counter (Coffee 4, Tea 8, Smoothie 4). Divide by row totals to obtain 50%,25%,25% and 25%,50%,25%.</p>
+  <p class="cafe21-fallback">For Coffee, Tea and Smoothie respectively, App counts of 4, 2 and 2 give shares of 50%, 25% and 25%. Counter counts of 4, 8 and 4 give shares of 25%, 50% and 25%.</p>
 </div>
-<p>For example, both channels have <strong>four Coffee orders</strong>. But Coffee accounts for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math> of App orders and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math> of Counter orders. Equal counts need not imply equal proportions.</p>
+<details>
+<summary>
+Check both predictions
+</summary>
+<p><strong>Smoothie</strong> has twice as many orders at the Counter, but the Counter also has twice as many orders overall. Its share is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=4/16=25\%</annotation></semantics></math> in both channels.</p>
+<p><strong>Coffee</strong> accounts for four orders in each channel. Those four orders make up <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math> of App orders and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math> of Counter orders. Equal counts can hide a difference in proportions.</p>
+</details>
 </section>
 <section id="segments21" class="level2">
 <h2 class="anchored" data-anchor-id="segments21">Segmented bars: each group totals 100%</h2>
@@ -439,7 +448,7 @@ ul.task-list li input[type="checkbox"] {
   <strong>App (8)</strong><div class="cafe21-stack"><span class="coffee" style="width:50%">Coffee 50%</span><span class="tea" style="width:25%">Tea 25%</span><span class="smoothie" style="width:25%">Smoothie 25%</span></div>
   <strong>Counter (16)</strong><div class="cafe21-stack"><span class="coffee" style="width:25%">Coffee 25%</span><span class="tea" style="width:50%">Tea 50%</span><span class="smoothie" style="width:25%">Smoothie 25%</span></div>
 </div>
-<p>Read each segment’s <strong>length</strong>, not the height of its top boundary. The Counter Tea segment is twice as long as its Coffee segment, because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>.</p>
+<p>Read each segment’s <strong>length</strong>. The Tea segments begin at different positions, so compare the distance between each segment’s two ends. The Counter Tea segment is twice as long as its Coffee segment, because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>.</p>
 </section>
 <section id="mosaic21" class="level2">
 <h2 class="anchored" data-anchor-id="mosaic21">Mosaic plot: widths, heights, and areas</h2>
@@ -448,19 +457,59 @@ ul.task-list li input[type="checkbox"] {
  <div class="cafe21-column" style="flex:1"><div class="coffee" style="height:50%">Coffee 4</div><div class="tea" style="height:25%">Tea 2</div><div class="smoothie" style="height:25%">Smoothie 2</div><strong>App (8)</strong></div>
  <div class="cafe21-column" style="flex:2"><div class="coffee" style="height:25%">Coffee 4</div><div class="tea" style="height:50%">Tea 8</div><div class="smoothie" style="height:25%">Smoothie 4</div><strong>Counter (16)</strong></div>
 </div>
-<p>For the App–Tea cell, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>24</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">(8/24)(2/8)=2/24</annotation></semantics></math>. Its mosaic area correctly represents two of the 24 orders.</p>
+<p>For the App–Tea cell, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>24</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">(8/24)(2/8)=2/24</annotation></semantics></math>. Its area represents two of the 24 orders.</p>
+<p><strong>Trace the four coffees in each channel.</strong> In the segmented bars, App’s Coffee segment is twice as long. In the mosaic, App’s Coffee rectangle is twice as tall but only half as wide. The two Coffee rectangles therefore have the same area, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">4/24</annotation></semantics></math> each. Use height to compare shares within a channel and area to compare shares of all orders.</p>
 </section>
 <section id="claim21" class="level2">
 <h2 class="anchored" data-anchor-id="claim21">Explain the association and its limits</h2>
 <p>Tea is <strong>25%</strong> of App orders but <strong>50%</strong> of Counter orders; Coffee is <strong>50%</strong> of App orders but <strong>25%</strong> of Counter orders. The conditional drink distributions <strong>differ between channels in these 24 records</strong>: there is an <em>association</em> between the categorical variables in this dataset.</p>
-<p>The data do <strong>not</strong> establish that placing an order via an app <em>causes</em> a coffee preference. There is no random assignment of ordering channels. These constructed records illustrate the method; they are not a random sample of actual café transactions.</p>
+<p>The data do <strong>not</strong> establish that placing an order via an app <em>causes</em> a coffee preference. There is no random assignment of ordering channels. There is also no random sample that would justify generalizing to other cafés.</p>
 <p>If two groups had the same category percentages, they would show no association in that displayed dataset—even if their raw counts or group totals differed. Always choose a graph and denominator that answer the stated question, then justify the comparison in context.</p>
 </section>
 <section id="practice21" class="level2">
 <h2 class="anchored" data-anchor-id="practice21">Practice</h2>
+<details>
+<summary>
+Refer to the café counts
+</summary>
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Ordering channel</th>
+<th data-quarto-table-cell-role="th" scope="col">Coffee</th>
+<th data-quarto-table-cell-role="th" scope="col">Tea</th>
+<th data-quarto-table-cell-role="th" scope="col">Smoothie</th>
+<th data-quarto-table-cell-role="th" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">App</th>
+<td class="text-end">4</td>
+<td class="text-end">2</td>
+<td class="text-end">2</td>
+<td class="text-end">8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Counter</th>
+<td class="text-end">4</td>
+<td class="text-end">8</td>
+<td class="text-end">4</td>
+<td class="text-end">16</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row"><strong>Total</strong></th>
+<td class="text-end"><strong>8</strong></td>
+<td class="text-end"><strong>10</strong></td>
+<td class="text-end"><strong>6</strong></td>
+<td class="text-end"><strong>24</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
 <section class="original-practice" data-original-practice="2.1" data-bank-url="../../Problem%20Bank/original/unit-2/topic-2-1.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U2-T21-001">
 <div data-field="prompt"><p>What does the App–Tea cell count of 2 represent?</p></div>
 <div data-field="hint"><p>Read the row and column together.</p></div>
@@ -483,22 +532,29 @@ ul.task-list li input[type="checkbox"] {
 <div data-field="option-D"><p>24</p></div>
 </article>
 <article data-practice-id="MHS-U2-T21-003">
-<div data-field="prompt"><p>Which comparison correctly describes Tea percentages by channel?</p></div>
+<div data-field="prompt"><p>What percentage of orders in each channel were for Tea?</p></div>
 <div data-field="hint"><p>Use each group’s row total as denominator.</p></div>
-<div data-field="solution"><p>Tea is 2/8=25% among App orders and 8/16=50% among Counter
-orders.</p></div>
+<div data-field="solution"><p>Tea accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>
+of App orders and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math>
+of Counter orders. Dividing by the ten Tea orders would give the channel
+mix among Tea orders instead.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>App 25%; Counter 50%.</p></div>
-<div data-field="option-B"><p>App 2/24; Counter 8/24.</p></div>
-<div data-field="option-C"><p>App 2/10; Counter 8/10.</p></div>
-<div data-field="option-D"><p>App 50%; Counter 25%.</p></div>
+<div data-field="option-A"><p>App 25%, Counter 50%.</p></div>
+<div data-field="option-B"><p>App 8.3%, Counter 33.3%.</p></div>
+<div data-field="option-C"><p>App 20%, Counter 80%.</p></div>
+<div data-field="option-D"><p>App 50%, Counter 25%.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T21-004">
 <div data-field="prompt"><p>Both channels had 4 Coffee orders. What are their within-channel
 Coffee percentages?</p></div>
 <div data-field="hint"><p>The group sizes are 8 and 16.</p></div>
-<div data-field="solution"><p>App Coffee=4/8=50%; Counter Coffee=4/16=25%. Equal counts need not
-yield equal percentages.</p></div>
+<div data-field="solution"><p>App and Counter have different row totals. Coffee accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>
+of App orders and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>
+of Counter orders.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Both 50%.</p></div>
 <div data-field="option-B"><p>Both 25%.</p></div>
@@ -521,13 +577,14 @@ regardless of how many observations the group contains.</p></div>
 <div data-field="prompt"><p>In a mosaic plot, what fraction of total area is the App–Tea
 cell?</p></div>
 <div data-field="hint"><p>Multiply App group width by Tea height inside App.</p></div>
-<div data-field="solution"><p>Area=(8/24)(2/8)=2/24=1/12; mosaic area represents joint relative
-frequency.</p></div>
+<div data-field="solution"><p>Multiply the App width by the Tea height within App. The area is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>24</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mn>24</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">(8/24)(2/8)=2/24=1/12</annotation></semantics></math>,
+the fraction of all orders that are both App and Tea.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>2/8</p></div>
-<div data-field="option-B"><p>2/24</p></div>
-<div data-field="option-C"><p>8/24</p></div>
-<div data-field="option-D"><p>2/10</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{10}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T21-007">
 <div data-field="prompt"><p>Which conclusion is supported by the observed café table?</p></div>
@@ -541,11 +598,14 @@ association in these observations, not a causal effect.</p></div>
 <div data-field="option-D"><p>Ordering channels were randomly assigned.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T21-008">
-<div data-field="prompt"><p>A different table has App 2,4,2 out of 8 and Counter 4,8,4 out of 16
-for Coffee,Tea,Smoothie. What does that show?</p></div>
-<div data-field="hint"><p>Compare each category divided by its own row total.</p></div>
-<div data-field="solution"><p>Both channels have 25% Coffee, 50% Tea, 25% Smoothie, so there is no
-association in that constructed table.</p></div>
+<div data-field="prompt"><p>In a second café, the counts for Coffee, Tea and Smoothie are 2, 4
+and 2 for App orders and 4, 8 and 4 for Counter orders, respectively.
+What would the 100% segmented bars show?</p></div>
+<div data-field="hint"><p>Imagine doubling each count in just one channel. What happens to its
+percentages?</p></div>
+<div data-field="solution"><p>Both channels have 25% Coffee, 50% Tea and 25% Smoothie. The segments
+line up exactly even though the Counter has twice as many orders. The
+second table shows no association.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Association because Counter counts are larger.</p></div>
 <div data-field="option-B"><p>All drinks are equally likely.</p></div>
@@ -568,13 +628,17 @@ association in that constructed table.</p></div>
 <details><summary>Show solution</summary><p>The App row contains 4 Coffee, 2 Tea, and 2 Smoothie orders; total
 8.</p>
 </details></li>
-<li><strong>Question 3</strong><p>Which comparison correctly describes Tea percentages by channel?</p>
-<div><strong>A.</strong> <p>App 25%; Counter 50%.</p></div>
-<div><strong>B.</strong> <p>App 2/24; Counter 8/24.</p></div>
-<div><strong>C.</strong> <p>App 2/10; Counter 8/10.</p></div>
-<div><strong>D.</strong> <p>App 50%; Counter 25%.</p></div>
-<details><summary>Show solution</summary><p>Tea is 2/8=25% among App orders and 8/16=50% among Counter
-orders.</p>
+<li><strong>Question 3</strong><p>What percentage of orders in each channel were for Tea?</p>
+<div><strong>A.</strong> <p>App 25%, Counter 50%.</p></div>
+<div><strong>B.</strong> <p>App 8.3%, Counter 33.3%.</p></div>
+<div><strong>C.</strong> <p>App 20%, Counter 80%.</p></div>
+<div><strong>D.</strong> <p>App 50%, Counter 25%.</p></div>
+<details><summary>Show solution</summary><p>Tea accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>
+of App orders and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math>
+of Counter orders. Dividing by the ten Tea orders would give the channel
+mix among Tea orders instead.</p>
 </details></li>
 <li><strong>Question 4</strong><p>Both channels had 4 Coffee orders. What are their within-channel
 Coffee percentages?</p>
@@ -582,8 +646,11 @@ Coffee percentages?</p>
 <div><strong>B.</strong> <p>Both 25%.</p></div>
 <div><strong>C.</strong> <p>App 25%, Counter 50%.</p></div>
 <div><strong>D.</strong> <p>App 50%, Counter 25%.</p></div>
-<details><summary>Show solution</summary><p>App Coffee=4/8=50%; Counter Coffee=4/16=25%. Equal counts need not
-yield equal percentages.</p>
+<details><summary>Show solution</summary><p>App and Counter have different row totals. Coffee accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>
+of App orders and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>
+of Counter orders.</p>
 </details></li>
 <li><strong>Question 5</strong><p>In a 100% segmented bar graph, why are App and Counter bars equally
 long?</p>
@@ -596,12 +663,13 @@ regardless of how many observations the group contains.</p>
 </details></li>
 <li><strong>Question 6</strong><p>In a mosaic plot, what fraction of total area is the App–Tea
 cell?</p>
-<div><strong>A.</strong> <p>2/8</p></div>
-<div><strong>B.</strong> <p>2/24</p></div>
-<div><strong>C.</strong> <p>8/24</p></div>
-<div><strong>D.</strong> <p>2/10</p></div>
-<details><summary>Show solution</summary><p>Area=(8/24)(2/8)=2/24=1/12; mosaic area represents joint relative
-frequency.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{10}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Multiply the App width by the Tea height within App. The area is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mi>/</mi><mn>24</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>8</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mn>24</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">(8/24)(2/8)=2/24=1/12</annotation></semantics></math>,
+the fraction of all orders that are both App and Tea.</p>
 </details></li>
 <li><strong>Question 7</strong><p>Which conclusion is supported by the observed café table?</p>
 <div><strong>A.</strong> <p>The observed drink mixes differ by channel.</p></div>
@@ -611,14 +679,16 @@ frequency.</p>
 <details><summary>Show solution</summary><p>Tea is 25% of App orders and 50% of Counter orders, showing an
 association in these observations, not a causal effect.</p>
 </details></li>
-<li><strong>Question 8</strong><p>A different table has App 2,4,2 out of 8 and Counter 4,8,4 out of 16
-for Coffee,Tea,Smoothie. What does that show?</p>
+<li><strong>Question 8</strong><p>In a second café, the counts for Coffee, Tea and Smoothie are 2, 4
+and 2 for App orders and 4, 8 and 4 for Counter orders, respectively.
+What would the 100% segmented bars show?</p>
 <div><strong>A.</strong> <p>Association because Counter counts are larger.</p></div>
 <div><strong>B.</strong> <p>All drinks are equally likely.</p></div>
 <div><strong>C.</strong> <p>No association because conditional proportions match.</p></div>
 <div><strong>D.</strong> <p>The table must be an experiment.</p></div>
-<details><summary>Show solution</summary><p>Both channels have 25% Coffee, 50% Tea, 25% Smoothie, so there is no
-association in that constructed table.</p>
+<details><summary>Show solution</summary><p>Both channels have 25% Coffee, 50% Tea and 25% Smoothie. The segments
+line up exactly even though the Counter has twice as many orders. The
+second table shows no association.</p>
 </details></li>
 </ol></div></noscript></section>
 <details class="lesson-sources">
@@ -626,7 +696,7 @@ association in that constructed table.</p>
 Sources
 </summary>
 <p>
-College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.1 (printed p.&nbsp;62). Café teaching scenario and counts: Maple Hill School.
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.1 (printed p.&nbsp;62). Maple Hill School constructed the 24 café records for this example.
 </p>
 </details>
 

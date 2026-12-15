@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -370,37 +370,37 @@ ul.task-list li input[type="checkbox"] {
 <section id="table22" class="level2">
 <h2 class="anchored" data-anchor-id="table22">Count observations in both categories</h2>
 <p>Consider 24 café orders classified by the ordering channel and drink type. The observational unit is one order.</p>
-<table class="caption-top table">
+<table class="table caption-top" aria-label="Café orders by channel and drink">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Channel</th>
-<th style="text-align: right;">Coffee</th>
-<th style="text-align: right;">Tea</th>
-<th style="text-align: right;">Smoothie</th>
-<th style="text-align: right;">Total</th>
+<th data-quarto-table-cell-role="th" scope="col">Channel</th>
+<th data-quarto-table-cell-role="th" scope="col">Coffee</th>
+<th data-quarto-table-cell-role="th" scope="col">Tea</th>
+<th data-quarto-table-cell-role="th" scope="col">Smoothie</th>
+<th data-quarto-table-cell-role="th" scope="col">Total</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">App</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">8</td>
+<th data-quarto-table-cell-role="th" scope="row">App</th>
+<td class="text-end">4</td>
+<td class="text-end">2</td>
+<td class="text-end">2</td>
+<td class="text-end">8</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Counter</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">16</td>
+<th data-quarto-table-cell-role="th" scope="row">Counter</th>
+<td class="text-end">4</td>
+<td class="text-end">8</td>
+<td class="text-end">4</td>
+<td class="text-end">16</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;"><strong>8</strong></td>
-<td style="text-align: right;"><strong>10</strong></td>
-<td style="text-align: right;"><strong>6</strong></td>
-<td style="text-align: right;"><strong>24</strong></td>
+<th data-quarto-table-cell-role="th" scope="row"><strong>Total</strong></th>
+<td class="text-end"><strong>8</strong></td>
+<td class="text-end"><strong>10</strong></td>
+<td class="text-end"><strong>6</strong></td>
+<td class="text-end"><strong>24</strong></td>
 </tr>
 </tbody>
 </table>
@@ -433,18 +433,23 @@ Why do the conditional denominators differ?
 </section>
 <section id="explorer22" class="level2">
 <h2 class="anchored" data-anchor-id="explorer22">Reference-group explorer</h2>
-<p>Choose a question. The interactive table highlights its numerator and the reference-group margin; the explanation shows the correct division. The table and values remain readable without JavaScript.</p>
+<p>Choose a question. The <strong>solid outline</strong> marks the numerator and the <strong>dashed outline</strong> marks the denominator. Then turn on <strong>Choose the denominator first</strong> and try the two questions that reverse App and Tea.</p>
 <div class="rel22" data-rel22="">
-  <label for="rel22-choice"><strong>Select a relative-frequency question</strong></label>
+  <div class="rel22-tools">
+  <label for="rel22-choice"><strong>Which proportion?</strong></label>
   <select id="rel22-choice" data-rel22-choice="">
-    <option value="joint">Joint: App AND Tea out of all orders</option>
-    <option value="tea-app">Conditional: Tea among App orders</option>
-    <option value="app-tea">Conditional: App among Tea orders</option>
-    <option value="marginal">Marginal: Tea out of all orders</option>
-    <option value="tea-counter">Conditional: Tea among Counter orders</option>
-    <option value="counter-coffee">Conditional: Counter among Coffee orders</option>
+    <option value="joint">App and Tea overall</option>
+    <option value="tea-app">Tea among App</option>
+    <option value="app-tea">App among Tea</option>
+    <option value="marginal">Tea overall</option>
+    <option value="tea-counter">Tea among Counter</option>
+    <option value="counter-coffee">Counter among Coffee</option>
   </select>
-  <button type="button" data-rel22-reset="">Reset</button>
+  <div class="rel22-mode">
+    <label><input type="checkbox" data-rel22-predict=""> Choose the denominator first</label>
+    <button type="button" data-rel22-reset="">Reset</button>
+  </div>
+  </div>
   
 <table class="rel22-table caption-top table">
 <caption>Number of café orders</caption>
@@ -482,7 +487,18 @@ Why do the conditional denominators differ?
 </tbody>
 </table>
 
-  <p role="status" aria-live="polite" data-rel22-result="">Joint App and Tea: 2 / 24 = 8.3%.</p>
+  <fieldset class="rel22-challenge" data-rel22-picks="" hidden="">
+    <legend>Which orders form the reference group?</legend>
+    <div class="rel22-options">
+      <button type="button" data-ref="all">All 24</button>
+      <button type="button" data-ref="app">App 8</button>
+      <button type="button" data-ref="counter">Counter 16</button>
+      <button type="button" data-ref="coffee">Coffee 8</button>
+      <button type="button" data-ref="tea">Tea 10</button>
+      <button type="button" data-ref="smoothie">Smoothie 6</button>
+    </div>
+  </fieldset>
+  <p role="status" aria-live="polite" data-rel22-result=""></p>
   <p class="rel22-static">Reference values: App–Tea joint 2/24; Tea within App 2/8; App within Tea 2/10; Tea marginal 10/24; Tea within Counter 8/16; Counter within Coffee 4/8.</p>
 </div>
 <p>The notation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">Tea</mtext><mo>∣</mo><mtext mathvariant="normal">App</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\text{Tea}\mid\text{App})</annotation></semantics></math> reads “probability of Tea <strong>given</strong> App.” The conditional probability rules are developed in Topic 2.6. For now, we are calculating relative frequencies directly from the table.</p>
@@ -490,38 +506,38 @@ Why do the conditional denominators differ?
 <section id="compare22" class="level2">
 <h2 class="anchored" data-anchor-id="compare22">Compare conditional distributions</h2>
 <p>To compare <strong>drink mix by channel</strong>, use the total number in <em>each channel</em> as denominator:</p>
-<table class="caption-top table">
+<table class="table caption-top" aria-label="Drink shares within each ordering channel">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Drink</th>
-<th style="text-align: right;">App (8 orders)</th>
-<th style="text-align: right;">Counter (16 orders)</th>
+<th data-quarto-table-cell-role="th" scope="col">Drink</th>
+<th data-quarto-table-cell-role="th" scope="col">App (8 orders)</th>
+<th data-quarto-table-cell-role="th" scope="col">Counter (16 orders)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Coffee</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math></td>
+<th data-quarto-table-cell-role="th" scope="row">Coffee</th>
+<td class="text-end">4/8 = 50%</td>
+<td class="text-end">4/16 = 25%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Tea</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math></td>
+<th data-quarto-table-cell-role="th" scope="row">Tea</th>
+<td class="text-end">2/8 = 25%</td>
+<td class="text-end">8/16 = 50%</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Smoothie</td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math></td>
-<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math></td>
+<th data-quarto-table-cell-role="th" scope="row">Smoothie</th>
+<td class="text-end">2/8 = 25%</td>
+<td class="text-end">4/16 = 25%</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;"><strong>100%</strong></td>
-<td style="text-align: right;"><strong>100%</strong></td>
+<th data-quarto-table-cell-role="th" scope="row"><strong>Total</strong></th>
+<td class="text-end"><strong>100%</strong></td>
+<td class="text-end"><strong>100%</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Although both groups contain four Coffee orders, Coffee makes up <strong>50%</strong> of App orders and <strong>25%</strong> of Counter orders. A raw-count comparison would miss the unequal group sizes.</p>
+<p>Although both groups contain four Coffee orders, Coffee makes up <strong>50%</strong> of App orders and <strong>25%</strong> of Counter orders. The gap is <strong>25 percentage points</strong> because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.50</mn><mo>−</mo><mn>0.25</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.50-0.25=0.25</annotation></semantics></math>. The App share is also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.50</mn><mi>/</mi><mn>0.25</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0.50/0.25=2</annotation></semantics></math> times the Counter share. Calling it “25% higher” would confuse a difference in percentage points with a relative increase.</p>
 <p>One can instead compare <strong>channel within a drink type</strong> by using column denominators. For example, the App share of Coffee orders is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>, while its share of Tea orders is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/10=20\%</annotation></semantics></math>. Those are legitimate answers, but to a <em>different</em> question.</p>
 </section>
 <section id="claim22" class="level2">
@@ -535,63 +551,120 @@ Why do the conditional denominators differ?
 </section>
 <section id="check-your-reasoning" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-reasoning">Check your reasoning</h2>
-<p>A classmate claims “Tea among App orders is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">2/24</annotation></semantics></math>.” Explain what <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">2/24</annotation></semantics></math> actually represents and correct the answer.</p>
-<p><strong>Check:</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">2/24</annotation></semantics></math> represents <em>both App and Tea among all orders</em>, a joint relative frequency. Tea <strong>among App orders</strong> uses the eight App orders as the reference group, so the correct conditional relative frequency is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>.</p>
+<p>A school club holds two study sessions. Of 12 students who attended the morning session, 9 completed the practice set. Of 24 different students who attended the afternoon session, 12 completed it. A classmate argues that the afternoon session was more effective because more students finished.</p>
+<p>Write two sentences. Compare the completion rates, then explain what you can conclude about the effect of attending in the morning.</p>
+<details>
+<summary>
+Compare your reasoning with a sample response
+</summary>
+<p>The completion rate was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>12</mn><mo>=</mo><mn>75</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">9/12=75\%</annotation></semantics></math> in the morning and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>24</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">12/24=50\%</annotation></semantics></math> in the afternoon, a difference of 25 percentage points in favour of the morning group. The session time and completion were associated in these groups, but we have no evidence of random assignment, so differences in motivation could explain the result.</p>
+<p><strong>Check the direction.</strong> Of all 21 students who completed the set, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>21</mn><mo>≈</mo><mn>42.9</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">9/21\approx42.9\%</annotation></semantics></math> attended in the morning. This reverses the original condition.</p>
+</details>
 </section>
 <section id="practice22" class="level2">
 <h2 class="anchored" data-anchor-id="practice22">Practice</h2>
+<details>
+<summary>
+Refer to the café counts
+</summary>
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Channel</th>
+<th data-quarto-table-cell-role="th" scope="col">Coffee</th>
+<th data-quarto-table-cell-role="th" scope="col">Tea</th>
+<th data-quarto-table-cell-role="th" scope="col">Smoothie</th>
+<th data-quarto-table-cell-role="th" scope="col">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row">App</th>
+<td class="text-end">4</td>
+<td class="text-end">2</td>
+<td class="text-end">2</td>
+<td class="text-end">8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="row">Counter</th>
+<td class="text-end">4</td>
+<td class="text-end">8</td>
+<td class="text-end">4</td>
+<td class="text-end">16</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th" scope="row"><strong>Total</strong></th>
+<td class="text-end"><strong>8</strong></td>
+<td class="text-end"><strong>10</strong></td>
+<td class="text-end"><strong>6</strong></td>
+<td class="text-end"><strong>24</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
 <section class="original-practice" data-original-practice="2.2" data-bank-url="../../Problem%20Bank/original/unit-2/topic-2-2.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U2-T22-001">
 <div data-field="prompt"><p>What is the joint relative frequency of App and Tea?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>The intersection count is 2 and the grand total is 24: 2/24.</p></div>
+<div data-field="hint"><p>Which single cell counts both categories? For a joint proportion,
+every order belongs to the reference group.</p></div>
+<div data-field="solution"><p>Of 24 orders, 2 were both App and Tea. The joint relative frequency
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>24</mn><mo>≈</mo><mn>8.3</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/24\approx8.3\%</annotation></semantics></math>.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>2/8</p></div>
-<div data-field="option-B"><p>2/24</p></div>
-<div data-field="option-C"><p>2/10</p></div>
-<div data-field="option-D"><p>8/24</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{10}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T22-002">
 <div data-field="prompt"><p>What is the marginal relative frequency of Tea?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>The Tea column margin is 10 out of the grand total 24.</p></div>
+<div data-field="hint"><p>Find Tea in the totals row. You need both channels combined.</p></div>
+<div data-field="solution"><p>Sum both Tea cells. There were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">2+8=10</annotation></semantics></math>
+Tea orders out of 24, so the marginal relative frequency is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>24</mn><mo>≈</mo><mn>41.7</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10/24\approx41.7\%</annotation></semantics></math>.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>10/24</p></div>
-<div data-field="option-B"><p>2/8</p></div>
-<div data-field="option-C"><p>8/16</p></div>
-<div data-field="option-D"><p>2/24</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>10</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{10}{24}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>16</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{16}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T22-003">
 <div data-field="prompt"><p>What fraction of App orders were Tea?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>The App row total is 8, and two of these orders were Tea: 2/8.</p></div>
+<div data-field="hint"><p>Cover the Counter row. Which orders can still enter the
+denominator?</p></div>
+<div data-field="solution"><p>Two of the eight App orders were Tea, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>.
+Dividing by ten would answer the reverse question.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>2/10</p></div>
-<div data-field="option-B"><p>2/24</p></div>
-<div data-field="option-C"><p>2/8</p></div>
-<div data-field="option-D"><p>8/24</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{10}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T22-004">
 <div data-field="prompt"><p>What percentage of Tea orders came through App?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>The Tea column total is 10, with 2 App entries: 2/10=20%.</p></div>
+<div data-field="hint"><p>Read “of Tea orders” first. Ignore Coffee and Smoothie in both
+channels.</p></div>
+<div data-field="solution"><p>The Tea column contains ten orders. Two came through the App, so the
+share is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/10=20\%</annotation></semantics></math>.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>2/24</p></div>
-<div data-field="option-B"><p>2/8</p></div>
-<div data-field="option-C"><p>8/10</p></div>
-<div data-field="option-D"><p>2/10</p></div>
+<div data-field="option-A"><p>8.3%</p></div>
+<div data-field="option-B"><p>25%</p></div>
+<div data-field="option-C"><p>80%</p></div>
+<div data-field="option-D"><p>20%</p></div>
 </article>
 <article data-practice-id="MHS-U2-T22-005">
 <div data-field="prompt"><p>Which Tea percentages should be compared by channel?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>Within each channel Tea shares are 2/8=25% and 8/16=50%.</p></div>
+<div data-field="hint"><p>Use one denominator for the App row and a different denominator for
+the Counter row.</p></div>
+<div data-field="solution"><p>Within the App row, Tea accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>.
+Within the Counter row, it accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math>.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>App 50%, Counter 25%</p></div>
 <div data-field="option-B"><p>App 25%, Counter 50%</p></div>
@@ -600,11 +673,12 @@ denominator.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T22-006">
 <div data-field="prompt"><p>What statement is supported by these observations?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>Conditional drink proportions differ by channel, an association
-within these 24 records; causation and population generalization are not
-justified.</p></div>
+<div data-field="hint"><p>Look for a comparison supported by the table. Did anyone assign
+customers to an ordering channel?</p></div>
+<div data-field="solution"><p>Tea makes up 25% of App orders and 50% of Counter orders. This
+difference supports an association within these 24 records. The table
+provides no basis for a causal claim or a generalization to all
+cafés.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Drink type and ordering channel are associated in this table, without
 proven causation.</p></div>
@@ -615,10 +689,13 @@ proven causation.</p></div>
 <article data-practice-id="MHS-U2-T22-007">
 <div data-field="prompt"><p>Four Coffee orders came through each channel. What is the valid
 within-channel comparison?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>For App the denominator is 8 and for Counter 16, so 4/8=50% versus
-4/16=25%.</p></div>
+<div data-field="hint"><p>Four Coffee orders represent a different share of a group of eight
+than a group of sixteen.</p></div>
+<div data-field="solution"><p>Coffee accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>
+of App orders and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>
+of Counter orders. The App share is twice as large.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Both channels have 50% Coffee</p></div>
 <div data-field="option-B"><p>Both channels have 25% Coffee</p></div>
@@ -627,51 +704,66 @@ denominator.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T22-008">
 <div data-field="prompt"><p>Among Coffee orders, what fraction came through Counter?</p></div>
-<div data-field="hint"><p>Identify the correct group first; then determine the numerator and
-denominator.</p></div>
-<div data-field="solution"><p>The reference group contains 8 Coffee orders; 4 are Counter, giving
-4/8.</p></div>
+<div data-field="hint"><p>Start in the Coffee column and move down to its total. Which fraction
+of that total is in the Counter row?</p></div>
+<div data-field="solution"><p>Four of eight Coffee orders came from the Counter, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>.
+By contrast,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>
+of Counter orders were for Coffee.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>4/24</p></div>
-<div data-field="option-B"><p>4/16</p></div>
-<div data-field="option-C"><p>8/24</p></div>
-<div data-field="option-D"><p>4/8</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>4</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{4}{24}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>4</mn><mn>16</mn></mfrac><annotation encoding="application/x-tex">\frac{4}{16}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>4</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{4}{8}</annotation></semantics></math></p></div>
 </article>
 </template><noscript><div class="original-nojs"><ol>
 <li><strong>Question 1</strong><p>What is the joint relative frequency of App and Tea?</p>
-<div><strong>A.</strong> <p>2/8</p></div>
-<div><strong>B.</strong> <p>2/24</p></div>
-<div><strong>C.</strong> <p>2/10</p></div>
-<div><strong>D.</strong> <p>8/24</p></div>
-<details><summary>Show solution</summary><p>The intersection count is 2 and the grand total is 24: 2/24.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{10}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Of 24 orders, 2 were both App and Tea. The joint relative frequency
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>24</mn><mo>≈</mo><mn>8.3</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/24\approx8.3\%</annotation></semantics></math>.</p>
 </details></li>
 <li><strong>Question 2</strong><p>What is the marginal relative frequency of Tea?</p>
-<div><strong>A.</strong> <p>10/24</p></div>
-<div><strong>B.</strong> <p>2/8</p></div>
-<div><strong>C.</strong> <p>8/16</p></div>
-<div><strong>D.</strong> <p>2/24</p></div>
-<details><summary>Show solution</summary><p>The Tea column margin is 10 out of the grand total 24.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>10</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{10}{24}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>16</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{16}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Sum both Tea cells. There were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">2+8=10</annotation></semantics></math>
+Tea orders out of 24, so the marginal relative frequency is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>24</mn><mo>≈</mo><mn>41.7</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10/24\approx41.7\%</annotation></semantics></math>.</p>
 </details></li>
 <li><strong>Question 3</strong><p>What fraction of App orders were Tea?</p>
-<div><strong>A.</strong> <p>2/10</p></div>
-<div><strong>B.</strong> <p>2/24</p></div>
-<div><strong>C.</strong> <p>2/8</p></div>
-<div><strong>D.</strong> <p>8/24</p></div>
-<details><summary>Show solution</summary><p>The App row total is 8, and two of these orders were Tea: 2/8.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>10</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{10}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{24}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{8}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Two of the eight App orders were Tea, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>.
+Dividing by ten would answer the reverse question.</p>
 </details></li>
 <li><strong>Question 4</strong><p>What percentage of Tea orders came through App?</p>
-<div><strong>A.</strong> <p>2/24</p></div>
-<div><strong>B.</strong> <p>2/8</p></div>
-<div><strong>C.</strong> <p>8/10</p></div>
-<div><strong>D.</strong> <p>2/10</p></div>
-<details><summary>Show solution</summary><p>The Tea column total is 10, with 2 App entries: 2/10=20%.</p>
+<div><strong>A.</strong> <p>8.3%</p></div>
+<div><strong>B.</strong> <p>25%</p></div>
+<div><strong>C.</strong> <p>80%</p></div>
+<div><strong>D.</strong> <p>20%</p></div>
+<details><summary>Show solution</summary><p>The Tea column contains ten orders. Two came through the App, so the
+share is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/10=20\%</annotation></semantics></math>.</p>
 </details></li>
 <li><strong>Question 5</strong><p>Which Tea percentages should be compared by channel?</p>
 <div><strong>A.</strong> <p>App 50%, Counter 25%</p></div>
 <div><strong>B.</strong> <p>App 25%, Counter 50%</p></div>
 <div><strong>C.</strong> <p>App 20%, Counter 80%</p></div>
 <div><strong>D.</strong> <p>App 8.3%, Counter 33.3%</p></div>
-<details><summary>Show solution</summary><p>Within each channel Tea shares are 2/8=25% and 8/16=50%.</p>
+<details><summary>Show solution</summary><p>Within the App row, Tea accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2/8=25\%</annotation></semantics></math>.
+Within the Counter row, it accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/16=50\%</annotation></semantics></math>.</p>
 </details></li>
 <li><strong>Question 6</strong><p>What statement is supported by these observations?</p>
 <div><strong>A.</strong> <p>Drink type and ordering channel are associated in this table, without
@@ -679,9 +771,10 @@ proven causation.</p></div>
 <div><strong>B.</strong> <p>Using App causes customers to buy Coffee.</p></div>
 <div><strong>C.</strong> <p>No association exists because Coffee counts are equal.</p></div>
 <div><strong>D.</strong> <p>All cafés have the same drink mix.</p></div>
-<details><summary>Show solution</summary><p>Conditional drink proportions differ by channel, an association
-within these 24 records; causation and population generalization are not
-justified.</p>
+<details><summary>Show solution</summary><p>Tea makes up 25% of App orders and 50% of Counter orders. This
+difference supports an association within these 24 records. The table
+provides no basis for a causal claim or a generalization to all
+cafés.</p>
 </details></li>
 <li><strong>Question 7</strong><p>Four Coffee orders came through each channel. What is the valid
 within-channel comparison?</p>
@@ -689,16 +782,22 @@ within-channel comparison?</p>
 <div><strong>B.</strong> <p>Both channels have 25% Coffee</p></div>
 <div><strong>C.</strong> <p>App 50% Coffee; Counter 25% Coffee</p></div>
 <div><strong>D.</strong> <p>App 25% Coffee; Counter 50% Coffee</p></div>
-<details><summary>Show solution</summary><p>For App the denominator is 8 and for Counter 16, so 4/8=50% versus
-4/16=25%.</p>
+<details><summary>Show solution</summary><p>Coffee accounts for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>
+of App orders and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>
+of Counter orders. The App share is twice as large.</p>
 </details></li>
 <li><strong>Question 8</strong><p>Among Coffee orders, what fraction came through Counter?</p>
-<div><strong>A.</strong> <p>4/24</p></div>
-<div><strong>B.</strong> <p>4/16</p></div>
-<div><strong>C.</strong> <p>8/24</p></div>
-<div><strong>D.</strong> <p>4/8</p></div>
-<details><summary>Show solution</summary><p>The reference group contains 8 Coffee orders; 4 are Counter, giving
-4/8.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>4</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{4}{24}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>4</mn><mn>16</mn></mfrac><annotation encoding="application/x-tex">\frac{4}{16}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>8</mn><mn>24</mn></mfrac><annotation encoding="application/x-tex">\frac{8}{24}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>4</mn><mn>8</mn></mfrac><annotation encoding="application/x-tex">\frac{4}{8}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Four of eight Coffee orders came from the Counter, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>50</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/8=50\%</annotation></semantics></math>.
+By contrast,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>16</mn><mo>=</mo><mn>25</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/16=25\%</annotation></semantics></math>
+of Counter orders were for Coffee.</p>
 </details></li>
 </ol></div></noscript></section>
 <details class="lesson-sources">

@@ -28,8 +28,8 @@
         name + ' ' + recent + '</th><td class="cat-tallies">' + tally(data[i]) + '</td><td>' + data[i] +
         '</td><td>' + pct(data[i], processed) + '</td></tr>';
     }).join('');
-    return '<div class="table-responsive"><table class="compact-table cat-table"><caption>Processed responses: ' +
-      processed + ' of ' + n + '. Percentages refer to responses processed so far.</caption>' +
+    return '<div class="table-responsive" role="region" tabindex="0" aria-label="Travel method counts and shares"><table class="compact-table cat-table"><caption>Processed responses: ' +
+      processed + ' of ' + n + '. Percentages use responses counted so far, rounded to one decimal place as needed.</caption>' +
       '<thead><tr><th scope="col">Method</th><th scope="col">Tally</th><th scope="col">Count</th><th scope="col">Relative share</th></tr></thead>' +
       '<tbody>' + rows + '</tbody><tfoot><tr><th scope="row">Total</th><td>—</td><td>' +
       processed + '</td><td>' + pct(processed, processed) + '</td></tr></tfoot></table></div>';
@@ -37,7 +37,7 @@
   function tallyActivity(root) {
     let step = 0;
     root.innerHTML = '<h3>School A · one-response tally builder</h3>' +
-      '<p class="small-note">As you tally, each percentage uses the number of responses counted so far. The completed table uses all 40 responses.</p>' +
+      '<p data-preview class="cat-question"></p>' +
       '<div class="controls"><button type="button" data-add-one class="primary">Record 1</button>' +
       '<button type="button" data-add-five>Record 5</button>' +
       '<button type="button" data-finish>Complete all 40</button>' +
@@ -51,15 +51,22 @@
       display.innerHTML = tableHtml(running, active, step);
       root.dataset.processed = String(step);
       root.dataset.counts = running.join(',');
+      const preview = step < n ? 'Next response (' + (step + 1) + ' of ' + n + ') — ' + labels[shuffled[step]] : 'All responses recorded.';
+      root.querySelector('[data-preview]').textContent = preview;
+      const focused = document.activeElement;
       root.querySelector('[data-add-one]').disabled = step === n;
       root.querySelector('[data-add-five]').disabled = step === n;
       root.querySelector('[data-finish]').disabled = step === n;
       root.querySelector('[data-reset]').disabled = step === 0;
+      // When the activated button disables itself, keep keyboard focus in the activity.
+      if (root.contains(focused) && focused.disabled) {
+        root.querySelector(step === n ? '[data-reset]' : '[data-add-one]').focus();
+      }
       root.querySelector('.status').textContent = step === 0 ?
-        'Ready: 0 of 40 responses recorded. No categories selected and no percentages computed yet.' :
+        'No percentage is defined yet because the denominator is zero. ' + preview + '.' :
         step === n ?
         'Completed: 40 of 40 responses. Walk 8 (20%), Bicycle 6 (15%), Bus 18 (45%), Car 8 (20%). Frequencies total 40 and relative frequencies total 100%.' :
-        step + ' of 40 responses recorded. Latest category: ' + labels[active] + '. The percentages describe only the ' + step + ' responses processed so far.';
+        step + ' of 40 recorded. The latest response was ' + labels[active] + '. Its row now has ' + running[active] + ' of ' + step + ' (' + pct(running[active], step) + '). ' + preview + '.';
     };
     root.querySelector('[data-add-one]').addEventListener('click', () => { step = Math.min(n, step + 1); update(); });
     root.querySelector('[data-add-five]').addEventListener('click', () => { step = Math.min(n, step + 5); update(); });
@@ -72,41 +79,67 @@
     const options = labels.map((label, i) => '<option value="' + i + '">' + label + '</option>').join('');
     root.innerHTML = '<h3>Which group is the denominator?</h3><div class="controls">' +
       '<label>Category being described <select data-numerator aria-label="Numerator category">' + options + '</select></label>' +
-      '<label>Compare with <select data-comparison aria-label="Denominator group"><option value="all">All 40 sampled students</option>' +
-      options + '</select></label><button type="button" data-reset>Reset</button></div>' +
+      '<label>Compare with <select data-comparison aria-label="Denominator group"></select></label>' +
+      '<button type="button" data-reset>Reset</button></div>' +
       '<div class="cat-math" aria-live="off"></div><p class="status" role="status" aria-live="polite"></p>';
     const numerator = root.querySelector('[data-numerator]');
     const compare = root.querySelector('[data-comparison]');
-    numerator.value = '2'; compare.value = 'all';
+    // Each rectangle is one student. Shares show a single group. Ratios show
+    // two rows with a shared scale to avoid presenting a ratio as a share.
+    function row(size, filled, scale) {
+      const cells = Array.from({length:size}, (_,i) =>
+        '<rect x="' + (10*i+1) + '" y="1" width="8" height="18" rx="1" stroke="#165558" fill="' +
+          (i < filled ? '#087e83' : '#fff') + '"/>').join('');
+      return '<svg aria-hidden="true" width="100%" height="20" viewBox="0 0 ' + scale*10 +
+        ' 20" preserveAspectRatio="none">' + cells + '</svg>';
+    }
+    function updateGroups(keep) {
+      const a = Number(numerator.value);
+      const others = labels.map((_,i)=>i).filter(i=>i!==a);
+      compare.innerHTML = '<optgroup label="Share of a group"><option value="all">All 40 sampled students</option>' +
+        others.map(i=>'<option value="pair-' + i + '">' + labels[a] + ' or ' + labels[i] + '</option>').join('') +
+        '</optgroup><optgroup label="Ratio of counts">' +
+        others.map(i=>'<option value="' + i + '">' + labels[i] + '</option>').join('') + '</optgroup>';
+      if (Array.from(compare.options).some(opt=>opt.value===keep)) compare.value=keep;
+      render();
+    }
     function render() {
       const a = Number(numerator.value), reference = compare.value;
-      const total = reference === 'all' ? n : counts[Number(reference)];
-      const ratio = counts[a] / total;
-      const isWhole = reference === 'all';
-      const numeratorLabel = labels[a];
-      const denominatorLabel = isWhole ? 'all 40 sampled students' : labels[Number(reference)] + ' respondents';
-      const g = gcd(counts[a], total);
+      const pair = reference.startsWith('pair-');
+      const whole = reference === 'all';
+      const b = whole ? null : Number(reference.replace('pair-', ''));
+      const part = counts[a], total = whole ? n : pair ? part + counts[b] : counts[b];
+      const name = labels[a], group = compare.selectedOptions[0].text;
+      const g = gcd(part, total), exact = (1000 * part) % total === 0;
+      const decimal = String(Number((part / total).toFixed(3)));
+      const relation = exact ? ' = ' : ' ≈ ';
+      const share = whole || pair;
+      const result = share ? pct(part, total) : decimal;
+      const scale = Math.max(part, total);
+      const diagram = share ?
+        '<p>' + name + ' · ' + part + ' filled out of ' + total + '</p>' + row(total, part, total) :
+        '<p>' + name + ' · ' + part + '</p>' + row(part, part, scale) +
+        '<p>' + group + ' · ' + total + '</p>' + row(total, 0, scale);
       root.dataset.numerator = String(a);
       root.dataset.denominator = String(reference);
-      root.querySelector('.cat-math').innerHTML = '<p><strong>' + counts[a] + ' / ' + total + '</strong> = ' +
-        ratio.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') +
-        (isWhole ? ' = <strong>' + pct(counts[a], total) + '</strong>' : '') +
-        '</p><p>Labelled ratio: <strong>' + numeratorLabel + ' to ' +
-        (isWhole ? 'all' : labels[Number(reference)]) + ' = ' + counts[a] + ':' + total +
-        ' = ' + (counts[a] / g) + ':' + (total / g) + '</strong></p>';
-      root.querySelector('.status').textContent = isWhole ?
-        'Part to whole: ' + counts[a] + ' of the ' + n + ' sampled students reported ' +
-          numeratorLabel + ', which is ' + pct(counts[a], n) + ' of the sample.' :
-        'Part to part: among the recorded single-response counts, ' + numeratorLabel +
-          ' has ' + counts[a] + ' observations, while ' + labels[Number(reference)] +
-          ' has ' + total + '. The quotient ' + ratio.toFixed(2) +
-          ' compares these category counts; it is not a percentage of all 40 respondents.';
-      root.querySelector('.cat-math').setAttribute('aria-label','Numerator '+numeratorLabel+'; denominator '+denominatorLabel);
+      root.querySelector('.cat-math').innerHTML = diagram +
+        '<p class="small-note">Each rectangle represents one student.</p>' +
+        (pair ? '<p>Group size = ' + part + ' + ' + counts[b] + ' = ' + total + '</p>' : '') +
+        '<p data-quotient><strong>' + part + ' / ' + total + '</strong>' + relation + decimal +
+        (share ? ' = <strong>' + result + '</strong>' : '') + '</p>' +
+        '<p>Ratio of ' + name + ' to ' + (pair ? '('+group+')' : group) + ' = <strong>' +
+        part + ':' + total + ' = ' + part/g + ':' + total/g + '</strong></p>';
+      root.querySelector('.status').textContent = share ?
+        'Among ' + (whole ? 'all 40 sampled students' : 'the ' + total + ' who chose ' + group) +
+        ', ' + part + ' chose ' + name + '. That is ' + (exact ? '' : 'about ') + result + ' of this group.' :
+        'For every ' + total/g + ' who chose ' + group + ', ' + part/g + ' chose ' + name +
+        '. This compares two counts. To find a percentage, choose a group that includes ' + name + '.';
     }
-    numerator.addEventListener('change', render);
+    numerator.addEventListener('change', () => updateGroups(compare.value));
     compare.addEventListener('change', render);
-    root.querySelector('[data-reset]').addEventListener('click', () => { numerator.value='2';compare.value='all';render(); });
-    render();
+    function reset() { numerator.value='2'; updateGroups('all'); }
+    root.querySelector('[data-reset]').addEventListener('click', reset);
+    reset();
   }
 
   const cases = [

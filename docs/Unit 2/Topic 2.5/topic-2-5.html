@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -370,29 +370,38 @@ ul.task-list li input[type="checkbox"] {
 <section id="intersection25" class="level2">
 <h2 class="anchored" data-anchor-id="intersection25">The intersection: “A and B”</h2>
 <p>Suppose one fair six-sided die is rolled. Define</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">(even)</mtext><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">(at least 4)</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
-A=\{2,4,6\}\quad\text{(even)},\qquad
-B=\{4,5,6\}\quad\text{(at least 4)}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>A</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">(even)</mtext><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>B</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">(at least 4)</mtext><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+A&amp;=\{2,4,6\}\quad\text{(even)},\\
+B&amp;=\{4,5,6\}\quad\text{(at least 4)}.
+\end{aligned}
 </annotation></semantics></math></p>
 <p>The <strong>intersection</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cap B</annotation></semantics></math> contains the outcomes satisfying both conditions. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A\cap B=\{4,6\}</annotation></semantics></math>, so the <strong>joint probability</strong> is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>2</mn><mn>6</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 P(A\cap B)=\frac{2}{6}=\frac13.
 </annotation></semantics></math></p>
 <p>The numerator counts the outcomes in <em>both</em> sets; the denominator counts all six equally likely die faces. Joint probability is not the conditional probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(A\mid B)</annotation></semantics></math>: a conditional probability uses the restricted group after the vertical bar.</p>
-<p>In a two-way frequency table, the intersection is the count in the cell where the events meet, divided by the entire table total when one observation is selected uniformly. For example, among 80 completed orders, suppose 12 are both mobile orders and hot drinks. The joint probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>80</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">12/80=0.15</annotation></semantics></math>, not <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">all mobile orders</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">12/(\text{all mobile orders})</annotation></semantics></math>.</p>
+<p>In a two-way frequency table, the cell where two categories meet counts the observations in their intersection. To turn this count into a joint probability for a uniform random selection, divide by the entire table total. For example, among 80 completed orders, suppose 12 are both mobile orders and hot drinks. The joint probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>80</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">12/80=0.15</annotation></semantics></math>, not <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">all mobile orders</mtext><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">12/(\text{all mobile orders})</annotation></semantics></math>.</p>
 </section>
 <section id="disjoint25" class="level2">
 <h2 class="anchored" data-anchor-id="disjoint25">Prove whether the events are disjoint</h2>
-<p>Events <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> are mutually exclusive when no outcome can satisfy both. In the discrete probability models used here, this corresponds to</p>
+<p>Events <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> are mutually exclusive when no outcome can satisfy both. In symbols, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">A\cap B=\varnothing</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⌀</mi><annotation encoding="application/x-tex">\varnothing</annotation></semantics></math> means the empty set. This guarantees</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mi>.</mi></mrow></menclose><annotation encoding="application/x-tex">
 \boxed{P(A\cap B)=0.}
 </annotation></semantics></math></p>
+<details class="solution">
+<summary>
+Why does a shared face settle the question?
+</summary>
+<p>Each face of a fair six-sided die contributes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math> of probability. One shared face already gives the intersection a positive probability. With no shared face, the intersection is empty and its probability is zero. This argument works for any finite model in which each listed outcome has positive probability.</p>
+</details>
 <p>For one die roll, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">C=\{1,3,5\}</annotation></semantics></math> (odd). Since an outcome cannot be even and odd at the same time, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>C</mi><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">A\cap C=\varnothing</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A\cap C)=0</annotation></semantics></math>. By contrast, <strong>even</strong> and <strong>at least 4</strong> are <em>not</em> disjoint: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> satisfy both.</p>
 <p><strong>Name the complete trial.</strong> On two coin tosses, “first toss is heads” and “second toss is tails” can happen together: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">HT</annotation></semantics></math> belongs to both. Different event descriptions do not automatically mean no overlap.</p>
 </section>
 <section id="explorer25" class="level2">
 <h2 class="anchored" data-anchor-id="explorer25">Explore overlapping and disjoint events</h2>
-<p>For one fair die, select two event descriptions. The six boxes represent equally likely elementary outcomes. A face can belong to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, both, or neither. Predict the overlap before selecting a pair.</p>
+<p>Each button gives event <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> first and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> second. Predict which faces they share, then try <strong>Even / Odd</strong> and <strong>At most 2 / At least 5</strong>. Both pairs are disjoint. Which pair also covers the entire die?</p>
+<p><strong>Build your own pair.</strong> Start with <strong>Even / Odd</strong>. Move face <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> while keeping it in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. Then remove it from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. What changed at each step?</p>
 <div class="disjoint25" data-disjoint25="">
   <div class="disjoint25-actions" role="group" aria-label="Select an event pair">
     <button type="button" data-disjoint25-choice="evenodd" aria-pressed="false">Even / Odd</button>
@@ -400,6 +409,10 @@ P(A\cap B)=\frac{2}{6}=\frac13.
     <button type="button" data-disjoint25-choice="lowhigh" aria-pressed="false">At most 2 / At least 5</button>
     <button type="button" data-disjoint25-choice="loweven" aria-pressed="false">At most 2 / Even</button>
     <button type="button" data-disjoint25-reset="">Reset</button>
+  </div>
+  <div class="disjoint25-editor">
+    <fieldset><legend>Choose faces in A</legend><div data-edit25="a"></div></fieldset>
+    <fieldset><legend>Choose faces in B</legend><div data-edit25="b"></div></fieldset>
   </div>
   <div class="disjoint25-legend" aria-label="Membership legend"><span>A only</span><span>B only</span><span>Both A and B</span><span>Neither</span></div>
   <ol class="disjoint25-faces" aria-label="Possible die outcomes">
@@ -410,24 +423,39 @@ P(A\cap B)=\frac{2}{6}=\frac13.
     <p>Intersection: <strong data-disjoint25-set="">—</strong></p>
     <p>Joint probability: <strong data-disjoint25-p="">—</strong></p>
     <p>Mutually exclusive? <strong data-disjoint25-answer="">—</strong></p>
+    <p>Complements? <strong data-disjoint25-complements="">—</strong></p>
   </div>
-  <p class="disjoint25-static">Without JavaScript: even {2,4,6} and odd {1,3,5} do not overlap; even and at least 4 share {4,6}, with joint probability 2/6.</p>
+  <p class="disjoint25-static">Even and odd are disjoint and cover the die. At most 2 and at least 5 are disjoint but leave out 3 and 4. Even and at least 4 share {4,6}, giving 2/6. At most 2 and even share only 2, giving 1/6.</p>
 </div>
-<p>The diagram reports <strong>membership</strong>, not geometric probability area. A pair is disjoint if and only if the joint probability shown is zero for this die model.</p>
+<p><strong>Complements</strong> must pass two tests. They share no outcomes and together they cover every outcome. Mutually exclusive events need to pass only the first test.</p>
+<details class="solution">
+<summary>
+Check both pairs and the change to face 6
+</summary>
+<p>Even and odd cover all six faces. By contrast, the events “at most 2” and “at least 5” leave faces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> outside both sets. Their joint probability is zero, but they are not complements.</p>
+<p>Adding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> to the odd set while keeping it in the even set creates one shared face. The joint probability goes from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>. Removing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> returns the probability to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>. Every face again belongs to exactly one set, so the two new sets are complements.</p>
+</details>
 </section>
 <section id="examples25" class="level2">
 <h2 class="anchored" data-anchor-id="examples25">Worked examples: justify your conclusion</h2>
-<p><strong>Example 1: One card.</strong> A standard deck has 52 cards. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> mean <em>a heart</em> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> mean <em>a king</em>. The king of hearts is in both events:</p>
+<p><strong>Example 1: One card.</strong> Select one card uniformly from a standard 52-card deck. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> mean <em>a heart</em> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> mean <em>a king</em>. The king of hearts is in both events:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mo>∩</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>52</mn></mfrac><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 P(H\cap K)=\frac{1}{52}&gt;0.
 </annotation></semantics></math></p>
 <p>Therefore, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> are <strong>not mutually exclusive</strong>. A Venn diagram would place the king of hearts in the overlapping region.</p>
 <p><strong>Example 2: One selected school lunch.</strong> Suppose students choose exactly one side, fruit <strong>or</strong> chips. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> as <em>fruit chosen</em> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> as <em>chips chosen</em>. By the stated rule, no student chooses both sides on the same lunch: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo>∩</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(F\cap C)=0</annotation></semantics></math>. Thus the events are mutually exclusive. If the cafeteria allowed students to select both, the conclusion could change; check the sampling rule.</p>
-<p><strong>Example 3: Two independent tosses.</strong> The sample space is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>H</mi><mo>,</mo><mi>H</mi><mi>T</mi><mo>,</mo><mi>T</mi><mi>H</mi><mo>,</mo><mi>T</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{HH,HT,TH,TT\}</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> be <em>first toss heads</em>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> be <em>second toss tails</em>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>H</mi><mo>,</mo><mi>H</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{HH,HT\}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>T</mi><mo>,</mo><mi>T</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B=\{HT,TT\}</annotation></semantics></math>. Their intersection is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{HT\}</annotation></semantics></math>:</p>
+<p><strong>Example 3 · Two independent tosses of a fair coin.</strong> The sample space is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>H</mi><mo>,</mo><mi>H</mi><mi>T</mi><mo>,</mo><mi>T</mi><mi>H</mi><mo>,</mo><mi>T</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{HH,HT,TH,TT\}</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> be <em>first toss heads</em>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> be <em>second toss tails</em>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>H</mi><mo>,</mo><mi>H</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{HH,HT\}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>T</mi><mo>,</mo><mi>T</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B=\{HT,TT\}</annotation></semantics></math>. Their intersection is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>H</mi><mi>T</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{HT\}</annotation></semantics></math>:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 P(A\cap B)=\frac14&gt;0.
 </annotation></semantics></math></p>
 <p>They are not mutually exclusive, even though they concern two different tosses.</p>
+<p><strong>A zero in a sample.</strong> In a survey of 40 students, nobody reported playing both volleyball and chess. Do we know that these activities are mutually exclusive for the whole school?</p>
+<details class="solution">
+<summary>
+Check the group in the claim
+</summary>
+<p>If we choose uniformly from the 40 responses, the joint probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0/40=0</annotation></semantics></math>. The survey does not rule out a student elsewhere in the school who does both activities. For a claim about all students, we would need a rule excluding overlap or evidence covering the entire school.</p>
+</details>
 </section>
 <section id="reason25" class="level2">
 <h2 class="anchored" data-anchor-id="reason25">How to explain a claim</h2>
@@ -449,38 +477,69 @@ P(A\cap B)=\frac14&gt;0.
 <h2 class="anchored" data-anchor-id="practice25">Practice</h2>
 <section class="original-practice" data-original-practice="2.5" data-bank-url="../../Problem%20Bank/original/unit-2/topic-2-5.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U2-T25-001">
-<div data-field="prompt"><p>One fair die is rolled. Let A be even and B be odd. Which statement
-is correct?</p></div>
-<div data-field="hint"><p>List the numbers belonging to both event sets.</p></div>
-<div data-field="solution"><p>Even={2,4,6}, odd={1,3,5}; no face belongs to both, so the
-intersection is empty and its probability is 0.</p></div>
+<div data-field="prompt"><p>Roll one fair six-sided die. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+mean even and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+mean odd. Which statement is correct?</p></div>
+<div data-field="hint"><p>Look for a face that meets both conditions.</p></div>
+<div data-field="solution"><p>The sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,4,6\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,3,5\}</annotation></semantics></math>
+have no face in common. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=0</annotation></semantics></math>
+and the events are disjoint. Having equal probabilities alone cannot
+establish disjointness.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>A and B are disjoint because P(A and B)=0.</p></div>
-<div data-field="option-B"><p>A and B overlap on face 2.</p></div>
-<div data-field="option-C"><p>P(A and B)=1/2.</p></div>
-<div data-field="option-D"><p>A and B are disjoint because their individual probabilities are
-equal.</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+are disjoint because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=0</annotation></semantics></math>.</p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+overlap on face 2.</p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=1/2</annotation></semantics></math>.</p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+are disjoint because their individual probabilities are equal.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-002">
-<div data-field="prompt"><p>One fair die is rolled. Let A mean even and B mean at least 4. What
-is P(A and B)?</p></div>
-<div data-field="hint"><p>Find the intersection of {2,4,6} and {4,5,6}.</p></div>
-<div data-field="solution"><p>The shared faces are 4 and 6. Both occur on 2 of 6 equally likely
-outcomes, so P(A and B)=2/6=1/3.</p></div>
+<div data-field="prompt"><p>Roll one fair six-sided die. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+mean even and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+mean at least 4. What is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(A\cap B)</annotation></semantics></math>?</p></div>
+<div data-field="hint"><p>Start with the faces at least 4. Which are also even?</p></div>
+<div data-field="solution"><p>Among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">4,5,6</annotation></semantics></math>,
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>
+are even. A joint probability uses all six faces in the denominator, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=2/6=1/3</annotation></semantics></math>.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>0</p></div>
-<div data-field="option-B"><p>1/6</p></div>
-<div data-field="option-C"><p>1/3</p></div>
-<div data-field="option-D"><p>1/2</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{6}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{3}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-003">
-<div data-field="prompt"><p>A standard 52-card deck has four kings. Events H=draw a heart and
-K=draw a king. Are H and K disjoint?</p></div>
-<div data-field="hint"><p>Ask whether any king is also a heart.</p></div>
-<div data-field="solution"><p>The king of hearts lies in the intersection, giving P(H and
-K)=1/52&gt;0. The events are not disjoint.</p></div>
+<div data-field="prompt"><p>Draw one card uniformly from a standard 52-card deck. Are drawing a
+heart and drawing a king disjoint events?</p></div>
+<div data-field="hint"><p>Can a single card have both the required suit and the required
+rank?</p></div>
+<div data-field="solution"><p>Exactly one card, the king of hearts, has both properties. Its
+probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>52</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1/52&gt;0</annotation></semantics></math>.
+One shared outcome is enough to rule out disjointness.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Yes, because there are more hearts than kings.</p></div>
 <div data-field="option-B"><p>No, because the king of hearts satisfies both.</p></div>
@@ -488,27 +547,29 @@ K)=1/52&gt;0. The events are not disjoint.</p></div>
 <div data-field="option-D"><p>No, because all four kings are hearts.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-004">
-<div data-field="prompt"><p>An event records one purchased ticket from 120 tickets. 18 tickets
-are both weekday tickets and discounted tickets. What is the joint
-probability of weekday and discounted?</p></div>
-<div data-field="hint"><p>A joint probability uses the full 120-ticket denominator.</p></div>
-<div data-field="solution"><p>P(weekday and discounted)=18/120=0.15. The condition does not
-restrict the sample space, so the denominator is all tickets.</p></div>
+<div data-field="prompt"><p>Choose one of 120 tickets uniformly at random. Of the 120 tickets, 60
+are for weekdays, 30 are discounted and 18 satisfy both descriptions.
+What is the joint probability of a weekday ticket and a discount?</p></div>
+<div data-field="hint"><p>Has the question restricted the selection to a subgroup?</p></div>
+<div data-field="solution"><p>All 120 tickets can be selected. Exactly 18 qualify for both events,
+so the answer is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>120</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">18/120=0.15</annotation></semantics></math>.
+Dividing by 60 or 30 would answer a conditional question.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>18/120</p></div>
-<div data-field="option-B"><p>18/(all weekday tickets)</p></div>
-<div data-field="option-C"><p>18/(all discounted tickets)</p></div>
-<div data-field="option-D"><p>0</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>18</mn><mn>120</mn></mfrac><annotation encoding="application/x-tex">\frac{18}{120}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>18</mn><mn>60</mn></mfrac><annotation encoding="application/x-tex">\frac{18}{60}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>18</mn><mn>30</mn></mfrac><annotation encoding="application/x-tex">\frac{18}{30}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-005">
-<div data-field="prompt"><p>For a particular lunch, each diner chooses exactly one of two
-included sides: fruit or chips. Can ‘fruit selected’ and ‘chips
-selected’ be mutually exclusive?</p></div>
-<div data-field="hint"><p>Define one trial as selecting a single diner and their single
-included side.</p></div>
-<div data-field="solution"><p>Because each diner selects exactly one side, one selection cannot
-satisfy both descriptions. Their intersection is empty and
-P(both)=0.</p></div>
+<div data-field="prompt"><p>At lunch each diner chooses exactly one side, fruit or chips. For a
+single diner, are the events “chooses fruit” and “chooses chips”
+mutually exclusive?</p></div>
+<div data-field="hint"><p>Keep the trial fixed at one diner and one lunch.</p></div>
+<div data-field="solution"><p>The one-side rule prevents any diner from selecting both, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">both</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(\text{both})=0</annotation></semantics></math>.
+This establishes disjointness even if one side is far more popular than
+the other.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>No, because both sides are served in the cafeteria.</p></div>
 <div data-field="option-B"><p>No, because both can be chosen by different diners.</p></div>
@@ -516,11 +577,23 @@ P(both)=0.</p></div>
 <div data-field="option-D"><p>Yes, because their probabilities must both be 1/2.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-006">
-<div data-field="prompt"><p>A fair coin is tossed twice. A=first toss heads and B=second toss
-tails. Which ordered result is in A and B?</p></div>
-<div data-field="hint"><p>Find the two-toss sequence with H first and T second.</p></div>
-<div data-field="solution"><p>HT satisfies both descriptions. Thus P(A and B)=1/4 and these events
-are not disjoint.</p></div>
+<div data-field="prompt"><p>Toss a fair coin twice independently. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+mean first toss heads and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+mean second toss tails. Which ordered result is in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cap B</annotation></semantics></math>?</p></div>
+<div data-field="hint"><p>Check each position separately.</p></div>
+<div data-field="solution"><p>The first letter must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and the second must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">HT</annotation></semantics></math>
+works. It is one of four equally likely outcomes, so the joint
+probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+and the events can occur together.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>HH</p></div>
 <div data-field="option-B"><p>HT</p></div>
@@ -528,11 +601,24 @@ are not disjoint.</p></div>
 <div data-field="option-D"><p>TT</p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-007">
-<div data-field="prompt"><p>Suppose P(A)=0.45, P(B)=0.35, and P(A and B)=0.08. Which conclusion
-is supported?</p></div>
-<div data-field="hint"><p>The test for disjointness is the probability of the intersection.</p></div>
-<div data-field="solution"><p>Since P(A and B)=0.08&gt;0, the events can occur together and are not
-mutually exclusive.</p></div>
+<div data-field="prompt"><p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">P(A)=0.45</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">P(B)=0.35</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=0.08</annotation></semantics></math>.
+Which conclusion is supported?</p></div>
+<div data-field="hint"><p>What would the intersection probability have to be if the events were
+disjoint?</p></div>
+<div data-field="solution"><p>The joint probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.08</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0.08&gt;0</annotation></semantics></math>.
+Thus the two events can happen together. The given probabilities are
+consistent because the four separate regions have probabilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.37</mn><annotation encoding="application/x-tex">0.37</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.27</mn><annotation encoding="application/x-tex">0.27</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.28</mn><annotation encoding="application/x-tex">0.28</annotation></semantics></math>,
+which total 1.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>A and B are disjoint.</p></div>
 <div data-field="option-B"><p>A and B must be identical.</p></div>
@@ -541,92 +627,169 @@ mutually exclusive.</p></div>
 1.</p></div>
 </article>
 <article data-practice-id="MHS-U2-T25-008">
-<div data-field="prompt"><p>For one fair die, A={1,2} and B={2,3,4}. What is P(A and B)?</p></div>
-<div data-field="hint"><p>Only outcomes present in both lists belong to the intersection.</p></div>
-<div data-field="solution"><p>The only shared face is 2, so P(A and B)=1/6; therefore the events
-are not disjoint.</p></div>
+<div data-field="prompt"><p>For one fair six-sided die,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{1,2\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B=\{2,3,4\}</annotation></semantics></math>.
+What is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(A\cap B)</annotation></semantics></math>?</p></div>
+<div data-field="hint"><p>Which number appears on both lists?</p></div>
+<div data-field="solution"><p>Only face
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+belongs to both sets, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A\cap B=\{2\}</annotation></semantics></math>.
+This one outcome out of six has probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>.
+The events overlap.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>0</p></div>
-<div data-field="option-B"><p>1/6</p></div>
-<div data-field="option-C"><p>2/6</p></div>
-<div data-field="option-D"><p>3/6</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{6}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{6}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{3}{6}</annotation></semantics></math></p></div>
 </article>
 </template><noscript><div class="original-nojs"><ol>
-<li><strong>Question 1</strong><p>One fair die is rolled. Let A be even and B be odd. Which statement
-is correct?</p>
-<div><strong>A.</strong> <p>A and B are disjoint because P(A and B)=0.</p></div>
-<div><strong>B.</strong> <p>A and B overlap on face 2.</p></div>
-<div><strong>C.</strong> <p>P(A and B)=1/2.</p></div>
-<div><strong>D.</strong> <p>A and B are disjoint because their individual probabilities are
-equal.</p></div>
-<details><summary>Show solution</summary><p>Even={2,4,6}, odd={1,3,5}; no face belongs to both, so the
-intersection is empty and its probability is 0.</p>
+<li><strong>Question 1</strong><p>Roll one fair six-sided die. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+mean even and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+mean odd. Which statement is correct?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+are disjoint because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=0</annotation></semantics></math>.</p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+overlap on face 2.</p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=1/2</annotation></semantics></math>.</p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+are disjoint because their individual probabilities are equal.</p></div>
+<details><summary>Show solution</summary><p>The sets
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,4,6\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,3,5\}</annotation></semantics></math>
+have no face in common. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=0</annotation></semantics></math>
+and the events are disjoint. Having equal probabilities alone cannot
+establish disjointness.</p>
 </details></li>
-<li><strong>Question 2</strong><p>One fair die is rolled. Let A mean even and B mean at least 4. What
-is P(A and B)?</p>
-<div><strong>A.</strong> <p>0</p></div>
-<div><strong>B.</strong> <p>1/6</p></div>
-<div><strong>C.</strong> <p>1/3</p></div>
-<div><strong>D.</strong> <p>1/2</p></div>
-<details><summary>Show solution</summary><p>The shared faces are 4 and 6. Both occur on 2 of 6 equally likely
-outcomes, so P(A and B)=2/6=1/3.</p>
+<li><strong>Question 2</strong><p>Roll one fair six-sided die. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+mean even and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+mean at least 4. What is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(A\cap B)</annotation></semantics></math>?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{6}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>3</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{3}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>2</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{2}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">4,5,6</annotation></semantics></math>,
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>
+are even. A joint probability uses all six faces in the denominator, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=2/6=1/3</annotation></semantics></math>.</p>
 </details></li>
-<li><strong>Question 3</strong><p>A standard 52-card deck has four kings. Events H=draw a heart and
-K=draw a king. Are H and K disjoint?</p>
+<li><strong>Question 3</strong><p>Draw one card uniformly from a standard 52-card deck. Are drawing a
+heart and drawing a king disjoint events?</p>
 <div><strong>A.</strong> <p>Yes, because there are more hearts than kings.</p></div>
 <div><strong>B.</strong> <p>No, because the king of hearts satisfies both.</p></div>
 <div><strong>C.</strong> <p>Yes, because just one card belongs to both.</p></div>
 <div><strong>D.</strong> <p>No, because all four kings are hearts.</p></div>
-<details><summary>Show solution</summary><p>The king of hearts lies in the intersection, giving P(H and
-K)=1/52&gt;0. The events are not disjoint.</p>
+<details><summary>Show solution</summary><p>Exactly one card, the king of hearts, has both properties. Its
+probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>52</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1/52&gt;0</annotation></semantics></math>.
+One shared outcome is enough to rule out disjointness.</p>
 </details></li>
-<li><strong>Question 4</strong><p>An event records one purchased ticket from 120 tickets. 18 tickets
-are both weekday tickets and discounted tickets. What is the joint
-probability of weekday and discounted?</p>
-<div><strong>A.</strong> <p>18/120</p></div>
-<div><strong>B.</strong> <p>18/(all weekday tickets)</p></div>
-<div><strong>C.</strong> <p>18/(all discounted tickets)</p></div>
-<div><strong>D.</strong> <p>0</p></div>
-<details><summary>Show solution</summary><p>P(weekday and discounted)=18/120=0.15. The condition does not
-restrict the sample space, so the denominator is all tickets.</p>
+<li><strong>Question 4</strong><p>Choose one of 120 tickets uniformly at random. Of the 120 tickets, 60
+are for weekdays, 30 are discounted and 18 satisfy both descriptions.
+What is the joint probability of a weekday ticket and a discount?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>18</mn><mn>120</mn></mfrac><annotation encoding="application/x-tex">\frac{18}{120}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>18</mn><mn>60</mn></mfrac><annotation encoding="application/x-tex">\frac{18}{60}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>18</mn><mn>30</mn></mfrac><annotation encoding="application/x-tex">\frac{18}{30}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>All 120 tickets can be selected. Exactly 18 qualify for both events,
+so the answer is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>120</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">18/120=0.15</annotation></semantics></math>.
+Dividing by 60 or 30 would answer a conditional question.</p>
 </details></li>
-<li><strong>Question 5</strong><p>For a particular lunch, each diner chooses exactly one of two
-included sides: fruit or chips. Can ‘fruit selected’ and ‘chips
-selected’ be mutually exclusive?</p>
+<li><strong>Question 5</strong><p>At lunch each diner chooses exactly one side, fruit or chips. For a
+single diner, are the events “chooses fruit” and “chooses chips”
+mutually exclusive?</p>
 <div><strong>A.</strong> <p>No, because both sides are served in the cafeteria.</p></div>
 <div><strong>B.</strong> <p>No, because both can be chosen by different diners.</p></div>
 <div><strong>C.</strong> <p>Yes, because each selected diner chooses exactly one side.</p></div>
 <div><strong>D.</strong> <p>Yes, because their probabilities must both be 1/2.</p></div>
-<details><summary>Show solution</summary><p>Because each diner selects exactly one side, one selection cannot
-satisfy both descriptions. Their intersection is empty and
-P(both)=0.</p>
+<details><summary>Show solution</summary><p>The one-side rule prevents any diner from selecting both, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">both</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(\text{both})=0</annotation></semantics></math>.
+This establishes disjointness even if one side is far more popular than
+the other.</p>
 </details></li>
-<li><strong>Question 6</strong><p>A fair coin is tossed twice. A=first toss heads and B=second toss
-tails. Which ordered result is in A and B?</p>
+<li><strong>Question 6</strong><p>Toss a fair coin twice independently. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+mean first toss heads and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+mean second toss tails. Which ordered result is in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cap B</annotation></semantics></math>?</p>
 <div><strong>A.</strong> <p>HH</p></div>
 <div><strong>B.</strong> <p>HT</p></div>
 <div><strong>C.</strong> <p>TH</p></div>
 <div><strong>D.</strong> <p>TT</p></div>
-<details><summary>Show solution</summary><p>HT satisfies both descriptions. Thus P(A and B)=1/4 and these events
-are not disjoint.</p>
+<details><summary>Show solution</summary><p>The first letter must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+and the second must be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.
+Only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">HT</annotation></semantics></math>
+works. It is one of four equally likely outcomes, so the joint
+probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>
+and the events can occur together.</p>
 </details></li>
-<li><strong>Question 7</strong><p>Suppose P(A)=0.45, P(B)=0.35, and P(A and B)=0.08. Which conclusion
-is supported?</p>
+<li><strong>Question 7</strong><p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">P(A)=0.45</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">P(B)=0.35</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">P(A\cap B)=0.08</annotation></semantics></math>.
+Which conclusion is supported?</p>
 <div><strong>A.</strong> <p>A and B are disjoint.</p></div>
 <div><strong>B.</strong> <p>A and B must be identical.</p></div>
 <div><strong>C.</strong> <p>A and B are not disjoint.</p></div>
 <div><strong>D.</strong> <p>The probabilities are invalid because their sum is greater than
 1.</p></div>
-<details><summary>Show solution</summary><p>Since P(A and B)=0.08&gt;0, the events can occur together and are not
-mutually exclusive.</p>
+<details><summary>Show solution</summary><p>The joint probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.08</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0.08&gt;0</annotation></semantics></math>.
+Thus the two events can happen together. The given probabilities are
+consistent because the four separate regions have probabilities
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.37</mn><annotation encoding="application/x-tex">0.37</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.27</mn><annotation encoding="application/x-tex">0.27</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.28</mn><annotation encoding="application/x-tex">0.28</annotation></semantics></math>,
+which total 1.</p>
 </details></li>
-<li><strong>Question 8</strong><p>For one fair die, A={1,2} and B={2,3,4}. What is P(A and B)?</p>
-<div><strong>A.</strong> <p>0</p></div>
-<div><strong>B.</strong> <p>1/6</p></div>
-<div><strong>C.</strong> <p>2/6</p></div>
-<div><strong>D.</strong> <p>3/6</p></div>
-<details><summary>Show solution</summary><p>The only shared face is 2, so P(A and B)=1/6; therefore the events
-are not disjoint.</p>
+<li><strong>Question 8</strong><p>For one fair six-sided die,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A=\{1,2\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">B=\{2,3,4\}</annotation></semantics></math>.
+What is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(A\cap B)</annotation></semantics></math>?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>1</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{1}{6}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>2</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{2}{6}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>3</mn><mn>6</mn></mfrac><annotation encoding="application/x-tex">\frac{3}{6}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Only face
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+belongs to both sets, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">A\cap B=\{2\}</annotation></semantics></math>.
+This one outcome out of six has probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>.
+The events overlap.</p>
 </details></li>
 </ol></div></noscript></section>
 <details class="lesson-sources">
@@ -634,7 +797,7 @@ are not disjoint.</p>
 Sources
 </summary>
 <p>
-College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.5, printed page 66. Examples and practice are original classroom material.
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=71">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.5, printed page 66. Examples and practice are original classroom material.
 </p>
 </details>
 

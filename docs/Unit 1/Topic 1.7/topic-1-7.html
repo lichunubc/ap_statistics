@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -434,6 +434,13 @@ Why these quartiles? — A calculation convention
 </p>
 </details>
 <p>The <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>th percentile</strong> locates a value at or below which approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>%</mi></mrow><annotation encoding="application/x-tex">p\%</annotation></semantics></math> of observations fall. Thus a reported 75th-percentile score is not “75% correct”; it describes <strong>relative position among observations</strong>. With ties, different percentile-rank conventions and interpolation may yield slightly different numerical results. Always name the variable and the population/sample being compared.</p>
+<p><strong>Which way does the comparison go?</strong> The first and third quartiles correspond to the 25th and 75th percentiles. To find the percentile rank of a given time using the <strong>at or below</strong> convention, count all journeys up to and including that time. For a 12-minute journey, do both 12s count?</p>
+<details class="math-note">
+<summary>
+Check the count
+</summary>
+<p>Yes. Five times are at or below 12 minutes, including both ties. The proportion is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>9</mn><mo>≈</mo><mn>55.6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">5/9\approx 55.6\%</annotation></semantics></math>. Only three trips were strictly shorter. These two counts answer different questions. With ties, the median can have more than half the observations at or below it.</p>
+</details>
 <details class="math-note">
 <summary>
 Why does a percentile describe position? — Definition
@@ -481,30 +488,51 @@ s^2=\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1},
 s=\sqrt{s^2}.
 </annotation></semantics></math></p>
 <p>Each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_i-\bar{x})</annotation></semantics></math> is a deviation from the sample mean. Squaring keeps positive and negative deviations from cancelling. We divide by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> for the <strong>sample</strong> variance, then take the square root to return to the <strong>original measurement units</strong>. Variance has <strong>squared units</strong>, such as minutes²; standard deviation has <strong>minutes</strong>. When analyzing a complete population instead, its population variance uses the population mean and the population count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> as the denominator, and the population standard deviation is denoted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.</p>
-<p><strong>Worked computation.</strong> For the nine workshop times, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>≈</mo><mn>12.222</mn></mrow><annotation encoding="application/x-tex">\bar{x}\approx12.222</annotation></semantics></math>. Substituting all nine deviations into the sample formula gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>≈</mo><mn>16.6944</mn></mrow><annotation encoding="application/x-tex">s^2\approx16.6944</annotation></semantics></math> minutes² and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≈</mo><mn>4.086</mn></mrow><annotation encoding="application/x-tex">s\approx4.086</annotation></semantics></math> minutes. In context, travel times typically differ from the mean by <strong>roughly four minutes</strong>. Standard deviation is <em>not</em> exactly the arithmetic mean of the absolute deviations.</p>
+<p><strong>Worked computation.</strong> For the nine workshop times, keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>110</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">\bar{x}=110/9</annotation></semantics></math> in the calculation. The first deviation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mn>110</mn><mi>/</mi><mn>9</mn><mo>=</mo><mi>−</mi><mn>65</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">5-110/9=-65/9</annotation></semantics></math> minutes. Its square contributes about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>52.16</mn><annotation encoding="application/x-tex">52.16</annotation></semantics></math> minutes² to the total. Repeat this for each time, counting the two 12s separately.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>9</mn></munderover><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mfrac><mn>1202</mn><mn>9</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sum_{i=1}^9(x_i-\bar x)^2=\frac{1202}{9}.
+</annotation></semantics></math></p>
+<p>Divide this total by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">9-1=8</annotation></semantics></math> and then take the square root.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msup><mi>s</mi><mn>2</mn></msup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mrow><mn>1202</mn><mi>/</mi><mn>9</mn></mrow><mn>8</mn></mfrac><mo>≈</mo><mn>16.6944</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>s</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msqrt><mrow><mn>1202</mn><mi>/</mi><mn>72</mn></mrow></msqrt><mo>≈</mo><mn>4.086</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+s^2&amp;=\frac{1202/9}{8}\approx16.6944,\\
+s&amp;=\sqrt{1202/72}\approx4.086.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The variance is about 16.69 minutes². The sample SD tells us travel times typically differ from the mean by <strong>roughly four minutes</strong>. Standard deviation is <em>not</em> exactly the arithmetic mean of the absolute deviations. The sample formula requires at least two observations.</p>
 <details class="math-note">
 <summary>
 Why square deviations and divide by n−1? — Optional derivation
 </summary>
-<p>
-The mean minimizes the sum of squared deviations: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum (x_i-c)^2=\sum(x_i-\bar{x})^2+n(c-\bar{x})^2</annotation></semantics></math>, so the squared-deviation total is smallest at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">c=\bar{x}</annotation></semantics></math>. Because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum(x_i-\bar{x})=0</annotation></semantics></math>, after estimating the sample mean only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> deviations are free to vary. More formally, for independent identically distributed observations with finite population variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E[\sum(X_i-\bar X)^2]=(n-1)\sigma^2</annotation></semantics></math>, so dividing by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> makes <em>sample variance</em> an unbiased estimator of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>. This does <strong>not</strong> make <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> itself an unbiased estimator of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>. Taking the square root produces a spread in the original units.
-</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">D(c)=\sum (x_i-c)^2</annotation></semantics></math> be the sum of squared distances from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Expand the square after writing each difference as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x_i-\bar x)+(\bar x-c)</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum(x_i-\bar x)=0</annotation></semantics></math>, the cross term vanishes. This leaves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>−</mo><mi>c</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(c)=D(\bar x)+n(\bar x-c)^2.
+</annotation></semantics></math></p>
+<p>The extra term is smallest at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">c=\bar x</annotation></semantics></math>. Also, after estimating the mean, the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> deviations determine the last one because all the deviations sum to zero.</p>
+<p>For independent, identically distributed observations with finite population variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>, the expected total is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">[</mo><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E[D(\bar X)]=(n-1)\sigma^2.
+</annotation></semantics></math></p>
+<p>Dividing by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> makes the <strong>sample variance</strong> an unbiased estimator of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>. The sample standard deviation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> need not be unbiased for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>.</p>
 </details>
 <p><strong>Interpretation check.</strong> If two groups have similar means but group B has a substantially larger <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, the observations in B are generally more spread out <strong>around their group mean</strong>. This alone does not prove that one group has outliers or that either distribution is normal.</p>
 </section>
 </section>
 <section id="summary-lab" class="level2">
 <h2 class="anchored" data-anchor-id="summary-lab">4 · Interactively move observations and watch summaries change</h2>
-<p>Predict the direction of the mean, median, IQR, and standard deviation before using each button. The figure and statistics are linked to one shared list of numbers. The plotted dot heights indicate repeated values; colored vertical markers show center and quartiles. If scripting is unavailable, the worked sample and five-number summary above provide a static reference.</p>
+<p>Predict how the mean, median, IQR and standard deviation will change before you replace the longest trip. Read each dot’s horizontal position for its travel time. The vertical markers locate the centers and quartiles.</p>
 <section class="summary17-lab" data-summary17="" aria-label="Interactive quantitative summaries">
-<label for="summary17-data"><strong>Workshop travel times</strong> (comma-separated minutes, 3–30 values)</label>
+<label for="summary17-data"><strong>Workshop travel times</strong> (3–30 values in <span data-summary17-unit="">minutes</span>, separated by commas)</label>
 <textarea id="summary17-data" data-summary17-values="" rows="2">5, 8, 10, 12, 12, 14, 15, 16, 18</textarea>
 <div class="summary17-controls">
 <button type="button" data-summary17-action="apply">
 Recalculate and redraw
 </button>
 <button type="button" data-summary17-action="extreme">
-Change largest value to 50
+Change largest to 50 minutes
+</button>
+<button type="button" data-summary17-action="boundary">
+Try the 25-minute example
 </button>
 <button type="button" data-summary17-action="seconds">
 Convert minutes to seconds
@@ -538,13 +566,15 @@ Nine travel times: dotplot with mean, median and quartile markers.
 <section id="units" class="level2">
 <h2 class="anchored" data-anchor-id="units">5 · Converting measurement units</h2>
 <p>Suppose a new scale reports <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">y=a+bx</annotation></semantics></math>, meaning <strong>add a fixed amount</strong> and/or <strong>multiply by a conversion factor</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. For example, converting Celsius to Fahrenheit uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">a=32</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>9</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">b=9/5</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&gt;0</annotation></semantics></math>, the transformed summaries obey</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">median</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mrow><mi mathvariant="normal">median</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>s</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>s</mi><mi>x</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>s</mi><mi>y</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><msubsup><mi>s</mi><mi>x</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\bar y=a+b\bar x,\qquad
-\operatorname{median}(y)=a+b\operatorname{median}(x),\qquad
-s_y=|b|s_x,\qquad
-s_y^2=b^2s_x^2.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mover><mi>y</mi><mo accent="true">‾</mo></mover></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">Med</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mrow><mi mathvariant="normal">Med</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>s</mi><mi>y</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>s</mi><mi>x</mi></msub><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mi>s</mi><mi>y</mi><mn>2</mn></msubsup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><msubsup><mi>s</mi><mi>x</mi><mn>2</mn></msubsup><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\bar y&amp;=a+b\bar x,\\
+\operatorname{Med}(y)&amp;=a+b\operatorname{Med}(x),\\
+s_y&amp;=|b|s_x,\\
+s_y^2&amp;=b^2s_x^2.
+\end{aligned}
 </annotation></semantics></math></p>
-<p>For any nonzero <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, <strong>range and IQR multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|b|</annotation></semantics></math></strong>; adding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> does not change spread. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&lt;0</annotation></semantics></math>, order reverses: minimum and maximum exchange roles, and first/third quartiles exchange after transformation. The median transforms linearly under the stated convention.</p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Med</mi><annotation encoding="application/x-tex">\operatorname{Med}</annotation></semantics></math> denotes the median. For any nonzero <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, <strong>range and IQR multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|b|</annotation></semantics></math></strong>. Adding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> does not change spread. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b&lt;0</annotation></semantics></math>, the order reverses. The minimum and maximum exchange roles, and the lower and upper quartiles switch. The median still follows the formula above.</p>
 <details class="math-note">
 <summary>
 Why these unit-conversion rules? — Optional algebraic derivation
@@ -553,16 +583,17 @@ Why these unit-conversion rules? — Optional algebraic derivation
 Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i=a+bx_i</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo>∑</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mover><mi>x</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">\bar y=n^{-1}\sum(a+bx_i)=a+b\bar x</annotation></semantics></math>. Each centered deviation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover><mi>y</mi><mo accent="true">‾</mo></mover><mo>=</mo><mi>b</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">y_i-\bar y=b(x_i-\bar x)</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>s</mi><mi>y</mi><mn>2</mn></msubsup><mo>=</mo><msup><mi>b</mi><mn>2</mn></msup><msubsup><mi>s</mi><mi>x</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">s_y^2=b^2s_x^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>b</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>s</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">s_y=|b|s_x</annotation></semantics></math>. Translation adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to all ordered values, and multiplication by a positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> preserves their order, so quantile positions transform likewise. Negative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> reverses the order, which swaps the lower and upper quartiles while keeping the median’s central position. Any difference of endpoints such as a range or IQR scales by the absolute factor.
 </p>
 </details>
-<p><strong>Worked example.</strong> A sample mean travel time of 12.22 minutes becomes approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>733.33</mn><annotation encoding="application/x-tex">733.33</annotation></semantics></math> seconds. Its sample standard deviation of 4.086 minutes becomes approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>245.15</mn><annotation encoding="application/x-tex">245.15</annotation></semantics></math> seconds, <strong>not</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>245.15</mn><annotation encoding="application/x-tex">245.15</annotation></semantics></math> seconds². If we also add 3 minutes to every travel time, the mean and median rise by 3 minutes but SD and IQR stay the same.</p>
+<p><strong>Worked example.</strong> Convert first and round last. The mean becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo stretchy="false" form="prefix">(</mo><mn>110</mn><mi>/</mi><mn>9</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>733.33</mn></mrow><annotation encoding="application/x-tex">60(110/9)\approx733.33</annotation></semantics></math> seconds. The sample SD becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><msqrt><mrow><mn>1202</mn><mi>/</mi><mn>72</mn></mrow></msqrt><mo>≈</mo><mn>245.15</mn></mrow><annotation encoding="application/x-tex">60\sqrt{1202/72}\approx245.15</annotation></semantics></math> seconds. Using the rounded mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12.22</mn><annotation encoding="application/x-tex">12.22</annotation></semantics></math> would give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>733.20</mn><annotation encoding="application/x-tex">733.20</annotation></semantics></math> seconds. In a separate experiment, adding 3 minutes to every original trip raises the mean and median by 3 minutes while SD and IQR stay the same.</p>
 </section>
 <section id="outliers" class="level2">
 <h2 class="anchored" data-anchor-id="outliers">6 · Two different screens for potential outliers</h2>
 <p>Unusual observations deserve investigation, not automatic deletion. Two useful screening methods <strong>may disagree</strong>.</p>
 <p><strong>IQR method.</strong> A value is a potential outlier if it is <strong>strictly outside</strong> the fences</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">lower fence</mtext><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>,</mo><mspace width="1.0em"></mspace><mtext mathvariant="normal">upper fence</mtext><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\text{lower fence}=Q_1-1.5\,\mathrm{IQR},
-\quad
-\text{upper fence}=Q_3+1.5\,\mathrm{IQR}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">lower fence</mtext></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mtext mathvariant="normal">upper fence</mtext></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\text{lower fence}&amp;=Q_1-1.5\,\mathrm{IQR},\\
+\text{upper fence}&amp;=Q_3+1.5\,\mathrm{IQR}.
+\end{aligned}
 </annotation></semantics></math></p>
 <p>For the nine times: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>6.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>0.75</mn></mrow><annotation encoding="application/x-tex">9-1.5(6.5)=-0.75</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>6.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>25.25</mn></mrow><annotation encoding="application/x-tex">15.5+1.5(6.5)=25.25</annotation></semantics></math> minutes. There are no observations below −0.75 or above 25.25, so none is flagged by this method.</p>
 <details class="math-note">
@@ -586,7 +617,14 @@ Why “two standard deviations”? — Screening convention
 Two standard deviations is another conventional threshold for unusual values relative to a mean and spread. Its usefulness depends on distribution shape and may be especially misleading in a strongly skewed sample. Do <strong>not</strong> assume a normal model; the empirical rule is a separate topic. An observation exactly two standard deviations away is not <em>more than</em> two SD away.
 </p>
 </details>
-<p><strong>Contrast.</strong> If a large value changes the mean and SD, the two-SD boundary can itself move. The IQR method instead emphasizes the middle half. They do not have to flag the same observations; neither is a license to discard data. Check entry accuracy, group context, and plausible causes before interpreting the flagged value.</p>
+<p><strong>Can the screens disagree?</strong> In the <a href="#summary-lab">summary laboratory</a>, try the 25-minute example. Only the original 18 changes to 25. Which method flags the new trip? Decide before opening the explanation.</p>
+<details class="math-note">
+<summary>
+Compare the two cutoffs
+</summary>
+<p>The upper IQR fence stays at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25.25</mn><annotation encoding="application/x-tex">25.25</annotation></semantics></math> minutes because the quartiles are unchanged. A trip of 25 minutes falls inside. The new mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>117</mn><mi>/</mi><mn>9</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">117/9=13</annotation></semantics></math> minutes and the sample SD is approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5.679</mn><annotation encoding="application/x-tex">5.679</annotation></semantics></math> minutes. The upper two-SD cutoff is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>5.679</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>24.36</mn></mrow><annotation encoding="application/x-tex">13+2(5.679)\approx24.36</annotation></semantics></math> minutes. Only the two-SD screen flags the trip.</p>
+<p>The two screens measure unusually large values from different reference points. Check the trip record and look for a reason for the delay before deciding how to report it.</p>
+</details>
 </section>
 <section id="comparisons" class="level2">
 <h2 class="anchored" data-anchor-id="comparisons">7 · Comparing independent samples</h2>
@@ -684,8 +722,16 @@ Determine whether the whistle prices contain outliers using the 1.5-IQR rule, an
 </figure>
 <section id="worked-solution" class="level3">
 <h3 class="anchored" data-anchor-id="worked-solution">Worked solution</h3>
-<p>The given summaries include <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mi>$</mi><mn>4.51</mn></mrow><annotation encoding="application/x-tex">Q_1=\$4.51</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mi>$</mi><mn>5.475</mn></mrow><annotation encoding="application/x-tex">Q_3=\$5.475</annotation></semantics></math>, minimum $4.25, maximum $6.58, mean $5.12, and sample SD $0.743. The IQR is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>$</mi><mn>5.475</mn><mo>−</mo><mi>$</mi><mn>4.51</mn><mo>=</mo><mi>$</mi><mn>0.965</mn></mrow><annotation encoding="application/x-tex">\$5.475-\$4.51=\$0.965</annotation></semantics></math>. The 1.5-IQR fences are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.51</mn><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>0.965</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>$</mi><mn>3.0625</mn></mrow><annotation encoding="application/x-tex">4.51-1.5(0.965)=\$3.0625</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.475</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>0.965</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>$</mi><mn>6.9225</mn></mrow><annotation encoding="application/x-tex">5.475+1.5(0.965)=\$6.9225</annotation></semantics></math>. Because the observed minimum and maximum lie between those two fences, <strong>none of these 20 prices</strong> would be classified as a potential outlier by the 1.5-IQR method. The separate two-SD boundaries would be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.12</mn><mo>±</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.743</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">5.12\pm2(0.743)</annotation></semantics></math>, or $3.634 to $6.606, and the given extremes also fall inside them.</p>
-<p>A strong solution names the <strong>sale-price variable</strong>, writes and calculates the criterion, checks <strong>both</strong> extremes, and concludes <strong>in context</strong>.</p>
+<p><strong>(b)(i) Shape.</strong> The sample of whistle prices appears <strong>skewed to the right</strong>. The mean of $5.12 exceeds the median of $4.885. The distance from the upper quartile to the maximum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6.58</mn><mo>−</mo><mn>5.475</mn><mo>=</mo><mn>1.105</mn></mrow><annotation encoding="application/x-tex">6.58-5.475=1.105</annotation></semantics></math> dollars, compared with only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.51</mn><mo>−</mo><mn>4.25</mn><mo>=</mo><mn>0.26</mn></mrow><annotation encoding="application/x-tex">4.51-4.25=0.26</annotation></semantics></math> dollars from the minimum to the lower quartile. Both observations suggest a longer upper tail. These summaries alone cannot show the number of peaks.</p>
+<p><strong>(b)(ii) Potential outliers.</strong> Use the requested 1.5-IQR rule. In dollars,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">Q</mi><mi mathvariant="normal">R</mi></mrow></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>5.475</mn><mo>−</mo><mn>4.51</mn><mo>=</mo><mn>0.965</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>L</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>4.51</mn><mo>−</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>0.965</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3.0625</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>U</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>5.475</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false" form="prefix">(</mo><mn>0.965</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6.9225</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\mathrm{IQR} &amp;= 5.475-4.51=0.965,\\
+L&amp;=4.51-1.5(0.965)=3.0625,\\
+U&amp;=5.475+1.5(0.965)=6.9225.
+\end{aligned}
+</annotation></semantics></math></p>
+<p>The sample minimum of $4.25 is above the lower fence, and the maximum of $6.58 is below the upper fence. <strong>None of the 20 whistle prices is flagged.</strong> A distribution can have a longer upper tail without any value crossing the fence.</p>
 </section>
 </section>
 <section id="takeaway-a-statistic-is-evidence-not-the-whole-picture" class="level2">
@@ -697,7 +743,7 @@ Determine whether the whistle prices contain outliers using the 1.5-IQR rule, an
 <p>Try each question before opening its solution.</p>
 <section class="original-practice" data-original-practice="1.7" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-7.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="2.0">
+<template data-practice-rich="" data-bank-revision="5.0">
 <article data-practice-id="MHS-U1-T17-001">
 <div data-field="prompt"><p>Nine workshop travel times, in minutes, are 5, 8, 10, 12, 12, 14, 15,
 16, 18. Calculate the sample mean in minutes. Enter a number rounded to
@@ -798,20 +844,25 @@ observation to investigate.</p></div>
 <div data-field="option-D"><p>30 is flagged by neither method.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T17-008">
-<div data-field="prompt"><p>For the sample 4, 5, 7, 7, 9, 11, 30, calculate the UPPER
-two-standard-deviation screening boundary x̄ + 2s. Use SAMPLE standard
-deviation and round to two decimals.</p></div>
+<div data-field="prompt"><p>For the sample 4, 5, 7, 7, 9, 11, 30, calculate the upper
+two-standard-deviation screening boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mn>2</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">\bar{x}+2s</annotation></semantics></math>.
+Use the sample standard deviation. Round the final answer to two decimal
+places.</p></div>
 <div data-field="hint"><p>Mean is 73/7; sample standard deviation is approximately 8.94161.</p></div>
 <div data-field="solution"><p>The mean is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>73</mn><mn>7</mn></mfrac><mo>≈</mo><mn>10.42857</mn></mrow><annotation encoding="application/x-tex">\bar{x}=\frac{73}{7}\approx10.42857</annotation></semantics></math>;
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>≈</mo><mn>79.95238</mn></mrow><annotation encoding="application/x-tex">s^2\approx79.95238</annotation></semantics></math>
-and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>73</mn><mn>7</mn></mfrac><mo>≈</mo><mn>10.42857</mn></mrow><annotation encoding="application/x-tex">\bar{x}=\frac{73}{7}\approx10.42857</annotation></semantics></math>.
+The sample variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>≈</mo><mn>79.95238</mn></mrow><annotation encoding="application/x-tex">s^2\approx79.95238</annotation></semantics></math>,
+giving
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≈</mo><mn>8.94161</mn></mrow><annotation encoding="application/x-tex">s\approx8.94161</annotation></semantics></math>.
-The upper boundary is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mn>2</mn><mi>s</mi><mo>≈</mo><mn>10.42857</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>8.94161</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>28.31179</mn></mrow><annotation encoding="application/x-tex">\bar{x}+2s\approx10.42857+2(8.94161)\approx28.31179</annotation></semantics></math>,
-or 28.31. Because
+Twice the sample SD is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17.88322</mn><annotation encoding="application/x-tex">17.88322</annotation></semantics></math>.
+Add this to the mean to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mn>2</mn><mi>s</mi><mo>≈</mo><mn>28.31179</mn></mrow><annotation encoding="application/x-tex">\bar{x}+2s\approx28.31179</annotation></semantics></math>.
+The boundary rounds to <strong>28.31</strong>. Since
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>&gt;</mo><mn>28.31</mn></mrow><annotation encoding="application/x-tex">30&gt;28.31</annotation></semantics></math>,
-the value is flagged.</p></div>
+this screen flags 30.</p></div>
 <div data-field="rubric"></div>
 </article>
 <article data-practice-id="MHS-U1-T17-009">
@@ -826,11 +877,9 @@ Group B’s middle 50% of travel times was more variable (IQR 8 minutes
 versus Group A’s 4 minutes), twice the IQR. These sample summaries do
 not, by themselves, prove a population difference or a causal effect,
 and do not completely specify the distribution’s shape.</p></div>
-<div data-field="rubric"><p>Full-credit self-check: (1) states equal medians of 14 minutes for
-the two groups; (2) states Group B has larger spread using both IQR
-values and units; (3) identifies a justified limitation, such as no
-causal claim, no population inference without design/uncertainty, or no
-complete distribution shape from these summaries alone.</p></div>
+<div data-field="rubric"><p>Check that you compared the two medians and the two IQRs in minutes.
+State one limitation, such as whether these numbers establish a
+cause.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T17-010">
 <div data-field="prompt"><p>A student is at approximately the 90th percentile for completion time
@@ -926,19 +975,24 @@ Thus
 so 30 also exceeds the two-SD boundary. Both rules identify an
 observation to investigate.</p>
 </details></li>
-<li><strong>Question 8</strong><p>For the sample 4, 5, 7, 7, 9, 11, 30, calculate the UPPER
-two-standard-deviation screening boundary x̄ + 2s. Use SAMPLE standard
-deviation and round to two decimals.</p>
+<li><strong>Question 8</strong><p>For the sample 4, 5, 7, 7, 9, 11, 30, calculate the upper
+two-standard-deviation screening boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mn>2</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">\bar{x}+2s</annotation></semantics></math>.
+Use the sample standard deviation. Round the final answer to two decimal
+places.</p>
 <details><summary>Show solution</summary><p>The mean is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>73</mn><mn>7</mn></mfrac><mo>≈</mo><mn>10.42857</mn></mrow><annotation encoding="application/x-tex">\bar{x}=\frac{73}{7}\approx10.42857</annotation></semantics></math>;
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>≈</mo><mn>79.95238</mn></mrow><annotation encoding="application/x-tex">s^2\approx79.95238</annotation></semantics></math>
-and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>=</mo><mfrac><mn>73</mn><mn>7</mn></mfrac><mo>≈</mo><mn>10.42857</mn></mrow><annotation encoding="application/x-tex">\bar{x}=\frac{73}{7}\approx10.42857</annotation></semantics></math>.
+The sample variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>≈</mo><mn>79.95238</mn></mrow><annotation encoding="application/x-tex">s^2\approx79.95238</annotation></semantics></math>,
+giving
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≈</mo><mn>8.94161</mn></mrow><annotation encoding="application/x-tex">s\approx8.94161</annotation></semantics></math>.
-The upper boundary is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mn>2</mn><mi>s</mi><mo>≈</mo><mn>10.42857</mn><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>8.94161</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>28.31179</mn></mrow><annotation encoding="application/x-tex">\bar{x}+2s\approx10.42857+2(8.94161)\approx28.31179</annotation></semantics></math>,
-or 28.31. Because
+Twice the sample SD is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>17.88322</mn><annotation encoding="application/x-tex">17.88322</annotation></semantics></math>.
+Add this to the mean to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>x</mi><mo accent="true">‾</mo></mover><mo>+</mo><mn>2</mn><mi>s</mi><mo>≈</mo><mn>28.31179</mn></mrow><annotation encoding="application/x-tex">\bar{x}+2s\approx28.31179</annotation></semantics></math>.
+The boundary rounds to <strong>28.31</strong>. Since
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>&gt;</mo><mn>28.31</mn></mrow><annotation encoding="application/x-tex">30&gt;28.31</annotation></semantics></math>,
-the value is flagged.</p>
+this screen flags 30.</p>
 </details></li>
 <li><strong>Question 9</strong><p>Two independent samples of workshop travel times (minutes) are
 recorded. Group A has median 14 and IQR 4; Group B has median 14 and IQR
@@ -949,11 +1003,9 @@ Group B’s middle 50% of travel times was more variable (IQR 8 minutes
 versus Group A’s 4 minutes), twice the IQR. These sample summaries do
 not, by themselves, prove a population difference or a causal effect,
 and do not completely specify the distribution’s shape.</p>
-<p>Full-credit self-check: (1) states equal medians of 14 minutes for
-the two groups; (2) states Group B has larger spread using both IQR
-values and units; (3) identifies a justified limitation, such as no
-causal claim, no population inference without design/uncertainty, or no
-complete distribution shape from these summaries alone.</p>
+<p>Check that you compared the two medians and the two IQRs in minutes.
+State one limitation, such as whether these numbers establish a
+cause.</p>
 </details></li>
 <li><strong>Question 10</strong><p>A student is at approximately the 90th percentile for completion time
 in a sample, and a different sample of incomes is strongly right-skewed

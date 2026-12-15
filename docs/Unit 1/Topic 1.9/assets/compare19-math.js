@@ -17,6 +17,20 @@ function summary(values) {
  return {sorted:a,n,mean,median:med,q1,q3,iqr,sd,variance,min:a[0],max:a[n-1],range:a[n-1]-a[0],low,high,within,outliers,leftWhisker:within[0]??a[0],rightWhisker:within.at(-1)??a[n-1]};
 }
 function zScore(value,mean,sd){if(![value,mean,sd].every(Number.isFinite)||sd<=0)throw new Error("Finite values and positive standard deviation required");return (value-mean)/sd;}
+// Compare signed z-scores using the decimal entries, before division or rounding.
+// Scale every quantity by the same power of ten, then cross-multiply positive SDs.
+function compareZ(raw){
+ const parts=Object.values(raw).map(s=>{
+   const [mantissa,e="0"]=s.toLowerCase().split("e");
+   const digits=BigInt(mantissa.replace(".",""));
+   return {digits,power:digits===0n?0:Number(e)-(mantissa.split(".")[1]||"").length};
+ });
+ const base=Math.min(...parts.map(p=>p.power));
+ const scaled=parts.map(p=>p.digits*10n**BigInt(p.power-base));
+ const {muA,xA,sdA,muB,xB,sdB}=Object.fromEntries(Object.keys(raw).map((key,i)=>[key,scaled[i]]));
+ const difference=(xA-muA)*sdB-(xB-muB)*sdA;
+ return difference===0n ? 0 : difference>0n ? 1 : -1;
+}
 function frequencies(values,min=0,max=45,width=5){
  if(!Number.isInteger((max-min)/width))throw new Error("Invalid bin design");
  const bins=Array((max-min)/width).fill(0);
@@ -26,5 +40,5 @@ function frequencies(values,min=0,max=45,width=5){
  }
  return bins;
 }
-root.COMPARE19_MATH={scenarios,summary,zScore,frequencies};
+root.COMPARE19_MATH={scenarios,summary,zScore,compareZ,frequencies};
 })(typeof window==="undefined"?globalThis:window);

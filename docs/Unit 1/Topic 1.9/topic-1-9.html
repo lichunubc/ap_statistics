@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -487,7 +487,7 @@ The IQR is defined as the upper quartile minus the lower quartile: Route A has <
 <p><strong>Predict before clicking.</strong> The original Route B includes a 38-minute trip. If you replace that value with 20, which summary will change more—the median or the standard deviation? Which graph best reveals the gap? Then try the controls. Keep the measurement units and axis scale fixed as you compare the scenarios.</p>
 <div class="compare19-lab" data-compare19="">
 <div class="compare19-controls">
-<p><label>Dataset scenario <select data-compare19-scenario=""> <option value="original">Original two-route comparison</option> <option value="replaced">Replace Route B’s 38 with 20</option> <option value="shifted">Two identical shapes, B shifted five minutes</option> <option value="concentrated">Different middle-half concentration</option> </select> </label> <label>Linked graph type <select data-compare19-mode=""> <option value="dot">Dotplots (observe gaps and peaks)</option> <option value="box">Side-by-side modified boxplots</option> <option value="hist">Frequency histograms (common five-minute bins)</option> </select> </label> <label>Experiment: replace the largest Route B time (0–45 minutes) <input type="number" data-compare19-largest="" min="0" max="45" step="1" value="38"> </label></p>
+<p><label>Dataset scenario <select data-compare19-scenario=""> <option value="original">Original routes</option> <option value="replaced">Replace 38 with 20</option> <option value="shifted">B is A plus five minutes</option> <option value="concentrated">Narrower middle half</option> </select> </label> <label>Linked graph type <select data-compare19-mode=""> <option value="dot">Dotplots</option> <option value="box">Modified boxplots</option> <option value="hist">Frequency histograms</option> </select> </label> <label>Replace the selected scenario’s largest Route B time (0–45 whole minutes) <input type="number" data-compare19-largest="" min="0" max="45" step="1" value="38"> </label></p>
 </div>
 <div class="compare19-buttons">
 <button type="button" data-compare19-action="apply">
@@ -500,10 +500,13 @@ Reset comparison
 <p data-compare19-message="" role="status" aria-live="polite">
 Graphs compare the same measurement on a common scale.
 </p>
-<div class="compare19-chart" data-compare19-chart="" aria-label="Linked Route A and Route B comparison graph; numerical equivalent follows.">
+<div class="compare19-chart" data-compare19-chart="">
 
 </div>
-<div class="compare19-scroll">
+<p data-compare19-guide="" class="compare19-access">
+Every dot represents one observed journey.
+</p>
+<div class="compare19-scroll" tabindex="0" role="region" aria-label="Side-by-side route summaries">
 <table class="compare19-table">
 <caption>
 Live numerical equivalents (all times are minutes; sample SD rounded to 2 decimal places)
@@ -595,11 +598,25 @@ Route B
 <p data-compare19-interpret="" class="compare19-insight">
 In the default dataset, Route A’s sample median is higher; Route B has the larger IQR and a high extreme. Dotplots make the gap visible.
 </p>
-<p class="compare19-access">
-The data table above gives the original 12 times for each route and their summaries. Dotplots encode individual repeated values; boxplots encode medians/quartiles and whiskers; histograms group observations into the same five-minute intervals.
+<details class="compare19-access">
+<summary>
+Read the current graph as numbers
+</summary>
+<p data-compare19-values="a">
+Route A trips in minutes — 12, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 21.
 </p>
+<p data-compare19-values="b">
+Route B trips in minutes — 9, 10, 11, 12, 13, 13, 14, 15, 16, 17, 19, 38.
+</p>
+</details>
 </div>
-<p><strong>What to discover:</strong> when you replace Route B’s 38-minute trip with 20 minutes, its large high gap vanishes and its standard deviation falls sharply; its median remains 13.5 minutes. Choosing “shifted” produces groups with equal IQR and sample SD, although the center is five minutes apart. Changing to boxplots hides the detailed dot pattern. A graph should answer your question, not merely look attractive.</p>
+<details class="math-note">
+<summary>
+Check your prediction about the 38-minute trip
+</summary>
+<p>Replacing 38 with 20 closes the long gap. Route B’s sample SD falls from 7.63 to 3.45 minutes. Its median stays at 13.5 because the two middle observations are still 13 and 14. Both trips, 38 and 20, are the largest in their respective lists.</p>
+<p>Try <em>B is A plus five minutes</em>. The groups now have the same IQR and sample SD, yet their medians are five minutes apart. Every Route B dot sits five minutes to the right of its matching Route A dot.</p>
+</details>
 <details class="math-note">
 <summary>
 Why does adding a constant shift the center but not the spread? — Optional derivation
@@ -653,6 +670,13 @@ z_B=\frac{90-80}{10}=\frac{10}{10}=\boxed{1.00}.
 <h3 class="anchored" data-anchor-id="interpret-z-19">Interpret signs and compare distributions</h3>
 <p>A z-score of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">-1.5</annotation></semantics></math> means one and a half standard deviations <strong>below</strong> the reference mean; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+2</annotation></semantics></math> means two standard deviations <strong>above</strong> it. Whether a larger value is desirable depends on the variable: a higher assessment score might be desirable, while a longer emergency wait time might not.</p>
 <p>A z-score describes <strong>standardized distance</strong>, not a percentile or probability. Equal z-scores in differently shaped distributions can correspond to different percentile ranks. Standardizing preserves shape and ordering; <strong>it does not make a distribution normal</strong>.</p>
+<p><strong>Test that claim.</strong> Two groups have scores of 30, 40, 50, 60, 70 and 41, 42, 43, 50, 74. Both means are 50. Would a score of 50 have the same z-score and the same percentile rank in the two groups?</p>
+<details class="math-note">
+<summary>
+Check the distances and ranks
+</summary>
+<p>Both groups have positive standard deviations. In each, a score of 50 is exactly at the mean, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math>. In the first group, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>60</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">3/5=60\%</annotation></semantics></math> scored at or below 50. In the second, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>80</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4/5=80\%</annotation></semantics></math> did. A z-score measures distance from the mean. A percentile rank counts the fraction at or below the score under the convention in <a href="../Topic%201.7/topic-1-7.html#position">Topic 1.7</a>.</p>
+</details>
 </section>
 <section id="recover-a-value-from-its-z-score" class="level3">
 <h3 class="anchored" data-anchor-id="recover-a-value-from-its-z-score">Recover a value from its z-score</h3>
@@ -719,14 +743,14 @@ Reset scores
 <p role="status" aria-live="polite" data-z19-status="">
 Assessment A: z = 2.00; Assessment B: z = 1.00.
 </p>
-<div class="compare19-chart" data-z19-figure="" aria-label="Two standard-deviation scales, one for each assessment.">
+<div class="compare19-chart" data-z19-figure="">
 
 </div>
 <p data-z19-result="">
 Assessment A is farther above its own mean. Graphs display the relative-position scales, not normal probability curves.
 </p>
 <p class="compare19-access">
-Assessment A: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>86</mn></mrow><annotation encoding="application/x-tex">x=86</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>70</mn></mrow><annotation encoding="application/x-tex">\mu=70</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\sigma=8</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z=2</annotation></semantics></math>. Assessment B: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">x=90</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">\mu=80</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\sigma=10</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z=1</annotation></semantics></math>. Reducing a positive SD makes a fixed positive distance correspond to more standard deviations.
+Try a population SD of 5 points for Assessment B, keeping both scores and both means fixed. Then try 2 points. Explain how the same 10-point difference can represent different numbers of standard deviations.
 </p>
 </div>
 <p><strong>The entire lesson in one comparison:</strong> use a common-scale graph to understand shape, center, spread, and unusual features. Use a numerical summary to quantify evidence. Use a z-score when the question concerns an individual’s relative distance from their reference mean. Never substitute a z-score for a complete description or an experimental design.</p>
@@ -763,6 +787,13 @@ The Breed H stemplot has stems 4 through 8 and leaves 8 8; 5 6 6 7; 2 6; 2 2 2 3
 </p>
 </details>
 </figure>
+<section id="worked-solution-for-part-a" class="level3">
+<h3 class="anchored" data-anchor-id="worked-solution-for-part-a">Worked solution for part A</h3>
+<p>The 14 Breed H weights are already ordered. The center lies between positions 7 and 8, so the median weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>62</mn><mo>+</mo><mn>66</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">(62+66)/2=64</annotation></semantics></math> pounds. Each half contains seven goats. The fourth weight in the lower half is 56 pounds and the fourth in the upper half is 72 pounds. Including the two extremes gives the five-number summary</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><mo stretchy="false" form="prefix">(</mo><mn>48</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>56</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>64</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>72</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>80</mn><mo stretchy="false" form="postfix">)</mo></mrow></menclose><mspace width="0.222em"></mspace><mtext mathvariant="normal">pounds</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\boxed{(48,\ 56,\ 64,\ 72,\ 80)}\ \text{pounds}.
+</annotation></semantics></math></p>
+</section>
 <section id="worked-solution-part-b" class="level3">
 <h3 class="anchored" data-anchor-id="worked-solution-part-b">Worked solution: part B</h3>
 <p>Breed H has median weight <strong>64 pounds</strong>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>=</mo><mn>56</mn></mrow><annotation encoding="application/x-tex">Q_1=56</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mn>72</mn></mrow><annotation encoding="application/x-tex">Q_3=72</annotation></semantics></math>, so</p>
@@ -774,7 +805,8 @@ The Breed H stemplot has stems 4 through 8 and leaves 8 8; 5 6 6 7; 2 6; 2 2 2 3
 </section>
 <section id="worked-solution-part-c" class="level3">
 <h3 class="anchored" data-anchor-id="worked-solution-part-c">Worked solution: part C</h3>
-<p>The stem-and-leaf plot shows <strong>two concentrations of Breed H weights</strong>. A boxplot records the five-number summary rather than the individual arrangement, so it does not reliably display those two peaks. The stemplot shows detail; the boxplot emphasizes center and spread.</p>
+<p><strong>(i)</strong> The sample of Breed H weights appears <strong>bimodal</strong>. Four goats weigh 55–57 pounds and four weigh 72–73 pounds. Only two have weights in the 60s.</p>
+<p><strong>(ii)</strong> A boxplot shows the median, quartiles and extremes for these data. It loses the counts at individual weights, so it cannot distinguish those two peaks from a more evenly filled distribution with the same five landmarks.</p>
 </section>
 </section>
 <section id="takeaway-19" class="level2">
@@ -792,7 +824,7 @@ The Breed H stemplot has stems 4 through 8 and leaves 8 8; 5 6 6 7; 2 6; 2 2 2 3
 <p>Try each question before opening its solution.</p>
 <section class="original-practice" data-original-practice="1.9" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-9.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="2.0">
+<template data-practice-rich="" data-bank-revision="4.0">
 <article data-practice-id="MHS-U1-T19-001">
 <div data-field="prompt"><p>Two classes recorded daily screen time in minutes. Class X has 20
 students and Class Y has 80. Which graph best compares the shapes of the
@@ -824,9 +856,9 @@ versus 16.5), but its middle-half journey times vary more (IQR 5 versus
 trip, whereas A is more balanced. These observations describe the
 sampled trips only; they do not show that riding B causes a shorter
 trip.</p></div>
-<div data-field="rubric"><p>Award credit for named groups and minutes, correct median
-comparison/difference, correct IQR comparison, justified tail or outlier
-feature, and no unsupported causal claim.</p></div>
+<div data-field="rubric"><p>Did you name both routes, compare the median and IQR in minutes, and
+use the 38-minute trip to explain the tail? Keep the claim about the
+observed trips.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T19-003">
 <div data-field="prompt"><p>In the route example, median A = 16.5 minutes and median B = 13.5
@@ -844,9 +876,10 @@ about every individual’s journey.</p></div>
 statement is still possible?</p></div>
 <div data-field="hint"><p>A boxplot compresses many observations into just a few numbers.
 Imagine different interior arrangements.</p></div>
-<div data-field="solution"><p>B. The samples may have very different modes or gaps even with
-matching five-number summaries; a dotplot or histogram is needed to see
-those.</p></div>
+<div data-field="solution"><p>B. For example, compare the ordered lists 1, 3, 3, 3, 5, 7, 7, 7, 9
+and 1, 2, 4, 5, 5, 5, 6, 8, 9. Each has the five-number summary (1, 3,
+5, 7, 9) using the median-of-halves method. The first has peaks at 3 and
+7. The second has one peak at 5.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>They must have identical dotplots.</p></div>
 <div data-field="option-B"><p>One may be bimodal while the other is unimodal.</p></div>
@@ -910,9 +943,8 @@ determined by the shape of each entire distribution—the fraction of
 observations at or below 60. Different shapes can give different
 cumulative proportions at the same z-score; z-scoring does not transform
 either distribution to normal.</p></div>
-<div data-field="rubric"><p>Correctly state no, recognize both standardized distances equal +1,
-explain that percentile depends on cumulative distribution shape and
-cannot be inferred from mean and SD alone.</p></div>
+<div data-field="rubric"><p>Check that you calculated the common z-score and explained what else
+you need to know to compare the two percentile ranks.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T19-009">
 <div data-field="prompt"><p>A population has mean 60 points and population SD 4 points. What RAW
@@ -943,9 +975,9 @@ show that changing routes causes a reduction. Supported descriptive
 claim: in the two samples, B’s median is 13.5 minutes compared with A’s
 16.5 minutes (three minutes lower), while B has greater IQR (5 versus 3
 minutes) and an unusually long high trip.</p></div>
-<div data-field="rubric"><p>Credit both group-versus-individual limitation and causal-inference
-limitation distinctly; include a correct in-context descriptive
-comparison with numbers and units.</p></div>
+<div data-field="rubric"><p>Check both claims separately. Can the group comparison predict an
+individual outcome? Does the study design establish cause? Finish with a
+comparison in minutes that the samples support.</p></div>
 </article>
 </template><noscript><div class="original-nojs"><ol>
 <li><strong>Question 1</strong><p>Two classes recorded daily screen time in minutes. Class X has 20
@@ -972,9 +1004,9 @@ versus 16.5), but its middle-half journey times vary more (IQR 5 versus
 trip, whereas A is more balanced. These observations describe the
 sampled trips only; they do not show that riding B causes a shorter
 trip.</p>
-<p>Award credit for named groups and minutes, correct median
-comparison/difference, correct IQR comparison, justified tail or outlier
-feature, and no unsupported causal claim.</p>
+<p>Did you name both routes, compare the median and IQR in minutes, and
+use the 38-minute trip to explain the tail? Keep the claim about the
+observed trips.</p>
 </details></li>
 <li><strong>Question 3</strong><p>In the route example, median A = 16.5 minutes and median B = 13.5
 minutes. By how many minutes is A’s median LONGER than B’s? Enter a
@@ -990,9 +1022,10 @@ statement is still possible?</p>
 <div><strong>C.</strong> <p>Both must come from normal populations.</p></div>
 <div><strong>D.</strong> <p>They must have identical numerical observations in the same
 order.</p></div>
-<details><summary>Show solution</summary><p>B. The samples may have very different modes or gaps even with
-matching five-number summaries; a dotplot or histogram is needed to see
-those.</p>
+<details><summary>Show solution</summary><p>B. For example, compare the ordered lists 1, 3, 3, 3, 5, 7, 7, 7, 9
+and 1, 2, 4, 5, 5, 5, 6, 8, 9. Each has the five-number summary (1, 3,
+5, 7, 9) using the median-of-halves method. The first has peaks at 3 and
+7. The second has one peak at 5.</p>
 </details></li>
 <li><strong>Question 5</strong><p>On an assessment, the population mean is 70 points and population SD
 is 8 points. A student’s score is 86 points. Compute the
@@ -1035,9 +1068,8 @@ determined by the shape of each entire distribution—the fraction of
 observations at or below 60. Different shapes can give different
 cumulative proportions at the same z-score; z-scoring does not transform
 either distribution to normal.</p>
-<p>Correctly state no, recognize both standardized distances equal +1,
-explain that percentile depends on cumulative distribution shape and
-cannot be inferred from mean and SD alone.</p>
+<p>Check that you calculated the common z-score and explained what else
+you need to know to compare the two percentile ranks.</p>
 </details></li>
 <li><strong>Question 9</strong><p>A population has mean 60 points and population SD 4 points. What RAW
 score has
@@ -1060,9 +1092,9 @@ show that changing routes causes a reduction. Supported descriptive
 claim: in the two samples, B’s median is 13.5 minutes compared with A’s
 16.5 minutes (three minutes lower), while B has greater IQR (5 versus 3
 minutes) and an unusually long high trip.</p>
-<p>Credit both group-versus-individual limitation and causal-inference
-limitation distinctly; include a correct in-context descriptive
-comparison with numbers and units.</p>
+<p>Check both claims separately. Can the group comparison predict an
+individual outcome? Does the study design establish cause? Finish with a
+comparison in minutes that the samples support.</p>
 </details></li>
 </ol></div></noscript></section>
 <div class="lesson-sources">

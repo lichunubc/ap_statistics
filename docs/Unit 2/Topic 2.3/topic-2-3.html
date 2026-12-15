@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -366,7 +366,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>When a random process is repeated, the result of any one trial is uncertain, but the <strong>fraction of trials producing a particular event</strong> can reveal a stable long-run pattern. Simulation lets us imitate a random process many times and estimate the probability of an event.</p>
+<p>Toss a fair coin three times independently. Are you more likely to get <strong>exactly two heads</strong> or <strong>at least two heads</strong>? Name a sequence that counts for one event but misses the other.</p>
+<p>A <strong>random process</strong> produces results determined by chance. An <strong>outcome</strong> is the result of one complete trial. Simulation imitates the process repeatedly so that the fraction of trials in which an event occurs can help us estimate its probability.</p>
 <section id="model23" class="level2">
 <h2 class="anchored" data-anchor-id="model23">From a fair coin to a probability model</h2>
 <p>For one fair coin toss, the possible outcomes are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> (heads) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> (tails), and each has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>. For a fair six-sided die, the possibilities are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">1,2,3,4,5,6</annotation></semantics></math> and each has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>. <strong>Fairness is an assumption about the device</strong>; not every random process has equally likely outcomes.</p>
@@ -382,7 +383,7 @@ E&amp;=\{HHH,HHT,HTH,THH\}.
 </section>
 <section id="design23" class="level2">
 <h2 class="anchored" data-anchor-id="design23">Design a reproducible simulation</h2>
-<p>The first task is to decide what <strong>one complete trial</strong> represents. Here, one trial means <strong>three tosses</strong>, not one. Repeating the trial does not mean repeating individual heads within a successful group.</p>
+<p>The first task is to decide what <strong>one complete trial</strong> represents. Here, one trial means <strong>three tosses</strong>, not one. The sequence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>H</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">HHH</annotation></semantics></math> earns <strong>one</strong> success for the event “at least two heads.” It does not earn three.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -431,29 +432,42 @@ Why is the estimator a fraction of complete trials?
 </section>
 <section id="explorer23" class="level2">
 <h2 class="anchored" data-anchor-id="explorer23">Simulate the three-toss experiment</h2>
-<p>Predict what will happen after 10 complete trials. Then try 10, 100, and 1,000, and compare the running proportion with the model’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>. <strong>Reset</strong> begins a fresh run; the simulation does not begin until you choose to run it.</p>
+<p>Run one trial and decide whether it counts. Add 10, 100 and 1,000 trials. Each button <strong>adds</strong> to the current run. Compare the running proportion with the dashed model line.</p>
+<p>Predict which trials will stop counting as successes. Then switch to <strong>Exactly two heads</strong>. The simulation rescores the <em>same tosses</em> so you can isolate the effect of changing the event. <strong>Reset</strong> clears the run.</p>
 <div class="sim23" data-sim23="">
+  <fieldset class="sim23-event">
+    <legend>What counts as success?</legend>
+    <label><input type="radio" name="sim23-event" value="atleast" checked=""> At least two heads</label>
+    <label><input type="radio" name="sim23-event" value="exact"> Exactly two heads</label>
+  </fieldset>
   <div class="sim23-controls" role="group" aria-label="Three-toss probability simulation">
     <button type="button" data-sim23-n="1">Run 1 trial</button>
-    <button type="button" data-sim23-n="10">Run 10</button>
-    <button type="button" data-sim23-n="100">Run 100</button>
-    <button type="button" data-sim23-n="1000">Run 1,000</button>
+    <button type="button" data-sim23-n="10">Add 10</button>
+    <button type="button" data-sim23-n="100">Add 100</button>
+    <button type="button" data-sim23-n="1000">Add 1,000</button>
     <button type="button" data-sim23-reset="">Reset</button>
   </div>
-  <p data-sim23-status="" role="status" aria-live="polite">No trials yet. Press a Run button to start.</p>
+  <p data-sim23-status="" role="status" aria-live="polite">No trials yet. The worked example below uses a separate run.</p>
   <div class="sim23-metrics" aria-label="Simulation counts">
     <p>Complete trials: <strong data-sim23-total="">0</strong></p>
     <p>Successes: <strong data-sim23-hits="">0</strong></p>
     <p>Estimated probability: <strong data-sim23-share="">—</strong></p>
-    <p>Model probability: <strong>0.500</strong></p>
+    <p>Model probability: <strong data-sim23-model="">0.500</strong></p>
   </div>
   <div data-sim23-plot="" class="sim23-plot" role="img" aria-label="No simulated trials yet. The graph will display running success frequency after starting.">
     <p>Run the simulation to display the relative-frequency graph.</p>
   </div>
   <p data-sim23-last="">Last complete trial: none yet.</p>
-  <p class="sim23-static">Without JavaScript, the exact eight-sequence model above gives four successful sequences, or 0.5. A separate fixed 1,000-trial example recorded 505 successes, giving a simulated estimate of 505/1,000 = 0.505.</p>
+  <p data-sim23-difference=""></p>
+  <p class="sim23-static">In the sequence HHH, HHT, TTH, THH, three of four trials have at least two heads. Just two have exactly two heads. A separate run recorded 505 successes in 1,000 trials for at least two heads, an estimate of 0.505.</p>
 </div>
-<p>Different runs will produce different estimates. A finite estimate such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>505</mn><mi>/</mi><mn>1000</mn><mo>=</mo><mn>0.505</mn></mrow><annotation encoding="application/x-tex">505/1000=0.505</annotation></semantics></math> does not contradict the exact model value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.500</mn><annotation encoding="application/x-tex">0.500</annotation></semantics></math>.</p>
+<details>
+<summary>
+Why did the model probability change?
+</summary>
+<p>The outcomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>H</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">HHT</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>T</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">HTH</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>H</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">THH</annotation></semantics></math> each have exactly two heads. The outcome <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>H</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">HHH</annotation></semantics></math> has at least two, but it does not have exactly two. The model probabilities differ by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>8</mn><mo>−</mo><mn>3</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>1</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">4/8-3/8=1/8</annotation></semantics></math>. In a simulation the two estimates differ by the fraction of trials that produced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>H</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">HHH</annotation></semantics></math>. They can even tie in a short run if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>H</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">HHH</annotation></semantics></math> never occurs.</p>
+</details>
+<p>Two runs <strong>can</strong> give different estimates for the same event. For example, 505 successes in 1,000 trials gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>505</mn><mi>/</mi><mn>1000</mn><mo>=</mo><mn>0.505</mn></mrow><annotation encoding="application/x-tex">505/1000=0.505</annotation></semantics></math>, consistent with a model probability of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.500</mn><annotation encoding="application/x-tex">0.500</annotation></semantics></math> for at least two heads.</p>
 </section>
 <section id="longrun23" class="level2">
 <h2 class="anchored" data-anchor-id="longrun23">The law of large numbers</h2>
@@ -469,8 +483,18 @@ Optional enrichment — what does convergence mean?
 </section>
 <section id="device23" class="level2">
 <h2 class="anchored" data-anchor-id="device23">Match a simulation device to the process</h2>
-<p>A simulator is only useful when the <strong>chance of success on one simulated trial matches the model</strong>. If an event occurs on 30% of independent spins, a uniform random digit from 0 to 9 can represent a prize with digits <strong>0, 1, or 2</strong> (three of ten) and no prize with digits 3–9. Drawing a single digit models <strong>one spin</strong>. To model <em>at least one prize in four spins</em>, generate four independent digits for each complete trial and record a single success/failure for that four-digit group.</p>
-<p>The simulation procedure must match the setting. Sampling <em>without replacement</em> usually changes probabilities after the first draw; do not automatically use the same factors as sampling <em>with replacement</em>. If the original events are independent, allow independently generated repetitions—even repeated digits.</p>
+<p>A good simulation matches the <strong>probabilities and dependence</strong> in the process being modelled. If an event occurs on 30% of independent spins, a uniform random digit from 0 to 9 can represent a prize with digits <strong>0, 1, or 2</strong> (three of ten) and no prize with digits 3–9. Drawing a single digit models <strong>one spin</strong>. To model <em>at least one prize in four spins</em>, generate four independent digits for each complete trial and record a single success/failure for that four-digit group.</p>
+<p><strong>Try five trials by hand.</strong> Read the digits in blocks of four. Which blocks contain a prize? Estimate the probability of at least one prize in four spins.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8047</mn><mspace width="1.0em"></mspace><mn>6583</mn><mspace width="1.0em"></mspace><mn>1120</mn><mspace width="1.0em"></mspace><mn>9758</mn><mspace width="1.0em"></mspace><mn>4426</mn></mrow><annotation encoding="application/x-tex">
+8047\quad 6583\quad 1120\quad 9758\quad 4426
+</annotation></semantics></math></p>
+<details>
+<summary>
+Check the five trials
+</summary>
+<p>Blocks 1, 3 and 5 each contain at least one of the digits 0, 1 or 2. Block 3 earns one success even though all four spins won a prize. The estimate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>5</mn><mo>=</mo><mn>0.60</mn></mrow><annotation encoding="application/x-tex">3/5=0.60</annotation></semantics></math>. There were 20 spins, but only five trials of the event in the question. Use many more trials for a stable estimate.</p>
+</details>
+<p>Sampling <em>without replacement</em> usually changes probabilities after the first draw; do not automatically use the same factors as sampling <em>with replacement</em>. If the original events are independent, allow independently generated repetitions—even repeated digits.</p>
 </section>
 <section id="interpret23" class="level2">
 <h2 class="anchored" data-anchor-id="interpret23">Interpret and audit a simulation</h2>
@@ -481,10 +505,11 @@ Optional enrichment — what does convergence mean?
 <h2 class="anchored" data-anchor-id="practice23">Practice</h2>
 <section class="original-practice" data-original-practice="2.3" data-bank-url="../../Problem%20Bank/original/unit-2/topic-2-3.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U2-T23-001">
-<div data-field="prompt"><p>When one complete trial is three independent fair coin tosses, which
-is one possible outcome of that trial?</p></div>
+<div data-field="prompt"><p>In a simulation of three independent fair coin tosses, the model
+records each toss in order. Which choice represents one outcome of a
+complete trial?</p></div>
 <div data-field="hint"><p>Distinguish a complete trial from one toss within it.</p></div>
 <div data-field="solution"><p>An outcome records the result of one complete three-toss trial. The
 sequence HTH is one of eight ordered outcomes.</p></div>
@@ -495,24 +520,28 @@ sequence HTH is one of eight ordered outcomes.</p></div>
 <div data-field="option-D"><p>Exactly one head, with no order recorded</p></div>
 </article>
 <article data-practice-id="MHS-U2-T23-002">
-<div data-field="prompt"><p>A simulation of 600 complete four-spin trials recorded at least one
-prize in 417 groups. What is the estimated probability of that
-event?</p></div>
+<div data-field="prompt"><p>In a different game, 417 of 600 simulated groups of four spins
+contained at least one prize. Estimate the probability of winning at
+least once in a group.</p></div>
 <div data-field="hint"><p>Match the denominator to the unit counted in the numerator.</p></div>
-<div data-field="solution"><p>The event is success of the entire four-spin group. The estimate is
-417/600=0.695, not 417/2400.</p></div>
+<div data-field="solution"><p>Each trial consists of four spins. There were 417 successful groups
+among 600 groups, so the estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>417</mn><mi>/</mi><mn>600</mn><mo>=</mo><mn>0.695</mn></mrow><annotation encoding="application/x-tex">417/600=0.695</annotation></semantics></math>.
+Dividing by 2,400 would count individual spins in the denominator.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>417/2400</p></div>
-<div data-field="option-B"><p>417/600</p></div>
-<div data-field="option-C"><p>600/417</p></div>
-<div data-field="option-D"><p>417/4</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>417</mn><mn>2400</mn></mfrac><annotation encoding="application/x-tex">\frac{417}{2400}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>417</mn><mn>600</mn></mfrac><annotation encoding="application/x-tex">\frac{417}{600}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>600</mn><mn>417</mn></mfrac><annotation encoding="application/x-tex">\frac{600}{417}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>417</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\frac{417}{4}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T23-003">
-<div data-field="prompt"><p>An independent fair coin has landed heads seven times in succession.
-What is the probability that the next toss is tails?</p></div>
+<div data-field="prompt"><p>A fair coin has landed heads seven times in succession. If tosses are
+independent, what is the probability that the next toss is tails?</p></div>
 <div data-field="hint"><p>Does the coin remember prior results?</p></div>
-<div data-field="solution"><p>Independence means the next toss is unaffected by the previous seven.
-P(Tails)=1/2. The law of large numbers does not force compensation.</p></div>
+<div data-field="solution"><p>Independence means the previous seven tosses do not affect the next
+one. The probability of tails remains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+The law of large numbers does not force compensation.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>1/8</p></div>
 <div data-field="option-B"><p>7/8</p></div>
@@ -524,7 +553,9 @@ P(Tails)=1/2. The law of large numbers does not force compensation.</p></div>
 ten equally likely digits is valid?</p></div>
 <div data-field="hint"><p>How many of ten digits equal 30%?</p></div>
 <div data-field="solution"><p>Exactly three of the ten equally likely digits must signal success,
-so digits 0, 1 and 2 yield 3/10=0.30.</p></div>
+so digits 0, 1 and 2 yield
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">3/10=0.30</annotation></semantics></math>.
+Including 3 as well would model a 40% chance.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Use digits 0–2 for success and 3–9 for failure</p></div>
 <div data-field="option-B"><p>Use digits 0–3 for success and 4–9 for failure</p></div>
@@ -537,17 +568,19 @@ with sum at least 10. Which calculation estimates the probability of
 that event?</p></div>
 <div data-field="hint"><p>A pair of rolls constitutes one trial.</p></div>
 <div data-field="solution"><p>Each trial consists of a pair of rolls. The 37 successful pairs out
-of 250 complete pairs give 37/250=0.148.</p></div>
+of 250 complete pairs give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37</mn><mi>/</mi><mn>250</mn><mo>=</mo><mn>0.148</mn></mrow><annotation encoding="application/x-tex">37/250=0.148</annotation></semantics></math>.</p></div>
 <div data-field="rubric"></div>
-<div data-field="option-A"><p>37/500</p></div>
-<div data-field="option-B"><p>37/12</p></div>
-<div data-field="option-C"><p>37/250</p></div>
-<div data-field="option-D"><p>250/37</p></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>37</mn><mn>500</mn></mfrac><annotation encoding="application/x-tex">\frac{37}{500}</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>37</mn><mn>12</mn></mfrac><annotation encoding="application/x-tex">\frac{37}{12}</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>37</mn><mn>250</mn></mfrac><annotation encoding="application/x-tex">\frac{37}{250}</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>250</mn><mn>37</mn></mfrac><annotation encoding="application/x-tex">\frac{250}{37}</annotation></semantics></math></p></div>
 </article>
 <article data-practice-id="MHS-U2-T23-006">
 <div data-field="prompt"><p>Which statement about a larger correctly designed simulation is most
 accurate?</p></div>
-<div data-field="hint"><p>Consider whether the law is monotonic.</p></div>
+<div data-field="hint"><p>Suppose the estimate is exactly right after ten trials. Could the
+eleventh make it less accurate?</p></div>
 <div data-field="solution"><p>The law of large numbers is a long-run tendency, not a step-by-step
 guarantee. More repetitions reduce random variation but cannot correct a
 wrong model.</p></div>
@@ -579,8 +612,10 @@ codes</p></div>
 probability?</p></div>
 <div data-field="hint"><p>A model probability and an estimate answer related but distinct
 questions.</p></div>
-<div data-field="solution"><p>The estimate 505/1000=0.505 varies randomly around the theoretical
-P=0.5; no finite run is guaranteed to match exactly.</p></div>
+<div data-field="solution"><p>The estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>505</mn><mi>/</mi><mn>1000</mn><mo>=</mo><mn>0.505</mn></mrow><annotation encoding="application/x-tex">505/1000=0.505</annotation></semantics></math>
+is close to the theoretical probability of 0.5. Repeating the simulation
+can change the estimate even when the model stays the same.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>A recorded estimate 0.505 proves the true chance is 0.505</p></div>
 <div data-field="option-B"><p>A simulated 505 successes out of 1,000 trials can estimate a
@@ -591,8 +626,9 @@ theoretical chance of 0.5 without contradicting it</p></div>
 device has the wrong probabilities</p></div>
 </article>
 </template><noscript><div class="original-nojs"><ol>
-<li><strong>Question 1</strong><p>When one complete trial is three independent fair coin tosses, which
-is one possible outcome of that trial?</p>
+<li><strong>Question 1</strong><p>In a simulation of three independent fair coin tosses, the model
+records each toss in order. Which choice represents one outcome of a
+complete trial?</p>
 <div><strong>A.</strong> <p>A three-letter ordered sequence, such as HTH</p></div>
 <div><strong>B.</strong> <p>An individual result H only</p></div>
 <div><strong>C.</strong> <p>The proportion of heads among 100 tosses</p></div>
@@ -600,24 +636,28 @@ is one possible outcome of that trial?</p>
 <details><summary>Show solution</summary><p>An outcome records the result of one complete three-toss trial. The
 sequence HTH is one of eight ordered outcomes.</p>
 </details></li>
-<li><strong>Question 2</strong><p>A simulation of 600 complete four-spin trials recorded at least one
-prize in 417 groups. What is the estimated probability of that
-event?</p>
-<div><strong>A.</strong> <p>417/2400</p></div>
-<div><strong>B.</strong> <p>417/600</p></div>
-<div><strong>C.</strong> <p>600/417</p></div>
-<div><strong>D.</strong> <p>417/4</p></div>
-<details><summary>Show solution</summary><p>The event is success of the entire four-spin group. The estimate is
-417/600=0.695, not 417/2400.</p>
+<li><strong>Question 2</strong><p>In a different game, 417 of 600 simulated groups of four spins
+contained at least one prize. Estimate the probability of winning at
+least once in a group.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>417</mn><mn>2400</mn></mfrac><annotation encoding="application/x-tex">\frac{417}{2400}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>417</mn><mn>600</mn></mfrac><annotation encoding="application/x-tex">\frac{417}{600}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>600</mn><mn>417</mn></mfrac><annotation encoding="application/x-tex">\frac{600}{417}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>417</mn><mn>4</mn></mfrac><annotation encoding="application/x-tex">\frac{417}{4}</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p>Each trial consists of four spins. There were 417 successful groups
+among 600 groups, so the estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>417</mn><mi>/</mi><mn>600</mn><mo>=</mo><mn>0.695</mn></mrow><annotation encoding="application/x-tex">417/600=0.695</annotation></semantics></math>.
+Dividing by 2,400 would count individual spins in the denominator.</p>
 </details></li>
-<li><strong>Question 3</strong><p>An independent fair coin has landed heads seven times in succession.
-What is the probability that the next toss is tails?</p>
+<li><strong>Question 3</strong><p>A fair coin has landed heads seven times in succession. If tosses are
+independent, what is the probability that the next toss is tails?</p>
 <div><strong>A.</strong> <p>1/8</p></div>
 <div><strong>B.</strong> <p>7/8</p></div>
 <div><strong>C.</strong> <p>1/2</p></div>
 <div><strong>D.</strong> <p>Greater than 1/2</p></div>
-<details><summary>Show solution</summary><p>Independence means the next toss is unaffected by the previous seven.
-P(Tails)=1/2. The law of large numbers does not force compensation.</p>
+<details><summary>Show solution</summary><p>Independence means the previous seven tosses do not affect the next
+one. The probability of tails remains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.
+The law of large numbers does not force compensation.</p>
 </details></li>
 <li><strong>Question 4</strong><p>A population process has a 30% success probability. Which mapping of
 ten equally likely digits is valid?</p>
@@ -626,17 +666,20 @@ ten equally likely digits is valid?</p>
 <div><strong>C.</strong> <p>Use even digits for success and odd digits for failure</p></div>
 <div><strong>D.</strong> <p>Use digit 0 for success and all other digits for failure</p></div>
 <details><summary>Show solution</summary><p>Exactly three of the ten equally likely digits must signal success,
-so digits 0, 1 and 2 yield 3/10=0.30.</p>
+so digits 0, 1 and 2 yield
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>10</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">3/10=0.30</annotation></semantics></math>.
+Including 3 as well would model a 40% chance.</p>
 </details></li>
 <li><strong>Question 5</strong><p>A student simulates 250 trials of two fair dice and counts 37 pairs
 with sum at least 10. Which calculation estimates the probability of
 that event?</p>
-<div><strong>A.</strong> <p>37/500</p></div>
-<div><strong>B.</strong> <p>37/12</p></div>
-<div><strong>C.</strong> <p>37/250</p></div>
-<div><strong>D.</strong> <p>250/37</p></div>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>37</mn><mn>500</mn></mfrac><annotation encoding="application/x-tex">\frac{37}{500}</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>37</mn><mn>12</mn></mfrac><annotation encoding="application/x-tex">\frac{37}{12}</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>37</mn><mn>250</mn></mfrac><annotation encoding="application/x-tex">\frac{37}{250}</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mn>250</mn><mn>37</mn></mfrac><annotation encoding="application/x-tex">\frac{250}{37}</annotation></semantics></math></p></div>
 <details><summary>Show solution</summary><p>Each trial consists of a pair of rolls. The 37 successful pairs out
-of 250 complete pairs give 37/250=0.148.</p>
+of 250 complete pairs give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>37</mn><mi>/</mi><mn>250</mn><mo>=</mo><mn>0.148</mn></mrow><annotation encoding="application/x-tex">37/250=0.148</annotation></semantics></math>.</p>
 </details></li>
 <li><strong>Question 6</strong><p>Which statement about a larger correctly designed simulation is most
 accurate?</p>
@@ -671,8 +714,10 @@ theoretical chance of 0.5 without contradicting it</p></div>
 1,000 trials</p></div>
 <div><strong>D.</strong> <p>Simulation results can be treated as unbiased even when the random
 device has the wrong probabilities</p></div>
-<details><summary>Show solution</summary><p>The estimate 505/1000=0.505 varies randomly around the theoretical
-P=0.5; no finite run is guaranteed to match exactly.</p>
+<details><summary>Show solution</summary><p>The estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>505</mn><mi>/</mi><mn>1000</mn><mo>=</mo><mn>0.505</mn></mrow><annotation encoding="application/x-tex">505/1000=0.505</annotation></semantics></math>
+is close to the theoretical probability of 0.5. Repeating the simulation
+can change the estimate even when the model stays the same.</p>
 </details></li>
 </ol></div></noscript></section>
 <details class="lesson-sources">

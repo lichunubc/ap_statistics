@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -388,7 +388,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">What proportion of current grade 10 students at this school would attend morning review?</td>
+<td style="text-align: left;">What proportion of current grade 10 students at this school say they would attend morning review?</td>
 <td style="text-align: left;">Willingness to attend, yes/no, from students representing that school population</td>
 <td style="text-align: left;">Estimate a population proportion</td>
 </tr>
@@ -404,7 +404,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>A <strong>population parameter</strong> summarizes a population; a <strong>sample statistic</strong> summarizes the measured sample. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> denotes the proportion of all current grade 10 students willing to attend, the sample proportion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math> can help estimate it. A <strong>confidence interval</strong> seeks a plausible range for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. The calculation will be developed in a later unit, but the target parameter must be clear now.</p>
+<p>A <strong>population parameter</strong> summarizes a population. A <strong>sample statistic</strong> summarizes the measured sample. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> denotes the proportion of all current grade 10 students willing to attend, the sample proportion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>p</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat p</annotation></semantics></math> can help estimate it. A <strong>confidence interval</strong> seeks a plausible range for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. The calculation will be developed in a later unit, but the target parameter must be clear now.</p>
 <p>For a hypothesis test about the assigned review experiment, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>R</mi></msub><annotation encoding="application/x-tex">\mu_R</annotation></semantics></math> denote the population mean score under the review condition and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>N</mi></msub><annotation encoding="application/x-tex">\mu_N</annotation></semantics></math> the population mean under no review. The <strong>directional question</strong> is expressed by</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>μ</mi><mi>R</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>N</mi></msub><mo>=</mo><mn>0</mn><mspace width="1.0em"></mspace><mtext mathvariant="normal">versus</mtext><mspace width="1.0em"></mspace><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>μ</mi><mi>R</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 H_0:\mu_R-\mu_N=0
@@ -427,24 +427,24 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
   <div class="study110-controls">
     <label>What do you want to investigate?
       <select data-study110-goal="">
-        <option value="estimate">Estimate a population characteristic</option>
-        <option value="compare">Test an assigned intervention</option>
-        <option value="association">Investigate a naturally occurring association</option>
+        <option value="estimate">Estimate a parameter</option>
+        <option value="compare">Test an intervention</option>
+        <option value="association">Study an association</option>
       </select>
     </label>
     <label>What will you measure?
       <select data-study110-outcome="">
-        <option value="attendance">Willingness to attend (yes/no)</option>
-        <option value="quiz">Next mathematics quiz score (points)</option>
-        <option value="sleep">Hours of sleep on school nights</option>
+        <option value="attendance">Willing to attend?</option>
+        <option value="quiz">Next quiz score</option>
+        <option value="sleep">Hours of sleep</option>
       </select>
     </label>
     <button type="button" data-study110-builder-reset="">Reset question</button>
   </div>
   <div class="study110-card" aria-live="polite" data-study110-question="">
     <strong>Investigative question</strong>
-    <p>What proportion of current grade 10 students would attend the morning review session?</p>
-    <p>Parameter: the population proportion willing to attend.</p>
+    <p>What proportion of current grade 10 students at this school say they would attend morning review next week?</p>
+    <p>The parameter is the population proportion willing to attend next week.</p>
   </div>
 </div>
 <p>For example, knowing how many students <em>want</em> to attend does not answer whether review <em>causes</em> higher scores. An effect question needs an appropriate assigned treatment and a measured outcome; an association question records naturally occurring behaviour.</p>
@@ -452,9 +452,9 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 </section>
 <section id="census-110" class="level2">
 <h2 class="anchored" data-anchor-id="census-110">2. Population, census and sample</h2>
-<p>The <strong>population</strong> is the entire group the question targets. A <strong>census</strong> records the variable for <strong>every</strong> member of that group; a <strong>sample</strong> records it for some members. If a school has 240 grade 10 students, recording all 240 is a census of that school’s current grade 10 population, but not of every student in the district. Recording 60 of the 240 is a sample.</p>
-<p>A census need not be perfect: nonresponse and measurement errors remain possible. Likewise, a large sample is not necessarily representative if the selection process systematically excludes some people. The procedures for random sampling and sampling bias are examined in Topics 1.11 and 1.12.</p>
-<p><strong>Check your understanding.</strong> A researcher asks every student in one school’s basketball team about sleep. This is a census <strong>of that team</strong>, but is not a census of all students at the school.</p>
+<p>The <strong>population</strong> is the entire group the question targets. In a <strong>census</strong>, the researcher records the variable for <strong>every</strong> member of the group. In a <strong>sample survey</strong>, the researcher seeks responses from a subset. If a school has 240 grade 10 students, recording all 240 is a census of that school’s current grade 10 population, but not of every student in the district. Recording 60 of the 240 is a sample.</p>
+<p>A census can contain measurement errors. If every student is invited but some never respond, the school has attempted a census and must account for missing responses. Likewise, a large sample is not necessarily representative if the selection process systematically excludes some people. The procedures for random sampling and sampling bias are examined in Topics 1.11 and 1.12.</p>
+<p><strong>Check your understanding.</strong> Every member of one school’s basketball team reports last night’s sleep. This is a census <strong>of that team</strong>, but is not a census of all students at the school.</p>
 </section>
 <section id="designs-110" class="level2">
 <h2 class="anchored" data-anchor-id="designs-110">3. Observational studies and experiments</h2>
@@ -462,7 +462,7 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 <section id="observation-110" class="level3">
 <h3 class="anchored" data-anchor-id="observation-110">Observational studies</h3>
 <p>An <strong>observational study</strong> records naturally occurring variables without assigning the explanatory conditions. Investigators could ask students whether they voluntarily attend review sessions and compare their later quiz scores. Attending may be related to score, but this design by itself does not isolate a causal effect of review.</p>
-<p>A <strong>survey</strong> is an observational study that collects answers from people using a standard set of questions. A <strong>prospective study</strong> selects its observational units at a point in time and gathers information then and into the future, whereas a <strong>retrospective study</strong> selects units now and gathers information from the past, perhaps using records. Both can be observational: simply observing people for many months does not turn a study into an experiment.</p>
+<p>A <strong>survey</strong> collects answers from people using a standard set of questions. A survey that simply records existing habits is an observational study. A <strong>prospective study</strong> selects its observational units at a point in time and gathers information then and into the future, whereas a <strong>retrospective study</strong> selects units now and gathers information from the past, perhaps using records. Both can be observational: simply observing people for many months does not turn a study into an experiment.</p>
 <p>A <strong>confounding variable</strong> provides an alternative explanation for an observed association. Prior mathematics preparation might affect <strong>both</strong> students’ decision to attend review and their quiz scores. It is a plausible confounder because it relates to both the explanatory and response variables, not merely because it affects scores.</p>
 <div class="study110 causal" role="img" aria-label="Prior preparation can influence both voluntary review attendance and quiz score, producing a confounded association.">
   <p><strong>Prior preparation</strong></p>
@@ -473,8 +473,8 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 </section>
 <section id="experiments-110" class="level3">
 <h3 class="anchored" data-anchor-id="experiments-110">Experiments</h3>
-<p>An <strong>experiment</strong> deliberately assigns conditions, called <strong>treatments</strong>, to <strong>experimental units</strong> and measures outcomes. The experimental unit is the smallest unit receiving a treatment; if individuals receive it, they may be called subjects or participants. For a review-session experiment where students are assigned separately, each student is an experimental unit.</p>
-<p>A <strong>factor</strong> is an explanatory variable deliberately manipulated; its different settings are <strong>levels</strong>. The treatment is a factor level or a combination of levels across factors. In a two-factor experiment with review (yes/no) and practice format (paper/digital), there are <strong>four treatments</strong>, not two:</p>
+<p>An <strong>experiment</strong> deliberately assigns conditions, called <strong>treatments</strong>, to <strong>experimental units</strong> and measures outcomes. The experimental unit is the smallest unit to which the researcher assigns a treatment separately; if individuals receive it, they may be called subjects or participants. For a review-session experiment where students are assigned separately, each student is an experimental unit. If the school assigns each <strong>class</strong> to one condition, the class becomes the experimental unit even if each student takes the quiz. Randomizing two classes of 30 gives only two experimental units.</p>
+<p>A <strong>factor</strong> is an explanatory variable that researchers deliberately manipulate. Its different settings are <strong>levels</strong>. The treatment is a factor level or a combination of levels across factors. In a two-factor experiment with review (yes/no) and practice format (paper/digital), the two factors give <strong>four treatments</strong>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -498,7 +498,7 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 </table>
 <p>The <strong>response variable</strong> is the observed outcome measured after treatment, for example next-quiz score in points. Treatment assignment and the response are different variables.</p>
 <p><strong>Random assignment</strong> uses chance to allocate treatments among units. It makes systematic selection into treatment groups less likely and supports a cause-and-effect interpretation when the rest of the experiment is sound. It does <strong>not</strong> guarantee that the groups are identical on every characteristic.</p>
-<p><strong>Random selection</strong>, in contrast, uses chance to choose observational units from the target population. Random selection addresses <strong>to whom</strong> results may be generalized; random assignment addresses <strong>whether a treatment caused</strong> an observed difference. A volunteer experiment can randomly assign treatments without randomly sampling the wider population.</p>
+<p><strong>Random selection</strong>, in contrast, uses chance to choose observational units from the target population. Random selection addresses <strong>to whom</strong> results may be generalized. Random assignment makes a <strong>causal comparison</strong> possible. Even with random assignment, chance can produce a difference, so we still need to judge the strength of the evidence. A volunteer experiment can randomly assign treatments without randomly sampling the wider population.</p>
 </section>
 </section>
 <section id="design-check-110" class="level2">
@@ -531,7 +531,7 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 <tr class="odd">
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">Yes</td>
-<td style="text-align: left;">A causal comparison can apply to participants and similar people, but not automatically to the entire population.</td>
+<td style="text-align: left;">Random assignment supports a causal comparison among the participants. Extending it to others requires evidence that they would respond similarly.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">No</td>
@@ -548,21 +548,21 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
   <div class="study110-controls">
     <label>Participant selection
       <select data-study110-selection="">
-        <option value="voluntary">Volunteers / convenience selection</option>
-        <option value="random">Random sample from stated population</option>
+        <option value="voluntary">Volunteers</option>
+        <option value="random">Random sample</option>
       </select>
     </label>
     <label>Researcher's role
       <select data-study110-type="">
-        <option value="observe">Observe existing behaviour</option>
-        <option value="impose">Impose two assigned treatments</option>
+        <option value="observe">Observe attendance</option>
+        <option value="impose">Assign treatments</option>
       </select>
     </label>
     <label>Treatment assignment
       <select data-study110-assignment="" disabled="">
-        <option value="none">Not applicable</option>
+        <option value="none" disabled="">Not applicable</option>
         <option value="random">Randomly allocated</option>
-        <option value="deliberate">Deliberately allocated</option>
+        <option value="deliberate">By prior quiz score</option>
       </select>
     </label>
   </div>
@@ -573,7 +573,7 @@ The contrast <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
     <span>Measure quiz score</span>
   </div>
   <div class="study110-claims" role="status" aria-live="polite">
-    <p data-study110-generalize=""><strong>Generalization:</strong> Limited primarily to similar volunteers.</p>
+    <p data-study110-generalize=""><strong>Generalization:</strong> The study describes the volunteers. Applying the results to other students requires further justification.</p>
     <p data-study110-cause=""><strong>Causation:</strong> An observational association does not establish causation.</p>
     <p data-study110-explain="">Self-selection might produce systematic group differences.</p>
   </div>
@@ -592,7 +592,12 @@ Randomization does not repair poor measurement, substantial nonresponse, failure
 </section>
 <section id="exam-110" class="level2">
 <h2 class="anchored" data-anchor-id="exam-110">5. Worked AP exam example</h2>
-<p>The released <strong>2024 AP Statistics Free-Response Question 3</strong> asks students to distinguish an observational car-mileage study from a randomized driving comparison, then evaluate generalization. Read the original question directly below, followed by its worked explanation.</p>
+<p>In <strong>2024 AP Statistics Free-Response Question 3</strong>, owners estimate gas mileage for their existing car models. James then tests the same car on 70 commuting days. He plans to drive on autopilot on 35 days and manually on the other 35.</p>
+<p><strong>Try first.</strong> Classify the owners’ study. Describe exactly how James could assign the days at random. What else would he have to do to extend his conclusion to all Model D cars in his club?</p>
+<details class="study110-disclosure">
+<summary>
+View the original question on pages 7 and 8
+</summary>
 <div class="study110-exam">
 <div>
 <iframe loading="lazy" title="2024 AP Statistics Question 3, original page 7 (parts a and b)" src="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=7&amp;view=FitH" height="580">
@@ -603,16 +608,9 @@ Randomization does not repair poor measurement, substantial nonresponse, failure
 </iframe>
 </div>
 <p class="study110-small">
-College Board · 2024 AP Statistics · Question 3, pp.&nbsp;7–8.
+College Board · 2024 AP Statistics · Question 3. Open <a href="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=7">page 7</a> or <a href="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=8">page 8</a> directly.
 </p>
 </div>
-<details class="study110-disclosure">
-<summary>
-Accessible text summary of the original question
-</summary>
-<p>
-Researchers ask owners of four car models to estimate gas mileage. A Model D owner, James, then compares mileage on 70 commuting days, randomly assigning autopilot to 35 days and manual driving to the other 35. Finally he asks whether the result applies to all Model D cars in his club.
-</p>
 </details>
 <p><strong>Part (a):</strong> This is an <strong>observational study</strong>, because researchers record existing car ownership and mileage without assigning car models to people.</p>
 <p><strong>Part (b):</strong> Label the 70 commuting days <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>. Use a random-number generator to select <strong>35 distinct labels without replacement</strong>; those days receive autopilot driving, while the other 35 receive manual driving. This randomly assigns two treatments to days (the experimental units). Merely alternating days would not be random.</p>
@@ -621,13 +619,20 @@ Researchers ask owners of four car models to estimate gas mileage. A Model D own
 </section>
 <section id="synthesis" class="level2">
 <h2 class="anchored" data-anchor-id="synthesis">6. Synthesis</h2>
-<p>Before collecting data, check the target population and observational units; the variables to be measured; whether the goal is estimation, testing or association; whether the study is a census, observational investigation or experiment; any assignment and selection mechanisms; plausible confounders; and the ethical and practical limits of the conclusions.</p>
+<p>Before collecting data, try to answer these questions in one sentence each.</p>
+<ul>
+<li>Whose outcomes matter, which variables will you measure, and what do you want to estimate or test?</li>
+<li>Who will supply the data, and how will you select them?</li>
+<li>Will the researchers impose treatments? If so, how will they assign them?</li>
+<li>What else might explain an observed difference? Which claims can the design support?</li>
+<li>How will the study protect participants and handle missing responses?</li>
+</ul>
 </section>
 <section id="practice-110" class="level2">
 <h2 class="anchored" data-anchor-id="practice-110">Practice</h2>
 <section class="original-practice" data-original-practice="1.10" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-10.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U1-T110-001">
 <div data-field="prompt"><p>A school plans to compare students assigned 15 minutes versus 25
 minutes of lunch. Which question clearly identifies a response and a
@@ -707,9 +712,9 @@ afterwards.</p></div>
 explanatory factor, with levels 10 and 20 minutes, which are also the
 two treatments. The response is that student’s quiz score, measured out
 of 20 points.</p></div>
-<div data-field="rubric"><p>Identify the relevant units or population; state an accurate design
-classification; justify the conclusion using selection, assignment or
-possible confounding; avoid unsupported causal or population claims.</p></div>
+<div data-field="rubric"><p>Check that you named the students, both assigned durations and the
+measured quiz score. With one factor, each level gives one
+treatment.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T110-007">
 <div data-field="prompt"><p>Students who voluntarily participate in a study club have a higher
@@ -723,9 +728,9 @@ choice to join the club and test scores. Because membership was not
 randomly assigned, the association could partly reflect those
 pre-existing differences. A higher mean alone cannot establish a causal
 club effect.</p></div>
-<div data-field="rubric"><p>Identify the relevant units or population; state an accurate design
-classification; justify the conclusion using selection, assignment or
-possible confounding; avoid unsupported causal or population claims.</p></div>
+<div data-field="rubric"><p>Did you explain both links? Describe how your proposed confounder
+could influence joining the club and how it could affect test scores.
+Then explain why this limits the causal claim.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T110-008">
 <div data-field="prompt"><p>A simple random sample of students is surveyed about existing sleep
@@ -748,14 +753,15 @@ study aid or no aid. What is the strongest warranted conclusion under an
 otherwise sound experiment?</p></div>
 <div data-field="hint"><p>Which step was random: entering the study, or receiving a
 condition?</p></div>
-<div data-field="solution"><p>B. Random treatment assignment can justify causal comparisons among
-comparable volunteers, while the nonrandom recruitment limits wider
-generalization.</p></div>
+<div data-field="solution"><p>B. Random assignment supports a causal comparison among these 20
+volunteers. Because they volunteered, applying the result to students
+across the province would require evidence that those students would
+respond similarly.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>The results generalize automatically to all students in the
 province.</p></div>
-<div data-field="option-B"><p>Differences can support a causal effect for participants like these
-volunteers, not automatic generalization to the whole province.</p></div>
+<div data-field="option-B"><p>Random assignment supports a causal comparison among the 20
+volunteers under these study conditions.</p></div>
 <div data-field="option-C"><p>No causal conclusion can ever follow from volunteer participants.</p></div>
 <div data-field="option-D"><p>Random assignment proves identical treatment groups in every
 characteristic.</p></div>
@@ -777,9 +783,9 @@ tutoring access or comparison. Measure the common assessment
 consistently. Random selection supports generalization to the sampled
 district population; random assignment supports a causal treatment
 comparison if implementation and follow-up are sound.</p></div>
-<div data-field="rubric"><p>Identify the relevant units or population; state an accurate design
-classification; justify the conclusion using selection, assignment or
-possible confounding; avoid unsupported causal or population claims.</p></div>
+<div data-field="rubric"><p>Check that your question names the district, grade, comparison and
+measurable outcome. State who is sampled and how treatments are
+assigned. Link each random step to its own conclusion.</p></div>
 </article>
 </template><noscript><div class="original-nojs"><ol>
 <li><strong>Question 1</strong><p>A school plans to compare students assigned 15 minutes versus 25
@@ -840,9 +846,9 @@ response variable.</p>
 explanatory factor, with levels 10 and 20 minutes, which are also the
 two treatments. The response is that student’s quiz score, measured out
 of 20 points.</p>
-<p>Identify the relevant units or population; state an accurate design
-classification; justify the conclusion using selection, assignment or
-possible confounding; avoid unsupported causal or population claims.</p>
+<p>Check that you named the students, both assigned durations and the
+measured quiz score. With one factor, each level gives one
+treatment.</p>
 </details></li>
 <li><strong>Question 7</strong><p>Students who voluntarily participate in a study club have a higher
 average test score than nonmembers. Describe a plausible confounder and
@@ -853,9 +859,9 @@ choice to join the club and test scores. Because membership was not
 randomly assigned, the association could partly reflect those
 pre-existing differences. A higher mean alone cannot establish a causal
 club effect.</p>
-<p>Identify the relevant units or population; state an accurate design
-classification; justify the conclusion using selection, assignment or
-possible confounding; avoid unsupported causal or population claims.</p>
+<p>Did you explain both links? Describe how your proposed confounder
+could influence joining the club and how it could affect test scores.
+Then explain why this limits the causal claim.</p>
 </details></li>
 <li><strong>Question 8</strong><p>A simple random sample of students is surveyed about existing sleep
 habits and scores, without assigning any sleep schedule. Which claim is
@@ -873,14 +879,15 @@ study aid or no aid. What is the strongest warranted conclusion under an
 otherwise sound experiment?</p>
 <div><strong>A.</strong> <p>The results generalize automatically to all students in the
 province.</p></div>
-<div><strong>B.</strong> <p>Differences can support a causal effect for participants like these
-volunteers, not automatic generalization to the whole province.</p></div>
+<div><strong>B.</strong> <p>Random assignment supports a causal comparison among the 20
+volunteers under these study conditions.</p></div>
 <div><strong>C.</strong> <p>No causal conclusion can ever follow from volunteer participants.</p></div>
 <div><strong>D.</strong> <p>Random assignment proves identical treatment groups in every
 characteristic.</p></div>
-<details><summary>Show solution</summary><p>B. Random treatment assignment can justify causal comparisons among
-comparable volunteers, while the nonrandom recruitment limits wider
-generalization.</p>
+<details><summary>Show solution</summary><p>B. Random assignment supports a causal comparison among these 20
+volunteers. Because they volunteered, applying the result to students
+across the province would require evidence that those students would
+respond similarly.</p>
 </details></li>
 <li><strong>Question 10</strong><p>A district wants to know whether an online tutoring service improves
 grade 10 mathematics achievement throughout the district. Propose an
@@ -896,9 +903,9 @@ tutoring access or comparison. Measure the common assessment
 consistently. Random selection supports generalization to the sampled
 district population; random assignment supports a causal treatment
 comparison if implementation and follow-up are sound.</p>
-<p>Identify the relevant units or population; state an accurate design
-classification; justify the conclusion using selection, assignment or
-possible confounding; avoid unsupported causal or population claims.</p>
+<p>Check that your question names the district, grade, comparison and
+measurable outcome. State who is sampled and how treatments are
+assigned. Link each random step to its own conclusion.</p>
 </details></li>
 </ol></div></noscript></section>
 <details class="study110-disclosure study110-sources">

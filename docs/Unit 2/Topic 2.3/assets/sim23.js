@@ -1,57 +1,131 @@
-/* Topic 2.3: accessible, offline three-fair-toss simulation. No user data or networking. */
-(()=>{"use strict";
-const NS="http://www.w3.org/2000/svg";
-const node=(tag,attrs={})=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n;};
-function install(root){
-  if(root.dataset.enhanced==="true")return;
-  let trials=0,hits=0,last="",history=[];
-  const status=root.querySelector("[data-sim23-status]");
-  const total=root.querySelector("[data-sim23-total]");
-  const good=root.querySelector("[data-sim23-hits]");
-  const share=root.querySelector("[data-sim23-share]");
-  const plot=root.querySelector("[data-sim23-plot]");
-  const lastLabel=root.querySelector("[data-sim23-last]");
-  function render(){
-    total.textContent=String(trials);good.textContent=String(hits);
-    share.textContent=trials?(hits/trials).toFixed(3):"—";
-    lastLabel.textContent=trials?"Last complete trial: "+last+".":"Last complete trial: none yet.";
-    if(!trials){
-      status.textContent="No trials yet. Press a Run button to start.";
-      plot.replaceChildren(Object.assign(document.createElement("p"),{textContent:"Run the simulation to display the relative-frequency graph."}));
-      plot.setAttribute("aria-label","No simulated trials yet.");
-      return;
+/* Rescore the same independent three-toss trials under either event. */
+(() => {
+  "use strict";
+  const node = (tag, attrs = {}, text) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, String(value));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+
+  function install(root) {
+    if (root.dataset.enhanced === "true") return;
+    const field = key => root.querySelector("[data-sim23-" + key + "]");
+    const plot = field("plot");
+    const history = [];
+    let last = "";
+    let chart = null;
+
+    function drawChart() {
+      if (!chart) return;
+      const {points, model, trials} = chart;
+      const w = Math.max(205, Math.floor(plot.clientWidth - 18));
+      const h = w < 380 ? 204 : 250;
+      const left = 44, right = w - 12, top = 33, bottom = h - 39;
+      const x = index => left + (right - left) * index / trials;
+      const y = value => bottom - (bottom - top) * value;
+      const svg = node("svg", {viewBox: "0 0 " + w + " " + h, "aria-hidden": "true", focusable: "false"});
+      function label(tx, ty, text, anchor = "start") {
+        svg.append(node("text", {x: tx, y: ty, "text-anchor": anchor, fill: "#244451", "font-size": 13}, text));
+      }
+      label(5, 16, "Running proportion");
+      for (const value of [0, 0.25, 0.5, 0.75, 1]) {
+        svg.append(node("line", {x1: left, x2: right, y1: y(value), y2: y(value),
+          stroke: value === 0 ? "#647781" : "#d8e3e8"}));
+        label(left - 6, y(value) + 4, value.toFixed(2), "end");
+      }
+      svg.append(node("line", {x1: left, x2: right, y1: y(model), y2: y(model),
+        stroke: "#006a70", "stroke-width": 2, "stroke-dasharray": "6 4"}));
+      const coords = points.map(([i, v]) => x(i) + "," + y(v)).join(" ");
+      svg.append(node("polyline", {points: coords, fill: "none", stroke: "#905410",
+        "stroke-width": 2.2, "stroke-linejoin": "round"}));
+      const [, current] = points[points.length - 1];
+      svg.append(node("circle", {cx: right, cy: y(current), r: 4.4, fill: "#905410", stroke: "white"}));
+      label(left, bottom + 16, "0");
+      if (trials >= 4 && w > 300) {
+        const half = Math.floor(trials / 2);
+        label(x(half), bottom + 16, String(half), "middle");
+      }
+      label(right, bottom + 16, String(trials), "end");
+      label(w / 2, h - 3, "Completed trials", "middle");
+      plot.replaceChildren(svg);
     }
-    status.textContent=hits+" of "+trials+" complete three-toss trials had at least two heads (estimated probability "+(hits/trials).toFixed(3)+").";
-    const w=600,h=244,m={left:46,right:16,top:14,bottom:37},pw=w-m.left-m.right,ph=h-m.top-m.bottom;
-    const svg=node("svg",{viewBox:"0 0 600 244","aria-hidden":"true",focusable:"false"});
-    const y=v=>m.top+(1-v)*ph;const x=i=>m.left+(i/trials)*pw;
-    [0,.25,.5,.75,1].forEach(v=>{
-      svg.appendChild(node("line",{x1:m.left,y1:y(v),x2:w-m.right,y2:y(v),stroke:v===.5?"#0e8589":"#e2e8eb","stroke-width":v===.5?2:1,"stroke-dasharray":v===.5?"5 4":""}));
-      const t=node("text",{x:m.left-8,y:y(v)+4,"text-anchor":"end",fill:"#334c56","font-size":12});t.textContent=v.toFixed(2);svg.appendChild(t);
+
+    function render() {
+      const exact = root.querySelector('input[value="exact"]').checked;
+      const event = exact ? "exactly two heads" : "at least two heads";
+      const model = exact ? 3 / 8 : 4 / 8;
+      const success = heads => exact ? heads === 2 : heads >= 2;
+      const trials = history.length;
+      let hits = 0, triples = 0;
+      const points = [];
+      const stride = Math.max(1, Math.ceil(trials / 500));
+      history.forEach((heads, i) => {
+        if (success(heads)) hits++;
+        if (heads === 3) triples++;
+        if (i < 30 || i % stride === 0 || i === trials - 1) points.push([i + 1, hits / (i + 1)]);
+      });
+      const estimate = trials ? (hits / trials).toFixed(3) : "—";
+      field("total").textContent = String(trials);
+      field("hits").textContent = String(hits);
+      field("share").textContent = estimate;
+      field("model").textContent = model.toFixed(3);
+      if (!trials) {
+        chart = null;
+        field("status").textContent = "No trials yet. Run one trial to start.";
+        field("last").textContent = "Last complete trial: none yet.";
+        field("difference").textContent = "";
+        plot.replaceChildren(Object.assign(document.createElement("p"),
+          {textContent: "The graph will show how your estimate changes as trials accumulate."}));
+        plot.setAttribute("aria-label", "No simulated trials yet.");
+        return;
+      }
+      const outcome = success(history[trials - 1]) ? "success" : "failure";
+      const sameDisplay = exact && triples > 0 && ((hits + triples) / trials).toFixed(3) === estimate;
+      const rounding = sameDisplay ? " Both estimates round to " + estimate + ", but they differ by " + triples + "/" + trials + " because of HHH." : "";
+      field("status").textContent = hits + " of " + trials + (trials === 1 ? " trial had " : " trials had ") + event +
+        ". The estimate is " + estimate + " and the dashed model line is at " + model.toFixed(3) + "." + rounding;
+      field("last").textContent = "Last complete trial: " + last + " (" + outcome + ").";
+      field("difference").textContent = exact ?
+        "Only HHH changes from success to failure. It appeared " + triples +
+        (triples === 1 ? " time. " : " times. ") + "The gap between the estimates is " + triples + " / " + trials + "." : "";
+      plot.setAttribute("aria-label", "After " + trials + (trials === 1 ? " completed three-toss trial, " : " completed three-toss trials, ") +
+        hits + " had " + event + ". The running proportion is " + estimate +
+        ". The dashed model reference is " + model.toFixed(3) + ".");
+      chart = {points, model, trials};
+      drawChart();
+    }
+
+    function run(n) {
+      for (let i = 0; i < n; i++) {
+        last = "";
+        let heads = 0;
+        for (let toss = 0; toss < 3; toss++) {
+          const c = Math.random() < 0.5 ? "H" : "T";
+          last += c;
+          if (c === "H") heads++;
+        }
+        history.push(heads);
+      }
+      render();
+    }
+
+    root.querySelectorAll("[data-sim23-n]").forEach(b =>
+      b.addEventListener("click", () => run(Number(b.dataset.sim23N))));
+    root.querySelectorAll('input[name="sim23-event"]').forEach(radio =>
+      radio.addEventListener("change", render));
+    field("reset").addEventListener("click", () => {
+      history.length = 0;
+      last = "";
+      root.querySelector('input[value="atleast"]').checked = true;
+      render();
     });
-    const axis=node("line",{x1:m.left,y1:y(0),x2:w-m.right,y2:y(0),stroke:"#647781"});svg.appendChild(axis);
-    const nMax=Math.min(history.length,300);const stride=Math.max(1,Math.ceil(history.length/nMax));
-    const take=history.filter((_,i)=>i===0 || i===history.length-1 || i%stride===0);
-    svg.appendChild(node("polyline",{points:take.map(p=>x(p[0])+","+y(p[1])).join(" "),fill:"none",stroke:"#9a621e","stroke-width":2.6,"stroke-linejoin":"round"}));
-    for(const i of [0,trials]){const t=node("text",{x:x(i),y:h-14,"text-anchor":i?"end":"start",fill:"#334c56","font-size":12});t.textContent=String(i);svg.appendChild(t);}
-    const xt=node("text",{x:w/2,y:h-2,"text-anchor":"middle",fill:"#334c56","font-size":11});xt.textContent="Completed three-toss trials";svg.appendChild(xt);
-    const title=node("title");title.textContent="Cumulative success proportion (amber) and model probability one half (teal).";svg.prepend(title);
-    plot.replaceChildren(svg);
-    plot.setAttribute("aria-label","After "+trials+" completed three-toss trials, "+hits+" successes give a running proportion of "+(hits/trials).toFixed(3)+". Dashed reference is 0.5.");
-  }
-  function run(n){
-    for(let i=0;i<n;i++){
-      let heads=0;last="";
-      for(let toss=0;toss<3;toss++){const c=Math.random()<.5?"H":"T";last+=c;if(c==="H")heads++;}
-      trials++;if(heads>=2)hits++;
-      history.push([trials,hits/trials]);
-    }
+    root.dataset.enhanced = "true";
     render();
+    if ("ResizeObserver" in window) new ResizeObserver(drawChart).observe(plot);
   }
-  root.querySelectorAll("[data-sim23-n]").forEach(b=>b.addEventListener("click",()=>run(Number(b.dataset.sim23N))));
-  root.querySelector("[data-sim23-reset]").addEventListener("click",()=>{trials=0;hits=0;last="";history=[];render();});
-  root.dataset.enhanced="true";render();
-}
-function start(){document.querySelectorAll("[data-sim23]").forEach(install);}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+
+  function start() { document.querySelectorAll("[data-sim23]").forEach(install); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, {once:true});
+  else start();
 })();

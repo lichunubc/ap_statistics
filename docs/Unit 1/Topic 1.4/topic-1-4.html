@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -480,7 +480,14 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The chart works because <strong>one student belongs to one category</strong>, so all slices together fill one circle. Pie charts are less effective when categories overlap, the whole is unclear, there are many small categories, or two similar slices need precise comparison. Use <strong>flat, two-dimensional pies</strong>: decorative 3D perspective can distort perceived areas.</p>
+<p>The chart works because <strong>every student belongs to exactly one category</strong>. A pie of students requires categories that cover the whole group without overlap. When many slices are small or two shares are close, a bar chart makes comparison easier. A flat, two-dimensional pie avoids the distortion of a tilted view.</p>
+<p><strong>Is a total of 100% enough?</strong> Ten students can each select any clubs they attend. Six choose music and four choose art. One student chooses both and one chooses neither. Can a pie with two slices, 60% and 40%, represent these ten students?</p>
+<details>
+<summary>
+Check who would be counted
+</summary>
+<p>The two slices would count one student twice and leave one out. Use two bars to display club participation rates. For a pie of students, use <strong>music only</strong> (5), <strong>art only</strong> (3), <strong>both</strong> (1), and <strong>neither</strong> (1). Each of the ten students now appears exactly once.</p>
+</details>
 <section id="interactive-construct-three-views-from-a-frequency-table" class="level3">
 <h3 class="anchored" data-anchor-id="interactive-construct-three-views-from-a-frequency-table">Interactive: construct three views from a frequency table</h3>
 <p>Select School A or School B, then reveal <strong>one category at a time</strong> as a <strong>count bar chart</strong>, <strong>percentage bar chart</strong>, or <strong>pie chart</strong>. The companion table shows the complete data throughout; the reveal is a drawing exercise, not a change to the observations.</p>
@@ -555,12 +562,18 @@ ul.task-list li input[type="checkbox"] {
 <p>When group sizes differ, <strong>percentage bar charts</strong> usually give the fairest comparison of category shares. Count bar charts remain valid for comparing numbers of sampled observations, but the different sample sizes must remain explicit. Use the <strong>same axis scale</strong> for the two distributions.</p>
 <section id="interactive-switch-counts-and-within-group-percentages" class="level3">
 <h3 class="anchored" data-anchor-id="interactive-switch-counts-and-within-group-percentages">Interactive: switch counts and within-group percentages</h3>
-<p>Both groups stay on screen. Switch the shared vertical axis, then select a category to see a properly labelled comparison. The text table gives the same information without relying on colour or animation.</p>
+<p><strong>Predict first.</strong> School B has nine walkers and School A has eight. Which school will have the taller Walk bar when you switch from counts to percentages? Choose <strong>Walk</strong> and try both scales.</p>
 <div class="interactive" data-cat-chart="compare">
 <p>
 <strong>Static reference:</strong> Bus 18 versus 18 students, but 45% versus 30%; Car 8 versus 27 students, but 20% versus 45%.
 </p>
 </div>
+<details>
+<summary>
+Explain the reversal
+</summary>
+<p>School B has one more walker in its sample. School A has the greater <strong>share</strong> of walkers, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8/40=20\%</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi>/</mi><mn>60</mn><mo>=</mo><mn>15</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">9/60=15\%</annotation></semantics></math>. The difference is 5 percentage points. Both statements can be true because the samples differ in size.</p>
+</details>
 </section>
 </section>
 <section id="write-a-supported-statement" class="level2">
@@ -608,7 +621,7 @@ ul.task-list li input[type="checkbox"] {
 <summary>
 Show worked solution
 </summary>
-<p>Use category order Walk, Bicycle, Bus, Car. <strong>Count heights:</strong> 8, 6, 18, 8 with vertical axis “Number of sampled students.” <strong>Percentage heights:</strong> 20%, 15%, 45%, 20% with vertical axis “Percent of 40 sampled School A students.” Both axes start at <strong>zero</strong>. Use equal-width separated bars and label the horizontal axis “Usual main travel method.”</p>
+<p>Use category order Walk, Bicycle, Bus, Car. <strong>Count heights:</strong> 8, 6, 18, 8 with vertical axis “Number of sampled students.” <strong>Percentage heights:</strong> 20%, 15%, 45%, 20% with vertical axis “Percent of 40 sampled School A students.” Start each vertical scale at <strong>zero</strong>. Use equal-width separated bars and label the horizontal axis “Usual main travel method.”</p>
 </details>
 </div>
 </section>
@@ -726,7 +739,7 @@ Show worked solution
 <summary>
 Sources
 </summary>
-<p><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">College Board course framework</a>, Topic 1.4. The surveys are course examples.</p>
+<p><a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf">College Board course framework</a>, Topic 1.4. The surveys are course examples.</p>
 </details>
 </div>
 </section>

@@ -16,18 +16,25 @@
     return ids.slice(0,n);
   }
   function population(root) {
-    let n = 40, seed = 8126;
-    root.innerHTML = '<h3>One population, different selections</h3><div class="controls"><label>Number selected <select data-size aria-label="Number of students selected"><option value="10">10 students</option><option value="40" selected>40 students</option><option value="100">100 students</option><option value="1000">All 1,000: census</option></select></label><button type="button" data-draw>Draw another selection</button><button type="button" data-reset>Reset</button></div><div class="foundation-grid"></div><p class="status" role="status" aria-live="polite"></p><p class="small-note">Teal marks with dark outlines are selected; pale marks are not. Each mark is one student. The grid positions are not measurements.</p>';
-    function render() {
+    let n = 40, seed = 8126, current, draw = 0;
+    root.innerHTML = '<h3>One population, different selections</h3><div class="controls"><label>Number selected <select data-size aria-label="Number of students selected"><option value="10">10 students</option><option value="40" selected>40 students</option><option value="100">100 students</option><option value="1000">All 1,000: census</option></select></label><button type="button" data-draw>Draw another selection</button><button type="button" data-reset>Reset</button></div><div class="foundation-grid"></div><p class="status" role="status" aria-live="polite" aria-atomic="true"></p><p class="small-note">Teal marks with dark outlines are selected; pale marks are not. Each mark is one student. The grid positions are not measurements.</p>';
+    function render(redraw = false) {
       const selected = new Set(sampleIndices(n, seed));
+      draw = redraw ? draw + 1 : 1;
+      let comparison = '';
+      if (redraw) {
+        const retained = [...selected].filter(id => current.has(id)).length;
+        comparison = ` Draw ${draw} compared with the previous draw: ${retained} stayed, ${current.size - retained} left, ${selected.size - retained} joined.`;
+      }
+      current = selected;
       const dots = Array.from({length:N}, (_,i) => `<circle cx="${14+(i%40)*17}" cy="${15+Math.floor(i/40)*13}" r="3.5" class="${selected.has(i)?'selected':'unselected'}"/>`).join('');
-      root.querySelector('.foundation-grid').innerHTML = `<svg viewBox="0 0 700 346" role="img" aria-label="${n} selected students inside a fixed population of 1,000"><title>Population and selected group</title><desc>All 1,000 marks represent the population. ${n} marked students form the selected group.</desc>${dots}</svg>`;
+      root.querySelector('.foundation-grid').innerHTML = `<svg viewBox="0 0 700 346" role="img" aria-label="${n} selected students inside a fixed population of 1,000.${comparison}"><title>Population and selected group</title><desc>All 1,000 marks represent the population. ${n} marked students form the selected group.</desc>${dots}</svg>`;
       root.dataset.total = N; root.dataset.selected = n;
       root.querySelector('[data-draw]').disabled = n === N;
-      root.querySelector('.status').textContent = n === N ? 'Population size N = 1,000. All 1,000 students are included: this is a census, not a smaller sample.' : `Population size N = 1,000. Sample size n = ${n}. The sample is the ${n} selected students—not the number ${n} by itself.`;
+      root.querySelector('.status').textContent = n === N ? 'Population size N = 1,000. A census includes all 1,000 students. There is only one possible group, so drawing again is unavailable.' : `Population size N = 1,000. Sample size n = ${n}.${comparison || ' The sample consists of the selected students.'}`;
     }
     root.querySelector('[data-size]').addEventListener('change', event => { n=Number(event.target.value);render(); });
-    root.querySelector('[data-draw]').addEventListener('click', () => { seed++;render(); });
+    root.querySelector('[data-draw]').addEventListener('click', () => { seed++;render(true); });
     root.querySelector('[data-reset]').addEventListener('click', () => { n=40;seed=8126;root.querySelector('select').value='40';render(); });
     render();
   }

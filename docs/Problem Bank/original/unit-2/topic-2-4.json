@@ -4,7 +4,7 @@
   "topic": "2.4",
   "title": "Introduction to Probability",
   "rights": "Original teacher-authored public-safe practice, no secure assessments.",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "id": "MHS-U2-T24-001",
@@ -19,27 +19,27 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "A fair six-sided die is rolled once. What is P(roll greater than 4)?",
-      "hint": "Count the equally likely faces satisfying the event.",
-      "solution": "The favorable faces are 5 and 6, so P(E)=2/6=1/3.",
+      "prompt": "Roll a fair six-sided die once. What is the probability of a number greater than 4?",
+      "hint": "Decide whether a roll of 4 meets the condition.",
+      "solution": "The qualifying faces are $5$ and $6$. Since all six faces are equally likely, the probability is $2/6=1/3$. Including $4$ would answer a different question, “at least 4.”",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "1/3"
+          "text": "$\\frac{1}{3}$"
         },
         {
           "label": "B",
-          "text": "1/2"
+          "text": "$\\frac{1}{2}$"
         },
         {
           "label": "C",
-          "text": "2/3"
+          "text": "$\\frac{2}{3}$"
         },
         {
           "label": "D",
-          "text": "1/6"
+          "text": "$\\frac{1}{6}$"
         }
       ],
       "answer": "A"
@@ -57,27 +57,30 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "A fair coin is tossed twice and order is recorded. Which is its sample space?",
-      "hint": "Record both results in their order.",
-      "solution": "A complete trial consists of both tosses, so HH, HT, TH and TT are the possible ordered outcomes.",
+      "prompt": "Toss a fair coin twice independently. Which sample space records the two results in order?",
+      "hint": "List the outcomes that begin with heads, then those that begin with tails.",
+      "solution": "Each outcome needs two letters. Both $HT$ and $TH$ have one head, but their order differs. The sample space is $\\{HH,HT,TH,TT\\}$. The set $\\{0,1,2\\}$ instead records the number of heads.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "{H,T}"
+          "text": "$\\{H,T\\}$",
+          "feedback": "Each entry records only one toss. Where is the result of the other toss?"
         },
         {
           "label": "B",
-          "text": "{0,1,2}"
+          "text": "$\\{0,1,2\\}$",
+          "feedback": "You counted heads and lost the order. Can you distinguish HT from TH?"
         },
         {
           "label": "C",
-          "text": "{HH,TT}"
+          "text": "$\\{HH,TT\\}$",
+          "feedback": "Can the tosses disagree? Include a sequence for each way this can happen."
         },
         {
           "label": "D",
-          "text": "{HH,HT,TH,TT}"
+          "text": "$\\{HH,HT,TH,TT\\}$"
         }
       ],
       "answer": "D"
@@ -95,27 +98,27 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "A bus is late on 18% of days. What is P(bus not late)?",
-      "hint": "Use the complement.",
-      "solution": "The complement rule gives P(not late)=1-0.18=0.82.",
+      "prompt": "A bus is late on $18\\%$ of the days in a record. Choose one recorded day uniformly. What is the chance it was not late?",
+      "hint": "Every day belongs to exactly one of the two groups.",
+      "solution": "The chance of being late is $18/100=0.18$. The complementary chance is $1-0.18=0.82$, or $82\\%$ of recorded days.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "0.18"
+          "text": "$0.18$"
         },
         {
           "label": "B",
-          "text": "0.82"
+          "text": "$0.82$"
         },
         {
           "label": "C",
-          "text": "0.92"
+          "text": "$0.92$"
         },
         {
           "label": "D",
-          "text": "1.18"
+          "text": "$1.18$"
         }
       ],
       "answer": "B"
@@ -133,27 +136,27 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "One fair die is rolled. What is P(odd)?",
-      "hint": "List the odd faces.",
-      "solution": "Faces 1, 3, and 5 are favorable: 3/6=1/2.",
+      "prompt": "One fair six-sided die is rolled. What is the probability of an odd number?",
+      "hint": "List the odd faces and count them.",
+      "solution": "The odd faces are $1,3,5$. They account for three of the six equally likely outcomes, giving $3/6=1/2$.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "1/3"
+          "text": "$\\frac{1}{3}$"
         },
         {
           "label": "B",
-          "text": "1/6"
+          "text": "$\\frac{1}{6}$"
         },
         {
           "label": "C",
-          "text": "1/2"
+          "text": "$\\frac{1}{2}$"
         },
         {
           "label": "D",
-          "text": "2/3"
+          "text": "$\\frac{2}{3}$"
         }
       ],
       "answer": "C"
@@ -172,26 +175,26 @@
         "2.4.A"
       ],
       "prompt": "Which number cannot be the probability of an event?",
-      "hint": "A probability lies between zero and one.",
-      "solution": "The probability -0.10 is negative, and so is impossible.",
+      "hint": "Check both endpoints of the allowed range.",
+      "solution": "A probability must lie in $[0,1]$. Both $0$ and $1$ are allowed. Only $-0.10$ falls outside this range.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "-0.10"
+          "text": "$-0.10$"
         },
         {
           "label": "B",
-          "text": "0"
+          "text": "$0$"
         },
         {
           "label": "C",
-          "text": "0.60"
+          "text": "$0.60$"
         },
         {
           "label": "D",
-          "text": "1"
+          "text": "$1$"
         }
       ],
       "answer": "A"
@@ -209,27 +212,30 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "Two independent fair dice are rolled. What is P(sum = 7)?",
-      "hint": "Count ordered pairs, not the possible sum labels.",
-      "solution": "There are six ordered pairs with sum 7 out of 36 equally likely pairs, giving 6/36=1/6.",
+      "prompt": "Roll two independent fair six-sided dice. What is the probability of a sum of 7?",
+      "hint": "For each first die, count the choices of second die that work.",
+      "solution": "For each first roll $x$ from 1 through 6 the second must be $7-x$. All six of these ordered pairs work. There are $6\\times6=36$ equally likely pairs, so the chance is $6/36=1/6$. The eleven possible sums have different chances.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "1/12"
+          "text": "$\\frac{1}{12}$",
+          "feedback": "The total 12 is the largest sum. Count ordered pairs of die faces to find the number of equally likely outcomes."
         },
         {
           "label": "B",
-          "text": "1/6"
+          "text": "$\\frac{1}{6}$"
         },
         {
           "label": "C",
-          "text": "7/36"
+          "text": "$\\frac{7}{36}$",
+          "feedback": "Seven is the target total. For each first die, count how many second faces complete that total."
         },
         {
           "label": "D",
-          "text": "1/4"
+          "text": "$\\frac{1}{4}$",
+          "feedback": "Fix the first die at 1, then 2, and continue. How many favorable ordered pairs are there?"
         }
       ],
       "answer": "B"
@@ -247,27 +253,27 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "A spinner has three differently sized sectors. Which is correct?",
-      "hint": "Having three labels does not prove the three probabilities equal.",
-      "solution": "Three disjoint exhaustive sectors have total probability 1, but unequal sectors need not have equal probability.",
+      "prompt": "A spinner lands uniformly by angle on a circle partitioned into three sectors with different positive angles. Which statement is correct?",
+      "hint": "Think of a sector covering half the circle.",
+      "solution": "Exactly one sector is selected, so the probabilities add to $1$. Larger sectors have a greater chance of winning. Three labels alone do not justify giving each probability $1/3$.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "Each sector has chance 1/3."
+          "text": "Each sector has chance $1/3$."
         },
         {
           "label": "B",
-          "text": "The sector probabilities may total more than 1."
+          "text": "The sector probabilities may total more than $1$."
         },
         {
           "label": "C",
-          "text": "Sector probabilities total 1 but need not equal 1/3."
+          "text": "Sector probabilities total $1$ but need not equal $1/3$."
         },
         {
           "label": "D",
-          "text": "The smallest sector has probability 0."
+          "text": "The smallest sector has probability $0$."
         }
       ],
       "answer": "C"
@@ -285,27 +291,27 @@
       "objectives": [
         "2.4.A"
       ],
-      "prompt": "A fair die is rolled and E={2,4,6}. What is P(E complement)?",
-      "hint": "The complement consists of the remaining faces.",
-      "solution": "E complement is {1,3,5}, three of six equally likely faces, probability 1/2.",
+      "prompt": "Roll a fair six-sided die. If $E=\\{2,4,6\\}$, what is $P(E^c)$?",
+      "hint": "Which faces fall outside $E$?",
+      "solution": "The faces in $E^c$ are $1,3,5$. Three faces out of six gives $3/6=1/2$. Equivalently, subtract the probability of even from 1.",
       "rights": "original",
       "provenance": "Maple Hill School original public-safe teaching practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "1/4"
+          "text": "$\\frac{1}{4}$"
         },
         {
           "label": "B",
-          "text": "1/3"
+          "text": "$\\frac{1}{3}$"
         },
         {
           "label": "C",
-          "text": "2/3"
+          "text": "$\\frac{2}{3}$"
         },
         {
           "label": "D",
-          "text": "1/2"
+          "text": "$\\frac{1}{2}$"
         }
       ],
       "answer": "D"

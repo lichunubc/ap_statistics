@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -338,6 +338,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#individual-values" id="toc-individual-values" class="nav-link active" data-scroll-target="#individual-values">Individual values</a></li>
   <li><a href="#histograms" id="toc-histograms" class="nav-link" data-scroll-target="#histograms">Build a histogram</a></li>
   <li><a href="#histogram-lab" id="toc-histogram-lab" class="nav-link" data-scroll-target="#histogram-lab">Histogram laboratory</a></li>
+  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice</a></li>
   <li><a href="#homework-practice" id="toc-homework-practice" class="nav-link" data-scroll-target="#homework-practice">Selected homework practice</a></li>
   </ul>
 </nav>
@@ -631,7 +632,7 @@ At width 10 minutes there are six bins with frequencies 2, 8, 7, 4, 2, 1. JavaSc
 <summary>
 Show explanation
 </summary>
-<p>Width 5 gives <strong>12 bins</strong>; width 10 gives <strong>6</strong>; width 20 gives <strong>3</strong>. Narrow bins show more local detail but can look irregular. Wide bins smooth over detail and may hide gaps or multiple concentrations. No single appearance tells the whole story.</p>
+<p>Width 5 gives <strong>12 bins</strong>, width 10 gives <strong>6</strong>, and width 20 gives <strong>3</strong>. Look between 40 and 60 minutes. At width 5, the bin from 50 to under 55 is empty. At width 10, the observation at 58 fills the wider bin from 50 to under 60. At width 20, 42, 48 and 58 all share a single bin. The same three observations can leave very different visual clues.</p>
 </details>
 <p><strong>2. With width 10, inspect the third bin. Does height 7 mean seven students recorded exactly 20 minutes?</strong></p>
 <details class="solution">
@@ -662,9 +663,22 @@ Twenty-minute bins give counts 10, 9, and 1. All bins are nonempty despite the g
 </p>
 </div>
 <p>A <strong>zero-frequency bin</strong> establishes that its entire interval contains no observations. The reverse does not hold: nonempty bins may contain smaller empty regions. Coarse bins can hide gaps visible in individual-value displays.</p>
-
-
 </section>
+</section>
+<section id="practice" class="level2">
+<h2 class="anchored" data-anchor-id="practice">Practice</h2>
+<p>Eight students wait <strong>5, 5, 10, 14, 15, 15, 25, 28 minutes</strong> for a shuttle. Sketch a dotplot and a histogram on the same 0–30 minute scale. Use 5-minute bins that include each left endpoint and exclude each right endpoint. A classmate moves both 15s to 16. Which graph changes?</p>
+<details class="solution">
+<summary>
+Check the two drawings
+</summary>
+<p>On the dotplot, stack two dots at 5 and two at 15. Draw one dot at each of 10, 14, 25 and 28. Label the horizontal axis <strong>Wait (minutes)</strong>.</p>
+<p>The histogram has six touching intervals, with <strong>Number of students</strong> on the vertical axis starting at zero. Read from the left, the heights are <strong>0, 2, 2, 2, 0, 2</strong>. Keep the empty interval from 20 to under 25 on the scale.</p>
+<p>Moving both dots from 15 to 16 changes the dotplot. Both times still belong to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">15\leq x&lt;20</annotation></semantics></math>, so every histogram bar stays the same. Counting all eight observations checks the total, but only the individual-value display reveals the change.</p>
+</details>
+<p><a href="Unit%201/Shared/practice.html#draw-from-a-frequency-table">Draw and check another histogram, then practise stems and bin boundaries</a>.</p>
+
+
 </section>
 <section id="homework-practice" class="level2">
 <h2 class="anchored" data-anchor-id="homework-practice">Selected homework practice</h2>

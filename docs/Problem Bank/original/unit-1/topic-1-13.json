@@ -4,7 +4,7 @@
   "topic": "1.13",
   "title": "Experimental Design",
   "rights": "Original public teacher-authored practice; no secure homework, copied assessment questions, or third-party images.",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "id": "MHS-U1-T113-001",
@@ -62,11 +62,13 @@
       "options": [
         {
           "label": "A",
-          "text": "The panel is the wrong experimental unit."
+          "text": "The panel is the wrong experimental unit.",
+          "feedback": "Which object actually receives the coating? Then ask whether the two coatings ever occur in the same batch."
         },
         {
           "label": "B",
-          "text": "A large sample removes confounding automatically."
+          "text": "A large sample removes confounding automatically.",
+          "feedback": "Adding panels leaves coating and batch linked. Can you compare coatings while holding batch fixed?"
         },
         {
           "label": "C",
@@ -74,7 +76,8 @@
         },
         {
           "label": "D",
-          "text": "The responses must all be identical."
+          "text": "The responses must all be identical.",
+          "feedback": "Confounding concerns two explanations for a group difference. Individual panels can still vary."
         }
       ],
       "answer": "C"
@@ -98,7 +101,8 @@
       "options": [
         {
           "label": "A",
-          "text": "Yes, five measurements always mean five experimental units."
+          "text": "Yes, five measurements always mean five experimental units.",
+          "feedback": "Count the objects assigned to the treatment, then count the readings. Are these counts the same?"
         },
         {
           "label": "B",
@@ -106,11 +110,13 @@
         },
         {
           "label": "C",
-          "text": "Yes, because measurement error is replication."
+          "text": "Yes, because measurement error is replication.",
+          "feedback": "Repeating a measurement can help assess measurement error. Did a new panel receive a treatment?"
         },
         {
           "label": "D",
-          "text": "No, because replication is never useful in an experiment."
+          "text": "No, because replication is never useful in an experiment.",
+          "feedback": "Think about what several independently treated panels could reveal about panel-to-panel variation."
         }
       ],
       "answer": "B"
@@ -163,7 +169,7 @@
       "objectives": [
         "1.13.A"
       ],
-      "prompt": "In a trial comparing standard care plus an active capsule with standard care plus a matching inactive capsule, both participants and staff who assess outcomes are unaware of assignments. What is this called?",
+      "prompt": "In a trial comparing standard care plus an active capsule with standard care plus a matching inactive capsule, neither participants nor the staff interacting with them and assessing outcomes know the assignments. What is this called?",
       "hint": "Identify both groups who do not know.",
       "solution": "Double-blind: the participants and interacting/assessing research staff are masked. Both arms retain standard care.",
       "rights": "original",
@@ -220,9 +226,9 @@
       "objectives": [
         "1.13.C"
       ],
-      "prompt": "A study compares two typing layouts. Explain why a matched-pairs design may be more useful than assigning all typists to just one layout, and state what must be randomized.",
+      "prompt": "A study compares two typing layouts. Explain why having each typist try both layouts may be more useful than randomly assigning each typist to just one. Describe how to randomize the matched-pairs design.",
       "hint": "Think about typists' different baseline typing speeds and order.",
-      "solution": "Each typist serves as their own matched comparison, removing much variation due to baseline typing speed. Randomize the order A-then-B versus B-then-A, and consider practice/fatigue and carryover; random order does not automatically eliminate carryover.",
+      "solution": "Each typist serves as their own comparison, reducing variation due to baseline speed. Flip a fair coin independently for each typist. On heads use A then B, and on tails use B then A. Practice or fatigue may still affect the second trial, and lasting effects of the first layout can persist.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
       "rubric": "Describe pairing, a concrete randomization step and at least one qualified advantage or limitation."
@@ -241,7 +247,7 @@
       ],
       "prompt": "Forty volunteer cyclists are randomly assigned to one of two bicycle helmets. The test shows lower impact scores under one model. What can the investigator conclude about causation and about all cyclists?",
       "hint": "Distinguish treatment assignment from recruitment.",
-      "solution": "If the experiment was well conducted, random assignment supports a causal comparison under the tested conditions for the volunteers. Because volunteers were not randomly sampled from all cyclists, generalization to every cyclist, fit or impact condition is not guaranteed.",
+      "solution": "Random assignment supports a causal comparison for the volunteers under the test conditions. A lower observed score alone does not rule out chance variation. Because the volunteers were not randomly sampled from all cyclists, the result need not extend to all cyclists or conditions.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
       "rubric": "Credit an appropriate causal claim from randomized assignment and an explicit limitation on population generalization."

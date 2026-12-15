@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -375,7 +375,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="school-a-study" class="level2">
 <h2 class="anchored" data-anchor-id="school-a-study">Start with the School A study</h2>
-<p>Recall the School A study from Topic 1.1. The population is <strong>all 1,000 students enrolled at School A this term</strong>. An investigator randomly selects <strong>40 students</strong>, all of whom respond, and records each student’s usual main travel method. “Main” means the method used for the greatest distance on a typical school day.</p>
+<p>Recall the School A study from Topic 1.1. The population is <strong>all 1,000 students enrolled at School A this term</strong>. An investigator randomly selects <strong>40 students</strong>, all of whom respond, and records each student’s usual main travel method and one-way commute time in minutes. “Main” means the method used for the greatest distance on a typical school day.</p>
 <p>The fixed sample contains <strong>Walk 8, Bicycle 6, Bus 18, and Car 8</strong>. Its recorded commute times total <strong>960 minutes</strong>. We know these sample summaries; we have <strong>not</strong> been given the population’s bus proportion or mean commute time.</p>
 </section>
 <section id="units-variables-values" class="level2">
@@ -525,9 +525,9 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Number of late arrivals during a five-day school week</td>
+<td style="text-align: left;">Number of days one student arrived late in a five-day school week</td>
 <td style="text-align: left;">Discrete</td>
-<td style="text-align: left;">Possible counts are 0, 1, 2, 3, 4, and 5. A count of 2.6 arrivals is not possible.</td>
+<td style="text-align: left;">Possible counts are 0, 1, 2, 3, 4, and 5. A count of 2.6 days with a late arrival is impossible.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Number of pages in a book</td>
@@ -636,16 +636,24 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="category-codes" class="level2">
 <h2 class="anchored" data-anchor-id="category-codes">Relabelling categories does not create a measurement</h2>
-<p>Suppose we assign codes to the same four travel categories. The lab below leaves the <strong>40 observations’ category memberships and counts unchanged</strong>, but changes the labels.</p>
+<p>Suppose we assign codes to the same four travel categories. Before switching between the two sets of numerical labels, <strong>predict which will change</strong> — the average of the codes, the proportion of bus riders, or both. Check your prediction in the lab.</p>
 <div class="interactive" data-variables="recode">
 <p>
-School A counts remain Walk 8, Bicycle 6, Bus 18, and Car 8. Codes 1, 2, 3, 4 give an arithmetic code average of 2.65; codes 4, 1, 9, 2 give 5.40. Neither average measures a travel method. The Bus proportion remains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>45</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">18/40=45\%</annotation></semantics></math>.
+School A counts remain Walk 8, Bicycle 6, Bus 18, and Car 8. Codes 1, 2, 3, 4 give an arithmetic code average of 2.65. Codes 4, 1, 9, 2 give 5.40. The Bus proportion remains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>45</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">18/40=45\%</annotation></semantics></math>.
 </p>
 </div>
 <p>Under codes Walk=1, Bicycle=2, Bus=3, Car=4, the arithmetic code average is</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>6</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>18</mn><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>40</mn></mfrac><mo>=</mo><mn>2.65</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{8(1)+6(2)+18(3)+8(4)}{40}=2.65.</annotation></semantics></math></p>
 <p>With Walk=4, Bicycle=1, Bus=9, Car=2, it becomes <strong>5.40</strong>. Neither number means an “average travel method.” By contrast, the <strong>Bus proportion stays 45%</strong> under either one-to-one relabelling.</p>
-<p>There is one useful special construction: define a <strong>numerical indicator</strong> equal to 1 for Bus and 0 otherwise. Its mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">18/40=0.45</annotation></semantics></math>, the Bus proportion. This works because the coding explicitly counts membership in a chosen category. It does not justify taking the mean of arbitrary category codes, and combining all non-Bus categories loses their separate identities.</p>
+<p>A <strong>numerical indicator</strong> answers a specific yes-or-no question. Give each Bus rider a 1 and everyone else a 0. Adding the indicators counts exactly 18 riders. Dividing by 40 gives the <strong>proportion</strong> who travel by bus.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Mean of the Bus indicator</mtext><mo>=</mo><mfrac><mrow><mn>18</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>22</mn><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>40</mn></mfrac><mo>=</mo><mn>0.45</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{Mean of the Bus indicator}=\frac{18(1)+22(0)}{40}=0.45.</annotation></semantics></math></p>
+<p><strong>Try a different question.</strong> Set the lab to <strong>Indicator</strong>. Predict the mean if Bicycle gets the 1. Can the mean change when the students stay the same? Try Walk and Car, too.</p>
+<details>
+<summary>
+Explain the results
+</summary>
+<p>The Bicycle indicator averages <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">6/40=0.15</annotation></semantics></math>. Walk and Car each average <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">8/40=0.20</annotation></semantics></math>, even though they identify different students. Changing the target changes the question. A 0 on the Bicycle indicator tells us only that the student chose some other method. We would need the original data to distinguish Walk, Bus and Car.</p>
+</details>
 </section>
 <section id="media-data" class="level2">
 <h2 class="anchored" data-anchor-id="media-data">Data can also come from media</h2>
@@ -791,7 +799,9 @@ Show full solution
 <summary>
 Show full solution
 </summary>
-<p>The code average is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>⋅</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>18</mn><mo>⋅</mo><mn>9</mn><mo>+</mo><mn>8</mn><mo>⋅</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>40</mn><mo>=</mo><mn>216</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>5.40</mn></mrow><annotation encoding="application/x-tex">(8\cdot4+6\cdot1+18\cdot9+8\cdot2)/40=216/40=5.40</annotation></semantics></math>. It depends on arbitrary labels and has <strong>no travel-method interpretation</strong>. The Bus proportion is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>0.45</mn><mo>=</mo><mn>45</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">18/40=0.45=45\%</annotation></semantics></math>, which meaningfully describes the share of sampled students in the Bus category and is unchanged by the relabelling.</p>
+<p>Multiply each code by its frequency. The four products are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">8(4)=32</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">6(1)=6</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mo stretchy="false" form="prefix">(</mo><mn>9</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>162</mn></mrow><annotation encoding="application/x-tex">18(9)=162</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">8(2)=16</annotation></semantics></math>. They add to 216 for the 40 students.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Code average</mtext><mo>=</mo><mfrac><mn>216</mn><mn>40</mn></mfrac><mo>=</mo><mn>5.40</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{Code average}=\frac{216}{40}=5.40.</annotation></semantics></math></p>
+<p>This average depends on arbitrary labels and has <strong>no travel-method interpretation</strong>. The Bus proportion is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>/</mi><mn>40</mn><mo>=</mo><mn>0.45</mn><mo>=</mo><mn>45</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">18/40=0.45=45\%</annotation></semantics></math>, which describes the share of sampled students in the Bus category and is unchanged by the relabelling.</p>
 </details>
 </div>
 </section>

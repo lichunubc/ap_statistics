@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -371,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 <p>The essential questions are: Which groups should be created before drawing? <strong>What exactly is selected at random?</strong> Who is measured after selection? Those choices determine whether the design is a simple random, stratified, cluster, or systematic sample. We will also distinguish drawing <strong>with</strong> and <strong>without replacement</strong>.</p>
 <section id="frame-111" class="level2">
 <h2 class="anchored" data-anchor-id="frame-111">1. The sampling frame and the random mechanism</h2>
-<p>Start with three distinct objects. The <strong>target population</strong> is the group the investigation is about. The <strong>sampling frame</strong> is the list, map, or other mechanism through which eligible units can be reached. The <strong>sample</strong> is the subset of observational units ultimately measured. For a current school enrollment study, the frame might be the official enrollment roster. If the roster excludes some students, even a perfectly random selection from that frame will not reach the missing students.</p>
+<p>Start with three distinct objects. The <strong>target population</strong> is the group the investigation is about. The <strong>sampling frame</strong> is the list, map, or other mechanism through which eligible units can be reached. The <strong>selected sample</strong> is the group drawn from that frame. The final data may cover a smaller set if some selected people never respond. For a current school enrollment study, the frame might be the official enrollment roster. If the roster excludes some students, even a perfectly random selection from that frame will not reach the missing students.</p>
 <p>Give every eligible student a unique roster number. A reproducible selection procedure must state the possible numbers, the random device, how many are selected, what happens to repeats, and how the corresponding students are contacted. A random digit <strong>by itself</strong> does not identify a complete sampling plan.</p>
 <p><strong>Random selection is not random assignment.</strong> In a survey, the researcher selects people to <em>observe</em>. In an experiment, a researcher may assign treatments <em>after</em> people enter the study. Selecting a random sample can strengthen population generalization; assigning treatments by chance is a different step that helps assess causation. A larger nonrandom sample cannot replace a sound selection mechanism.</p>
 </section>
@@ -405,10 +405,19 @@ P(\text{next draw is that unit})=\frac{1}{N}.
 <h2 class="anchored" data-anchor-id="srs-111">3. Simple random sampling: equal chances for whole samples</h2>
 <p>A <strong>simple random sample (SRS) of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></strong> from a population of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> distinct units assigns <em>every possible group of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> different units</em> the <strong>same probability</strong>. The equality concerns the possible <strong>sets</strong>, not merely the chance each person has of being selected. One familiar implementation is to generate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> distinct roster numbers uniformly at random, rejecting repeated numbers until the required number of unique students is obtained.</p>
 <p>For example, among six students A through F, an SRS of two could yield AB, AC, AD, AE, AF, BC, BD, BE, BF, CD, CE, CF, DE, DF, or EF. There are 15 possible pairs, and a proper SRS gives <strong>each pair</strong> probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">1/15</annotation></semantics></math>. Giving each individual a one-third chance of inclusion is necessary here, but by itself does not prove that all fifteen pairs have equal chances.</p>
+<p><strong>Try to disprove an SRS.</strong> A teacher writes AB, CD and EF on three identical slips, mixes them and draws one. Each student has a one-third chance of selection. Is the chosen pair an SRS of two?</p>
+<details>
+<summary>
+Check by naming one impossible pair
+</summary>
+<p>A and C can never appear together. Under an SRS this pair would have probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">1/15</annotation></semantics></math>, just like AB. Here AC has probability zero and AB has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math>. One impossible pair rules out an SRS.</p>
+</details>
 <p>If the mechanism is an SRS without replacement and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">0\le n\le N</annotation></semantics></math>, the number of possible unordered groups and each particular group’s probability are</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>N</mi><mi>!</mi></mrow><mrow><mi>n</mi><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">particular SRS group</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\binom{N}{n}=\frac{N!}{n!(N-n)!},\qquad
-P(\text{particular SRS group})=\frac{1}{\binom{N}{n}}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>N</mi><mi>!</mi></mrow><mrow><mi>n</mi><mi>!</mi><mo stretchy="false" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mi>!</mi></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\binom{N}{n}=\frac{N!}{n!(N-n)!},
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">one specified group</mtext><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>N</mi><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(\text{one specified group})=\frac{1}{\binom{N}{n}}.
 </annotation></semantics></math></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -458,7 +467,7 @@ k=\frac{N}{n}.
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For an ordered list of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> entries, choosing every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th entry yields approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">N/k</annotation></semantics></math> selections. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> divides evenly into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> groups, choosing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>N</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">k=N/n</annotation></semantics></math> and a start among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1,\ldots,k</annotation></semantics></math> gives exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> positions. This is a sampling-design choice, not a universal formula when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">N/n</annotation></semantics></math> is nonintegral or the list has a different structure.</p>
+<p>For an ordered list of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> entries, choosing every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th entry yields approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">N/k</annotation></semantics></math> selections. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, choosing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>N</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">k=N/n</annotation></semantics></math> and a start among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1,\ldots,k</annotation></semantics></math> gives exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> positions. This is a sampling-design choice, not a universal formula when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">N/n</annotation></semantics></math> is nonintegral or the list has a different structure.</p>
 </div>
 </div>
 </div>
@@ -468,25 +477,33 @@ k=\frac{N}{n}.
 <section id="lab-111" class="level2">
 <h2 class="anchored" data-anchor-id="lab-111">5. Interactive sampling laboratory</h2>
 <p>Explore a model school with <strong>36 students</strong> in six advisory groups of six. Grade A, B, and C students appear twice in each advisory group. The figures inside each cell are one-way travel times, measured in minutes. The population mean is <strong>17 minutes</strong>.</p>
-<p>Before drawing, <strong>predict the representation</strong>: Which method guarantees that all three grades contribute? With this particular roster order, which method picks six people from just one grade? Which method measures everybody in one selected advisory group?</p>
+<p>Before drawing, <strong>predict the representation</strong>: Which method guarantees that all three grades contribute even if the advisory groups change? With this particular roster order, which method picks six people from just one grade? Which method measures everybody in one selected advisory group?</p>
 <div class="sampling111" data-sampling111="">
   <div class="sampling111-controls">
     <label>Sampling method
       <select data-s111-method="">
-        <option value="srs">Simple random sample (six distinct students)</option>
-        <option value="stratified">Stratified: two from each grade</option>
-        <option value="cluster">Cluster: one entire advisory group</option>
-        <option value="systematic">Systematic: random start, every sixth student</option>
-        <option value="replacement">Six independent draws with replacement</option>
+        <option value="srs">Simple random sample</option>
+        <option value="stratified">Stratified by grade</option>
+        <option value="cluster">Cluster by advisory</option>
+        <option value="systematic">Systematic</option>
+        <option value="replacement">With replacement</option>
       </select>
     </label>
-    <label>Reproducible random seed
+    <label>Replay seed
       <input data-s111-seed="" type="number" min="1" max="999999" step="1" value="1729">
+    </label>
+    <label data-s111-start-label="" hidden="">Explore a systematic start
+      <select data-s111-start="">
+        <option value="">Use the replay seed</option>
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6</option>
+      </select>
     </label>
   </div>
   <div class="sampling111-actions">
     <button type="button" data-s111-step="">Reveal next selection</button>
     <button type="button" data-s111-all="">Show entire sample</button>
+    <button type="button" data-s111-redraw="" disabled="">Draw another sample</button>
     <button type="button" data-s111-reset="">Reset experiment</button>
   </div>
   <p data-s111-status="" role="status" aria-live="polite">Ready. Choose a method, predict the result, and reveal the selections.</p>
@@ -494,7 +511,9 @@ k=\frac{N}{n}.
   <p data-s111-summary="" aria-live="polite">All 36 students are available.</p>
   <div data-s111-explanation="" class="sampling111-explanation">Every cell records its roster number, advisory group, grade, and travel time. Selection highlights will also be described in the text summary.</div>
 </div>
-<p><strong>Read the result, not just the colors.</strong> The tool reports the actual selected IDs, number of <em>different students</em>, grade representation, and sample mean. With replacement, repeated draws show a visible <strong>×2 draws</strong> marker (or larger count) on the affected student, as well as repeated IDs in the text summary. Try changing the seed and notice that an SRS does not guarantee identical grade counts; stratification does. Each advisory group deliberately contains a grade mix, so a one-advisory cluster sample does include all three grades. In contrast, these roster positions repeat the same grade pattern every six entries: the systematic sample selects only one grade. This is a feature of <strong>this roster order</strong>, illustrating why order should be inspected before systematic sampling.</p>
+<p><strong>What does the seed do?</strong> The seed lets you replay a computer illustration. In an ideal SRS, every group of six has the same chance. There are 1,947,792 such groups but only 999,999 replay seeds, so this tool can show only some of the groups.</p>
+<p>For <strong>Systematic</strong>, choose a start from 1 to 6 to explore each case. The seed updates so you can replay it. Picking a start deliberately lets you compare outcomes. A systematic <strong>random</strong> sample requires a fair random start.</p>
+<p><strong>Read the result, not just the colors.</strong> The tool reports the actual selected IDs, number of <em>different students</em>, grade representation, and sample mean. With replacement, repeated draws show a visible <strong>×2 draws</strong> marker (or larger count) on the affected student, as well as repeated IDs in the text summary. Choose <strong>Draw another sample</strong> to get a new seed, or enter an earlier seed to replay a draw with the same method. Try an SRS and then the stratified design. Only the second plan explicitly requires two students from each grade. Each advisory group deliberately contains a grade mix, so a one-advisory cluster sample does include all three grades. In contrast, these roster positions repeat the same grade pattern every six entries: the systematic sample selects only one grade. This is a feature of <strong>this roster order</strong>, illustrating why order should be inspected before systematic sampling.</p>
 <p>A random sample need not resemble the population perfectly in one draw. Repeating the process can produce different answers through <strong>sampling variability</strong>. That is not itself evidence that the random-number generator is flawed. A bad frame or measurement process can introduce a different problem, <strong>bias</strong>, even with a very large sample; Topic 1.12 develops these distinctions.</p>
 <p><strong>Static example to check by hand.</strong> For a systematic design with start 4 and interval 6, select IDs 04, 10, 16, 22, 28, 34. These are all Grade A in this roster pattern. Their travel times are 10, 12, 14, 10, 12, 14 minutes, so their mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mi>/</mi><mn>6</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">72/6=12</annotation></semantics></math> minutes, below the population mean of 17. Another random start can give a different grade and a different result. <strong>A disappointing single sample does not establish that the sample mean is biased over repeated random starts.</strong> In fact, because the starting position is uniformly chosen from 1 through 6, this particular systematic design produces the following six equally likely sample means:</p>
 <table class="caption-top table">
@@ -543,7 +562,7 @@ k=\frac{N}{n}.
 </tr>
 </tbody>
 </table>
-<p>Across repeated <em>fairly randomized starts</em>, the average of these possible sample means is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>22</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>18</mn><mo>+</mo><mn>24</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>6</mn><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">(10+16+22+12+18+24)/6=17</annotation></semantics></math> minutes—the actual population mean. Thus the estimator is <strong>unbiased in this example</strong>, even though a single systematic sample could be as low as 10 or as high as 24 minutes. <strong>Lack of bias does not imply low variability or a representative individual sample.</strong> The periodic roster produces high sampling variability because it selects only one grade each time.</p>
+<p>Across repeated <em>fairly randomized starts</em>, the average of these possible sample means is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>10</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>22</mn><mo>+</mo><mn>12</mn><mo>+</mo><mn>18</mn><mo>+</mo><mn>24</mn></mrow><mn>6</mn></mfrac><mo>=</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">\frac{10+16+22+12+18+24}{6}=17</annotation></semantics></math> minutes—the actual population mean. Thus the estimator is <strong>unbiased in this example</strong>, even though a single systematic sample could be as low as 10 or as high as 24 minutes. <strong>Lack of bias does not imply low variability or a representative individual sample.</strong> The periodic roster produces high sampling variability because it selects only one grade each time.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -609,7 +628,7 @@ E(\bar{X})
 </tbody>
 </table>
 <p><strong>Ethical collection</strong> still matters after selection: protect responses, invite participation appropriately, use clear questions and respect refusals. Do not use a random-number generator as an excuse to ignore consent or confidentiality. A design should fit its research question, population, logistical limitations, and data quality—not merely have a random component somewhere.</p>
-<p><strong>Quick synthesis.</strong> An SRS randomizes <em>individual groups of fixed size</em>; a stratified design samples <em>within every stratum</em>; a cluster design samples <em>entire randomly chosen groups</em>; a systematic design selects <em>periodic list positions after a random start</em>. Replacement changes whether a unit can appear again. Explain <strong>who</strong> is selected, <strong>how</strong>, and <strong>why</strong> the design serves the investigator’s question.</p>
+<p><strong>Quick synthesis.</strong> An SRS gives <em>every group of the chosen size</em> the same chance; a stratified design samples <em>within every stratum</em>; a cluster design samples <em>entire randomly chosen groups</em>; a systematic design selects <em>periodic list positions after a random start</em>. Replacement changes whether a unit can appear again. Explain <strong>who</strong> is selected, <strong>how</strong>, and <strong>why</strong> the design serves the investigator’s question.</p>
 </section>
 <section id="exam-111" class="level2">
 <h2 class="anchored" data-anchor-id="exam-111">7. Released AP examination example</h2>
@@ -618,9 +637,9 @@ E(\bar{X})
   <figure class="figure"><a class="exam-enlarge" href="assets/exam/ap25-q2-stem.png" aria-label="Enlarge 2025 AP Statistics Question 2 diagram and sampling methods"><img src="assets/exam/ap25-q2-stem.png" alt="Original 2025 AP Statistics Question 2: map of 25 cabbage-field regions in five rows A through E, with river closest to row E; sampling plans include choosing nearby region 3, choosing an entire random row, and randomly choosing one region from each row." loading="lazy" class="figure-img"></a><figcaption>College Board · 2025 AP Statistics · Question 2, problem and diagram. Select to enlarge.</figcaption></figure>
   <figure class="figure"><a class="exam-enlarge" href="assets/exam/ap25-q2-parts.png" aria-label="Enlarge 2025 AP Statistics Question 2 parts A through C"><img src="assets/exam/ap25-q2-parts.png" alt="Original 2025 AP Statistics Question 2, parts A through C, asking about convenience selection, likely direction of error from selecting row E and the procedure for randomly choosing one region in each row." loading="lazy" class="figure-img"></a><figcaption>College Board · 2025 AP Statistics · Question 2, parts A–C. Select to enlarge.</figcaption></figure>
 </div>
-<p><strong>Part A.</strong> Choosing region 3 merely because it is closest to the farmer’s house is <strong>convenience sampling</strong>; it is not a defensible random representation of the field. If damage is related to river distance, the estimate could be systematically low.</p>
+<p><strong>Part A.</strong> Choosing region 3 merely because it is closest to the farmer’s house is <strong>convenience sampling</strong>; it is not a defensible random representation of the field. Region 3 is in the row farthest from the river. If aphid damage is more common near the river, this choice tends to underestimate the proportion of damaged plants in the field.</p>
 <p><strong>Part B.</strong> Randomly choosing a row and studying every plant in that row is a <strong>cluster sample of rows</strong>. In the reported draw, row E is nearest the river. Under the farmer’s stated hypothesis that aphid damage is higher nearer the river, <strong>that selected row is likely to give an overestimate</strong> of the damage proportion for the whole field. Random cluster selection does not make the resulting single cluster a perfect miniature of the field.</p>
-<p><strong>Part C.</strong> To implement the proposed sampling plan, form five strata (the five rows). For each row separately, number its five regions, use a uniform random integer from 1 to 5 (or equivalent fair slips), and select the corresponding region. Repeat independently for each row. Examine every cabbage plant in each chosen region. This selects exactly <strong>one region from each row</strong>, not five freely selected regions from the whole field. It is a stratified random selection of regions followed by complete measurement within selected regions.</p>
+<p><strong>Part C.</strong> To implement the proposed sampling plan, form five strata (the five rows). In each row, number the positions from 1 to 5 from left to right. Generate a fresh, independent, uniform random integer from 1 to 5 for each row. For example, a 3 for row B selects its third region, labelled 8 on the map. The same position may be drawn in several rows. Examine every cabbage plant in each chosen region. This selects exactly <strong>one region from each row</strong>, not five freely selected regions from the whole field. It is a stratified random selection of regions followed by complete measurement within selected regions.</p>
 <details>
 <summary>
 Accessible description of the released question
@@ -634,7 +653,7 @@ The field contains five rows A–E of five numbered regions each; row A is farth
 <h2 class="anchored" data-anchor-id="practice-111">Practice</h2>
 <section class="original-practice" data-original-practice="1.11" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-11.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U1-T111-001">
 <div data-field="prompt"><p>A researcher selects 5 different names uniformly at random from a
 roster of 20, so that every possible five-person subset has equal
@@ -662,9 +681,9 @@ after each draw, so the same student ID may recur.</p></div>
 <div data-field="option-D"><p>All 12 IDs must appear before any repeat.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T111-003">
-<div data-field="prompt"><p>A school has grades A, B and C. The researcher chooses a random
-sample of 10 students <em>within each grade</em> and combines them.
-Which design is this?</p></div>
+<div data-field="prompt"><p>A school has grades A, B and C. The researcher chooses an SRS of 10
+students <em>within each grade</em> and combines them. Which design is
+this?</p></div>
 <div data-field="hint"><p>Were <em>all</em> groups represented by within-group samples?</p></div>
 <div data-field="solution"><p>D. Grades are the strata; a separate random sample is selected inside
 <strong>each</strong> grade.</p></div>
@@ -675,12 +694,12 @@ Which design is this?</p></div>
 <div data-field="option-D"><p>Stratified random sampling</p></div>
 </article>
 <article data-practice-id="MHS-U1-T111-004">
-<div data-field="prompt"><p>A district randomly selects 4 of its 40 classrooms and surveys
-<strong>every student</strong> in the selected classrooms. Which design
-is this?</p></div>
+<div data-field="prompt"><p>A district selects an SRS of 4 of its 40 homerooms and surveys
+<strong>every student</strong> in the selected rooms. Each student
+belongs to one homeroom. Which design is this?</p></div>
 <div data-field="hint"><p>What was randomly selected: whole classrooms or students within each
 classroom?</p></div>
-<div data-field="solution"><p>A. Classrooms are clusters. An SRS of classrooms is chosen, and
+<div data-field="solution"><p>A. Homerooms are clusters. An SRS of homerooms is chosen and
 <strong>all</strong> their students are surveyed.</p></div>
 <div data-field="rubric"></div>
 <div data-field="option-A"><p>Cluster random sample</p></div>
@@ -726,10 +745,11 @@ unambiguous handling of repeats, and six distinct students. An arbitrary
 fixed list, first six volunteers or prechosen start is not an SRS.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T111-008">
-<div data-field="prompt"><p>The roster is grouped into six repeating blocks of six positions with
-grades A, B, C, A, B, C. A researcher uses systematic selection of every
-sixth name after a random start from 1 through 6. Explain one strength
-and one problem with this method.</p></div>
+<div data-field="prompt"><p>A school wants to estimate mean commute time. Its roster consists of
+six repeating blocks of six positions with grades A, B, C, A, B, C. A
+researcher chooses a uniform random start from 1 through 6 and takes
+that name and every sixth name after it. Explain one strength and one
+problem with this method.</p></div>
 <div data-field="hint"><p>Compare equal chance of each <em>position</em> with the grades that
 appear in a given realized sample.</p></div>
 <div data-field="solution"><p>The random start gives every roster position the same probability,
@@ -803,9 +823,9 @@ the pool and repeats. Which result is possible?</p>
 <details><summary>Show solution</summary><p>C. Sampling <em>with replacement</em> restores the complete pool
 after each draw, so the same student ID may recur.</p>
 </details></li>
-<li><strong>Question 3</strong><p>A school has grades A, B and C. The researcher chooses a random
-sample of 10 students <em>within each grade</em> and combines them.
-Which design is this?</p>
+<li><strong>Question 3</strong><p>A school has grades A, B and C. The researcher chooses an SRS of 10
+students <em>within each grade</em> and combines them. Which design is
+this?</p>
 <div><strong>A.</strong> <p>Cluster sampling</p></div>
 <div><strong>B.</strong> <p>Convenience sampling</p></div>
 <div><strong>C.</strong> <p>Systematic sampling</p></div>
@@ -813,14 +833,14 @@ Which design is this?</p>
 <details><summary>Show solution</summary><p>D. Grades are the strata; a separate random sample is selected inside
 <strong>each</strong> grade.</p>
 </details></li>
-<li><strong>Question 4</strong><p>A district randomly selects 4 of its 40 classrooms and surveys
-<strong>every student</strong> in the selected classrooms. Which design
-is this?</p>
+<li><strong>Question 4</strong><p>A district selects an SRS of 4 of its 40 homerooms and surveys
+<strong>every student</strong> in the selected rooms. Each student
+belongs to one homeroom. Which design is this?</p>
 <div><strong>A.</strong> <p>Cluster random sample</p></div>
 <div><strong>B.</strong> <p>Stratified random sample</p></div>
 <div><strong>C.</strong> <p>Simple random sample of individual students</p></div>
 <div><strong>D.</strong> <p>Systematic random sample</p></div>
-<details><summary>Show solution</summary><p>A. Classrooms are clusters. An SRS of classrooms is chosen, and
+<details><summary>Show solution</summary><p>A. Homerooms are clusters. An SRS of homerooms is chosen and
 <strong>all</strong> their students are surveyed.</p>
 </details></li>
 <li><strong>Question 5</strong><p>There are 36 student IDs arranged in a list. A systematic sample of
@@ -850,10 +870,11 @@ six-person subset equally likely.</p>
 unambiguous handling of repeats, and six distinct students. An arbitrary
 fixed list, first six volunteers or prechosen start is not an SRS.</p>
 </details></li>
-<li><strong>Question 8</strong><p>The roster is grouped into six repeating blocks of six positions with
-grades A, B, C, A, B, C. A researcher uses systematic selection of every
-sixth name after a random start from 1 through 6. Explain one strength
-and one problem with this method.</p>
+<li><strong>Question 8</strong><p>A school wants to estimate mean commute time. Its roster consists of
+six repeating blocks of six positions with grades A, B, C, A, B, C. A
+researcher chooses a uniform random start from 1 through 6 and takes
+that name and every sixth name after it. Explain one strength and one
+problem with this method.</p>
 <details><summary>Show solution</summary><p>The random start gives every roster position the same probability,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math>,
 of appearing and is fast to implement. However, all six selected

@@ -20,3 +20,7 @@
 .box18-accessible{font-size:.94rem;color:#345;max-width:75ch}
 @media(max-width:460px){.box18{padding:.65rem}.box18-chart{min-height:110px}.box18-buttons button{flex:1 1 130px}.box18-summary{min-width:620px}}
 @media print{.box18{break-inside:avoid}.box18-buttons{display:none}.box18-chart{max-width:100%}}
+.box18-summary caption{caption-side:top}
+.box18-table-wrap:focus-visible{outline:3px solid #0d7891}
+@media(max-width:600px){.box18-chart svg text{font-size:19px}.box18-chart svg>text{font-size:18px}}
+@media print{.box18-table-wrap{overflow:visible}.box18-summary{font-size:.66rem;min-width:0}}

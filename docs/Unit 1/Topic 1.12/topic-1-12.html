@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -370,7 +370,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="principles-112" class="level2">
 <h2 class="anchored" data-anchor-id="principles-112">Sampling variability and bias</h2>
 <p><strong>Sampling variability</strong> means that a statistic changes from one random sample to another. Even a properly selected simple random sample (SRS) can have a sample mean above or below the population mean. A single unusual result does not prove that the method is biased.</p>
-<p><strong>Bias</strong> means a systematic tendency of a selection or measurement process to produce values consistently too large or consistently too small relative to the parameter being estimated. A biased method can remain biased even after many observations.</p>
+<p><strong>Bias</strong> means a systematic tendency of a selection or measurement process to produce values consistently too large or consistently too small relative to the parameter being estimated. Think about the average over many repetitions. An occasional correct estimate can occur by chance, and increasing the sample size may leave the bias unchanged.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -415,7 +415,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Voluntary response bias.</strong> Respondents choose themselves into a sample, often because they have strong opinions. An open online poll is not an SRS of the general population merely because it receives thousands of responses.</p>
 <p><strong>Undercoverage bias.</strong> Some population members are omitted or less likely to be selected because of the sampling frame or procedure. A random selection from a landline directory cannot include people who have no landline.</p>
 <p><strong>Nonresponse bias.</strong> People who <strong>were selected</strong> fail to provide answers. If responders and nonresponders differ in a relevant way, estimates may be biased. The rate of nonresponse is a useful diagnostic, not proof of the direction of bias.</p>
-<p><strong>Response bias.</strong> Answers or recorded measurements tend to differ from the true value. Leading wording, interviewer influence, reluctance to report sensitive facts, and an incorrectly calibrated device can all produce response bias. A complete response rate does not prevent it.</p>
+<p><strong>Response bias.</strong> Answers or measurements tend to miss the true value in a particular direction. A few random recording slips alone would not establish a systematic error. Leading wording, interviewer influence, reluctance to report sensitive facts, and an incorrectly calibrated device can all produce response bias. A complete response rate does not prevent it.</p>
 <p><strong>Convenience-sample bias.</strong> Sampling those easiest to access can favor certain groups, such as early arrivals or customers near one entrance. Randomness must enter the <strong>selection mechanism</strong>; choosing a large number of readily available people does not make the sample random.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -438,33 +438,41 @@ ul.task-list li input[type="checkbox"] {
 \mu=\frac{40(10)+60(30)}{100}=\boxed{22\text{ minutes}}.
 </annotation></semantics></math></p>
 <p>A researcher interviews only the walkers near a particular gate. Whether the researcher interviews 10, 20, 30, or all 40 walkers, their sample mean is <strong>10 minutes</strong>, which is 12 minutes lower than the population mean. That method excludes every bus rider. More interviews from the same gate do not correct the <strong>undercoverage</strong>.</p>
-<p>An SRS drawn from the complete 100-student roster, without replacement, has <strong>sampling variability</strong> instead. The mean of such sample means across repeated draws is 22 minutes, although a particular sample may be higher or lower. Increasing sample size does not guarantee that the next individual estimate moves closer to 22.</p>
+<p>An SRS of 20 drawn without replacement from the complete roster has <strong>sampling variability</strong> instead. The mean of such sample means across repeated draws is 22 minutes, although a particular sample may be higher or lower. Increasing sample size does not guarantee that the next individual estimate moves closer to 22.</p>
 </section>
 <section id="lab-112" class="level2">
 <h2 class="anchored" data-anchor-id="lab-112">Interactive experiment: compare the procedures</h2>
-<p>The same model population is used for both procedures. Choose a sample size and method, then draw. A valid SRS takes a uniformly random subset from all 100 students. The convenience procedure takes only walkers. The bar chart shows the two possible kinds of estimate relative to the true mean.</p>
+<p>The same model population is used for both procedures. Choose a sample size and method, then draw. A valid SRS takes a uniformly random subset from all 100 students. The convenience procedure takes only walkers. The bars compare one sample mean with the population mean.</p>
+<p><strong>Predict first.</strong> Which method gives the most consistent estimates? Which stays close to the population mean? Draw one sample, then choose <strong>Compare 500 samples</strong>. Choose 40 students to compare random samples of 10 and 40. The comparison uses the same simulated samples each time so you can check your reasoning.</p>
 <div class="bias112" data-bias112="">
  <div class="bias112-controls">
   <label>Sample size <select data-b112-n=""><option value="10">10 students</option><option value="20" selected="">20 students</option><option value="30">30 students</option><option value="40">40 students</option></select></label>
-  <label>Selection procedure <select data-b112-method=""><option value="srs">SRS of the complete roster</option><option value="gate">Convenience: walkers only</option></select></label>
+  <label>Selection procedure <select data-b112-method=""><option value="srs">SRS from full roster</option><option value="gate">Walkers only</option></select></label>
  </div>
  <div class="bias112-actions">
   <button type="button" data-b112-draw="">Draw a sample</button>
+  <button type="button" data-b112-compare="">Compare 500 samples</button>
   <button type="button" data-b112-reset="">Reset</button>
  </div>
  <p data-b112-status="" role="status" aria-live="polite">No sample drawn. Predict whether each method can include a bus rider.</p>
- <div class="bias112-graph">
+ <div class="bias112-graph" data-b112-single="">
   <p>True population mean: 22 minutes</p><div class="bias112-track"><span class="bias112-true" style="width:55%"></span></div>
   <p data-b112-label="">Sample mean: not drawn</p><div class="bias112-track"><span data-b112-bar="" style="width:0%"></span></div>
  </div>
  <p data-b112-detail="">Population consists of 40 walkers at 10 minutes and 60 bus riders at 30 minutes.</p>
+ <div data-b112-results="" hidden="">
+  <p><strong>Where did the 500 sample means land?</strong> Each bar represents 500 samples. Read its segments from left to right.</p>
+  <div data-b112-rows=""></div>
+  <p data-b112-lesson=""></p>
+ </div>
 </div>
-<p>Without JavaScript, compare an all-walker sample mean of 10 to a complete-roster sample containing 8 walkers and 12 bus riders: its mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mn>20</mn><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">[8(10)+12(30)]/20=22</annotation></semantics></math> minutes. Another SRS may have a different mix.</p>
+<p><strong>Without JavaScript, try two samples by hand.</strong> A sample of 8 walkers and 12 bus riders gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>8</mn><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mn>20</mn><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">[8(10)+12(30)]/20=22</annotation></semantics></math> minutes. A sample of 10 walkers and 10 bus riders gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo stretchy="false" form="prefix">(</mo><mn>10</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>10</mn><mo stretchy="false" form="prefix">(</mo><mn>30</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mi>/</mi><mn>20</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">[10(10)+10(30)]/20=20</annotation></semantics></math> minutes. Both could be an SRS. The walkers-only method gives 10 minutes every time. Its estimates have zero spread and a bias of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>−</mo><mn>22</mn><mo>=</mo><mi>−</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">10-22=-12</annotation></semantics></math> minutes.</p>
 </section>
 <section id="solutions-112" class="level2">
 <h2 class="anchored" data-anchor-id="solutions-112">Diagnose the study, then propose a repair</h2>
 <p><strong>Example 1.</strong> An accurate random-number generator selects from a school roster that excludes online students. The random procedure can still suffer from <strong>undercoverage</strong>. Rebuild a complete eligible roster before selecting.</p>
 <p><strong>Example 2.</strong> A random sample of 120 students is selected, but 35 selected students cannot be reached. This is <strong>nonresponse</strong>, not undercoverage of the sampling frame. Follow up using multiple appropriate contact methods and describe the missing responses.</p>
+<p><strong>Would this push the mean up or down?</strong> Suppose long-distance commuters are more likely to miss calls because they are still on the bus. If their commutes are longer on average than those of respondents, omitting their answers will pull the estimate down. Without that information, the 35 missing responses alone cannot tell us the direction.</p>
 <p><strong>Example 3.</strong> Everyone answers, but the interviewer asks, “Surely you support our excellent new plan?” The question may create <strong>response bias</strong>. Replace it with a neutral question that presents answer choices without favorable adjectives.</p>
 <p><strong>Example 4.</strong> A voluntary poll receives 20,000 votes. High participation does not turn self-selected responses into a random sample; the result need not represent all eligible people. The direction of bias cannot be determined from the poll size alone.</p>
 </section>
@@ -482,7 +490,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="practice-112">Practice</h2>
 <section class="original-practice" data-original-practice="1.12" data-bank-url="../../Problem%20Bank/original/unit-1/topic-1-12.json">
 <p class="original-loading">Loading practice…</p>
-<template data-practice-rich="" data-bank-revision="1.0">
+<template data-practice-rich="" data-bank-revision="2.0">
 <article data-practice-id="MHS-U1-T112-001">
 <div data-field="prompt"><p>A properly selected random sample has a sample mean below the
 population mean. What is the best conclusion?</p></div>
@@ -545,12 +553,13 @@ minutes.</p></div>
 but asks: ‘You agree our brilliant new schedule helps, right?’ Identify
 a possible bias and a correction.</p></div>
 <div data-field="hint"><p>Random selection does not guarantee neutral measurements.</p></div>
-<div data-field="solution"><p>The leading wording creates potential <strong>response bias</strong>,
-even with a complete random frame. Use a neutral, balanced question such
-as ‘Which schedule do you prefer: the new schedule, the previous
-schedule, or neither?’</p></div>
-<div data-field="rubric"><p>Identify the mechanism and justify in context, then give an
-appropriate correction when requested.</p></div>
+<div data-field="solution"><p>The praise and request for agreement could inflate reported support,
+a form of <strong>response bias</strong>. Ask the same students,
+“Compared with the old schedule, how has the new schedule affected your
+schoolwork?” Offer “helped,” “made no difference,” “made it harder” and
+“unsure.”</p></div>
+<div data-field="rubric"><p>Did you explain how the wording could influence answers? Your neutral
+replacement should still measure perceived helpfulness.</p></div>
 </article>
 <article data-practice-id="MHS-U1-T112-007">
 <div data-field="prompt"><p>A roster excludes online students. Later, 12 selected students do not
@@ -561,8 +570,9 @@ occur.</p></div>
 online students cannot enter the sample. <strong>Nonresponse</strong>
 happens after selection because 12 selected students are not observed.
 Both can affect a study.</p></div>
-<div data-field="rubric"><p>Identify the mechanism and justify in context, then give an
-appropriate correction when requested.</p></div>
+<div data-field="rubric"><p>Name the students missing from the frame and the students missing
+after selection. Can the counts alone show which way the estimate will
+shift?</p></div>
 </article>
 <article data-practice-id="MHS-U1-T112-008">
 <div data-field="prompt"><p>In a population of 40 ten-minute walkers and 60 thirty-minute bus
@@ -576,8 +586,9 @@ design.</p></div>
 12 minutes remains because the systematic exclusion is not repaired.
 Draw a probability sample from the <strong>complete</strong> roster
 instead, with neutral measurement and nonresponse follow-up.</p></div>
-<div data-field="rubric"><p>Identify the mechanism and justify in context, then give an
-appropriate correction when requested.</p></div>
+<div data-field="rubric"><p>Identify the excluded group, compare the gate estimate with the
+population mean, and explain why interviewing more walkers cannot change
+the gap.</p></div>
 </article>
 </template><noscript><div class="original-nojs"><ol>
 <li><strong>Question 1</strong><p>A properly selected random sample has a sample mean below the
@@ -625,12 +636,13 @@ minutes.</p>
 <li><strong>Question 6</strong><p>A school obtains a complete roster and selects students at random,
 but asks: ‘You agree our brilliant new schedule helps, right?’ Identify
 a possible bias and a correction.</p>
-<details><summary>Show solution</summary><p>The leading wording creates potential <strong>response bias</strong>,
-even with a complete random frame. Use a neutral, balanced question such
-as ‘Which schedule do you prefer: the new schedule, the previous
-schedule, or neither?’</p>
-<p>Identify the mechanism and justify in context, then give an
-appropriate correction when requested.</p>
+<details><summary>Show solution</summary><p>The praise and request for agreement could inflate reported support,
+a form of <strong>response bias</strong>. Ask the same students,
+“Compared with the old schedule, how has the new schedule affected your
+schoolwork?” Offer “helped,” “made no difference,” “made it harder” and
+“unsure.”</p>
+<p>Did you explain how the wording could influence answers? Your neutral
+replacement should still measure perceived helpfulness.</p>
 </details></li>
 <li><strong>Question 7</strong><p>A roster excludes online students. Later, 12 selected students do not
 answer the survey. Identify two different problems and when they
@@ -639,8 +651,9 @@ occur.</p>
 online students cannot enter the sample. <strong>Nonresponse</strong>
 happens after selection because 12 selected students are not observed.
 Both can affect a study.</p>
-<p>Identify the mechanism and justify in context, then give an
-appropriate correction when requested.</p>
+<p>Name the students missing from the frame and the students missing
+after selection. Can the counts alone show which way the estimate will
+shift?</p>
 </details></li>
 <li><strong>Question 8</strong><p>In a population of 40 ten-minute walkers and 60 thirty-minute bus
 riders, a gate survey measures all 40 walkers and gets 10 minutes.
@@ -651,8 +664,9 @@ the problem.</p>
 12 minutes remains because the systematic exclusion is not repaired.
 Draw a probability sample from the <strong>complete</strong> roster
 instead, with neutral measurement and nonresponse follow-up.</p>
-<p>Identify the mechanism and justify in context, then give an
-appropriate correction when requested.</p>
+<p>Identify the excluded group, compare the gate estimate with the
+population mean, and explain why interviewing more walkers cannot change
+the gap.</p>
 </details></li>
 </ol></div></noscript></section>
 <details class="lesson-sources">
