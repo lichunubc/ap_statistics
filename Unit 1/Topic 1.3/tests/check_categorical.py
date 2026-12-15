@@ -53,11 +53,13 @@ with sync_playwright() as p:
         assert tally.get_attribute("data-processed")=="1"
         tally.locator("[data-add-five]").click()
         assert tally.get_attribute("data-processed")=="6"
-        tally.locator("[data-finish]").click()
+        tally.locator("[data-finish]").press("Enter")
+        assert tally.locator("[data-reset]:focus").count()==1
         assert tally.get_attribute("data-counts")=="8,6,18,8"
         assert "45%" in tally.inner_text()
         assert tally.locator("[data-add-one]").is_disabled()
-        tally.locator("[data-reset]").click()
+        tally.locator("[data-reset]").press("Enter")
+        assert tally.locator("[data-add-one]:focus").count()==1
         assert tally.get_attribute("data-processed")=="0"
         denom=page.locator('[data-cat-table="denominator"]')
         assert "45%" in denom.inner_text()

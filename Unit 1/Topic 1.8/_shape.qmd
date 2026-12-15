@@ -1,6 +1,6 @@
 ## 4 · Reading and interpreting boxplots {#reading-18}
 
-The **median stroke** locates the middle ranked observation; it is *not* the mean. The box length on the numerical axis equals the IQR. A longer box means greater spread among roughly the middle half of the measured values. A longer right whisker or a right-side outlier may indicate a long right tail; the evidence should be checked with the underlying distribution.
+The **median stroke** marks the middle value or, for an even sample size, the average of the two middle values. A longer box on a common numerical scale means a larger IQR. A longer right whisker or a right-side outlier may indicate a long right tail. Check the underlying distribution to see what produced the pattern.
 
 **Equal percentages do not mean equal distances.** The quarters of an ordered sample may lie within numerical intervals of different widths. A boxplot does **not** show the sample size unless it is supplied in a label. It usually cannot reveal whether the original values form one cluster, two distinct clusters, or a gap.
 

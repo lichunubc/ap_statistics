@@ -1,6 +1,6 @@
 # Topic 2.6 Conditional Probability
 
-The word **given** changes the group of outcomes we are considering. A conditional probability measures the chance of an event **among cases already known to satisfy another event**.
+Two café orders were placed through the app and included tea. Is that a quarter of all app orders, a fifth of all tea orders, or a twelfth of all orders? **All three can be true.** The word **given** tells you which group to count. A conditional probability measures the chance of an event **among cases already known to satisfy another event**.
 
 ## What the vertical bar means {#given26}
 
@@ -10,7 +10,14 @@ $$
 \boxed{P(A\mid B)=\frac{P(A\cap B)}{P(B)}.}
 $$
 
-The event after the vertical bar is the condition: restrict to $B$ **before** dividing. The numerator is the overlap $A\cap B$, and the denominator is the entire conditioning group $B$.
+The event after the vertical bar is the condition. Restrict to $B$ **before** dividing. The numerator is $P(A\cap B)$, the probability of both events. The denominator is $P(B)$, the probability of the condition. When each record is equally likely, divide the number of records in both groups by the number in $B$.
+
+<details class="solution">
+<summary>Why divide by the probability of the condition?</summary>
+
+The condition $B$ becomes the new sample space. Its original probability $P(B)$ must now count as $1$. Dividing by $P(B)$ rescales all the probabilities inside $B$ by the same factor. Only the part of $A$ inside $B$ remains, so the numerator is $P(A\cap B)$. If $P(B)=0$, this calculation is undefined.
+
+</details>
 
 For example, suppose a basket contains three red and two blue tokens. If we know that one randomly selected token is red, the chance it is blue is zero. New information changes which outcomes are still possible.
 
@@ -18,39 +25,44 @@ For example, suppose a basket contains three red and two blue tokens. If we know
 
 The following table records 24 café orders. Each order used either the app or the counter and selected one drink. Imagine choosing **one of the 24 orders uniformly at random**.
 
-| Ordering channel | Coffee | Tea | Smoothie | Total |
-|:-----------------|------:|----:|---------:|------:|
-| App | 4 | 2 | 2 | 8 |
-| Counter | 4 | 8 | 4 | 16 |
-| **Total** | **8** | **10** | **6** | **24** |
+~~~{=html}
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead><tr><th scope="col">Ordering channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
+<tbody>
+ <tr><th scope="row">App</th><td class="text-end">4</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">8</td></tr>
+ <tr><th scope="row">Counter</th><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">4</td><td class="text-end">16</td></tr>
+ <tr><th scope="row"><strong>Total</strong></th><td class="text-end"><strong>8</strong></td><td class="text-end"><strong>10</strong></td><td class="text-end"><strong>6</strong></td><td class="text-end"><strong>24</strong></td></tr>
+</tbody>
+</table>
+~~~
 
-Let $T$ mean tea and $A$ mean app. The same **two app–tea orders** appear in these three questions, but the reference groups differ:
+Let $T$ mean tea and $A$ mean app. Each numerator below counts the same **two app–tea orders**. Read the phrase after “given” first.
 
-$$
-\begin{aligned}
-P(T\cap A)&=\frac{2}{24}=\frac1{12} && \text{(all orders)}\\
-P(T\mid A)&=\frac{2}{8}=\frac14 && \text{(among app orders)}\\
-P(A\mid T)&=\frac{2}{10}=\frac15 && \text{(among tea orders)}.
-\end{aligned}
-$$
+- **All orders.** $P(T\cap A)=2/24=1/12$.
+- **Given app.** $P(T\mid A)=2/8=1/4$.
+- **Given tea.** $P(A\mid T)=2/10=1/5$.
 
 The joint probability divides by all 24, while the two conditional probabilities use **different denominators**. In general, $P(A\mid B)$ does not equal $P(B\mid A)$.
 
 ## Change the reference group {#explorer26}
 
-Use the table below to predict a conditional probability, select a question, and check which group becomes the denominator. Nothing is selected when the activity opens.
+First try **Tea given App** and then **App given Tea**. Predict which number changes before switching. Then try **Coffee given App** and reverse it. Is a different denominator guaranteed when you reverse the condition?
 
 ~~~{=html}
 <div class="condition26" data-condition26>
  <div class="condition26-buttons" role="group" aria-label="Choose a conditional probability">
-  <button type="button" data-condition26-choice="teaapp" aria-pressed="false">Tea given App</button>
-  <button type="button" data-condition26-choice="apptea" aria-pressed="false">App given Tea</button>
-  <button type="button" data-condition26-choice="teacounter" aria-pressed="false">Tea given Counter</button>
-  <button type="button" data-condition26-choice="countertea" aria-pressed="false">Counter given Tea</button>
+  <button type="button" data-condition26-choice="teaapp" data-target26="tea" data-condition26-base="app" aria-pressed="false">Tea given App</button>
+  <button type="button" data-condition26-choice="apptea" data-target26="app" data-condition26-base="tea" aria-pressed="false">App given Tea</button>
+  <button type="button" data-condition26-choice="teacounter" data-target26="tea" data-condition26-base="counter" aria-pressed="false">Tea given Counter</button>
+  <button type="button" data-condition26-choice="countertea" data-target26="counter" data-condition26-base="tea" aria-pressed="false">Counter given Tea</button>
+  <button type="button" data-condition26-choice="coffeeapp" data-target26="coffee" data-condition26-base="app" aria-pressed="false">Coffee given App</button>
+  <button type="button" data-condition26-choice="appcoffee" data-target26="app" data-condition26-base="coffee" aria-pressed="false">App given Coffee</button>
+  <button type="button" data-condition26-choice="smoothiecounter" data-target26="smoothie" data-condition26-base="counter" aria-pressed="false">Smoothie given Counter</button>
+  <button type="button" data-condition26-choice="countersmoothie" data-target26="counter" data-condition26-base="smoothie" aria-pressed="false">Counter given Smoothie</button>
   <button type="button" data-condition26-reset>Reset</button>
  </div>
  <div class="condition26-tablewrap"><table class="condition26-table">
-  <caption>24 orders — highlighted cells form the conditioning group; the dark-outlined cell is the intersection</caption>
+  <caption>24 orders. The boxed cell counts both events. The underlined total is the denominator.</caption>
   <thead><tr><th scope="col">Channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
   <tbody>
    <tr><th scope="row">App</th><td data-condition26-cell="app-coffee">4</td><td data-condition26-cell="app-tea">2</td><td data-condition26-cell="app-smoothie">2</td><td data-condition26-total="app">8</td></tr>
@@ -64,15 +76,33 @@ Use the table below to predict a conditional probability, select a question, and
   <p>Intersection count: <strong data-condition26-count>—</strong></p>
   <p>Conditional probability: <strong data-condition26-answer>—</strong></p>
  </div>
- <p class="condition26-static">Without JavaScript: Tea given App is 2/8; App given Tea is 2/10; Tea given Counter is 8/16; Counter given Tea is 8/10. A conditional probability divides by the condition's group total.</p>
+ <p class="condition26-static">Tea given App is 2/8. App given Tea is 2/10. Tea given Counter is 8/16. Counter given Tea is 8/10. Coffee and App give 4/8 in both directions. Smoothie given Counter is 4/16. Counter given Smoothie is 4/6.</p>
 </div>
 ~~~
 
-The color only supports the labels; the status text also describes the condition, numerator, and denominator.
+<details class="solution">
+<summary>Check your prediction about coffee</summary>
+
+There are eight app orders and eight coffee orders. Four belong to both groups. Each conditional probability is $4/8=1/2$, although the groups contain different orders. Reversing the condition always changes which event you condition on, but the two group sizes can match.
+
+</details>
+
+**Predict before checking.** When you learn that an order came through the app, which chance stays the same as it was among all 24 orders, Coffee or Smoothie? Would you reach the same conclusion by comparing each conditional probability with its reverse?
+
+<details class="solution">
+<summary>Compare the app orders with the whole café</summary>
+
+Coffee makes up $8/24=1/3$ of all orders and $4/8=1/2$ of app orders. Learning the channel changes the chance of Coffee, even though reversing the condition gave the same fraction.
+
+Smoothie makes up $6/24=1/4$ of all orders and $2/8=1/4$ of app orders. Its chance stays the same. Yet only $2/6=1/3$ of smoothie orders came through the app.
+
+Try the two Smoothie and Counter buttons. Which fraction should you compare with $6/24$? Topic 2.7 uses this comparison to test independence.
+
+</details>
 
 ## General multiplication rule {#multiply26}
 
-Rearrange the conditional-probability formula:
+For $P(A)>0$, multiply the probability of $A$ by the probability of $B$ **given** $A$.
 
 $$
 \boxed{P(A\cap B)=P(A)\,P(B\mid A).}
@@ -80,11 +110,22 @@ $$
 
 We **multiply along one complete sequence** of events. This general rule works without assuming independence.
 
-**Worked example: without replacement.** A bag contains 3 red tokens and 2 blue tokens. Draw two tokens **without replacement**. The probability of red on the first draw and red on the second draw is
+<details class="solution">
+<summary>Why does multiplying find the overlap?</summary>
+
+Start with $P(B\mid A)=P(A\cap B)/P(A)$. Multiplying both sides by $P(A)$ cancels the denominator and leaves the joint probability. For example, $8/24$ of the orders used the app. Among those, $2/8$ were for tea. Multiplying gives $(8/24)(2/8)=2/24$ of all orders.
+
+If $P(A)=0$, then $A\cap B$ has probability zero directly. In that case, $P(B\mid A)$ is undefined.
+
+</details>
+
+**Worked example · Without replacement.** A bag contains 3 red tokens and 2 blue tokens. Draw two tokens uniformly at random **without replacement**. Write $R_1$ for red on the first draw and $R_2$ for red on the second. The probability of red on the first draw and red on the second draw is
 
 $$
-P(R_1\cap R_2)=P(R_1)\,P(R_2\mid R_1)
-=\frac35\cdot\frac24=\frac3{10}.
+\begin{aligned}
+P(R_1\cap R_2)&=P(R_1)\,P(R_2\mid R_1)\\
+&=\frac35\cdot\frac24=\frac3{10}.
+\end{aligned}
 $$
 
 After a first red draw, only two of the four remaining tokens are red. Using $3/5$ again on the second branch would incorrectly model replacement.
@@ -92,12 +133,50 @@ After a first red draw, only two of the four remaining tokens are red. Using $3/
 For one red and one blue **in either order**, two mutually exclusive sequences qualify:
 
 $$
+\begin{aligned}
 P(RB\text{ or }BR)
-=\frac35\cdot\frac24+\frac25\cdot\frac34
-=\frac3{10}+\frac3{10}=\frac35.
+&=\frac35\cdot\frac24+\frac25\cdot\frac34\\
+&=\frac3{10}+\frac3{10}=\frac35.
+\end{aligned}
 $$
 
-**Tree-diagram habit:** state each branch as a conditional probability; multiply along a path; add probabilities of disjoint qualifying paths. Keep the order of selections clear.
+**Read the tree from left to right.** Multiply along a path. Add the probabilities of the disjoint paths that qualify. Predict whether returning the first token and mixing the bag makes drawing **one of each colour** more likely or less likely.
+
+~~~{=html}
+<div class="condition26 tree26" data-tree26>
+ <div class="condition26-buttons">
+  <label>After the first draw
+   <select data-tree26-rule><option value="keep">Keep the token out</option><option value="return">Replace and mix</option></select>
+  </label>
+  <label>Find the probability of
+   <select data-tree26-event><option value="mixed">One of each colour</option><option value="rr">Two reds</option><option value="bb">Two blues</option><option value="second">Red on draw 2</option><option value="all">Any outcome</option></select>
+  </label>
+  <button type="button" data-tree26-reset>Reset</button>
+ </div>
+ <p class="tree26-model" data-tree26-model>Without replacement · one of each colour</p>
+ <div class="tree26-head"><strong>Draw 1</strong><strong>Draw 2 given draw 1</strong><strong>Path</strong></div>
+ <div class="tree26-branch">
+  <strong>Red <span>3/5</span></strong>
+  <div data-path26="rr">Red <span>2/4</span><strong>RR<br>6/20</strong></div>
+  <div data-path26="rb" class="tree26-match">Blue <span>2/4</span><strong>RB<br>6/20</strong></div>
+ </div>
+ <div class="tree26-branch">
+  <strong>Blue <span>2/5</span></strong>
+  <div data-path26="br" class="tree26-match">Red <span>3/4</span><strong>BR<br>6/20</strong></div>
+  <div data-path26="bb">Blue <span>1/4</span><strong>BB<br>2/20</strong></div>
+ </div>
+ <p role="status" aria-live="polite" aria-atomic="true" data-tree26-status>RB and BR qualify. Their probabilities add to 6/20 + 6/20 = 12/20 = 0.60.</p>
+</div>
+~~~
+
+<details class="solution">
+<summary>Compare the two procedures</summary>
+
+Keeping the first token out makes the other colour more likely on draw 2. Without replacement, the chance of a mixed pair is $12/20=0.60$. With replacement, the second draw again has three red and two blue tokens available. Red then blue gives $(3/5)(2/5)=6/25$. Blue then red gives another $6/25$, so the total falls to $12/25=0.48$.
+
+**Try red on draw 2.** Without replacement, the red-red and blue-red paths total $6/20+6/20=0.60$. With replacement they total $9/25+6/25=0.60$. The overall chance of red on draw 2 stays the same even though the conditional chances on the branches change.
+
+</details>
 
 ## More worked examples {#examples26}
 
@@ -112,8 +191,10 @@ This is a joint probability: 10% of all packages are both fragile and damaged.
 **Reverse conditional probabilities.** If $P(A\cap B)=0.12$, $P(A)=0.30$, and $P(B)=0.60$, then
 
 $$
-P(B\mid A)=\frac{0.12}{0.30}=0.40,\qquad
-P(A\mid B)=\frac{0.12}{0.60}=0.20.
+\begin{aligned}
+P(B\mid A)&=\frac{0.12}{0.30}=0.40,\\
+P(A\mid B)&=\frac{0.12}{0.60}=0.20.
+\end{aligned}
 $$
 
 The event held fixed after the vertical bar controls the denominator. The conditional probability $P(A\mid B)$ is undefined if $P(B)=0$.
@@ -133,4 +214,4 @@ Avoid switching the numerator and denominator, using all observations when a con
 ::: {.original-practice-host data-original-practice="2.6"}
 :::
 
-<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.6, printed page 67. Café and token scenarios, calculations, and practice are original classroom teaching content.</p></details>
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=72">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.6, printed page 67. Café and token scenarios, calculations, and practice are original classroom teaching content.</p></details>

@@ -93,20 +93,34 @@
     const schemes = {
       words:{labels:school.categories, codes:null, explanation:'Words name the categories. There is no numerical code average to interpret.'},
       sequential:{labels:[1,2,3,4], codes:[1,2,3,4], explanation:'These arbitrary codes give an arithmetic average of 2.65, but it is not an average travel method.'},
-      alternative:{labels:[4,1,9,2], codes:[4,1,9,2], explanation:'A different arbitrary labelling gives 5.40. The category memberships and counts have not changed.'},
-      indicator:{labels:[0,0,1,0], codes:[0,0,1,0], explanation:'This is a derived numerical Bus indicator, not a one-to-one relabelling: Bus is 1 and every other category is 0. Its mean 0.45 equals the Bus proportion, but the indicator loses distinctions between non-Bus categories.'}
+      alternative:{labels:[4,1,9,2], codes:[4,1,9,2], explanation:'A different arbitrary labelling gives 5.40. The category memberships and counts have not changed.'}
     };
     root.innerHTML=`<h3>Same students, different labels</h3><div class="controls"><label>Display labels
       <select data-scheme><option value="words">Category names</option><option value="sequential">Codes 1, 2, 3, 4</option>
-      <option value="alternative">Codes 4, 1, 9, 2</option><option value="indicator">Bus indicator: 1 or 0</option></select></label>
+      <option value="alternative">Codes 4, 1, 9, 2</option><option value="indicator">Indicator (1 or 0)</option></select></label>
       <button type="button" data-reset>Reset labels</button></div>
+      <fieldset data-indicator-group hidden><legend>Which category gets a 1?</legend>
+      <div class="controls">${school.categories.map((name,i) => `<label class="indicator-choice"><input type="radio" name="indicator-method" value="${i}"> ${esc(name)}</label>`).join('')}</div></fieldset>
       <div class="variable-table-wrap" tabindex="0" role="region" aria-label="Travel category and code table"><table>
-      <caption>Hypothetical School A sample — 40 students</caption><thead><tr><th scope="col">Category meaning</th><th scope="col">Displayed label</th><th scope="col">Frequency</th></tr></thead><tbody></tbody></table></div>
-      <p data-average-label></p><p><strong>Invariant Bus proportion: 18/40 = 45%.</strong></p>
+      <caption>School A · 40 students</caption><thead><tr><th scope="col">Method</th><th scope="col">Label</th><th scope="col">Count</th></tr></thead><tbody></tbody></table></div>
+      <p data-average-label></p><p><strong>Bus share in the original data stays at 18/40 = 45%.</strong></p>
       <p class="status" role="status" aria-live="polite" aria-atomic="true"></p>`;
     const select=root.querySelector('select');
+    const group=root.querySelector('[data-indicator-group]');
+    const targets=Array.from(group.querySelectorAll('input'));
+    function indicator() {
+      const current=group.querySelector('input:checked') || targets[school.categories.indexOf('Bus')];
+      current.checked=true;
+      const target=Number(current.value);
+      const codes=school.categories.map((_,i)=>Number(target===i));
+      const name=school.categories[target], count=school.counts[target];
+      const mean=codedMean(school.counts,codes);
+      const explanation=`Count one code per student. The ${count} students who chose ${name} each get a 1. The other ${school.sample_size-count} each get a 0. The mean is ${count}/${school.sample_size} = ${mean.toFixed(2)}, the share reporting ${name}.`;
+      return {labels:codes, codes, explanation};
+    }
     function draw() {
-      const scheme=schemes[select.value];
+      group.hidden=select.value!=='indicator';
+      const scheme=group.hidden ? schemes[select.value] : indicator();
       root.dataset.scheme=select.value;
       root.dataset.average=scheme.codes ? String(codedMean(school.counts,scheme.codes)) : '';
       root.querySelector('tbody').innerHTML=school.categories.map((name,i) => `<tr><th scope="row">${esc(name)}</th><td>${esc(scheme.labels[i])}</td><td>${school.counts[i]}</td></tr>`).join('');
@@ -114,7 +128,8 @@
       root.querySelector('.status').textContent=scheme.explanation;
     }
     select.addEventListener('change',draw);
-    root.querySelector('[data-reset]').addEventListener('click',()=>{select.value='words';draw();});
+    group.addEventListener('change',draw);
+    root.querySelector('[data-reset]').addEventListener('click',()=>{select.value='words';targets.forEach(r=>{r.checked=false;});draw();});
     draw();
   }
   document.querySelectorAll('[data-variables="classify"]').forEach(root=>quiz(root,classify,TYPES,'variable-type'));
@@ -125,7 +140,7 @@
     document.querySelectorAll('[data-variables]').forEach(root=>{
       const node=document.createElement('div');node.className='variables-print';
       const kind=root.dataset.variables;
-      if(kind==='recode') node.innerHTML='<h3>Category-code reference</h3><p>School A: Walk 8, Bicycle 6, Bus 18, Car 8 (n = 40). Codes 1/2/3/4 give 2.65; codes 4/1/9/2 give 5.40. Neither is a measured travel method. The numerical Bus indicator has mean 0.45, the Bus share.</p>';
+      if(kind==='recode') node.innerHTML='<h3>Category-code reference</h3><p>School A has Walk 8, Bicycle 6, Bus 18 and Car 8 (n = 40). The two sets of labels average 2.65 and 5.40. Neither average describes a travel method. Giving one method a 1 and all others a 0 yields the sample share for the chosen method. The four indicator means are Walk 0.20, Bicycle 0.15, Bus 0.45 and Car 0.20.</p>';
       else {
         const items=kind==='classify'?classify:summary;
         node.innerHTML='<h3>Activity answers and explanations</h3>'+items.map((item,i)=>`<p><strong>${i+1}. ${esc(item.question)}</strong><br>${esc(item.why)}</p>`).join('');

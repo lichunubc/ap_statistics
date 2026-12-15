@@ -62,5 +62,5 @@
     }
   ],
   "practice_items": 10,
-  "notes": "Compare common-scale quantitative distributions and report relative positions using population z-scores. Sample substitutes must be named; z-scoring does not create normality."
+  "notes": "Compare common-scale quantitative distributions and report relative positions using population z-scores. Sample substitutes must be named; z-scoring does not create normality. Use the explorer to distinguish equal unrounded z-scores from apparent ties after rounding (1.9.E.1)."
 }

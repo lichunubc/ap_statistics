@@ -1,6 +1,21 @@
-<div class="box18-table-wrap"><table class="box18-summary"><caption>Linked summaries in minutes</caption><tbody><tr data-box18-row><td>5</td><td>9</td><td>12</td><td>15.5</td><td>18</td><td>12.22</td><td>6.5</td><td>−0.75, 25.25</td><td>5, 18</td></tr></tbody></table></div>
-<p>Without scripts: the ordinary data have five-number summary (5, 9, 12, 15.5, 18). In the 50-minute scenario, 50 is an outlier and 16 is the observed right whisker endpoint.</p>
+<div class="box18-table-wrap" role="region" aria-label="Numerical summaries" tabindex="0">
+<table class="box18-summary">
+<caption>Linked summaries in minutes</caption>
+<thead><tr><th scope="col">Min</th><th scope="col">Q1</th><th scope="col">Median</th><th scope="col">Q3</th><th scope="col">Max</th><th scope="col">Mean</th><th scope="col">IQR</th><th scope="col">Fences</th><th scope="col">Whiskers</th></tr></thead>
+<tbody><tr data-box18-row><td>5</td><td>9</td><td>12</td><td>15.5</td><td>18</td><td>12.22</td><td>6.5</td><td>−0.75, 25.25</td><td>5, 18</td></tr></tbody></table></div>
+<noscript><p>In the 50-minute scenario, 50 is flagged and the right whisker ends at 16 minutes.</p></noscript>
 </div>
+
+**Can you change a dotplot without moving the boxplot?** Select *Sample A* and go to the last step. Predict which parts of the boxplot will move when you switch to *Sample B*. Compare the two dotplots and explain the result.
+
+<details class="math-note"><summary>Compare the ordered times in minutes</summary>
+
+- **Sample A** has 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25.
+- **Sample B** has 5, 9, 9, 9, 9, 15, 21, 21, 21, 21, 25.
+
+Only the dots change. In both lists, positions 1, 3, 6, 9 and 11 give the same five values, $(5,9,15,21,25)$. Neither sample has flagged observations. Sample A is evenly spaced. Sample B has two clear peaks at 9 and 21 minutes. The boxplot keeps the five landmarks and loses that difference.
+
+</details>
 
 {{< include _shape.qmd >}}
 {{< include _skew.qmd >}}

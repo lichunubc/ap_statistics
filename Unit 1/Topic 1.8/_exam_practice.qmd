@@ -4,7 +4,25 @@
 
 {{< include _exam-question.qmd >}}
 
-### Worked solution: parts (b) and (c)
+<details class="math-note"><summary>Read the histogram as a table</summary>
+
+| Room size in square feet | Number of rooms |
+|:--|--:|
+| $100 \le x < 150$ | 3 |
+| $150 \le x < 200$ | 6 |
+| $200 \le x < 250$ | 1 |
+| $250 \le x < 300$ | 7 |
+| $300 \le x < 350$ | 3 |
+
+</details>
+
+### Worked solution
+
+**(a) Read the histogram first.** The room sizes are roughly symmetric and **bimodal**, with peaks in the 150–200 and 250–300 square foot intervals. Only one room lies in the interval between the peaks. All 20 room sizes fall between 100 and 350 square feet, with a center near 250 square feet and no obvious isolated extreme.
+
+How can we estimate the center from bars alone? The first two bars contain nine rooms, so the 10th room lies in the 200–250 interval and the 11th in the 250–300 interval. Their average, the median, must lie between 225 and 275 square feet. We need the table in part (b) for its exact value.
+
+**(b) Decide where the whiskers end.**
 
 The five-number summary, in square feet, is $(134,174,253.5,292,315)$. Calculate the middle-half spread and the two fences:
 
@@ -18,7 +36,24 @@ $$
 
 Both extremes lie between the fences, so there are no potential outliers. Draw the box from $174$ to $292$, the median at $253.5$, and whiskers at the observed minimum $134$ and maximum $315$.
 
-The histogram shows two clusters that the boxplot does not reveal. A boxplot summarizes ranks and spread, while a histogram shows where observations are concentrated.
+<figure>
+<svg viewBox="0 0 600 162" width="100%" role="img" aria-label="Room size in square feet. Whiskers end at 134 and 315. The box spans 174 to 292 and the median is 253.5.">
+<g fill="none" stroke="#164865" stroke-width="2">
+<path d="M108 58 H470 M108 46 V70 M470 46 V70"/>
+<rect x="188" y="38" width="236" height="40" fill="#d9edf4"/>
+<path d="M347 38 V78" stroke="#9b3f16" stroke-width="4"/>
+<path d="M40 100H560 M40 100v7 M140 100v7 M240 100v7 M340 100v7 M440 100v7 M540 100v7"/>
+</g>
+<g font-size="17" font-weight="600" text-anchor="middle" fill="#153a51">
+<text x="108" y="30">134</text><text x="188" y="30">174</text><text x="347" y="30" fill="#9b3f16">253.5</text><text x="424" y="30">292</text><text x="470" y="30">315</text>
+<text x="40" y="125">100</text><text x="140" y="125">150</text><text x="240" y="125">200</text><text x="340" y="125">250</text><text x="440" y="125">300</text><text x="540" y="125">350</text>
+<text x="300" y="152">Room size (square feet)</text>
+</g>
+</svg>
+<figcaption>Check your sketch against this scale. The median is closer to the upper quartile.</figcaption>
+</figure>
+
+**(c) Compare the displays.** The histogram shows two peaks, separated by a bar with just one room. The boxplot gives the middle 50% a single box, so it cannot show how the observations cluster within it.
 
 ## Common mistakes and a final synthesis {#takeaway-18}
 

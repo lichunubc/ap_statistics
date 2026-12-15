@@ -7,6 +7,9 @@
 [data-variables] .variable-choice { display:flex; align-items:flex-start; gap:.65rem; padding:.7rem; border:1px solid var(--rule); border-radius:.4rem; margin:.5rem 0; cursor:pointer; }
 [data-variables] .variable-choice:has(input:checked) { border:2px solid var(--teal); font-weight:650; }
 [data-variables] input[type=radio] { width:1.1rem; height:1.1rem; margin-top:.25rem; flex:none; }
+[data-variables] .controls .indicator-choice { display:flex; gap:.35rem; align-items:center; width:auto; min-height:2.75rem; border:1px solid var(--rule); border-radius:.4rem; padding:.4rem .65rem; cursor:pointer; }
+[data-variables] .indicator-choice input[type=radio] { margin:0; accent-color:var(--teal); }
+[data-variables] .indicator-choice:has(:checked) { background:var(--pale); border-color:var(--teal); }
 [data-variables] :focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
 [data-variables] select { max-width:100%; }
 [data-variables] .variable-table-wrap { max-width:100%; overflow-x:auto; }
@@ -17,6 +20,8 @@
 @media(max-width:700px) {
  body:has([data-variables]) main.content { min-width:0; max-width:100%; box-sizing:border-box; overflow-wrap:break-word; }
  body:has([data-variables]) main table { display:block; max-width:100%; overflow-x:auto; }
+ [data-variables] .variable-table-wrap table { display:table; }
+ [data-variables] .variable-table-wrap :is(th,td) { padding:.35rem; }
  body:has([data-variables]) .table-responsive { max-width:100%; overflow-x:auto; }
  [data-variables] .controls { align-items:stretch; }
  [data-variables] .controls>label { max-width:100%; width:100%; }

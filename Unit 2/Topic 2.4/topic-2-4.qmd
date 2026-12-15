@@ -1,14 +1,16 @@
 # Topic 2.4 Introduction to Probability
 
-Probability describes how likely an event is to occur on one trial, from **0 (impossible)** to **1 (certain)**. We calculate theoretical probabilities from a model and check that its assumptions match the process.
+Roll two independent fair six-sided dice. You win if their sum is $7$. A friend wins if the sum is $2$. Each of you has picked just **one** possible sum. Is the game fair?
+
+A probability describes how likely an event is on one trial. To find it, first decide what you are recording and which outcomes are equally likely.
 
 ## The sample space and events {#space24}
 
-The **sample space**, denoted $S$, is the set of all possible **nonoverlapping outcomes** of a complete random trial. Exactly one outcome occurs on each trial. An **event** $E$ is a subset of these outcomes. It can contain one or several different outcomes.
+The **sample space**, denoted $S$, is the set of all possible **nonoverlapping outcomes** of a complete random trial. Exactly one outcome occurs on each trial. An **event** $E$ is a subset of these outcomes. It can include just one outcome, several, all of $S$, or none. For a standard die, “roll an 8” is the **empty event** $\varnothing$, with probability $0$.
 
-A single fair-coin toss has $S=\{H,T\}$. A fair six-sided die has $S=\{1,2,3,4,5,6\}$. For two fair coin tosses, recording their order, $S=\{HH,HT,TH,TT\}$. The outcome $HT$ is not the same as $TH$.
+A single fair-coin toss has $S=\{H,T\}$. A fair six-sided die has $S=\{1,2,3,4,5,6\}$. For two independent fair coin tosses, recording their order, $S=\{HH,HT,TH,TT\}$. The outcome $HT$ is not the same as $TH$.
 
-For one die roll, the event *even* is $E=\{2,4,6\}$. The entire sample space is certain, so $P(S)=1$. A probability cannot be negative or greater than 1:
+For one die roll, the event *even* is $E=\{2,4,6\}$. The entire sample space is certain, so $P(S)=1$. Every event has probability between $0$ and $1$, inclusive.
 
 $$
 0\le P(E)\le1.
@@ -16,11 +18,18 @@ $$
 
 ## When outcomes are equally likely {#equiprobable24}
 
-If **each elementary outcome** in the sample space is equally likely, count the outcomes in the event and divide by the number in the sample space:
+Suppose a finite sample space has $N$ **equally likely** outcomes. If $k$ of them satisfy event $E$, the probability of $E$, written $P(E)$, is
 
 $$
-P(E)=\frac{\text{number of outcomes satisfying }E}{\text{number of outcomes in }S}.
+P(E)=\frac{k}{N}.
 $$
+
+<details class="solution">
+<summary>Why can we divide the two counts?</summary>
+
+The $N$ separate outcomes share a total probability of $1$ equally, so each has probability $1/N$. The $k$ outcomes in the event cannot happen together on one trial. Adding their probabilities gives $k/N$. When chances differ, add the individual probabilities instead.
+
+</details>
 
 For one fair die, there are six equally likely faces. The event *roll at least 5* consists of $\{5,6\}$, so
 
@@ -28,11 +37,47 @@ $$
 P(\text{at least }5)=\frac{2}{6}=\frac13.
 $$
 
-For **two independent fair dice**, there are 36 equally likely ordered pairs. The sum is 7 for $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, so $P(\text{sum}=7)=6/36=1/6$.
+For **two independent fair dice**, there are 36 equally likely ordered pairs. The sum is 7 for $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$ and $(6,1)$, so $P(\text{sum}=7)=6/36=1/6$.
 
 <details><summary>Why we cannot simply count the possible sums</summary>
 
 Although sums 2 through 12 give eleven possible **labels**, the labels are not equally likely. The sum 2 appears in just one ordered pair, while sum 7 appears in six. The count-over-total rule applies only after identifying an equally likely sample space.
+
+</details>
+
+**Return to the game.** Each row of the grid fixes the first die. Each column fixes the second. A cell shows the sum of that ordered pair. Predict how many pairs give $2$, $7$ or $12$, then compare. Finally switch to **At least 10**. Which cells count now?
+
+~~~{=html}
+<div class="intro24 intro24-pairs" data-sums24>
+ <div class="intro24-controls">
+  <label>Sum
+   <select data-sums24-rule><option value="eq">Exactly</option><option value="ge">At least</option><option value="le">At most</option></select>
+  </label>
+  <label>Target
+   <select data-sums24-target><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
+  </label>
+  <button type="button" data-sums24-reset>Reset</button>
+ </div>
+ <table class="intro24-grid">
+  <caption>First die down, second die across. A ring marks each qualifying sum.</caption>
+  <thead><tr><th scope="col" aria-label="Die 1 down and die 2 across">↓ →</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">1</th><td data-sum="2" data-hit="false" aria-label="2, excluded"><span>2</span></td><td data-sum="3" data-hit="false" aria-label="3, excluded"><span>3</span></td><td data-sum="4" data-hit="false" aria-label="4, excluded"><span>4</span></td><td data-sum="5" data-hit="false" aria-label="5, excluded"><span>5</span></td><td data-sum="6" data-hit="false" aria-label="6, excluded"><span>6</span></td><td data-sum="7" data-hit="true" aria-label="7, included"><span>7</span></td></tr>
+   <tr><th scope="row">2</th><td data-sum="3" data-hit="false" aria-label="3, excluded"><span>3</span></td><td data-sum="4" data-hit="false" aria-label="4, excluded"><span>4</span></td><td data-sum="5" data-hit="false" aria-label="5, excluded"><span>5</span></td><td data-sum="6" data-hit="false" aria-label="6, excluded"><span>6</span></td><td data-sum="7" data-hit="true" aria-label="7, included"><span>7</span></td><td data-sum="8" data-hit="false" aria-label="8, excluded"><span>8</span></td></tr>
+   <tr><th scope="row">3</th><td data-sum="4" data-hit="false" aria-label="4, excluded"><span>4</span></td><td data-sum="5" data-hit="false" aria-label="5, excluded"><span>5</span></td><td data-sum="6" data-hit="false" aria-label="6, excluded"><span>6</span></td><td data-sum="7" data-hit="true" aria-label="7, included"><span>7</span></td><td data-sum="8" data-hit="false" aria-label="8, excluded"><span>8</span></td><td data-sum="9" data-hit="false" aria-label="9, excluded"><span>9</span></td></tr>
+   <tr><th scope="row">4</th><td data-sum="5" data-hit="false" aria-label="5, excluded"><span>5</span></td><td data-sum="6" data-hit="false" aria-label="6, excluded"><span>6</span></td><td data-sum="7" data-hit="true" aria-label="7, included"><span>7</span></td><td data-sum="8" data-hit="false" aria-label="8, excluded"><span>8</span></td><td data-sum="9" data-hit="false" aria-label="9, excluded"><span>9</span></td><td data-sum="10" data-hit="false" aria-label="10, excluded"><span>10</span></td></tr>
+   <tr><th scope="row">5</th><td data-sum="6" data-hit="false" aria-label="6, excluded"><span>6</span></td><td data-sum="7" data-hit="true" aria-label="7, included"><span>7</span></td><td data-sum="8" data-hit="false" aria-label="8, excluded"><span>8</span></td><td data-sum="9" data-hit="false" aria-label="9, excluded"><span>9</span></td><td data-sum="10" data-hit="false" aria-label="10, excluded"><span>10</span></td><td data-sum="11" data-hit="false" aria-label="11, excluded"><span>11</span></td></tr>
+   <tr><th scope="row">6</th><td data-sum="7" data-hit="true" aria-label="7, included"><span>7</span></td><td data-sum="8" data-hit="false" aria-label="8, excluded"><span>8</span></td><td data-sum="9" data-hit="false" aria-label="9, excluded"><span>9</span></td><td data-sum="10" data-hit="false" aria-label="10, excluded"><span>10</span></td><td data-sum="11" data-hit="false" aria-label="11, excluded"><span>11</span></td><td data-sum="12" data-hit="false" aria-label="12, excluded"><span>12</span></td></tr>
+  </tbody>
+ </table>
+ <p data-sums24-status role="status" aria-live="polite" aria-atomic="true">Exactly 7 occurs in 6 of 36 pairs. The remaining 30 pairs give a different sum.</p>
+</div>
+~~~
+
+<details class="solution">
+<summary>Compare your counts</summary>
+
+Only $(1,1)$ gives $2$, and only $(6,6)$ gives $12$. Six different pairs give $7$. Your winning event is six times as likely as your friend's. For a sum of at least $10$, count three pairs for $10$, two for $11$ and one for $12$. These six cells give a probability of $6/36$, the same as exactly $7$.
 
 </details>
 
@@ -44,13 +89,20 @@ $$
 \boxed{P(E^c)=1-P(E)}
 $$
 
-If $E$ is rolling a six, $P(E)=1/6$ and $P(E^c)=5/6$. The probability of **not** rolling a sum of 7 with two fair dice is $1-6/36=30/36=5/6$.
+<details class="solution">
+<summary>Why subtract from 1?</summary>
+
+Every outcome falls into exactly one of $E$ and $E^c$. Their probabilities total $P(S)=1$. Solving $P(E)+P(E^c)=1$ for $P(E^c)$ gives the complement rule. It also works for a spinner whose sectors have unequal chances.
+
+</details>
+
+If $E$ is rolling a six on a fair die, $P(E)=1/6$ and $P(E^c)=5/6$. The probability of **not** rolling a sum of 7 with two independent fair dice is $1-6/36=30/36=5/6$.
 
 In a different situation, if a bus is late with probability $0.18$, then $P(\text{not late})=1-0.18=0.82$, provided late and not late describe every possibility.
 
 ## Explore a fair die's events and complements {#explorer24}
 
-Predict a probability, then choose an event. The **highlighted** faces satisfy the event; the remaining faces satisfy the complement. No event is selected initially.
+Predict a probability, then choose an event. Each face will be marked **In** for the event or **Out** for its complement. No event is selected initially.
 
 ~~~{=html}
 <div class="intro24" data-prob24>
@@ -71,7 +123,7 @@ Predict a probability, then choose an event. The **highlighted** faces satisfy t
   <p>Event probability: <strong data-prob24-p>—</strong></p>
   <p>Complement probability: <strong data-prob24-pc>—</strong></p>
  </div>
- <p class="intro24-static">Without JavaScript: for a fair die, the even outcomes {2,4,6} have probability 3/6; the complement {1,3,5} also has probability 3/6. The event greater than 4 has probability 2/6 and its complement has probability 4/6.</p>
+ <p class="intro24-static">For one fair die, even and odd each have probability 3/6. Greater than 4 has probability 2/6 and at most 4 has probability 4/6. Prime has probability 3/6 from {2, 3, 5}. All faces except 1 give probability 5/6.</p>
 </div>
 ~~~
 
@@ -81,7 +133,16 @@ The two probabilities must add to $1$ because every face belongs to either the e
 
 Suppose a spinner has three differently sized sectors with $P(\text{red})=0.60$, $P(\text{blue})=0.30$, and $P(\text{green})=0.10$. Three possible labels do **not** imply that each has probability $1/3$. The probabilities sum to 1, but the equally likely condition is not met. We still know $P(\text{not red})=1-0.60=0.40$.
 
-A probability is a model of long-run chance rather than a fixed quota. A fair die does not have to show exactly one six in the next six rolls. This distinction connects the exact model to simulation estimates in Topic 2.3.
+**Check your reasoning.** Someone says the chance of blue or green is $2/3$. Explain why that denominator fails and find the probability in two ways.
+
+<details class="solution">
+<summary>Compare two methods</summary>
+
+Blue and green are distinct results of one spin. Adding their chances gives $0.30+0.10=0.40$. They also form the complement of red, so $1-0.60=0.40$. Counting two labels out of three would require equally likely labels.
+
+</details>
+
+A model probability describes a long-run tendency. A fair die does not have to show exactly one six in the next six rolls. This distinction connects the exact model to simulation estimates in Topic 2.3.
 
 ## Common errors and strategy {#errors24}
 
@@ -98,4 +159,4 @@ For each question, first define one trial and the complete sample space, identif
 ::: {.original-practice-host data-original-practice="2.4"}
 :::
 
-<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.4, printed page 65. Worked examples and exercises are original classroom content.</p></details>
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=70">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.4, printed page 65. Worked examples and exercises are original classroom content.</p></details>

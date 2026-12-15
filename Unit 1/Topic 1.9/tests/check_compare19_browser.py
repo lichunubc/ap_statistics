@@ -62,6 +62,15 @@ try:
    assert 'undefined' in z.locator('[data-z19-status]').inner_text()
    z.locator('[data-z19-action="reset"]').click()
    assert z.get_attribute('data-valid')=='true' and float(z.get_attribute('data-z-b'))==1
+   for key,value in dict(muA='80',sdA='3.3',muB='75',sdB='5',xB='80').items():
+       z.locator(f'[data-z19-key="{key}"]').fill(value)
+   for score,verdict in [('83.3','scores are equal'),('83.301','A has the higher'),('83.299','B has the higher')]:
+       z.locator('[data-z19-key="xA"]').fill(score)
+       assert z.locator('svg').count()==0 and 'edited' in z.locator('[data-z19-status]').inner_text()
+       z.locator('[data-z19-action="calculate"]').press('Enter')
+       assert verdict in z.locator('[data-z19-status]').inner_text()
+       if score!='83.3':assert 'rounded labels match' in z.locator('[data-z19-result]').inner_text()
+   z.locator('[data-z19-action="reset"]').click()
    notes=page.locator('main details.math-note')
    assert notes.count()>=5
    notes.first.locator('summary').focus();page.keyboard.press('Enter')

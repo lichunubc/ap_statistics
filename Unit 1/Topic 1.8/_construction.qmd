@@ -11,7 +11,10 @@ A boxplot is **not a bar chart**. Its axis is numerical, and distances along tha
 For a *modified* (Tukey-style) boxplot, the lower and upper **1.5-IQR fences** are
 
 $$
-L=Q_1-1.5(IQR),\qquad U=Q_3+1.5(IQR).
+\begin{aligned}
+L&=Q_1-1.5(\mathrm{IQR}),\\
+U&=Q_3+1.5(\mathrm{IQR}).
+\end{aligned}
 $$
 
 An observation is flagged only if it lies **strictly outside** the interval from $L$ to $U$. Without outliers, the whiskers reach the actual minimum and maximum. With outliers, the **five-number summary still retains the original minimum and maximum**, but the modified boxplot whiskers stop earlier.
@@ -27,8 +30,10 @@ An observation is flagged only if it lies **strictly outside** the interval from
 Change the last journey from 18 to **50 minutes**. The sorted sample becomes **5, 8, 10, 12, 12, 14, 15, 16, 50**. Its five-number summary is **(5, 9, 12, 15.5, 50)**. The IQR is still **6.5 minutes**, and the fences are
 
 $$
-L=9-1.5(6.5)=-0.75,\qquad
-U=15.5+1.5(6.5)=25.25.
+\begin{aligned}
+L&=9-1.5(6.5)=-0.75,\\
+U&=15.5+1.5(6.5)=25.25.
+\end{aligned}
 $$
 
 Because $50>25.25$, **50 minutes is a potential outlier**. In a modified boxplot, draw the box from **9 to 15.5** with the median at **12**; draw the left whisker to **5** and the right whisker to **16**, the largest observed *non-outlier*. Then draw a separate outlier marker at **50**. The right whisker goes to **16**, **not 25.25** and **not 50**.

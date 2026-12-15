@@ -6,7 +6,7 @@ The essential questions are: Which groups should be created before drawing? **Wh
 
 ## 1. The sampling frame and the random mechanism {#frame-111}
 
-Start with three distinct objects. The **target population** is the group the investigation is about. The **sampling frame** is the list, map, or other mechanism through which eligible units can be reached. The **sample** is the subset of observational units ultimately measured. For a current school enrollment study, the frame might be the official enrollment roster. If the roster excludes some students, even a perfectly random selection from that frame will not reach the missing students.
+Start with three distinct objects. The **target population** is the group the investigation is about. The **sampling frame** is the list, map, or other mechanism through which eligible units can be reached. The **selected sample** is the group drawn from that frame. The final data may cover a smaller set if some selected people never respond. For a current school enrollment study, the frame might be the official enrollment roster. If the roster excludes some students, even a perfectly random selection from that frame will not reach the missing students.
 
 Give every eligible student a unique roster number. A reproducible selection procedure must state the possible numbers, the random device, how many are selected, what happens to repeats, and how the corresponding students are contacted. A random digit **by itself** does not identify a complete sampling plan.
 
@@ -38,11 +38,22 @@ A **simple random sample (SRS) of size $n$** from a population of $N$ distinct u
 
 For example, among six students A through F, an SRS of two could yield AB, AC, AD, AE, AF, BC, BD, BE, BF, CD, CE, CF, DE, DF, or EF. There are 15 possible pairs, and a proper SRS gives **each pair** probability $1/15$. Giving each individual a one-third chance of inclusion is necessary here, but by itself does not prove that all fifteen pairs have equal chances.
 
+**Try to disprove an SRS.** A teacher writes AB, CD and EF on three identical slips, mixes them and draws one. Each student has a one-third chance of selection. Is the chosen pair an SRS of two?
+
+<details><summary>Check by naming one impossible pair</summary>
+
+A and C can never appear together. Under an SRS this pair would have probability $1/15$, just like AB. Here AC has probability zero and AB has probability $1/3$. One impossible pair rules out an SRS.
+
+</details>
+
 If the mechanism is an SRS without replacement and $0\le n\le N$, the number of possible unordered groups and each particular group's probability are
 
 $$
-\binom{N}{n}=\frac{N!}{n!(N-n)!},\qquad
-P(\text{particular SRS group})=\frac{1}{\binom{N}{n}}.
+\binom{N}{n}=\frac{N!}{n!(N-n)!},
+$$
+
+$$
+P(\text{one specified group})=\frac{1}{\binom{N}{n}}.
 $$
 
 ::: {.callout-note collapse="true"}
@@ -78,7 +89,7 @@ $$
 ::: {.callout-note collapse="true"}
 ## Why this choice of interval? — Design rationale
 
-For an ordered list of $N$ entries, choosing every $k$-th entry yields approximately $N/k$ selections. When $N$ divides evenly into $n$ groups, choosing $k=N/n$ and a start among $1,\ldots,k$ gives exactly $n$ positions. This is a sampling-design choice, not a universal formula when $N/n$ is nonintegral or the list has a different structure.
+For an ordered list of $N$ entries, choosing every $k$-th entry yields approximately $N/k$ selections. When $N$ is divisible by $n$, choosing $k=N/n$ and a start among $1,\ldots,k$ gives exactly $n$ positions. This is a sampling-design choice, not a universal formula when $N/n$ is nonintegral or the list has a different structure.
 :::
 
 For $N=36$ and $n=6$, use $k=6$. If a fair random start is 4, the selected roster positions are **4, 10, 16, 22, 28, and 34**. Picking position 4 deliberately every time is *not* a random start. An ordered roster with an underlying cycle of six could cause this design to select a very unrepresentative mix even though the start was random.
@@ -87,27 +98,35 @@ For $N=36$ and $n=6$, use $k=6$. If a fair random start is 4, the selected roste
 
 Explore a model school with **36 students** in six advisory groups of six. Grade A, B, and C students appear twice in each advisory group. The figures inside each cell are one-way travel times, measured in minutes. The population mean is **17 minutes**.
 
-Before drawing, **predict the representation**: Which method guarantees that all three grades contribute? With this particular roster order, which method picks six people from just one grade? Which method measures everybody in one selected advisory group?
+Before drawing, **predict the representation**: Which method guarantees that all three grades contribute even if the advisory groups change? With this particular roster order, which method picks six people from just one grade? Which method measures everybody in one selected advisory group?
 
 ```{=html}
 <div class="sampling111" data-sampling111>
   <div class="sampling111-controls">
     <label>Sampling method
       <select data-s111-method>
-        <option value="srs">Simple random sample (six distinct students)</option>
-        <option value="stratified">Stratified: two from each grade</option>
-        <option value="cluster">Cluster: one entire advisory group</option>
-        <option value="systematic">Systematic: random start, every sixth student</option>
-        <option value="replacement">Six independent draws with replacement</option>
+        <option value="srs">Simple random sample</option>
+        <option value="stratified">Stratified by grade</option>
+        <option value="cluster">Cluster by advisory</option>
+        <option value="systematic">Systematic</option>
+        <option value="replacement">With replacement</option>
       </select>
     </label>
-    <label>Reproducible random seed
+    <label>Replay seed
       <input data-s111-seed type="number" min="1" max="999999" step="1" value="1729">
+    </label>
+    <label data-s111-start-label hidden>Explore a systematic start
+      <select data-s111-start>
+        <option value="">Use the replay seed</option>
+        <option>1</option><option>2</option><option>3</option>
+        <option>4</option><option>5</option><option>6</option>
+      </select>
     </label>
   </div>
   <div class="sampling111-actions">
     <button type="button" data-s111-step>Reveal next selection</button>
     <button type="button" data-s111-all>Show entire sample</button>
+    <button type="button" data-s111-redraw disabled>Draw another sample</button>
     <button type="button" data-s111-reset>Reset experiment</button>
   </div>
   <p data-s111-status role="status" aria-live="polite">Ready. Choose a method, predict the result, and reveal the selections.</p>
@@ -117,7 +136,11 @@ Before drawing, **predict the representation**: Which method guarantees that all
 </div>
 ```
 
-**Read the result, not just the colors.** The tool reports the actual selected IDs, number of *different students*, grade representation, and sample mean. With replacement, repeated draws show a visible **×2 draws** marker (or larger count) on the affected student, as well as repeated IDs in the text summary. Try changing the seed and notice that an SRS does not guarantee identical grade counts; stratification does. Each advisory group deliberately contains a grade mix, so a one-advisory cluster sample does include all three grades. In contrast, these roster positions repeat the same grade pattern every six entries: the systematic sample selects only one grade. This is a feature of **this roster order**, illustrating why order should be inspected before systematic sampling.
+**What does the seed do?** The seed lets you replay a computer illustration. In an ideal SRS, every group of six has the same chance. There are 1,947,792 such groups but only 999,999 replay seeds, so this tool can show only some of the groups.
+
+For **Systematic**, choose a start from 1 to 6 to explore each case. The seed updates so you can replay it. Picking a start deliberately lets you compare outcomes. A systematic **random** sample requires a fair random start.
+
+**Read the result, not just the colors.** The tool reports the actual selected IDs, number of *different students*, grade representation, and sample mean. With replacement, repeated draws show a visible **×2 draws** marker (or larger count) on the affected student, as well as repeated IDs in the text summary. Choose **Draw another sample** to get a new seed, or enter an earlier seed to replay a draw with the same method. Try an SRS and then the stratified design. Only the second plan explicitly requires two students from each grade. Each advisory group deliberately contains a grade mix, so a one-advisory cluster sample does include all three grades. In contrast, these roster positions repeat the same grade pattern every six entries: the systematic sample selects only one grade. This is a feature of **this roster order**, illustrating why order should be inspected before systematic sampling.
 
 A random sample need not resemble the population perfectly in one draw. Repeating the process can produce different answers through **sampling variability**. That is not itself evidence that the random-number generator is flawed. A bad frame or measurement process can introduce a different problem, **bias**, even with a very large sample; Topic 1.12 develops these distinctions.
 
@@ -162,7 +185,7 @@ Each of the 36 population members appears once across the six possible starting 
 
 **Ethical collection** still matters after selection: protect responses, invite participation appropriately, use clear questions and respect refusals. Do not use a random-number generator as an excuse to ignore consent or confidentiality. A design should fit its research question, population, logistical limitations, and data quality—not merely have a random component somewhere.
 
-**Quick synthesis.** An SRS randomizes *individual groups of fixed size*; a stratified design samples *within every stratum*; a cluster design samples *entire randomly chosen groups*; a systematic design selects *periodic list positions after a random start*. Replacement changes whether a unit can appear again. Explain **who** is selected, **how**, and **why** the design serves the investigator’s question.
+**Quick synthesis.** An SRS gives *every group of the chosen size* the same chance; a stratified design samples *within every stratum*; a cluster design samples *entire randomly chosen groups*; a systematic design selects *periodic list positions after a random start*. Replacement changes whether a unit can appear again. Explain **who** is selected, **how**, and **why** the design serves the investigator’s question.
 
 ## 7. Released AP examination example {#exam-111}
 
@@ -175,11 +198,11 @@ The 2025 AP Statistics **Question 2** considers an aphid survey in a cabbage fie
 </div>
 ```
 
-**Part A.** Choosing region 3 merely because it is closest to the farmer's house is **convenience sampling**; it is not a defensible random representation of the field. If damage is related to river distance, the estimate could be systematically low.
+**Part A.** Choosing region 3 merely because it is closest to the farmer's house is **convenience sampling**; it is not a defensible random representation of the field. Region 3 is in the row farthest from the river. If aphid damage is more common near the river, this choice tends to underestimate the proportion of damaged plants in the field.
 
 **Part B.** Randomly choosing a row and studying every plant in that row is a **cluster sample of rows**. In the reported draw, row E is nearest the river. Under the farmer's stated hypothesis that aphid damage is higher nearer the river, **that selected row is likely to give an overestimate** of the damage proportion for the whole field. Random cluster selection does not make the resulting single cluster a perfect miniature of the field.
 
-**Part C.** To implement the proposed sampling plan, form five strata (the five rows). For each row separately, number its five regions, use a uniform random integer from 1 to 5 (or equivalent fair slips), and select the corresponding region. Repeat independently for each row. Examine every cabbage plant in each chosen region. This selects exactly **one region from each row**, not five freely selected regions from the whole field. It is a stratified random selection of regions followed by complete measurement within selected regions.
+**Part C.** To implement the proposed sampling plan, form five strata (the five rows). In each row, number the positions from 1 to 5 from left to right. Generate a fresh, independent, uniform random integer from 1 to 5 for each row. For example, a 3 for row B selects its third region, labelled 8 on the map. The same position may be drawn in several rows. Examine every cabbage plant in each chosen region. This selects exactly **one region from each row**, not five freely selected regions from the whole field. It is a stratified random selection of regions followed by complete measurement within selected regions.
 
 <details><summary>Accessible description of the released question</summary><p>The field contains five rows A–E of five numbered regions each; row A is farthest from the river and row E closest. Method I always examines region 3. Method II randomly chooses one entire row. Method III independently randomly chooses one region from each row. The question asks which procedures can represent the field and how to implement the third method accurately.</p></details>
 

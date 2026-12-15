@@ -4,6 +4,10 @@
 
 Student site: **https://lichunubc.github.io/ap_statistics/**
 
+## Practising independently
+
+In the one-question practice reader, check an answer, use a hint, or revisit a missed question with hints hidden. Written drafts and the retry list last only while that page stays open. Choose **Print questions only** for a worksheet or **Print with solutions** for a worked copy. If the answer file fails to load, the lesson still offers the questions and worked solutions with a retry button.
+
 ## Five-unit course entrance
 
 The welcome page (`index.qmd`) shows the five officially named units. Each card opens its own `Unit N/unit-N.qmd` landing page. **Unit 1** has thirteen topics. **Unit 2** has twelve topics. Units 3–5 remain under construction.

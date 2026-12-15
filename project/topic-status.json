@@ -7,6 +7,7 @@
     "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf"
   },
   "publication": "GitHub Actions records build/deployment outcomes; implemented means source completed, not independently verified live.",
+  "practice_revision": {"date": "2026-12-14", "reviewed_topics": ["1.1–1.13", "2.1–2.6"], "reader_check": "site/tests/check_editorial_practice.py"},
   "topics": [
     {
       "id": "1.1",
@@ -267,7 +268,7 @@
       "interactions": [
         "common-scale dotplot, modified boxplot and histogram",
         "largest-journey experiment",
-        "z-score position explorer"
+        "z-score position explorer with unrounded comparison"
       ],
       "implemented_on": "2026-10-15",
       "data_source": "Original hypothetical route and assessment values"

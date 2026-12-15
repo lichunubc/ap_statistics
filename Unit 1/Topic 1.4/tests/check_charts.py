@@ -63,7 +63,8 @@ with sync_playwright() as p:
         page.keyboard.press("Enter")
         assert builder.get_attribute("data-step")=="1"
         assert builder.locator("rect.cat-chart-bar").count()==1
-        builder.locator("[data-full]").click()
+        builder.locator("[data-full]").press("Enter")
+        assert builder.locator("[data-reset]:focus").count()==1
         assert builder.locator("rect.cat-chart-bar").count()==4
         builder.locator("[data-type]").select_option("percent")
         assert builder.get_attribute("data-step")=="0"
@@ -79,7 +80,8 @@ with sync_playwright() as p:
         assert builder.get_attribute("data-step")=="0"
         builder.locator("[data-full]").click()
         assert builder.locator("path.cat-pie-sector").count()==4
-        builder.locator("[data-reset]").click()
+        builder.locator("[data-reset]").press("Enter")
+        assert builder.locator("[data-next]:focus").count()==1
         assert builder.get_attribute("data-step")=="0"
         assert builder.locator("path.cat-pie-sector").count()==0
         compare=page.locator('[data-cat-chart="compare"]')

@@ -6,6 +6,10 @@ const script=document.currentScript;
 const url=new URL('../data/population.json',script.src);
 const select=host.querySelector('[data-s111-method]');
 const seedInput=host.querySelector('[data-s111-seed]');
+const startLabel=host.querySelector('[data-s111-start-label]');
+const startChoice=host.querySelector('[data-s111-start]');
+// One replay seed for each possible start, in roster order.
+const startSeeds=[1972,1,251,682,1112,1542];
 const grid=host.querySelector('[data-s111-grid]');
 const status=host.querySelector('[data-s111-status]');
 const summary=host.querySelector('[data-s111-summary]');
@@ -13,12 +17,13 @@ const explanation=host.querySelector('[data-s111-explanation]');
 const step=host.querySelector('[data-s111-step]');
 const all=host.querySelector('[data-s111-all]');
 const reset=host.querySelector('[data-s111-reset]');
+const redraw=host.querySelector('[data-s111-redraw]');
 const descriptions={
- srs:'Every unordered group of six different people has the same chance; actual grade counts vary.',
- stratified:'Two distinct people are sampled independently from each grade. Every grade contributes.',
+ srs:'In the SRS model, every group of six different students has the same chance. Grade counts can vary.',
+ stratified:'Take a separate simple random sample of two students without replacement in each grade. The three grade samples are drawn independently.',
  cluster:'One advisory group is selected at random. All six members of that advisory are included.',
- systematic:'A start is chosen uniformly from positions 1–6 and every sixth roster position is included. This roster repeats grade patterns.',
- replacement:'Six independent draws from all 36 IDs. Duplicate draws count twice and may represent fewer than six distinct people.'
+ systematic:'The random design gives each start from 1 to 6 the same chance. Count every sixth position from the start. This roster repeats grade patterns.',
+ replacement:'Six independent draws from all 36 IDs. Each occurrence of a repeated ID counts. There may be fewer than six distinct people.'
 };
 function randomSource(seed){let state=seed>>>0;return()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};}
 function integer(rng,n){return Math.floor(rng()*n);}
@@ -39,16 +44,39 @@ function paint(){const shown=planned.slice(0,visible),ids=shown.map(x=>x.id),cou
  const meanLabel=visible===planned.length?'Sample mean':'Mean of selections revealed so far';
  summary.textContent=visible?`Selected roster IDs: ${ids.map(i=>String(i).padStart(2,'0')).join(', ')}. ${visible} draws, ${unique.size} distinct students; grade counts ${grade}; ${meanLabel}: ${mean.toFixed(2)} minutes (population 17).`:'All 36 students are available.';
  status.textContent=visible===0?'Ready. Choose a method, predict the result, and reveal the selections.':`Showing ${visible} of ${planned.length} selections. ${visible===planned.length?'Complete sample.':'Reveal the next selection when ready.'}`;
- explanation.textContent=descriptions[select.value];step.disabled=visible>=planned.length;all.disabled=visible>=planned.length;
+ explanation.textContent=descriptions[select.value];
+ const complete=visible>=planned.length;
+ if(complete && (document.activeElement===step || document.activeElement===all)){
+   (redraw.disabled?seedInput:redraw).focus();
+ }
+ step.disabled=all.disabled=complete;
 }
-function plan(){if(!ready)return;const s=Number(seedInput.value);if(!Number.isInteger(s)||s<1||s>999999){planned=[];visible=0;paint();status.textContent='Choose an integer seed between 1 and 999999.';step.disabled=all.disabled=true;return;}
+function plan(){
+ if(!ready)return;
+ startLabel.hidden=select.value!=='systematic';
+ startChoice.value='';
+ const s=Number(seedInput.value);
+ redraw.disabled=!Number.isInteger(s)||s<1||s>999999;
+ if(redraw.disabled){planned=[];visible=0;paint();status.textContent='Choose an integer seed between 1 and 999999.';step.disabled=all.disabled=true;return;}
  planned=choose(pop,select.value,s);visible=0;paint();}
 try{const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw Error('Population data unavailable');const j=await r.json();pop=j.students;
  if(pop.length!==36||new Set(pop.map(x=>x.id)).size!==36||pop.reduce((a,x)=>a+x.commute_minutes,0)!==612)throw Error('Population data mismatch');
  pop.forEach((x,i)=>{if(i%6===0){const h=document.createElement('div');h.className='sampling111-group';h.textContent='Advisory '+(x.advisory);grid.append(h);}grid.append(makeCell(x));});ready=true;plan();
  step.addEventListener('click',()=>{if(visible<planned.length){visible++;paint();}});
  all.addEventListener('click',()=>{visible=planned.length;paint();});
+ redraw.addEventListener('click',()=>{
+   const oldSeed=Number(seedInput.value);
+   const nextSeed=1+Math.floor(Math.random()*999998);
+   seedInput.value=String(nextSeed>=oldSeed?nextSeed+1:nextSeed);
+   plan();visible=planned.length;paint();
+ });
  reset.addEventListener('click',()=>{select.value='srs';seedInput.value='1729';plan();});
+ startChoice.addEventListener('change',()=>{
+   const start=startChoice.value;
+   if(start)seedInput.value=String(startSeeds[Number(start)-1]);
+   plan();
+   startChoice.value=start;
+ });
  select.addEventListener('change',plan);seedInput.addEventListener('input',plan);seedInput.addEventListener('change',plan);
 }catch(e){status.textContent='Sampling explorer unavailable: '+e.message;step.disabled=all.disabled=true;}
 })();

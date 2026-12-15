@@ -13,3 +13,14 @@
 .experiment113-results caption{font-size:.94rem;text-align:left;margin-bottom:.35rem;font-weight:650}
 @media(max-width:420px){.experiment113{padding:.75rem}.experiment113-buttons{width:100%}.experiment113-buttons button{flex:1 1 auto}}
 @media print{.experiment113{break-inside:avoid}.experiment113-buttons{display:none}}
+.experiment113-controls label{min-width:0;max-width:100%}
+.experiment113-bar{margin:.3rem 0 .5rem;border:1px solid #83999c;background:white;border-radius:.25rem;overflow:hidden;height:1.2rem}
+.experiment113-bar span{display:block;height:100%;background:#076d71}
+.experiment113 [data-e113-comparison][hidden]{display:none}
+@media print{.experiment113-bar{print-color-adjust:exact}}
+@media(max-width:520px){
+  #four-113 table,.experiment113-results table{font-size:.92em;min-width:0}
+  #four-113 :is(td,th),.experiment113-results :is(td,th){overflow-wrap:anywhere;hyphens:auto;padding:.42em .35em}
+  #lab-113 math[display=block]{font-size:.85em}
+}
+.experiment113 [data-e113-status]{margin-top:.8rem}

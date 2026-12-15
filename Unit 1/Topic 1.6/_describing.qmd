@@ -28,7 +28,7 @@ A distribution may be symmetric **and** bimodal. Symmetric does not necessarily 
 
 ### Shape detective: published data
 
-Inspect each histogram before choosing A–E. These are the published datasets from the revised lecture, not repeated versions of the schematic examples. Approximate descriptions allow ordinary irregularities in real data.
+Before choosing A–E, name one feature of the graph that supports your answer. Look for a long tail, a valley between peaks or rough balance on either side of the center. Choose the description that best captures the overall pattern. A dataset can have more than one shape feature.
 
 <div class="interactive" data-widget="shape-quiz"><p>Cases: major North American river lengths, Old Faithful waiting times, and Iris setosa sepal lengths. Source links appear with each case.</p></div>
 

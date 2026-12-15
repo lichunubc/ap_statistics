@@ -4,7 +4,7 @@
   "topic": "1.9",
   "title": "Comparisons of the Distributions for One Quantitative Variable",
   "rights": "Original instructor-authored exercises only. No College Board question, figure or scoring key reproduced.",
-  "revision": 2,
+  "revision": 4,
   "items": [
     {
       "id": "MHS-U1-T19-001",
@@ -27,11 +27,13 @@
       "options": [
         {
           "label": "A",
-          "text": "Two histograms of raw frequency, one with 5-minute bins and one with 20-minute bins."
+          "text": "Two histograms of raw frequency, one with 5-minute bins and one with 20-minute bins.",
+          "feedback": "Changing bin widths and group sizes at the same time makes shape difficult to compare."
         },
         {
           "label": "B",
-          "text": "Two bar charts of class names showing the number of students."
+          "text": "Two bar charts of class names showing the number of students.",
+          "feedback": "Class sizes alone give no information about how screen times vary within each class."
         },
         {
           "label": "C",
@@ -39,7 +41,8 @@
         },
         {
           "label": "D",
-          "text": "Two pie charts showing just each class's total minutes."
+          "text": "Two pie charts showing just each class's total minutes.",
+          "feedback": "Total minutes hide how time is distributed among individual students."
         }
       ],
       "answer": "C"
@@ -64,7 +67,7 @@
       "rights": "original",
       "provenance": "Original Maple Hill School hypothetical question, 2026-10-15",
       "primary_topic": "1.9",
-      "rubric": "Award credit for named groups and minutes, correct median comparison/difference, correct IQR comparison, justified tail or outlier feature, and no unsupported causal claim."
+      "rubric": "Did you name both routes, compare the median and IQR in minutes, and use the 38-minute trip to explain the tail? Keep the claim about the observed trips."
     },
     {
       "id": "MHS-U1-T19-003",
@@ -101,7 +104,7 @@
       ],
       "prompt": "Two numerical samples have identical five-number summaries. Which statement is still possible?",
       "hint": "A boxplot compresses many observations into just a few numbers. Imagine different interior arrangements.",
-      "solution": "B. The samples may have very different modes or gaps even with matching five-number summaries; a dotplot or histogram is needed to see those.",
+      "solution": "B. For example, compare the ordered lists 1, 3, 3, 3, 5, 7, 7, 7, 9 and 1, 2, 4, 5, 5, 5, 6, 8, 9. Each has the five-number summary (1, 3, 5, 7, 9) using the median-of-halves method. The first has peaks at 3 and 7. The second has one peak at 5.",
       "rights": "original",
       "provenance": "Original Maple Hill School hypothetical question, 2026-10-15",
       "primary_topic": "1.9",
@@ -189,15 +192,18 @@
         },
         {
           "label": "B",
-          "text": "The score on B has a higher z-score because 90 > 86."
+          "text": "The score on B has a higher z-score because 90 > 86.",
+          "feedback": "A larger raw score can be closer to its own mean. Divide each deviation by its own SD."
         },
         {
           "label": "C",
-          "text": "Both z-scores equal 1 because the student is above average on both."
+          "text": "Both z-scores equal 1 because the student is above average on both.",
+          "feedback": "Being above average fixes the sign of a z-score. What determines its magnitude?"
         },
         {
           "label": "D",
-          "text": "One cannot calculate either z-score from these population summaries."
+          "text": "One cannot calculate either z-score from these population summaries.",
+          "feedback": "You already know each score, population mean and SD. Which part of the z formula is missing?"
         }
       ],
       "answer": "A"
@@ -221,7 +227,7 @@
       "rights": "original",
       "provenance": "Original Maple Hill School hypothetical question, 2026-10-15",
       "primary_topic": "1.9",
-      "rubric": "Correctly state no, recognize both standardized distances equal +1, explain that percentile depends on cumulative distribution shape and cannot be inferred from mean and SD alone."
+      "rubric": "Check that you calculated the common z-score and explained what else you need to know to compare the two percentile ranks."
     },
     {
       "id": "MHS-U1-T19-009",
@@ -262,7 +268,7 @@
       "rights": "original",
       "provenance": "Original Maple Hill School hypothetical question, 2026-10-15",
       "primary_topic": "1.9",
-      "rubric": "Credit both group-versus-individual limitation and causal-inference limitation distinctly; include a correct in-context descriptive comparison with numbers and units."
+      "rubric": "Check both claims separately. Can the group comparison predict an individual outcome? Does the study design establish cause? Finish with a comparison in minutes that the samples support."
     }
   ]
 }

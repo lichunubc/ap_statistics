@@ -19,7 +19,7 @@ The frequency scale remains 0–24, or the percentage scale 0–100%. Changing b
 
 <details class="solution"><summary>Show explanation</summary>
 
-Width 5 gives **12 bins**; width 10 gives **6**; width 20 gives **3**. Narrow bins show more local detail but can look irregular. Wide bins smooth over detail and may hide gaps or multiple concentrations. No single appearance tells the whole story.
+Width 5 gives **12 bins**, width 10 gives **6**, and width 20 gives **3**. Look between 40 and 60 minutes. At width 5, the bin from 50 to under 55 is empty. At width 10, the observation at 58 fills the wider bin from 50 to under 60. At width 20, 42, 48 and 58 all share a single bin. The same three observations can leave very different visual clues.
 
 </details>
 
@@ -47,3 +47,19 @@ This separate clinic dataset has concentrations near 5–12 and 24–30 minutes 
 <div data-chart="cluster-hist" class="chart-frame"><p>Twenty-minute bins give counts 10, 9, and 1. All bins are nonempty despite the gaps in the raw data.</p></div>
 
 A **zero-frequency bin** establishes that its entire interval contains no observations. The reverse does not hold: nonempty bins may contain smaller empty regions. Coarse bins can hide gaps visible in individual-value displays.
+
+## Practice
+
+Eight students wait **5, 5, 10, 14, 15, 15, 25, 28 minutes** for a shuttle. Sketch a dotplot and a histogram on the same 0–30 minute scale. Use 5-minute bins that include each left endpoint and exclude each right endpoint. A classmate moves both 15s to 16. Which graph changes?
+
+<details class="solution"><summary>Check the two drawings</summary>
+
+On the dotplot, stack two dots at 5 and two at 15. Draw one dot at each of 10, 14, 25 and 28. Label the horizontal axis **Wait (minutes)**.
+
+The histogram has six touching intervals, with **Number of students** on the vertical axis starting at zero. Read from the left, the heights are **0, 2, 2, 2, 0, 2**. Keep the empty interval from 20 to under 25 on the scale.
+
+Moving both dots from 15 to 16 changes the dotplot. Both times still belong to $15\leq x<20$, so every histogram bar stays the same. Counting all eight observations checks the total, but only the individual-value display reveals the change.
+
+</details>
+
+[Draw and check another histogram, then practise stems and bin boundaries](<../Shared/practice.qmd#draw-from-a-frequency-table>).

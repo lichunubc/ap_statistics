@@ -7,3 +7,21 @@
 .rel22 .rel22-mark{background:#ffe2ad;font-weight:800;box-shadow:inset 0 0 0 2px #95601d}
 .rel22 [data-rel22-result]{font-weight:650;color:#193545}.rel22-static{font-size:.9rem;color:#47606a}
 @media(max-width:430px){.rel22{padding:.55rem}.rel22 th,.rel22 td{padding:.22rem .05rem}}@media print{.rel22 button,.rel22 select{display:none}}
+
+.rel22:not([data-enhanced]) .rel22-tools,.rel22[data-enhanced=true] .rel22-static{display:none}
+.rel22 .rel22-mode,.rel22 .rel22-options{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .7rem}
+.rel22 .rel22-mode{justify-content:space-between;margin-top:.5rem}
+.rel22 .rel22-mode label{cursor:pointer;margin:0;padding:.35rem 0}
+.rel22 input[type=checkbox]{accent-color:#00656a;width:1.1em;height:1.1em;vertical-align:middle}
+.rel22 input:focus-visible{outline:3px solid #85520d;outline-offset:3px}
+.rel22 .rel22-base{background:#e0f4f4;font-weight:800;outline:2px dashed #006368;outline-offset:-3px}
+.rel22 .rel22-mark{outline:2px solid #89520a;outline-offset:-3px;box-shadow:none}
+.rel22 .rel22-challenge{min-width:0;margin:.4rem 0 .75rem}
+.rel22 .rel22-challenge legend{font:inherit;font-weight:650;float:none}
+.rel22 button{margin:0;background:#006b70}
+.rel22 .rel22-options button{font:inherit;font-size:.9rem;padding:.4rem .6rem;background:white;color:#004f54;border:1px solid #006b70}
+.rel22 .rel22-options button:hover{background:#d1efed}
+@media screen and (max-width:420px){
+  main .rel22 table.rel22-table > :is(thead,tbody) > tr > :is(th,td){font-size:clamp(.7rem,3.55vw,.875rem);padding:.4rem .08rem;line-height:1.4}
+}
+@media print{.rel22 .rel22-tools,.rel22 .rel22-challenge,.rel22 [data-rel22-result]{display:none}.rel22 .rel22-static{display:block!important}}

@@ -1,16 +1,25 @@
 # Topic 2.1 Tabular and Graphical Representations for the Distributions of Two Categorical Variables
 
-A café records the **ordering channel** (App or Counter) and **drink type** (Coffee, Tea, or Smoothie) for 24 orders. Both are **categorical variables**, and the observational unit is one order. Our question is: *Does the mix of drinks differ between App and Counter orders?*
+A café records the **ordering channel** (App or Counter) and **drink type** (Coffee, Tea, or Smoothie) for 24 orders. Both are **categorical variables**, and the observational unit is one order. Both channels sold four coffees. *Does that mean coffee was equally popular in each channel?*
 
 ## Construct a two-way table {#table21}
 
-A **two-way table**, or contingency table, summarizes counts for two categorical variables. Each interior cell counts observations in **both** its row and column category. Row totals and column totals are called **margins**.
+A **two-way table**, or contingency table, summarizes counts for two categorical variables. Each interior cell counts observations in **both** its row and column category. Row totals and column totals are called **margins**. A table can also display proportions. Check the heading to see what each entry measures.
 
-| Ordering channel | Coffee | Tea | Smoothie | Total |
-|:--|--:|--:|--:|--:|
-| App | 4 | 2 | 2 | 8 |
-| Counter | 4 | 8 | 4 | 16 |
-| **Total** | **8** | **10** | **6** | **24** |
+::: {.cafe21-data}
+
+~~~{=html}
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead><tr><th scope="col">Ordering channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
+<tbody>
+ <tr><th scope="row">App</th><td class="text-end">4</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">8</td></tr>
+ <tr><th scope="row">Counter</th><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">4</td><td class="text-end">16</td></tr>
+ <tr><th scope="row"><strong>Total</strong></th><td class="text-end"><strong>8</strong></td><td class="text-end"><strong>10</strong></td><td class="text-end"><strong>6</strong></td><td class="text-end"><strong>24</strong></td></tr>
+</tbody>
+</table>
+~~~
+
+:::
 
 To construct this table, draw the categories, start each interior cell at zero, tally every raw order exactly once, then compute margins. Both sets of margins must add to 24. The cell App–Tea means two orders were **both** from the App and Tea categories, not that the entire café received two tea orders.
 
@@ -26,11 +35,13 @@ $$
 \end{aligned}
 $$
 
-The first is a **joint relative frequency**; it divides an interior cell by the grand total. A **marginal relative frequency** divides a row or column total by the grand total (e.g., App is $8/24$). A **conditional relative frequency** restricts the denominator to one particular group. To compare *drink mix by channel*, compare percentages within each channel: App is (50%,25%,25%); Counter is (25%,50%,25%).
+The first is a **joint relative frequency**. It divides an interior cell by the grand total. A **marginal relative frequency** divides a row or column total by the grand total, as in $8/24$ for App. A **conditional relative frequency** restricts the denominator to one particular group. Which of the three calculations above would you use to describe the drink mix on the App?
 
 ## Side-by-side bars: counts or percentages? {#bars21}
 
-A side-by-side bar chart is useful for comparing the same categories in different groups. A shared zero baseline and clearly named units are essential. Because the groups have different sizes—8 App and 16 Counter orders—compare **within-channel percentages**, not merely raw counts, when describing their drink mixes.
+A side-by-side bar chart pairs the two channels for each drink. The bars share a zero baseline. **Counts** tell the manager how many drinks to prepare. **Percent within channel** tells the manager how the two drink mixes compare.
+
+**Predict before switching scales.** Which drink has a larger count at the Counter but the same share in both channels? Which two bars will stop being equal?
 
 ~~~{=html}
 <div class="cafe21" data-cafe21>
@@ -40,11 +51,17 @@ A side-by-side bar chart is useful for comparing the same categories in differen
   </div>
   <p role="status" aria-live="polite" data-cafe21-status>Counts: App 8 orders; Counter 16 orders.</p>
   <div data-cafe21-bars class="cafe21-bars"></div>
-  <p class="cafe21-fallback">Without JavaScript, the counts are App (Coffee 4, Tea 2, Smoothie 2) and Counter (Coffee 4, Tea 8, Smoothie 4). Divide by row totals to obtain 50%,25%,25% and 25%,50%,25%.</p>
+  <p class="cafe21-fallback">For Coffee, Tea and Smoothie respectively, App counts of 4, 2 and 2 give shares of 50%, 25% and 25%. Counter counts of 4, 8 and 4 give shares of 25%, 50% and 25%.</p>
 </div>
 ~~~
 
-For example, both channels have **four Coffee orders**. But Coffee accounts for $4/8=50\%$ of App orders and $4/16=25\%$ of Counter orders. Equal counts need not imply equal proportions.
+<details><summary>Check both predictions</summary>
+
+**Smoothie** has twice as many orders at the Counter, but the Counter also has twice as many orders overall. Its share is $2/8=4/16=25\%$ in both channels.
+
+**Coffee** accounts for four orders in each channel. Those four orders make up $4/8=50\%$ of App orders and $4/16=25\%$ of Counter orders. Equal counts can hide a difference in proportions.
+
+</details>
 
 ## Segmented bars: each group totals 100% {#segments21}
 
@@ -57,7 +74,7 @@ A 100% segmented bar chart shows each group's *conditional* category proportions
 </div>
 ~~~
 
-Read each segment's **length**, not the height of its top boundary. The Counter Tea segment is twice as long as its Coffee segment, because $8/16=50\%$ and $4/16=25\%$.
+Read each segment’s **length**. The Tea segments begin at different positions, so compare the distance between each segment’s two ends. The Counter Tea segment is twice as long as its Coffee segment, because $8/16=50\%$ and $4/16=25\%$.
 
 ## Mosaic plot: widths, heights, and areas {#mosaic21}
 
@@ -70,19 +87,36 @@ A mosaic plot has **different group widths** when group sizes differ. App takes 
 </div>
 ~~~
 
-For the App–Tea cell, $(8/24)(2/8)=2/24$. Its mosaic area correctly represents two of the 24 orders.
+For the App–Tea cell, $(8/24)(2/8)=2/24$. Its area represents two of the 24 orders.
+
+**Trace the four coffees in each channel.** In the segmented bars, App’s Coffee segment is twice as long. In the mosaic, App’s Coffee rectangle is twice as tall but only half as wide. The two Coffee rectangles therefore have the same area, $4/24$ each. Use height to compare shares within a channel and area to compare shares of all orders.
 
 ## Explain the association and its limits {#claim21}
 
 Tea is **25%** of App orders but **50%** of Counter orders; Coffee is **50%** of App orders but **25%** of Counter orders. The conditional drink distributions **differ between channels in these 24 records**: there is an *association* between the categorical variables in this dataset.
 
-The data do **not** establish that placing an order via an app *causes* a coffee preference. There is no random assignment of ordering channels. These constructed records illustrate the method; they are not a random sample of actual café transactions.
+The data do **not** establish that placing an order via an app *causes* a coffee preference. There is no random assignment of ordering channels. There is also no random sample that would justify generalizing to other cafés.
 
 If two groups had the same category percentages, they would show no association in that displayed dataset—even if their raw counts or group totals differed. Always choose a graph and denominator that answer the stated question, then justify the comparison in context.
 
 ## Practice {#practice21}
 
+<details><summary>Refer to the café counts</summary>
+
+~~~{=html}
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead><tr><th scope="col">Ordering channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
+<tbody>
+ <tr><th scope="row">App</th><td class="text-end">4</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">8</td></tr>
+ <tr><th scope="row">Counter</th><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">4</td><td class="text-end">16</td></tr>
+ <tr><th scope="row"><strong>Total</strong></th><td class="text-end"><strong>8</strong></td><td class="text-end"><strong>10</strong></td><td class="text-end"><strong>6</strong></td><td class="text-end"><strong>24</strong></td></tr>
+</tbody>
+</table>
+~~~
+
+</details>
+
 ::: {.original-practice-host data-original-practice="2.1"}
 :::
 
-<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.1 (printed p. 62). Café teaching scenario and counts: Maple Hill School.</p></details>
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf">AP Statistics Course and Exam Description</a>, effective Fall 2026, Topic 2.1 (printed p. 62). Maple Hill School constructed the 24 café records for this example.</p></details>

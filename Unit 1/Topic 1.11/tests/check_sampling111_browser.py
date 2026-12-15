@@ -61,6 +61,9 @@ try:
             assert 'All 36 students' in grid.locator('[data-s111-summary]').inner_text()
             grid.locator('[data-s111-method]').select_option('stratified')
             grid.locator('[data-s111-all]').click()
+            expect(grid.locator('[data-s111-redraw]')).to_be_focused()
+            grid.locator('[data-s111-redraw]').press('Enter')
+            expect(grid.locator('[data-s111-redraw]')).to_be_focused()
             text = grid.locator('[data-s111-summary]').inner_text()
             assert '6 distinct students' in text and 'A: 2, B: 2, C: 2' in text, text
             grid.locator('[data-s111-method]').select_option('cluster')
@@ -70,7 +73,14 @@ try:
             grid.locator('[data-s111-all]').click()
             line = grid.locator('[data-s111-summary]').inner_text()
             assert any(v in line for v in ['A: 6', 'B: 6', 'C: 6']), line
+            for start,mean in enumerate([10,16,22,12,18,24],1):
+                grid.locator('[data-s111-start]').select_option(str(start))
+                grid.locator('[data-s111-all]').press('Enter')
+                expect(grid.locator('[data-s111-redraw]')).to_be_focused()
+                summary=grid.locator('[data-s111-summary]').inner_text()
+                assert f'IDs: {start:02d},' in summary and f'mean: {mean}.00 minutes' in summary
             grid.locator('[data-s111-method]').select_option('replacement')
+            expect(grid.locator('[data-s111-start]')).to_be_hidden()
             grid.locator('[data-s111-seed]').fill('1')
             grid.locator('[data-s111-all]').click()
             assert '5 distinct students' in grid.locator('[data-s111-summary]').inner_text()

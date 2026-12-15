@@ -4,7 +4,7 @@
   "topic": "1.10",
   "title": "The Investigative Question Revisited and Data Collection",
   "rights": "Original teacher-authored practice only. Released exam content is referenced separately in the chapter under instructor-reported educational permission.",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "id": "MHS-U1-T110-001",
@@ -205,7 +205,7 @@
       "prompt": "A researcher assigns each student either 10 or 20 minutes of mathematics review, then measures a 20-point quiz. Identify the experimental units, explanatory variable, factor levels, treatments, and response variable.",
       "hint": "Separate what researchers assign from what they measure afterwards.",
       "solution": "Each student is an experimental unit; review duration is the explanatory factor, with levels 10 and 20 minutes, which are also the two treatments. The response is that student's quiz score, measured out of 20 points.",
-      "rubric": "Identify the relevant units or population; state an accurate design classification; justify the conclusion using selection, assignment or possible confounding; avoid unsupported causal or population claims.",
+      "rubric": "Check that you named the students, both assigned durations and the measured quiz score. With one factor, each level gives one treatment.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, October 2026"
     },
@@ -224,7 +224,7 @@
       "prompt": "Students who voluntarily participate in a study club have a higher average test score than nonmembers. Describe a plausible confounder and explain why the data do not establish that the club caused better scores.",
       "hint": "A confounder must be associated with both club participation and exam performance.",
       "solution": "Prior academic preparation or motivation could influence both the choice to join the club and test scores. Because membership was not randomly assigned, the association could partly reflect those pre-existing differences. A higher mean alone cannot establish a causal club effect.",
-      "rubric": "Identify the relevant units or population; state an accurate design classification; justify the conclusion using selection, assignment or possible confounding; avoid unsupported causal or population claims.",
+      "rubric": "Did you explain both links? Describe how your proposed confounder could influence joining the club and how it could affect test scores. Then explain why this limits the causal claim.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, October 2026",
       "essential_knowledge": [
@@ -247,15 +247,18 @@
       "options": [
         {
           "label": "A",
-          "text": "The study proves additional sleep causes higher scores."
+          "text": "The study proves additional sleep causes higher scores.",
+          "feedback": "Students chose their own sleep schedules. What other factor could explain a relationship?"
         },
         {
           "label": "B",
-          "text": "A random sample makes this a randomized experiment."
+          "text": "A random sample makes this a randomized experiment.",
+          "feedback": "What was randomized here, entry into the sample or the sleep schedule?"
         },
         {
           "label": "C",
-          "text": "The study cannot describe sleep and scores in the population."
+          "text": "The study cannot describe sleep and scores in the population.",
+          "feedback": "Random selection gives a basis for describing the population. Which stronger claim needs random assignment?"
         },
         {
           "label": "D",
@@ -284,24 +287,27 @@
       "options": [
         {
           "label": "A",
-          "text": "The results generalize automatically to all students in the province."
+          "text": "The results generalize automatically to all students in the province.",
+          "feedback": "Who volunteered? Compare the enrolled group with all students in the province."
         },
         {
           "label": "B",
-          "text": "Differences can support a causal effect for participants like these volunteers, not automatic generalization to the whole province."
+          "text": "Random assignment supports a causal comparison among the 20 volunteers under these study conditions."
         },
         {
           "label": "C",
-          "text": "No causal conclusion can ever follow from volunteer participants."
+          "text": "No causal conclusion can ever follow from volunteer participants.",
+          "feedback": "Volunteer recruitment limits the population claim. Did it also prevent investigators from assigning treatments at random?"
         },
         {
           "label": "D",
-          "text": "Random assignment proves identical treatment groups in every characteristic."
+          "text": "Random assignment proves identical treatment groups in every characteristic.",
+          "feedback": "Randomization can leave chance imbalances. Does it force identical groups?"
         }
       ],
       "answer": "B",
       "hint": "Which step was random: entering the study, or receiving a condition?",
-      "solution": "B. Random treatment assignment can justify causal comparisons among comparable volunteers, while the nonrandom recruitment limits wider generalization.",
+      "solution": "B. Random assignment supports a causal comparison among these 20 volunteers. Because they volunteered, applying the result to students across the province would require evidence that those students would respond similarly.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, October 2026"
     },
@@ -324,7 +330,7 @@
       "prompt": "A district wants to know whether an online tutoring service improves grade 10 mathematics achievement throughout the district. Propose an investigative question, identify a relevant outcome, explain how to select participants and allocate treatments, and describe the conclusions your design could justify.",
       "hint": "Consider random selection from the district and random assignment to tutoring versus comparison conditions; include safeguards.",
       "solution": "Question: Among district grade 10 students, is the population mean score on a common mathematics assessment higher for those assigned access to tutoring than for those assigned usual instruction? Select eligible students at random from the district and, with appropriate consent and school safeguards, randomly assign selected students to tutoring access or comparison. Measure the common assessment consistently. Random selection supports generalization to the sampled district population; random assignment supports a causal treatment comparison if implementation and follow-up are sound.",
-      "rubric": "Identify the relevant units or population; state an accurate design classification; justify the conclusion using selection, assignment or possible confounding; avoid unsupported causal or population claims.",
+      "rubric": "Check that your question names the district, grade, comparison and measurable outcome. State who is sampled and how treatments are assigned. Link each random step to its own conclusion.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, October 2026"
     }

@@ -6,11 +6,16 @@ A two-way table can answer different questions depending on which observations f
 
 Consider 24 café orders classified by the ordering channel and drink type. The observational unit is one order.
 
-| Channel | Coffee | Tea | Smoothie | Total |
-|:--|--:|--:|--:|--:|
-| App | 4 | 2 | 2 | 8 |
-| Counter | 4 | 8 | 4 | 16 |
-| **Total** | **8** | **10** | **6** | **24** |
+~~~{=html}
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead><tr><th scope="col">Channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
+<tbody>
+ <tr><th scope="row">App</th><td class="text-end">4</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">8</td></tr>
+ <tr><th scope="row">Counter</th><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">4</td><td class="text-end">16</td></tr>
+ <tr><th scope="row"><strong>Total</strong></th><td class="text-end"><strong>8</strong></td><td class="text-end"><strong>10</strong></td><td class="text-end"><strong>6</strong></td><td class="text-end"><strong>24</strong></td></tr>
+</tbody>
+</table>
+~~~
 
 An **interior cell** represents observations in two categories at once. App–Tea is 2. The **margins** are the row or column totals. Every observation contributes to exactly one interior cell, so both sets of margins total 24.
 
@@ -47,20 +52,25 @@ For Tea **among App**, only eight App orders are eligible; two are Tea, so the a
 
 ## Reference-group explorer {#explorer22}
 
-Choose a question. The interactive table highlights its numerator and the reference-group margin; the explanation shows the correct division. The table and values remain readable without JavaScript.
+Choose a question. The **solid outline** marks the numerator and the **dashed outline** marks the denominator. Then turn on **Choose the denominator first** and try the two questions that reverse App and Tea.
 
 ~~~{=html}
 <div class="rel22" data-rel22>
-  <label for="rel22-choice"><strong>Select a relative-frequency question</strong></label>
+  <div class="rel22-tools">
+  <label for="rel22-choice"><strong>Which proportion?</strong></label>
   <select id="rel22-choice" data-rel22-choice>
-    <option value="joint">Joint: App AND Tea out of all orders</option>
-    <option value="tea-app">Conditional: Tea among App orders</option>
-    <option value="app-tea">Conditional: App among Tea orders</option>
-    <option value="marginal">Marginal: Tea out of all orders</option>
-    <option value="tea-counter">Conditional: Tea among Counter orders</option>
-    <option value="counter-coffee">Conditional: Counter among Coffee orders</option>
+    <option value="joint">App and Tea overall</option>
+    <option value="tea-app">Tea among App</option>
+    <option value="app-tea">App among Tea</option>
+    <option value="marginal">Tea overall</option>
+    <option value="tea-counter">Tea among Counter</option>
+    <option value="counter-coffee">Counter among Coffee</option>
   </select>
-  <button type="button" data-rel22-reset>Reset</button>
+  <div class="rel22-mode">
+    <label><input type="checkbox" data-rel22-predict> Choose the denominator first</label>
+    <button type="button" data-rel22-reset>Reset</button>
+  </div>
+  </div>
   <table class="rel22-table">
     <caption>Number of café orders</caption>
     <thead><tr><th scope="col">Channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
@@ -70,7 +80,18 @@ Choose a question. The interactive table highlights its numerator and the refere
      <tr><th scope="row">Total</th><td data-rel22-cell="coffee">8</td><td data-rel22-cell="tea">10</td><td>6</td><td data-rel22-cell="all">24</td></tr>
     </tbody>
   </table>
-  <p role="status" aria-live="polite" data-rel22-result>Joint App and Tea: 2 / 24 = 8.3%.</p>
+  <fieldset class="rel22-challenge" data-rel22-picks hidden>
+    <legend>Which orders form the reference group?</legend>
+    <div class="rel22-options">
+      <button type="button" data-ref="all">All 24</button>
+      <button type="button" data-ref="app">App 8</button>
+      <button type="button" data-ref="counter">Counter 16</button>
+      <button type="button" data-ref="coffee">Coffee 8</button>
+      <button type="button" data-ref="tea">Tea 10</button>
+      <button type="button" data-ref="smoothie">Smoothie 6</button>
+    </div>
+  </fieldset>
+  <p role="status" aria-live="polite" data-rel22-result></p>
   <p class="rel22-static">Reference values: App–Tea joint 2/24; Tea within App 2/8; App within Tea 2/10; Tea marginal 10/24; Tea within Counter 8/16; Counter within Coffee 4/8.</p>
 </div>
 ~~~
@@ -81,14 +102,19 @@ The notation $P(\text{Tea}\mid\text{App})$ reads “probability of Tea **given**
 
 To compare **drink mix by channel**, use the total number in *each channel* as denominator:
 
-| Drink | App (8 orders) | Counter (16 orders) |
-|:--|--:|--:|
-| Coffee | $4/8=50\%$ | $4/16=25\%$ |
-| Tea | $2/8=25\%$ | $8/16=50\%$ |
-| Smoothie | $2/8=25\%$ | $4/16=25\%$ |
-| **Total** | **100%** | **100%** |
+~~~{=html}
+<table class="table caption-top" aria-label="Drink shares within each ordering channel">
+<thead><tr><th scope="col">Drink</th><th scope="col">App (8 orders)</th><th scope="col">Counter (16 orders)</th></tr></thead>
+<tbody>
+ <tr><th scope="row">Coffee</th><td class="text-end">4/8 = 50%</td><td class="text-end">4/16 = 25%</td></tr>
+ <tr><th scope="row">Tea</th><td class="text-end">2/8 = 25%</td><td class="text-end">8/16 = 50%</td></tr>
+ <tr><th scope="row">Smoothie</th><td class="text-end">2/8 = 25%</td><td class="text-end">4/16 = 25%</td></tr>
+ <tr><th scope="row"><strong>Total</strong></th><td class="text-end"><strong>100%</strong></td><td class="text-end"><strong>100%</strong></td></tr>
+</tbody>
+</table>
+~~~
 
-Although both groups contain four Coffee orders, Coffee makes up **50%** of App orders and **25%** of Counter orders. A raw-count comparison would miss the unequal group sizes.
+Although both groups contain four Coffee orders, Coffee makes up **50%** of App orders and **25%** of Counter orders. The gap is **25 percentage points** because $0.50-0.25=0.25$. The App share is also $0.50/0.25=2$ times the Counter share. Calling it “25% higher” would confuse a difference in percentage points with a relative increase.
 
 One can instead compare **channel within a drink type** by using column denominators. For example, the App share of Coffee orders is $4/8=50\%$, while its share of Tea orders is $2/10=20\%$. Those are legitimate answers, but to a *different* question.
 
@@ -104,11 +130,34 @@ A useful check: if each channel had the same *within-channel* percentages for ea
 
 ## Check your reasoning
 
-A classmate claims “Tea among App orders is $2/24$.” Explain what $2/24$ actually represents and correct the answer.
+A school club holds two study sessions. Of 12 students who attended the morning session, 9 completed the practice set. Of 24 different students who attended the afternoon session, 12 completed it. A classmate argues that the afternoon session was more effective because more students finished.
 
-**Check:** $2/24$ represents *both App and Tea among all orders*, a joint relative frequency. Tea **among App orders** uses the eight App orders as the reference group, so the correct conditional relative frequency is $2/8=25\%$.
+Write two sentences. Compare the completion rates, then explain what you can conclude about the effect of attending in the morning.
+
+<details><summary>Compare your reasoning with a sample response</summary>
+
+The completion rate was $9/12=75\%$ in the morning and $12/24=50\%$ in the afternoon, a difference of 25 percentage points in favour of the morning group. The session time and completion were associated in these groups, but we have no evidence of random assignment, so differences in motivation could explain the result.
+
+**Check the direction.** Of all 21 students who completed the set, $9/21\approx42.9\%$ attended in the morning. This reverses the original condition.
+
+</details>
 
 ## Practice {#practice22}
+
+<details><summary>Refer to the café counts</summary>
+
+~~~{=html}
+<table class="table caption-top" aria-label="Café orders by channel and drink">
+<thead><tr><th scope="col">Channel</th><th scope="col">Coffee</th><th scope="col">Tea</th><th scope="col">Smoothie</th><th scope="col">Total</th></tr></thead>
+<tbody>
+ <tr><th scope="row">App</th><td class="text-end">4</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">8</td></tr>
+ <tr><th scope="row">Counter</th><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">4</td><td class="text-end">16</td></tr>
+ <tr><th scope="row"><strong>Total</strong></th><td class="text-end"><strong>8</strong></td><td class="text-end"><strong>10</strong></td><td class="text-end"><strong>6</strong></td><td class="text-end"><strong>24</strong></td></tr>
+</tbody>
+</table>
+~~~
+
+</details>
 
 ::: {.original-practice-host data-original-practice="2.2"}
 :::

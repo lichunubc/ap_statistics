@@ -45,6 +45,14 @@ A z-score of $-1.5$ means one and a half standard deviations **below** the refer
 
 A z-score describes **standardized distance**, not a percentile or probability. Equal z-scores in differently shaped distributions can correspond to different percentile ranks. Standardizing preserves shape and ordering; **it does not make a distribution normal**.
 
+**Test that claim.** Two groups have scores of 30, 40, 50, 60, 70 and 41, 42, 43, 50, 74. Both means are 50. Would a score of 50 have the same z-score and the same percentile rank in the two groups?
+
+<details class="math-note"><summary>Check the distances and ranks</summary>
+
+Both groups have positive standard deviations. In each, a score of 50 is exactly at the mean, so $z=0$. In the first group, $3/5=60\%$ scored at or below 50. In the second, $4/5=80\%$ did. A z-score measures distance from the mean. A percentile rank counts the fraction at or below the score under the convention in [Topic 1.7](<../Topic 1.7/topic-1-7.qmd#position>).
+
+</details>
+
 ### Recover a value from its z-score
 
 Rearrange the standardization formula:
@@ -117,9 +125,9 @@ Before changing any inputs, predict: if the population SD for Assessment B were 
 </div>
 <div class="compare19-buttons"><button type="button" data-z19-action="calculate">Calculate and compare</button><button type="button" data-z19-action="reset">Reset scores</button></div>
 <p role="status" aria-live="polite" data-z19-status>Assessment A: z = 2.00; Assessment B: z = 1.00.</p>
-<div data-z19-figure class="compare19-chart" aria-label="Two standard-deviation scales, one for each assessment."></div>
+<div data-z19-figure class="compare19-chart"></div>
 <p data-z19-result>Assessment A is farther above its own mean. Graphs display the relative-position scales, not normal probability curves.</p>
-<p class="compare19-access">Assessment A: $x=86$, $\mu=70$, $\sigma=8$ and $z=2$. Assessment B: $x=90$, $\mu=80$, $\sigma=10$ and $z=1$. Reducing a positive SD makes a fixed positive distance correspond to more standard deviations.</p>
+<p class="compare19-access">Try a population SD of 5 points for Assessment B, keeping both scores and both means fixed. Then try 2 points. Explain how the same 10-point difference can represent different numbers of standard deviations.</p>
 </div>
 
 **The entire lesson in one comparison:** use a common-scale graph to understand shape, center, spread, and unusual features. Use a numerical summary to quantify evidence. Use a z-score when the question concerns an individual's relative distance from their reference mean. Never substitute a z-score for a complete description or an experimental design.

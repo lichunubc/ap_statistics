@@ -56,6 +56,7 @@ CHECKS = [
     'Unit 2/Topic 2.11/tests/check_normal211_browser.py',
     'Unit 2/Topic 2.12/tests/check_sampling212.py',
     'Unit 2/Topic 2.12/tests/check_sampling212_browser.py',
+    'site/tests/check_editorial_practice.py',
     'site/tests/check_unit2_sequence.py',
 ]
 

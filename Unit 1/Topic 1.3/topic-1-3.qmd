@@ -25,25 +25,29 @@ A **frequency** is the number of observational units in one category. Read each 
 | Car | &#124;&#124;&#124;&#124;/ &#124;&#124;&#124; | 8 |
 | **Total** | | **40** |
 
-The check is $8+6+18+8=40$. The sum would be larger than 40 if someone were counted twice, or smaller if some responses were missing or unclassified.
+The check is $8+6+18+8=40$. Is the total enough to prove the table is correct? Imagine counting one Bus rider twice and skipping a Bicycle rider. The total would still be 40, but the Bus count would rise to 19 and the Bicycle count would fall to 5. Check each response against the original list as well as checking the total.
 
 ### Activity: construct the table one response at a time
 
-Predict where the next tally belongs. Advance one response, advance five, reveal the finished table, or reset. Watch how each response contributes to exactly one category.
+Read the next response and predict the new count in its row before pressing **Record 1**. After the first response, predict what will happen to the Bus percentage when you record the second response. Can a category's percentage fall while its count stays the same?
 
 <div class="interactive" data-cat-table="tally">
-<p><strong>Static reference:</strong> Walk 8, Bicycle 6, Bus 18, Car 8; 40 total. The interactive tally activity requires JavaScript.</p>
+<p>The first two responses in this activity are Bus and Car. Tally one at a time, then check the completed counts against the table above.</p>
 </div>
+
+<details><summary>Check the first two tallies</summary>
+
+The first response is Bus, so its share is $1/1=100\%$. Car comes next. The Bus count stays at 1, but its share falls to $1/2=50\%$ because the denominator doubles. These percentages describe only the responses counted so far.
+
+</details>
 
 ## Relative frequency and percentages
 
 A **relative frequency** is the category count divided by the total number of classified observations. Since every one of the 40 sampled students supplied one answer, our denominator is $n=40$.
 
-$$
-\text{Relative frequency}=\frac{\text{category count}}{\text{total count}},
-\qquad
-\text{percentage}=\text{relative frequency}\times100\%.
-$$
+$$\text{Relative frequency}=\frac{\text{category count}}{\text{total count}}.$$
+
+To express a share as a percentage, multiply the decimal by 100 and attach the percent sign.
 
 For the Bus category, $18/40=0.45=45\%$.
 
@@ -70,13 +74,23 @@ A **part-to-part** ratio compares two categories. Bus to Car is $18:8=9:4$, and 
 
 ### Activity: the denominator explorer
 
-Select the numerator category and the group being used as the denominator. Explain *who is included in the denominator* before examining the result.
+Keep **Bus** as the numerator. Compare it first with **all 40** students and then with **Bus or Bicycle**. Before switching, predict which share will be larger. Finally, choose **Bicycle** alone. Explain why this last answer can exceed 1.
 
 <div class="interactive" data-cat-table="denominator">
 <p><strong>Static reference:</strong> Bus among all 40 respondents is $18/40=45\%$. Bus compared with Car is $18:8=9:4$.</p>
 </div>
 
-For another comparison, Bus among **only Bus-or-Bicycle respondents** is $18/(18+6)=18/24=75\%$. The category count did not change; the group described did. Ratios become interpretable only when both sides are labelled.
+<details><summary>Check the three denominators</summary>
+
+| Question | Denominator | Answer |
+|:--|--:|:--|
+| What share of all respondents chose Bus? | 40 | $18/40=45\%$ |
+| Among Bus or Bicycle riders, what share chose Bus? | $18+6=24$ | $18/24=75\%$ |
+| How many Bus riders were there per Bicycle rider? | 6 | $18/6=3$ |
+
+The same 18 Bus riders form a larger share of a smaller group. The last result compares two counts. There were **three times as many** Bus riders as Bicycle riders.
+
+</details>
 
 ## Most common is not always a majority
 
@@ -100,7 +114,16 @@ Try each question before opening its solution.
 
 ### 1. Study locations
 
-A study-location survey asks 24 students to name one usual study location: Home (9), Library (8), Cafe (4), or Other (3). Make a frequency/relative-frequency/percentage table. Which is most common? Is it a majority?
+A survey asks 24 students where they usually study. The responses below are arranged in collection order, six per row. Use H for Home, L for Library, C for Cafe and O for Other.
+
+| Student numbers | Responses |
+|:--|:--|
+| 1–6 | H, L, H, C, O, H |
+| 7–12 | L, L, C, H, L, O |
+| 13–18 | C, H, L, H, O, L |
+| 19–24 | H, C, L, H, H, L |
+
+Construct a table showing frequency, relative frequency and percentage. Which location is most common? Is it a majority?
 
 ::: {.solution}
 <details><summary>Show solution</summary>
@@ -181,7 +204,7 @@ A report says, “Bus accounts for 18% of School A's 1,000 students because 18 s
 ::: {.solution}
 <details><summary>Show solution</summary>
 
-The appropriate denominator for the sampled bus count is **40 sampled students**. The sample percentage is $18/40=45\%$, not 18%. A defensible report is “Among 40 sampled School A students, 18 (45%) reported Bus as their usual main method.” The exact percentage among all 1,000 students is **not known** from these data.
+There are **two errors**. Even the calculation $18/1000$ gives $1.8\%$, not $18\%$. More importantly, the numerator counts Bus riders only in the **40 sampled students**. Their sample percentage is $18/40=45\%$. A defensible report is “Among 40 sampled School A students, 18 (45%) reported Bus as their usual main method.” The exact percentage among all 1,000 students is **not known** from these data.
 
 </details>
 :::

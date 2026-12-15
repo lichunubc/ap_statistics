@@ -2,9 +2,9 @@
   {
     "original_path": "assets/site.js",
     "path": "Unit 1/Shared/assets/site.js",
-    "sha256": "f2d9166c16de4ae1b1cf40f1f20e05fdb50f363f66011c08163edb17c3e5945e",
-    "prior_sha256": "f219ec9d8309d003768b43b290e27e3fd3d00ac3bc7ac8c8df9fb0eaa446f339",
-    "change_note": "2026-10-15: user-requested visible wording cleanup only; calculations, data and interactions unchanged."
+    "sha256": "25f72483a762a06740e6d36884410fa482e6ca3a06b3abdf827fdc03a29a59cb",
+    "prior_sha256": "f2d9166c16de4ae1b1cf40f1f20e05fdb50f363f66011c08163edb17c3e5945e",
+    "change_note": "2026-12-14. Keep quiz focus, expose each histogram bin including empty intervals, synchronize descriptions and clear feedback on edits."
   },
   {
     "original_path": "assets/foundations.css",
@@ -24,9 +24,9 @@
   {
     "original_path": "assets/foundations.js",
     "path": "Unit 1/Topic 1.1/assets/foundations.js",
-    "sha256": "6e30517e493aac616313f8e13c22b448cfdbdf13399707d07e46341be48f7d92",
-    "prior_sha256": "3c248fa7a13531f9aa24180c7102d6419143961a2476315a3d75223d829b997a",
-    "change_note": "2026-10-15: user-requested visible wording cleanup only; calculations, data and interactions unchanged."
+    "sha256": "daddcb50a70020fee8d4aee2fc93f37cbf568c754082b62b8099a5e8358eaaa3",
+    "prior_sha256": "6e30517e493aac616313f8e13c22b448cfdbdf13399707d07e46341be48f7d92",
+    "change_note": "2026-12-14. Distinguish retained students, departures and arrivals on a redraw."
   },
   {
     "original_path": "assets/categorical-tables.css",
@@ -36,16 +36,16 @@
   {
     "original_path": "assets/categorical-tables.js",
     "path": "Unit 1/Topic 1.3/assets/categorical-tables.js",
-    "sha256": "1c21cf007c43f7595999196afc4069ca78e7ccdff687c22bfe79baf8f4a6ecd7",
-    "prior_sha256": "073bb5e48e8ef4a155d28475dedd09e1403d749e340ac280018d3320e668ce37",
-    "change_note": "2026-10-15: user-requested visible wording cleanup only; calculations, data and interactions unchanged."
+    "sha256": "f8ba46729f1d52881e5e88dd784b7ea29790ae745eb17b7dd0c1dc274f9a875c",
+    "prior_sha256": "1c21cf007c43f7595999196afc4069ca78e7ccdff687c22bfe79baf8f4a6ecd7",
+    "change_note": "2026-12-14. Support two-category reference groups, mark rounded ratios, preview the next tally and preserve focus at completion."
   },
   {
     "original_path": "assets/categorical-charts.js",
     "path": "Unit 1/Topic 1.4/assets/categorical-charts.js",
-    "sha256": "5447b2bda9c54b1b16524a5c1267424daf879f64f6509e5fafc5374b7b16c858",
-    "prior_sha256": "d13b8173b17740c19916c7f962e885ae67469ede82bbcfa7aaed33e68760925e",
-    "change_note": "Presentation-only qualifier removal. Numerical and interaction code unchanged."
+    "sha256": "5294a7af6181aa2f7ca5f60a631c2202b0de39f888da2adec18f83a2358d323b",
+    "prior_sha256": "5447b2bda9c54b1b16524a5c1267424daf879f64f6509e5fafc5374b7b16c858",
+    "change_note": "2026-12-14. Move focus to the completed display when the last construction control becomes disabled."
   },
   {
     "original_path": "assets/data.js",

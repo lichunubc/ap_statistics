@@ -4,7 +4,7 @@
   "topic": "1.7",
   "title": "Summary Statistics for One Quantitative Variable",
   "rights": "Original instructor-authored practice; reproducible hypothetical datasets; not College Board questions",
-  "revision": 2,
+  "revision": 5,
   "items": [
     {
       "id": "MHS-U1-T17-001",
@@ -19,7 +19,7 @@
       ],
       "prompt": "Nine workshop travel times, in minutes, are 5, 8, 10, 12, 12, 14, 15, 16, 18. Calculate the sample mean in minutes. Enter a number rounded to two decimal places.",
       "answer": 12.22,
-      "tolerance": 0.015,
+      "tolerance": 1e-09,
       "hint": "Add all nine times, then divide by nine.",
       "solution": "The total is 110 minutes and $n=9$. The sample mean is $\\bar{x}=\\frac{110}{9}\\approx12.22$ minutes. It describes the average in this sample.",
       "rights": "original",
@@ -103,7 +103,8 @@
       "options": [
         {
           "label": "A",
-          "text": "The longest wait was exactly 4.2 minutes."
+          "text": "The longest wait was exactly 4.2 minutes.",
+          "feedback": "A maximum describes one wait. Which statistic measures how spread out all waits are?"
         },
         {
           "label": "B",
@@ -111,11 +112,13 @@
         },
         {
           "label": "C",
-          "text": "Half of the patients waited exactly 4.2 minutes."
+          "text": "Half of the patients waited exactly 4.2 minutes.",
+          "feedback": "An SD is a distance. It does not tell how many waits equal a particular value."
         },
         {
           "label": "D",
-          "text": "The sample variance must equal 4.2 minutes."
+          "text": "The sample variance must equal 4.2 minutes.",
+          "feedback": "Variance measures squared minutes. Which measure is expressed in minutes?"
         }
       ],
       "answer": "B",
@@ -160,11 +163,13 @@
       "options": [
         {
           "label": "A",
-          "text": "30 is an IQR outlier but not a two-standard-deviation outlier."
+          "text": "30 is an IQR outlier but not a two-standard-deviation outlier.",
+          "feedback": "Recheck the upper SD boundary with the sample SD. Does 30 exceed it?"
         },
         {
           "label": "B",
-          "text": "30 is a two-standard-deviation outlier but not an IQR outlier."
+          "text": "30 is a two-standard-deviation outlier but not an IQR outlier.",
+          "feedback": "Use the middle values of the two halves to build the IQR fence. Is 30 beyond it?"
         },
         {
           "label": "C",
@@ -172,7 +177,8 @@
         },
         {
           "label": "D",
-          "text": "30 is flagged by neither method."
+          "text": "30 is flagged by neither method.",
+          "feedback": "Compare 30 with each upper boundary separately. A value can exceed both."
         }
       ],
       "answer": "C",
@@ -194,11 +200,11 @@
         "1.7.B",
         "1.7.D"
       ],
-      "prompt": "For the sample 4, 5, 7, 7, 9, 11, 30, calculate the UPPER two-standard-deviation screening boundary x̄ + 2s. Use SAMPLE standard deviation and round to two decimals.",
+      "prompt": "For the sample 4, 5, 7, 7, 9, 11, 30, calculate the upper two-standard-deviation screening boundary $\\bar{x}+2s$. Use the sample standard deviation. Round the final answer to two decimal places.",
       "answer": 28.31,
-      "tolerance": 0.025,
+      "tolerance": 1e-09,
       "hint": "Mean is 73/7; sample standard deviation is approximately 8.94161.",
-      "solution": "The mean is $\\bar{x}=\\frac{73}{7}\\approx10.42857$; $s^2\\approx79.95238$ and $s\\approx8.94161$. The upper boundary is $\\bar{x}+2s\\approx10.42857+2(8.94161)\\approx28.31179$, or 28.31. Because $30>28.31$, the value is flagged.",
+      "solution": "The mean is $\\bar{x}=\\frac{73}{7}\\approx10.42857$. The sample variance is $s^2\\approx79.95238$, giving $s\\approx8.94161$. Twice the sample SD is about $17.88322$. Add this to the mean to obtain $\\bar{x}+2s\\approx28.31179$. The boundary rounds to **28.31**. Since $30>28.31$, this screen flags 30.",
       "rights": "original",
       "provenance": "Maple Hill School independently authored hypothetical exercise, 2026-10-14",
       "primary_topic": "1.7"
@@ -219,7 +225,7 @@
       "prompt": "Two independent samples of workshop travel times (minutes) are recorded. Group A has median 14 and IQR 4; Group B has median 14 and IQR 8. Compare center and spread in context, then state one conclusion that these summaries do NOT justify.",
       "hint": "Name the group, variable and units; compare both the medians and the IQRs numerically; do not infer population differences or causes.",
       "solution": "Both groups' observed median workshop travel time was 14 minutes. Group B's middle 50% of travel times was more variable (IQR 8 minutes versus Group A's 4 minutes), twice the IQR. These sample summaries do not, by themselves, prove a population difference or a causal effect, and do not completely specify the distribution's shape.",
-      "rubric": "Full-credit self-check: (1) states equal medians of 14 minutes for the two groups; (2) states Group B has larger spread using both IQR values and units; (3) identifies a justified limitation, such as no causal claim, no population inference without design/uncertainty, or no complete distribution shape from these summaries alone.",
+      "rubric": "Check that you compared the two medians and the two IQRs in minutes. State one limitation, such as whether these numbers establish a cause.",
       "rights": "original",
       "provenance": "Maple Hill School independently authored hypothetical exercise, 2026-10-14",
       "primary_topic": "1.7"

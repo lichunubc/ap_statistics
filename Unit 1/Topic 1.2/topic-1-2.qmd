@@ -7,7 +7,7 @@
 
 ## Start with the School A study {#school-a-study}
 
-Recall the School A study from Topic 1.1. The population is **all 1,000 students enrolled at School A this term**. An investigator randomly selects **40 students**, all of whom respond, and records each student's usual main travel method. “Main” means the method used for the greatest distance on a typical school day.
+Recall the School A study from Topic 1.1. The population is **all 1,000 students enrolled at School A this term**. An investigator randomly selects **40 students**, all of whom respond, and records each student's usual main travel method and one-way commute time in minutes. “Main” means the method used for the greatest distance on a typical school day.
 
 The fixed sample contains **Walk 8, Bicycle 6, Bus 18, and Car 8**. Its recorded commute times total **960 minutes**. We know these sample summaries; we have **not** been given the population's bus proportion or mean commute time.
 
@@ -73,7 +73,7 @@ A **discrete quantitative variable** has a finite or countably infinite set of p
 
 | Variable | Classification | Explanation |
 |:--|:--|:--|
-| Number of late arrivals during a five-day school week | Discrete | Possible counts are 0, 1, 2, 3, 4, and 5. A count of 2.6 arrivals is not possible. |
+| Number of days one student arrived late in a five-day school week | Discrete | Possible counts are 0, 1, 2, 3, 4, and 5. A count of 2.6 days with a late arrival is impossible. |
 | Number of pages in a book | Discrete | Pages are counted in whole numbers. |
 | An examination score awarded only in half-point steps | Discrete | Values lie on a fixed grid: 0, 0.5, 1, 1.5, and so on. Discrete values need not be integers. |
 | Actual elapsed time for a commute | Continuous | In principle, durations between 12 and 13 minutes are possible. |
@@ -141,10 +141,10 @@ Distinguish a population summary, a sample summary, and a single observation. Th
 
 ## Relabelling categories does not create a measurement {#category-codes}
 
-Suppose we assign codes to the same four travel categories. The lab below leaves the **40 observations' category memberships and counts unchanged**, but changes the labels.
+Suppose we assign codes to the same four travel categories. Before switching between the two sets of numerical labels, **predict which will change** — the average of the codes, the proportion of bus riders, or both. Check your prediction in the lab.
 
 <div class="interactive" data-variables="recode">
-<p>School A counts remain Walk 8, Bicycle 6, Bus 18, and Car 8. Codes 1, 2, 3, 4 give an arithmetic code average of 2.65; codes 4, 1, 9, 2 give 5.40. Neither average measures a travel method. The Bus proportion remains $18/40=45\%$.</p>
+<p>School A counts remain Walk 8, Bicycle 6, Bus 18, and Car 8. Codes 1, 2, 3, 4 give an arithmetic code average of 2.65. Codes 4, 1, 9, 2 give 5.40. The Bus proportion remains $18/40=45\%$.</p>
 </div>
 
 Under codes Walk=1, Bicycle=2, Bus=3, Car=4, the arithmetic code average is
@@ -153,7 +153,17 @@ $$\frac{8(1)+6(2)+18(3)+8(4)}{40}=2.65.$$
 
 With Walk=4, Bicycle=1, Bus=9, Car=2, it becomes **5.40**. Neither number means an “average travel method.” By contrast, the **Bus proportion stays 45%** under either one-to-one relabelling.
 
-There is one useful special construction: define a **numerical indicator** equal to 1 for Bus and 0 otherwise. Its mean is $18/40=0.45$, the Bus proportion. This works because the coding explicitly counts membership in a chosen category. It does not justify taking the mean of arbitrary category codes, and combining all non-Bus categories loses their separate identities.
+A **numerical indicator** answers a specific yes-or-no question. Give each Bus rider a 1 and everyone else a 0. Adding the indicators counts exactly 18 riders. Dividing by 40 gives the **proportion** who travel by bus.
+
+$$\text{Mean of the Bus indicator}=\frac{18(1)+22(0)}{40}=0.45.$$
+
+**Try a different question.** Set the lab to **Indicator**. Predict the mean if Bicycle gets the 1. Can the mean change when the students stay the same? Try Walk and Car, too.
+
+<details><summary>Explain the results</summary>
+
+The Bicycle indicator averages $6/40=0.15$. Walk and Car each average $8/40=0.20$, even though they identify different students. Changing the target changes the question. A 0 on the Bicycle indicator tells us only that the student chose some other method. We would need the original data to distinguish Walk, Bus and Car.
+
+</details>
 
 ## Data can also come from media {#media-data}
 
@@ -263,7 +273,11 @@ For Walk 8, Bicycle 6, Bus 18, and Car 8, use codes 4, 1, 9, and 2. Find the ari
 ::: {.solution}
 <details><summary>Show full solution</summary>
 
-The code average is $(8\cdot4+6\cdot1+18\cdot9+8\cdot2)/40=216/40=5.40$. It depends on arbitrary labels and has **no travel-method interpretation**. The Bus proportion is $18/40=0.45=45\%$, which meaningfully describes the share of sampled students in the Bus category and is unchanged by the relabelling.
+Multiply each code by its frequency. The four products are $8(4)=32$, $6(1)=6$, $18(9)=162$ and $8(2)=16$. They add to 216 for the 40 students.
+
+$$\text{Code average}=\frac{216}{40}=5.40.$$
+
+This average depends on arbitrary labels and has **no travel-method interpretation**. The Bus proportion is $18/40=0.45=45\%$, which describes the share of sampled students in the Bus category and is unchanged by the relabelling.
 
 </details>
 :::

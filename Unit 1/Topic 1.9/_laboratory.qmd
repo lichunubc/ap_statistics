@@ -6,20 +6,20 @@
 <div class="compare19-controls">
 <label>Dataset scenario
 <select data-compare19-scenario>
-<option value="original">Original two-route comparison</option>
-<option value="replaced">Replace Route B's 38 with 20</option>
-<option value="shifted">Two identical shapes, B shifted five minutes</option>
-<option value="concentrated">Different middle-half concentration</option>
+<option value="original">Original routes</option>
+<option value="replaced">Replace 38 with 20</option>
+<option value="shifted">B is A plus five minutes</option>
+<option value="concentrated">Narrower middle half</option>
 </select>
 </label>
 <label>Linked graph type
 <select data-compare19-mode>
-<option value="dot">Dotplots (observe gaps and peaks)</option>
-<option value="box">Side-by-side modified boxplots</option>
-<option value="hist">Frequency histograms (common five-minute bins)</option>
+<option value="dot">Dotplots</option>
+<option value="box">Modified boxplots</option>
+<option value="hist">Frequency histograms</option>
 </select>
 </label>
-<label>Experiment: replace the largest Route B time (0–45 minutes)
+<label>Replace the selected scenario's largest Route B time (0–45 whole minutes)
 <input type="number" data-compare19-largest min="0" max="45" step="1" value="38">
 </label>
 </div>
@@ -28,8 +28,9 @@
 <button type="button" data-compare19-action="reset">Reset comparison</button>
 </div>
 <p data-compare19-message role="status" aria-live="polite">Graphs compare the same measurement on a common scale.</p>
-<div data-compare19-chart class="compare19-chart" aria-label="Linked Route A and Route B comparison graph; numerical equivalent follows."></div>
-<div class="compare19-scroll"><table class="compare19-table">
+<div data-compare19-chart class="compare19-chart"></div>
+<p data-compare19-guide class="compare19-access">Every dot represents one observed journey.</p>
+<div class="compare19-scroll" tabindex="0" role="region" aria-label="Side-by-side route summaries"><table class="compare19-table">
 <caption>Live numerical equivalents (all times are minutes; sample SD rounded to 2 decimal places)</caption>
 <thead><tr><th scope="col">Group</th><th scope="col">n</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">IQR</th><th scope="col">Sample SD</th><th scope="col">Range</th><th scope="col">Potential outliers</th></tr></thead>
 <tbody>
@@ -38,10 +39,19 @@
 </tbody>
 </table></div>
 <p data-compare19-interpret class="compare19-insight">In the default dataset, Route A's sample median is higher; Route B has the larger IQR and a high extreme. Dotplots make the gap visible.</p>
-<p class="compare19-access">The data table above gives the original 12 times for each route and their summaries. Dotplots encode individual repeated values; boxplots encode medians/quartiles and whiskers; histograms group observations into the same five-minute intervals.</p>
+<details class="compare19-access"><summary>Read the current graph as numbers</summary>
+<p data-compare19-values="a">Route A trips in minutes — 12, 14, 15, 15, 16, 16, 17, 17, 18, 18, 19, 21.</p>
+<p data-compare19-values="b">Route B trips in minutes — 9, 10, 11, 12, 13, 13, 14, 15, 16, 17, 19, 38.</p>
+</details>
 </div>
 
-**What to discover:** when you replace Route B's 38-minute trip with 20 minutes, its large high gap vanishes and its standard deviation falls sharply; its median remains 13.5 minutes. Choosing “shifted” produces groups with equal IQR and sample SD, although the center is five minutes apart. Changing to boxplots hides the detailed dot pattern. A graph should answer your question, not merely look attractive.
+<details class="math-note"><summary>Check your prediction about the 38-minute trip</summary>
+
+Replacing 38 with 20 closes the long gap. Route B's sample SD falls from 7.63 to 3.45 minutes. Its median stays at 13.5 because the two middle observations are still 13 and 14. Both trips, 38 and 20, are the largest in their respective lists.
+
+Try *B is A plus five minutes*. The groups now have the same IQR and sample SD, yet their medians are five minutes apart. Every Route B dot sits five minutes to the right of its matching Route A dot.
+
+</details>
 
 <details class="math-note">
 <summary>Why does adding a constant shift the center but not the spread? — Optional derivation</summary>

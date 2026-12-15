@@ -14,11 +14,11 @@ A statistical investigation begins before the first graph is drawn. We must deci
 
 | Investigative question | What must be measured? | Purpose |
 |:--|:--|:--|
-| What proportion of current grade 10 students at this school would attend morning review? | Willingness to attend, yes/no, from students representing that school population | Estimate a population proportion |
+| What proportion of current grade 10 students at this school say they would attend morning review? | Willingness to attend, yes/no, from students representing that school population | Estimate a population proportion |
 | Among current grade 10 students, is the mean next-quiz score **greater** under assigned review than under assigned no review? | Assigned treatment and quiz score in points | Compare two population means; evaluate a directional causal claim with an appropriate experiment |
 | Is students' **self-chosen** attendance associated with their quiz scores? | Natural attendance status and quiz score | Assess an observational association, not automatically a causal effect |
 
-A **population parameter** summarizes a population; a **sample statistic** summarizes the measured sample. If $p$ denotes the proportion of all current grade 10 students willing to attend, the sample proportion $\hat p$ can help estimate it. A **confidence interval** seeks a plausible range for $p$. The calculation will be developed in a later unit, but the target parameter must be clear now.
+A **population parameter** summarizes a population. A **sample statistic** summarizes the measured sample. If $p$ denotes the proportion of all current grade 10 students willing to attend, the sample proportion $\hat p$ can help estimate it. A **confidence interval** seeks a plausible range for $p$. The calculation will be developed in a later unit, but the target parameter must be clear now.
 
 For a hypothesis test about the assigned review experiment, let $\mu_R$ denote the population mean score under the review condition and $\mu_N$ the population mean under no review. The **directional question** is expressed by
 
@@ -41,24 +41,24 @@ Predict how the target parameter and justified conclusion should change when the
   <div class="study110-controls">
     <label>What do you want to investigate?
       <select data-study110-goal>
-        <option value="estimate">Estimate a population characteristic</option>
-        <option value="compare">Test an assigned intervention</option>
-        <option value="association">Investigate a naturally occurring association</option>
+        <option value="estimate">Estimate a parameter</option>
+        <option value="compare">Test an intervention</option>
+        <option value="association">Study an association</option>
       </select>
     </label>
     <label>What will you measure?
       <select data-study110-outcome>
-        <option value="attendance">Willingness to attend (yes/no)</option>
-        <option value="quiz">Next mathematics quiz score (points)</option>
-        <option value="sleep">Hours of sleep on school nights</option>
+        <option value="attendance">Willing to attend?</option>
+        <option value="quiz">Next quiz score</option>
+        <option value="sleep">Hours of sleep</option>
       </select>
     </label>
     <button type="button" data-study110-builder-reset>Reset question</button>
   </div>
   <div class="study110-card" aria-live="polite" data-study110-question>
     <strong>Investigative question</strong>
-    <p>What proportion of current grade 10 students would attend the morning review session?</p>
-    <p>Parameter: the population proportion willing to attend.</p>
+    <p>What proportion of current grade 10 students at this school say they would attend morning review next week?</p>
+    <p>The parameter is the population proportion willing to attend next week.</p>
   </div>
 </div>
 ```
@@ -68,11 +68,11 @@ For example, knowing how many students *want* to attend does not answer whether 
 
 ## 2. Population, census and sample {#census-110}
 
-The **population** is the entire group the question targets. A **census** records the variable for **every** member of that group; a **sample** records it for some members. If a school has 240 grade 10 students, recording all 240 is a census of that school's current grade 10 population, but not of every student in the district. Recording 60 of the 240 is a sample.
+The **population** is the entire group the question targets. In a **census**, the researcher records the variable for **every** member of the group. In a **sample survey**, the researcher seeks responses from a subset. If a school has 240 grade 10 students, recording all 240 is a census of that school's current grade 10 population, but not of every student in the district. Recording 60 of the 240 is a sample.
 
-A census need not be perfect: nonresponse and measurement errors remain possible. Likewise, a large sample is not necessarily representative if the selection process systematically excludes some people. The procedures for random sampling and sampling bias are examined in Topics 1.11 and 1.12.
+A census can contain measurement errors. If every student is invited but some never respond, the school has attempted a census and must account for missing responses. Likewise, a large sample is not necessarily representative if the selection process systematically excludes some people. The procedures for random sampling and sampling bias are examined in Topics 1.11 and 1.12.
 
-**Check your understanding.** A researcher asks every student in one school's basketball team about sleep. This is a census **of that team**, but is not a census of all students at the school.
+**Check your understanding.** Every member of one school’s basketball team reports last night’s sleep. This is a census **of that team**, but is not a census of all students at the school.
 
 ## 3. Observational studies and experiments {#designs-110}
 
@@ -82,7 +82,7 @@ The most important distinction is **whether the researcher imposes a treatment**
 
 An **observational study** records naturally occurring variables without assigning the explanatory conditions. Investigators could ask students whether they voluntarily attend review sessions and compare their later quiz scores. Attending may be related to score, but this design by itself does not isolate a causal effect of review.
 
-A **survey** is an observational study that collects answers from people using a standard set of questions. A **prospective study** selects its observational units at a point in time and gathers information then and into the future, whereas a **retrospective study** selects units now and gathers information from the past, perhaps using records. Both can be observational: simply observing people for many months does not turn a study into an experiment.
+A **survey** collects answers from people using a standard set of questions. A survey that simply records existing habits is an observational study. A **prospective study** selects its observational units at a point in time and gathers information then and into the future, whereas a **retrospective study** selects units now and gathers information from the past, perhaps using records. Both can be observational: simply observing people for many months does not turn a study into an experiment.
 
 A **confounding variable** provides an alternative explanation for an observed association. Prior mathematics preparation might affect **both** students' decision to attend review and their quiz scores. It is a plausible confounder because it relates to both the explanatory and response variables, not merely because it affects scores.
 
@@ -98,9 +98,9 @@ A **confounding variable** provides an alternative explanation for an observed a
 
 ### Experiments {#experiments-110}
 
-An **experiment** deliberately assigns conditions, called **treatments**, to **experimental units** and measures outcomes. The experimental unit is the smallest unit receiving a treatment; if individuals receive it, they may be called subjects or participants. For a review-session experiment where students are assigned separately, each student is an experimental unit.
+An **experiment** deliberately assigns conditions, called **treatments**, to **experimental units** and measures outcomes. The experimental unit is the smallest unit to which the researcher assigns a treatment separately; if individuals receive it, they may be called subjects or participants. For a review-session experiment where students are assigned separately, each student is an experimental unit. If the school assigns each **class** to one condition, the class becomes the experimental unit even if each student takes the quiz. Randomizing two classes of 30 gives only two experimental units.
 
-A **factor** is an explanatory variable deliberately manipulated; its different settings are **levels**. The treatment is a factor level or a combination of levels across factors. In a two-factor experiment with review (yes/no) and practice format (paper/digital), there are **four treatments**, not two:
+A **factor** is an explanatory variable that researchers deliberately manipulate. Its different settings are **levels**. The treatment is a factor level or a combination of levels across factors. In a two-factor experiment with review (yes/no) and practice format (paper/digital), the two factors give **four treatments**.
 
 | | Paper practice | Digital practice |
 |:--|:--|:--|
@@ -111,7 +111,7 @@ The **response variable** is the observed outcome measured after treatment, for 
 
 **Random assignment** uses chance to allocate treatments among units. It makes systematic selection into treatment groups less likely and supports a cause-and-effect interpretation when the rest of the experiment is sound. It does **not** guarantee that the groups are identical on every characteristic.
 
-**Random selection**, in contrast, uses chance to choose observational units from the target population. Random selection addresses **to whom** results may be generalized; random assignment addresses **whether a treatment caused** an observed difference. A volunteer experiment can randomly assign treatments without randomly sampling the wider population.
+**Random selection**, in contrast, uses chance to choose observational units from the target population. Random selection addresses **to whom** results may be generalized. Random assignment makes a **causal comparison** possible. Even with random assignment, chance can produce a difference, so we still need to judge the strength of the evidence. A volunteer experiment can randomly assign treatments without randomly sampling the wider population.
 
 ## 4. What can your design conclude? {#design-check-110}
 
@@ -121,7 +121,7 @@ Ask two separate questions: **How did participants enter the study?** and **How 
 |:--|:--|:--|
 | Yes | Yes | Population generalization and a causal treatment comparison may both be justified. |
 | Yes | No | Generalize measured descriptions or associations; causation still needs justification. |
-| No | Yes | A causal comparison can apply to participants and similar people, but not automatically to the entire population. |
+| No | Yes | Random assignment supports a causal comparison among the participants. Extending it to others requires evidence that they would respond similarly. |
 | No | No | Describe participants and observed associations; broad generalization and causal claims are limited. |
 
 In an observational study no treatment is assigned, so the random-assignment question does not apply. Some experiments impose treatments without random assignment; pre-existing differences may then undermine a causal conclusion.
@@ -135,21 +135,21 @@ Try each possible design. Before changing a menu, predict which of the two concl
   <div class="study110-controls">
     <label>Participant selection
       <select data-study110-selection>
-        <option value="voluntary">Volunteers / convenience selection</option>
-        <option value="random">Random sample from stated population</option>
+        <option value="voluntary">Volunteers</option>
+        <option value="random">Random sample</option>
       </select>
     </label>
     <label>Researcher's role
       <select data-study110-type>
-        <option value="observe">Observe existing behaviour</option>
-        <option value="impose">Impose two assigned treatments</option>
+        <option value="observe">Observe attendance</option>
+        <option value="impose">Assign treatments</option>
       </select>
     </label>
     <label>Treatment assignment
       <select data-study110-assignment disabled>
-        <option value="none">Not applicable</option>
+        <option value="none" disabled>Not applicable</option>
         <option value="random">Randomly allocated</option>
-        <option value="deliberate">Deliberately allocated</option>
+        <option value="deliberate">By prior quiz score</option>
       </select>
     </label>
   </div>
@@ -160,7 +160,7 @@ Try each possible design. Before changing a menu, predict which of the two concl
     <span>Measure quiz score</span>
   </div>
   <div class="study110-claims" role="status" aria-live="polite">
-    <p data-study110-generalize><strong>Generalization:</strong> Limited primarily to similar volunteers.</p>
+    <p data-study110-generalize><strong>Generalization:</strong> The study describes the volunteers. Applying the results to other students requires further justification.</p>
     <p data-study110-cause><strong>Causation:</strong> An observational association does not establish causation.</p>
     <p data-study110-explain>Self-selection might produce systematic group differences.</p>
   </div>
@@ -175,15 +175,19 @@ Try these cases and explain the difference: (1) randomly select students but obs
 
 ## 5. Worked AP exam example {#exam-110}
 
-The released **2024 AP Statistics Free-Response Question 3** asks students to distinguish an observational car-mileage study from a randomized driving comparison, then evaluate generalization. Read the original question directly below, followed by its worked explanation.
+In **2024 AP Statistics Free-Response Question 3**, owners estimate gas mileage for their existing car models. James then tests the same car on 70 commuting days. He plans to drive on autopilot on 35 days and manually on the other 35.
+
+**Try first.** Classify the owners’ study. Describe exactly how James could assign the days at random. What else would he have to do to extend his conclusion to all Model D cars in his club?
+
+<details class="study110-disclosure"><summary>View the original question on pages 7 and 8</summary>
 
 <div class="study110-exam">
   <div><iframe loading="lazy" title="2024 AP Statistics Question 3, original page 7 (parts a and b)" src="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=7&amp;view=FitH" height="580"></iframe></div>
   <div><iframe loading="lazy" title="2024 AP Statistics Question 3, original page 8 (part c)" src="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=8&amp;view=FitH" height="580"></iframe></div>
-  <p class="study110-small">College Board · 2024 AP Statistics · Question 3, pp. 7–8.</p>
+  <p class="study110-small">College Board · 2024 AP Statistics · Question 3. Open <a href="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=7">page 7</a> or <a href="https://apcentral.collegeboard.org/media/pdf/ap24-frq-statistics.pdf#page=8">page 8</a> directly.</p>
 </div>
 
-<details class="study110-disclosure"><summary>Accessible text summary of the original question</summary><p>Researchers ask owners of four car models to estimate gas mileage. A Model D owner, James, then compares mileage on 70 commuting days, randomly assigning autopilot to 35 days and manual driving to the other 35. Finally he asks whether the result applies to all Model D cars in his club.</p></details>
+</details>
 
 **Part (a):** This is an **observational study**, because researchers record existing car ownership and mileage without assigning car models to people.
 
@@ -195,7 +199,13 @@ The lesson of the question is to describe **selection** and **assignment** in di
 
 ## 6. Synthesis
 
-Before collecting data, check the target population and observational units; the variables to be measured; whether the goal is estimation, testing or association; whether the study is a census, observational investigation or experiment; any assignment and selection mechanisms; plausible confounders; and the ethical and practical limits of the conclusions.
+Before collecting data, try to answer these questions in one sentence each.
+
+- Whose outcomes matter, which variables will you measure, and what do you want to estimate or test?
+- Who will supply the data, and how will you select them?
+- Will the researchers impose treatments? If so, how will they assign them?
+- What else might explain an observed difference? Which claims can the design support?
+- How will the study protect participants and handle missing responses?
 
 ## Practice {#practice-110}
 

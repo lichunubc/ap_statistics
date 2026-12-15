@@ -1,6 +1,8 @@
 # Topic 2.3 Estimating Probabilities Using Simulation
 
-When a random process is repeated, the result of any one trial is uncertain, but the **fraction of trials producing a particular event** can reveal a stable long-run pattern. Simulation lets us imitate a random process many times and estimate the probability of an event.
+Toss a fair coin three times independently. Are you more likely to get **exactly two heads** or **at least two heads**? Name a sequence that counts for one event but misses the other.
+
+A **random process** produces results determined by chance. An **outcome** is the result of one complete trial. Simulation imitates the process repeatedly so that the fraction of trials in which an event occurs can help us estimate its probability.
 
 ## From a fair coin to a probability model {#model23}
 
@@ -21,7 +23,7 @@ For this *fair, independent* model all eight three-toss sequences are equally li
 
 ## Design a reproducible simulation {#design23}
 
-The first task is to decide what **one complete trial** represents. Here, one trial means **three tosses**, not one. Repeating the trial does not mean repeating individual heads within a successful group.
+The first task is to decide what **one complete trial** represents. Here, one trial means **three tosses**, not one. The sequence $HHH$ earns **one** success for the event “at least two heads.” It does not earn three.
 
 | Step | Three-toss simulation design |
 |:--|:--|
@@ -47,33 +49,47 @@ The proportion of observed successes is the empirical relative frequency of the 
 
 ## Simulate the three-toss experiment {#explorer23}
 
-Predict what will happen after 10 complete trials. Then try 10, 100, and 1,000, and compare the running proportion with the model's $0.5$. **Reset** begins a fresh run; the simulation does not begin until you choose to run it.
+Run one trial and decide whether it counts. Add 10, 100 and 1,000 trials. Each button **adds** to the current run. Compare the running proportion with the dashed model line.
+
+Predict which trials will stop counting as successes. Then switch to **Exactly two heads**. The simulation rescores the *same tosses* so you can isolate the effect of changing the event. **Reset** clears the run.
 
 ~~~{=html}
 <div class="sim23" data-sim23>
+  <fieldset class="sim23-event">
+    <legend>What counts as success?</legend>
+    <label><input type="radio" name="sim23-event" value="atleast" checked> At least two heads</label>
+    <label><input type="radio" name="sim23-event" value="exact"> Exactly two heads</label>
+  </fieldset>
   <div class="sim23-controls" role="group" aria-label="Three-toss probability simulation">
     <button type="button" data-sim23-n="1">Run 1 trial</button>
-    <button type="button" data-sim23-n="10">Run 10</button>
-    <button type="button" data-sim23-n="100">Run 100</button>
-    <button type="button" data-sim23-n="1000">Run 1,000</button>
+    <button type="button" data-sim23-n="10">Add 10</button>
+    <button type="button" data-sim23-n="100">Add 100</button>
+    <button type="button" data-sim23-n="1000">Add 1,000</button>
     <button type="button" data-sim23-reset>Reset</button>
   </div>
-  <p data-sim23-status role="status" aria-live="polite">No trials yet. Press a Run button to start.</p>
+  <p data-sim23-status role="status" aria-live="polite">No trials yet. The worked example below uses a separate run.</p>
   <div class="sim23-metrics" aria-label="Simulation counts">
     <p>Complete trials: <strong data-sim23-total>0</strong></p>
     <p>Successes: <strong data-sim23-hits>0</strong></p>
     <p>Estimated probability: <strong data-sim23-share>—</strong></p>
-    <p>Model probability: <strong>0.500</strong></p>
+    <p>Model probability: <strong data-sim23-model>0.500</strong></p>
   </div>
   <div data-sim23-plot class="sim23-plot" role="img" aria-label="No simulated trials yet. The graph will display running success frequency after starting.">
     <p>Run the simulation to display the relative-frequency graph.</p>
   </div>
   <p data-sim23-last>Last complete trial: none yet.</p>
-  <p class="sim23-static">Without JavaScript, the exact eight-sequence model above gives four successful sequences, or 0.5. A separate fixed 1,000-trial example recorded 505 successes, giving a simulated estimate of 505/1,000 = 0.505.</p>
+  <p data-sim23-difference></p>
+  <p class="sim23-static">In the sequence HHH, HHT, TTH, THH, three of four trials have at least two heads. Just two have exactly two heads. A separate run recorded 505 successes in 1,000 trials for at least two heads, an estimate of 0.505.</p>
 </div>
 ~~~
 
-Different runs will produce different estimates. A finite estimate such as $505/1000=0.505$ does not contradict the exact model value $0.500$.
+<details><summary>Why did the model probability change?</summary>
+
+The outcomes $HHT$, $HTH$ and $THH$ each have exactly two heads. The outcome $HHH$ has at least two, but it does not have exactly two. The model probabilities differ by $4/8-3/8=1/8$. In a simulation the two estimates differ by the fraction of trials that produced $HHH$. They can even tie in a short run if $HHH$ never occurs.
+
+</details>
+
+Two runs **can** give different estimates for the same event. For example, 505 successes in 1,000 trials gives $505/1000=0.505$, consistent with a model probability of $0.500$ for at least two heads.
 
 ## The law of large numbers {#longrun23}
 
@@ -91,9 +107,21 @@ For independent identically distributed success indicators with probability $p$,
 
 ## Match a simulation device to the process {#device23}
 
-A simulator is only useful when the **chance of success on one simulated trial matches the model**. If an event occurs on 30% of independent spins, a uniform random digit from 0 to 9 can represent a prize with digits **0, 1, or 2** (three of ten) and no prize with digits 3–9. Drawing a single digit models **one spin**. To model *at least one prize in four spins*, generate four independent digits for each complete trial and record a single success/failure for that four-digit group.
+A good simulation matches the **probabilities and dependence** in the process being modelled. If an event occurs on 30% of independent spins, a uniform random digit from 0 to 9 can represent a prize with digits **0, 1, or 2** (three of ten) and no prize with digits 3–9. Drawing a single digit models **one spin**. To model *at least one prize in four spins*, generate four independent digits for each complete trial and record a single success/failure for that four-digit group.
 
-The simulation procedure must match the setting. Sampling *without replacement* usually changes probabilities after the first draw; do not automatically use the same factors as sampling *with replacement*. If the original events are independent, allow independently generated repetitions—even repeated digits.
+**Try five trials by hand.** Read the digits in blocks of four. Which blocks contain a prize? Estimate the probability of at least one prize in four spins.
+
+$$
+8047\quad 6583\quad 1120\quad 9758\quad 4426
+$$
+
+<details><summary>Check the five trials</summary>
+
+Blocks 1, 3 and 5 each contain at least one of the digits 0, 1 or 2. Block 3 earns one success even though all four spins won a prize. The estimate is $3/5=0.60$. There were 20 spins, but only five trials of the event in the question. Use many more trials for a stable estimate.
+
+</details>
+
+Sampling *without replacement* usually changes probabilities after the first draw; do not automatically use the same factors as sampling *with replacement*. If the original events are independent, allow independently generated repetitions—even repeated digits.
 
 ## Interpret and audit a simulation {#interpret23}
 

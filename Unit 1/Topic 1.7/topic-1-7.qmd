@@ -66,6 +66,14 @@ For the nine times, the lower half is 5, 8, 10, 12, with median $(8+10)/2=9$; th
 
 The **$p$th percentile** locates a value at or below which approximately $p\%$ of observations fall. Thus a reported 75th-percentile score is not “75% correct”; it describes **relative position among observations**. With ties, different percentile-rank conventions and interpolation may yield slightly different numerical results. Always name the variable and the population/sample being compared.
 
+**Which way does the comparison go?** The first and third quartiles correspond to the 25th and 75th percentiles. To find the percentile rank of a given time using the **at or below** convention, count all journeys up to and including that time. For a 12-minute journey, do both 12s count?
+
+<details class="math-note"><summary>Check the count</summary>
+
+Yes. Five times are at or below 12 minutes, including both ties. The proportion is $5/9\approx 55.6\%$. Only three trips were strictly shorter. These two counts answer different questions. With ties, the median can have more than half the observations at or below it.
+
+</details>
+
 <details class="math-note"><summary>Why does a percentile describe position? — Definition</summary>
 <p>Percentile is a positional convention: order the observations, then find a boundary associated with the stated cumulative percentage. For example, 75% corresponds to three quarters of the ordered positions. No unique finite-sample interpolation formula is forced by this definition; report the procedure your problem specifies.</p>
 </details>
@@ -116,24 +124,56 @@ $$
 
 Each $(x_i-\bar{x})$ is a deviation from the sample mean. Squaring keeps positive and negative deviations from cancelling. We divide by $n-1$ for the **sample** variance, then take the square root to return to the **original measurement units**. Variance has **squared units**, such as minutes²; standard deviation has **minutes**. When analyzing a complete population instead, its population variance uses the population mean and the population count $N$ as the denominator, and the population standard deviation is denoted by $\sigma$.
 
-**Worked computation.** For the nine workshop times, $\bar{x}\approx12.222$. Substituting all nine deviations into the sample formula gives $s^2\approx16.6944$ minutes² and $s\approx4.086$ minutes. In context, travel times typically differ from the mean by **roughly four minutes**. Standard deviation is *not* exactly the arithmetic mean of the absolute deviations.
+**Worked computation.** For the nine workshop times, keep $\bar{x}=110/9$ in the calculation. The first deviation is $5-110/9=-65/9$ minutes. Its square contributes about $52.16$ minutes² to the total. Repeat this for each time, counting the two 12s separately.
+
+$$
+\sum_{i=1}^9(x_i-\bar x)^2=\frac{1202}{9}.
+$$
+
+Divide this total by $9-1=8$ and then take the square root.
+
+$$
+\begin{aligned}
+s^2&=\frac{1202/9}{8}\approx16.6944,\\
+s&=\sqrt{1202/72}\approx4.086.
+\end{aligned}
+$$
+
+The variance is about 16.69 minutes². The sample SD tells us travel times typically differ from the mean by **roughly four minutes**. Standard deviation is *not* exactly the arithmetic mean of the absolute deviations. The sample formula requires at least two observations.
 
 <details class="math-note"><summary>Why square deviations and divide by n−1? — Optional derivation</summary>
-<p>The mean minimizes the sum of squared deviations: $\sum (x_i-c)^2=\sum(x_i-\bar{x})^2+n(c-\bar{x})^2$, so the squared-deviation total is smallest at $c=\bar{x}$. Because $\sum(x_i-\bar{x})=0$, after estimating the sample mean only $n-1$ deviations are free to vary. More formally, for independent identically distributed observations with finite population variance $\sigma^2$, $E[\sum(X_i-\bar X)^2]=(n-1)\sigma^2$, so dividing by $n-1$ makes <em>sample variance</em> an unbiased estimator of $\sigma^2$. This does <strong>not</strong> make $s$ itself an unbiased estimator of $\sigma$. Taking the square root produces a spread in the original units.</p>
+
+Let $D(c)=\sum (x_i-c)^2$ be the sum of squared distances from $c$. Expand the square after writing each difference as $(x_i-\bar x)+(\bar x-c)$. Since $\sum(x_i-\bar x)=0$, the cross term vanishes. This leaves
+
+$$
+D(c)=D(\bar x)+n(\bar x-c)^2.
+$$
+
+The extra term is smallest at $c=\bar x$. Also, after estimating the mean, the first $n-1$ deviations determine the last one because all the deviations sum to zero.
+
+For independent, identically distributed observations with finite population variance $\sigma^2$, the expected total is
+
+$$
+E[D(\bar X)]=(n-1)\sigma^2.
+$$
+
+Dividing by $n-1$ makes the **sample variance** an unbiased estimator of $\sigma^2$. The sample standard deviation $s$ need not be unbiased for $\sigma$.
+
 </details>
 
 **Interpretation check.** If two groups have similar means but group B has a substantially larger $s$, the observations in B are generally more spread out **around their group mean**. This alone does not prove that one group has outliers or that either distribution is normal.
 
 ## 4 · Interactively move observations and watch summaries change {#summary-lab}
 
-Predict the direction of the mean, median, IQR, and standard deviation before using each button. The figure and statistics are linked to one shared list of numbers. The plotted dot heights indicate repeated values; colored vertical markers show center and quartiles. If scripting is unavailable, the worked sample and five-number summary above provide a static reference.
+Predict how the mean, median, IQR and standard deviation will change before you replace the longest trip. Read each dot's horizontal position for its travel time. The vertical markers locate the centers and quartiles.
 
 <section class="summary17-lab" data-summary17 aria-label="Interactive quantitative summaries">
-  <label for="summary17-data"><strong>Workshop travel times</strong> (comma-separated minutes, 3–30 values)</label>
+  <label for="summary17-data"><strong>Workshop travel times</strong> (3–30 values in <span data-summary17-unit>minutes</span>, separated by commas)</label>
   <textarea id="summary17-data" data-summary17-values rows="2">5, 8, 10, 12, 12, 14, 15, 16, 18</textarea>
   <div class="summary17-controls">
 <button type="button" data-summary17-action="apply">Recalculate and redraw</button>
-<button type="button" data-summary17-action="extreme">Change largest value to 50</button>
+<button type="button" data-summary17-action="extreme">Change largest to 50 minutes</button>
+<button type="button" data-summary17-action="boundary">Try the 25-minute example</button>
 <button type="button" data-summary17-action="seconds">Convert minutes to seconds</button>
 <button type="button" data-summary17-action="reset">Reset example</button>
   </div>
@@ -154,20 +194,22 @@ Suppose a new scale reports $y=a+bx$, meaning **add a fixed amount** and/or **mu
 
 
 $$
-\bar y=a+b\bar x,\qquad
-\operatorname{median}(y)=a+b\operatorname{median}(x),\qquad
-s_y=|b|s_x,\qquad
-s_y^2=b^2s_x^2.
+\begin{aligned}
+\bar y&=a+b\bar x,\\
+\operatorname{Med}(y)&=a+b\operatorname{Med}(x),\\
+s_y&=|b|s_x,\\
+s_y^2&=b^2s_x^2.
+\end{aligned}
 $$
 
 
-For any nonzero $b$, **range and IQR multiply by $|b|$**; adding $a$ does not change spread. If $b<0$, order reverses: minimum and maximum exchange roles, and first/third quartiles exchange after transformation. The median transforms linearly under the stated convention.
+Here $\operatorname{Med}$ denotes the median. For any nonzero $b$, **range and IQR multiply by $|b|$**. Adding $a$ does not change spread. If $b<0$, the order reverses. The minimum and maximum exchange roles, and the lower and upper quartiles switch. The median still follows the formula above.
 
 <details class="math-note"><summary>Why these unit-conversion rules? — Optional algebraic derivation</summary>
 <p>Since $y_i=a+bx_i$, $\bar y=n^{-1}\sum(a+bx_i)=a+b\bar x$. Each centered deviation is $y_i-\bar y=b(x_i-\bar x)$, so $s_y^2=b^2s_x^2$ and $s_y=|b|s_x$. Translation adds $a$ to all ordered values, and multiplication by a positive $b$ preserves their order, so quantile positions transform likewise. Negative $b$ reverses the order, which swaps the lower and upper quartiles while keeping the median's central position. Any difference of endpoints such as a range or IQR scales by the absolute factor.</p>
 </details>
 
-**Worked example.** A sample mean travel time of 12.22 minutes becomes approximately $733.33$ seconds. Its sample standard deviation of 4.086 minutes becomes approximately $245.15$ seconds, **not** $245.15$ seconds². If we also add 3 minutes to every travel time, the mean and median rise by 3 minutes but SD and IQR stay the same.
+**Worked example.** Convert first and round last. The mean becomes $60(110/9)\approx733.33$ seconds. The sample SD becomes $60\sqrt{1202/72}\approx245.15$ seconds. Using the rounded mean $12.22$ would give $733.20$ seconds. In a separate experiment, adding 3 minutes to every original trip raises the mean and median by 3 minutes while SD and IQR stay the same.
 
 ## 6 · Two different screens for potential outliers {#outliers}
 
@@ -177,9 +219,10 @@ Unusual observations deserve investigation, not automatic deletion. Two useful s
 
 
 $$
-\text{lower fence}=Q_1-1.5\,\mathrm{IQR},
-\quad
-\text{upper fence}=Q_3+1.5\,\mathrm{IQR}.
+\begin{aligned}
+\text{lower fence}&=Q_1-1.5\,\mathrm{IQR},\\
+\text{upper fence}&=Q_3+1.5\,\mathrm{IQR}.
+\end{aligned}
 $$
 
 
@@ -203,7 +246,15 @@ For the nine times, $\bar{x}\pm2s$ is approximately $4.05$ to $20.39$ minutes; n
 <p>Two standard deviations is another conventional threshold for unusual values relative to a mean and spread. Its usefulness depends on distribution shape and may be especially misleading in a strongly skewed sample. Do <strong>not</strong> assume a normal model; the empirical rule is a separate topic. An observation exactly two standard deviations away is not <em>more than</em> two SD away.</p>
 </details>
 
-**Contrast.** If a large value changes the mean and SD, the two-SD boundary can itself move. The IQR method instead emphasizes the middle half. They do not have to flag the same observations; neither is a license to discard data. Check entry accuracy, group context, and plausible causes before interpreting the flagged value.
+**Can the screens disagree?** In the [summary laboratory](#summary-lab), try the 25-minute example. Only the original 18 changes to 25. Which method flags the new trip? Decide before opening the explanation.
+
+<details class="math-note"><summary>Compare the two cutoffs</summary>
+
+The upper IQR fence stays at $25.25$ minutes because the quartiles are unchanged. A trip of 25 minutes falls inside. The new mean is $117/9=13$ minutes and the sample SD is approximately $5.679$ minutes. The upper two-SD cutoff is $13+2(5.679)\approx24.36$ minutes. Only the two-SD screen flags the trip.
+
+The two screens measure unusually large values from different reference points. Check the trip record and look for a reason for the delay before deciding how to report it.
+
+</details>
 
 ## 7 · Comparing independent samples {#comparisons}
 
@@ -239,9 +290,19 @@ Choose **median and IQR** for a highly skewed distribution or when possible outl
 
 ### Worked solution
 
-The given summaries include $Q_1=\$4.51$, $Q_3=\$5.475$, minimum \$4.25, maximum \$6.58, mean \$5.12, and sample SD \$0.743. The IQR is $\$5.475-\$4.51=\$0.965$. The 1.5-IQR fences are $4.51-1.5(0.965)=\$3.0625$ and $5.475+1.5(0.965)=\$6.9225$. Because the observed minimum and maximum lie between those two fences, **none of these 20 prices** would be classified as a potential outlier by the 1.5-IQR method. The separate two-SD boundaries would be $5.12\pm2(0.743)$, or \$3.634 to \$6.606, and the given extremes also fall inside them.
+**(b)(i) Shape.** The sample of whistle prices appears **skewed to the right**. The mean of \$5.12 exceeds the median of \$4.885. The distance from the upper quartile to the maximum is $6.58-5.475=1.105$ dollars, compared with only $4.51-4.25=0.26$ dollars from the minimum to the lower quartile. Both observations suggest a longer upper tail. These summaries alone cannot show the number of peaks.
 
-A strong solution names the **sale-price variable**, writes and calculates the criterion, checks **both** extremes, and concludes **in context**.
+**(b)(ii) Potential outliers.** Use the requested 1.5-IQR rule. In dollars,
+
+$$
+\begin{aligned}
+\mathrm{IQR} &= 5.475-4.51=0.965,\\
+L&=4.51-1.5(0.965)=3.0625,\\
+U&=5.475+1.5(0.965)=6.9225.
+\end{aligned}
+$$
+
+The sample minimum of \$4.25 is above the lower fence, and the maximum of \$6.58 is below the upper fence. **None of the 20 whistle prices is flagged.** A distribution can have a longer upper tail without any value crossing the fence.
 
 ## Takeaway: a statistic is evidence, not the whole picture
 

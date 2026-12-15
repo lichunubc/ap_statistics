@@ -50,7 +50,15 @@ For School A's Bus category, the calculation is $(18/40)360^\circ=162^\circ$. Th
 | Car | 20% | $72^\circ$ |
 | **Total** | **100%** | **$360^\circ$** |
 
-The chart works because **one student belongs to one category**, so all slices together fill one circle. Pie charts are less effective when categories overlap, the whole is unclear, there are many small categories, or two similar slices need precise comparison. Use **flat, two-dimensional pies**: decorative 3D perspective can distort perceived areas.
+The chart works because **every student belongs to exactly one category**. A pie of students requires categories that cover the whole group without overlap. When many slices are small or two shares are close, a bar chart makes comparison easier. A flat, two-dimensional pie avoids the distortion of a tilted view.
+
+**Is a total of 100% enough?** Ten students can each select any clubs they attend. Six choose music and four choose art. One student chooses both and one chooses neither. Can a pie with two slices, 60% and 40%, represent these ten students?
+
+<details><summary>Check who would be counted</summary>
+
+The two slices would count one student twice and leave one out. Use two bars to display club participation rates. For a pie of students, use **music only** (5), **art only** (3), **both** (1), and **neither** (1). Each of the ten students now appears exactly once.
+
+</details>
 
 ### Interactive: construct three views from a frequency table
 
@@ -82,11 +90,17 @@ When group sizes differ, **percentage bar charts** usually give the fairest comp
 
 ### Interactive: switch counts and within-group percentages
 
-Both groups stay on screen. Switch the shared vertical axis, then select a category to see a properly labelled comparison. The text table gives the same information without relying on colour or animation.
+**Predict first.** School B has nine walkers and School A has eight. Which school will have the taller Walk bar when you switch from counts to percentages? Choose **Walk** and try both scales.
 
 <div class="interactive" data-cat-chart="compare">
 <p><strong>Static reference:</strong> Bus 18 versus 18 students, but 45% versus 30%; Car 8 versus 27 students, but 20% versus 45%.</p>
 </div>
+
+<details><summary>Explain the reversal</summary>
+
+School B has one more walker in its sample. School A has the greater **share** of walkers, since $8/40=20\%$ and $9/60=15\%$. The difference is 5 percentage points. Both statements can be true because the samples differ in size.
+
+</details>
 
 ## 4 · Write a supported statement
 
@@ -126,7 +140,7 @@ Specify the heights, labels, and baseline for both the count and relative-freque
 ::: {.solution}
 <details><summary>Show worked solution</summary>
 
-Use category order Walk, Bicycle, Bus, Car. **Count heights:** 8, 6, 18, 8 with vertical axis “Number of sampled students.” **Percentage heights:** 20%, 15%, 45%, 20% with vertical axis “Percent of 40 sampled School A students.” Both axes start at **zero**. Use equal-width separated bars and label the horizontal axis “Usual main travel method.”
+Use category order Walk, Bicycle, Bus, Car. **Count heights:** 8, 6, 18, 8 with vertical axis “Number of sampled students.” **Percentage heights:** 20%, 15%, 45%, 20% with vertical axis “Percent of 40 sampled School A students.” Start each vertical scale at **zero**. Use equal-width separated bars and label the horizontal axis “Usual main travel method.”
 
 </details>
 :::
@@ -222,7 +236,7 @@ You should be able to construct a labelled categorical bar chart or pie chart, s
 ::: {.lesson-sources}
 <details><summary>Sources</summary>
 
-[College Board course framework](https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description-effective-fall-2026.pdf), Topic 1.4. The surveys are course examples.
+[College Board course framework](https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf), Topic 1.4. The surveys are course examples.
 
 </details>
 :::

@@ -6,7 +6,7 @@ Use **only this grouped display**. Remembering the raw list is different from re
 
 <div data-chart="commute-hist" class="chart-frame"><p>Six 10-minute bins starting at zero have frequencies 2, 8, 7, 4, 2, 1.</p></div>
 
-The shape is roughly **unimodal and right-skewed**. The center is approximately in the **20–30 minute interval**. Occupied bins extend from **0–10 through 50–60 minutes**. There is no empty 10-minute bin and just one observation in the last bin.
+**Where is the middle?** Imagine lining up all 24 students from shortest to longest commute. The first two bars account for $2+8=10$ students. Including the third bar brings the total to $10+7=17$. Both middle students, the 12th and 13th, therefore fall in the **20–30 minute interval**. The tallest bar is one interval earlier.
 
 > Among these 24 students, recorded commute times are roughly unimodal and right-skewed, centered in the 20–30 minute interval. Values occupy bins from 0 to under 10 through 50 to under 60 minutes. No displayed bin is empty, although smaller gaps may be hidden inside bins.
 
@@ -28,7 +28,29 @@ Decide what the histogram alone establishes. Explain which part of the graph sup
 
 #### A threshold inside a bin
 
-Exactly $2+1=3$ times are at least 40 minutes. But **at least 45 minutes** splits the 40–50 bin. Its two observations could lie below or above 45; the one in 50–60 definitely qualifies. Therefore **between 1 and 3 students** could qualify from the histogram alone. Do not assume uniformity inside a bin.
+Exactly $2+1=3$ times are at least 40 minutes. Raising the cutoff to **45 minutes** splits the 40–50 bin. Its two observations could fall on either side of the cutoff. The one in 50–60 definitely qualifies. From the histogram alone, **between 1 and 3 students** could qualify. We have no reason to assume that half of a bar's observations land in each half of the interval.
+
+**Try a new cutoff.** How many students could have commutes of at least **25 minutes**? Predict the smallest and largest possible counts. Then move the cutoff from 25 to 30 and explain what changes.
+
+<div id="commute-cutoff" class="interactive" hidden>
+<div class="controls">
+<label for="cutoff-minutes">Minimum commute time <span aria-hidden="true">· <span data-minutes>25</span> min</span></label>
+<input id="cutoff-minutes" type="range" min="0" max="60" step="1" value="25">
+<button type="button" data-reset-cutoff>Reset</button>
+</div>
+<div data-cutoff-plot></div>
+<p class="status" role="status" aria-live="polite" data-bounds></p>
+<button type="button" data-toggle-times aria-expanded="false" aria-controls="cutoff-exact">Check the original times</button>
+<p id="cutoff-exact" hidden></p>
+</div>
+
+<script src="assets/cutoff16.js" defer></script>
+
+<details class="solution"><summary>Check the 25-minute prediction</summary>
+
+The three bars starting at 30, 40 and 50 contribute $4+2+1=7$ definite matches. Any number from zero to seven in the 20–30 bin could also qualify. The histogram permits **7 to 14** matches at 25 minutes, and **exactly 7** at 30 minutes. Looking back at the original times, 25, 26 and 28 join those seven at the lower cutoff, giving **10**.
+
+</details>
 
 ### Dissolved oxygen in cold streams {#oxygen-example}
 
@@ -48,6 +70,8 @@ The variable is dissolved oxygen concentration, in **mg/L**, for sampled Alaskan
 | Center | About 11–12 mg/L |
 | Spread | Occupied bins extend across roughly 2–14 mg/L |
 | Unusual features | Empty 3–4 bin; potentially unusual low values below 6 mg/L |
+
+**Why put the center there?** The middle of 429 ordered observations is the 215th observation. There are 177 observations before the 11–12 bin, and $177+117=294$ through that bin. So the 215th value lies in that interval. Its exact location within the bin is unknown.
 
 <details class="solution"><summary>Show the complete model response</summary>
 
@@ -71,7 +95,7 @@ About **81%** of these sampled cold streams occupy those bins. Height 117 means 
 
 <div data-chart="chocolate" class="chart-frame"><p>Two dotplots show recorded reductions in blood pressure in mmHg.</p></div>
 
-Read one entry per dot, including stacked dots. What are the two sorted lists?
+Read one entry per dot, including stacked dots. What are the two sorted lists? Which group had the larger **median reduction**?
 
 <details class="solution"><summary>Show the recovered lists</summary>
 
@@ -90,3 +114,18 @@ Read one entry per dot, including stacked dots. What are the two sorted lists?
 Units are mmHg of reduction. Negative reduction means blood pressure increased; zero means no change. The order is sorted, not the original observation order. Each dot contributes one observation, including repeated values.
 
 </details>
+
+<details class="solution"><summary>Find and compare the medians</summary>
+
+The **median** divides the ordered observations at the middle. Cross out one dot from each end at a time until one or two remain.
+
+- For the 13 dark chocolate observations, the seventh value is **7 mmHg**.
+- For the 12 white chocolate observations, the sixth and seventh values are $-2$ and $2$ mmHg. Average them to get $(-2+2)/2=0$ mmHg. A median can fall between observed values.
+
+Among these participants, the median reduction in blood pressure was **7 mmHg greater in the dark chocolate group** than in the white chocolate group. The comparison concerns the two group medians. Individual reductions varied within each group.
+
+</details>
+
+## Practice
+
+[Describe two new distributions and defend your conclusions with data](<../Shared/practice.qmd#repair-turnaround-times>). Work through questions 4–8 before opening the solutions.

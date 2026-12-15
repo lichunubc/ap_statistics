@@ -51,8 +51,12 @@ with sync_playwright() as p:
         initial=population.locator('.foundation-grid').inner_html()
         population.locator('[data-draw]').click()
         assert population.locator('.foundation-grid').inner_html()!=initial
+        change='5 stayed, 35 left, 35 joined'
+        assert change in population.locator('[role=status]').inner_text()
+        assert change in population.locator('svg').get_attribute('aria-label')
         population.locator('[data-reset]').click()
         assert population.locator('.foundation-grid').inner_html()==initial
+        assert change not in population.locator('[role=status]').inner_text()
         for n in [10,40,100,1000]:
             population.locator('[data-size]').select_option(str(n))
             assert population.locator('circle.selected').count()==n

@@ -6,6 +6,7 @@ Edit `topic-1-6.qmd` for the student chapter. Files beginning with `_` are inclu
 
 - `_describing.qmd`
 - `_worked-examples.qmd`
+- `assets/cutoff16.js` (histogram bounds and exact counts from the shared commute data)
 - `objectives.json`
 - `topic-1-6.qmd`
 

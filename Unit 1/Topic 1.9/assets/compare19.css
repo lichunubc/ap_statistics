@@ -17,3 +17,6 @@
 .compare19-access{font-size:.87rem;line-height:1.6;color:#38566a}
 @media(max-width:500px){.compare19-lab{padding:.55rem}.compare19-buttons button{flex:1 1 150px}.compare19-chart{padding:0}.compare19-table{font-size:.8rem}}
 @media print{.compare19-buttons,.compare19-controls,.compare19-zgrid{display:none!important}.compare19-chart{break-inside:avoid}.compare19-scroll{overflow:visible}.compare19-table{min-width:0;font-size:.65rem}}
+.compare19-table caption{caption-side:top}
+.compare19-scroll:focus-visible{outline:3px solid #146b8a}
+@media(max-width:600px){.compare19-chart svg text{font-size:20px}.compare19-chart svg text[font-size="12"]{font-size:23px}}

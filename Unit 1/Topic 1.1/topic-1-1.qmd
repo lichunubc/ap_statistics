@@ -1,7 +1,7 @@
 # Topic 1.1 Introducing Statistics: What Can We Learn from Data?
 
 ::: {.chapter-lead}
-**Start with a question—not a calculation.** Identify the group you want to understand, decide what to record, and explain how the observations address that question.
+**Start with a question.** Identify the group you want to understand, decide what to record, and explain how the observations address that question.
 
 :::
 
@@ -29,14 +29,20 @@ A population does not have to consist of people. It could consist of trees in a 
 
 ### Explore: the sample is inside the population
 
-Change the number selected and draw another illustrative selection. Notice what remains fixed.
+Choose **40 students**. Before pressing **Draw another selection**, predict which of these could change — the students selected, the number selected, or the size of the school. Then try **All 1,000**. Why does the draw button become unavailable?
 
 <div class="interactive" data-foundation="population">
 <p><strong>Population: 1,000 School A students.</strong> A selection of 40 students is a subset of that group, not a different population.</p>
 <p>The interactive grid requires JavaScript; the explanation and practice below remain available without it.</p>
 </div>
 
-The grid shows **selection, not travel outcomes**. Each mark represents one student; its position is simply a place in the grid, not a measured value. Selecting another sample changes who is observed. It does not change the population named in the investigative question.
+<details><summary>Check your prediction</summary>
+
+At the same setting, the **identities** of the selected students can change while $n=40$ and $N=1000$ stay fixed. If everyone is included, only one group of 1,000 is possible. Choosing a different order would still give the same people.
+
+</details>
+
+Each mark represents one student. Its position identifies a place in the grid. Can we tell how many of those selected take the bus? **No.** The grid shows who was selected. We still need their travel responses.
 
 ## Why use a sample rather than a census?
 
@@ -70,6 +76,8 @@ If 40 students each answer three survey questions, the sample size is $n=40$, no
 
 An investigative question states **what the study is intended to find out**. It should identify the relevant group and characteristic, and make it possible to decide what data to collect and analyze.
 
+Ask **“What could vary, and across whom?”** To answer “How did Student A get to school on Monday?” we need one fact. To estimate the proportion of School A students who usually take the bus, we expect answers to vary across students. We need to combine many responses, even though the final answer is a single number.
+
 | Wording | Assessment or improvement |
 |:--|:--|
 | “Are students’ journeys good?” | Too vague: which students, and what does “good” mean? |
@@ -91,9 +99,7 @@ For **commute time**, specify a unit and common start/end points—for example, 
 
 ### Keep the original purpose intact
 
-Set the investigative question before analyzing the results. Suppose a bus-use survey reveals interesting differences in satisfaction. Those differences may suggest a **new follow-up study**. They do not justify describing the original study as though its purpose had always been to investigate satisfaction.
-
-This is not a ban on curiosity. It is a distinction between the question that motivated the study and a question suggested by what the investigator later noticed.
+Set the investigative question before analyzing the results. Suppose several students mention long waits in the survey's optional comments. These comments suggest a **follow-up question** about satisfaction. They cannot tell us what proportion of all riders are dissatisfied. A student who leaves the comment blank could be satisfied or dissatisfied.
 
 ## Question workshop
 
@@ -222,7 +228,7 @@ It represents a question suggested by the results as though it had been the purp
 
 You should be able to name a population and sample precisely, distinguish $N$ from $n$, recognize a datum, formulate an answerable investigative question, and explain a result without silently changing its context.
 
-**Next in the foundations sequence:** Topic 1.2 introduces observational units, variables, parameters, and statistics. The existing [quantitative-data chapters](<../Topic 1.5/topic-1-5.qmd#individual-values>) remain available for review.
+In [Topic 1.2](<../Topic 1.2/topic-1-2.qmd>), you will distinguish the travel method recorded for one student from a summary of the whole sample.
 
 ::: {.lesson-sources}
 <details><summary>Sources</summary>

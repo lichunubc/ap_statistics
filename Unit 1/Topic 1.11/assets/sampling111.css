@@ -2,6 +2,7 @@
 .sampling111-controls{display:flex;flex-wrap:wrap;gap:1rem;margin:.4rem 0}
 .sampling111 label{display:flex;flex-direction:column;gap:.25rem;font-weight:600;flex:1 1 16rem}
 .sampling111 select,.sampling111 input{background:white;color:#17212f;border:1px solid #70839d;border-radius:.3rem;padding:.4rem;max-width:100%}
+.sampling111 [data-s111-start-label][hidden]{display:none}
 .sampling111-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .sampling111 button{border:1px solid #225f9b;color:#13395d;background:#e8f2fc;border-radius:.45rem;padding:.45rem .7rem;cursor:pointer}
 .sampling111 button:focus-visible{outline:3px solid #ac5500;outline-offset:2px}

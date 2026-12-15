@@ -4,6 +4,14 @@
 
 {{< include _exam-question.qmd >}}
 
+### Worked solution for part A
+
+The 14 Breed H weights are already ordered. The center lies between positions 7 and 8, so the median weight is $(62+66)/2=64$ pounds. Each half contains seven goats. The fourth weight in the lower half is 56 pounds and the fourth in the upper half is 72 pounds. Including the two extremes gives the five-number summary
+
+$$
+\boxed{(48,\ 56,\ 64,\ 72,\ 80)}\ \text{pounds}.
+$$
+
 ### Worked solution: part B
 
 Breed H has median weight **64 pounds**, with $Q_1=56$ and $Q_3=72$, so
@@ -18,7 +26,9 @@ Breed J's boxplot indicates a median near **64 pounds** and quartiles near **56 
 
 ### Worked solution: part C
 
-The stem-and-leaf plot shows **two concentrations of Breed H weights**. A boxplot records the five-number summary rather than the individual arrangement, so it does not reliably display those two peaks. The stemplot shows detail; the boxplot emphasizes center and spread.
+**(i)** The sample of Breed H weights appears **bimodal**. Four goats weigh 55–57 pounds and four weigh 72–73 pounds. Only two have weights in the 60s.
+
+**(ii)** A boxplot shows the median, quartiles and extremes for these data. It loses the counts at individual weights, so it cannot distinguish those two peaks from a more evenly filled distribution with the same five landmarks.
 
 ## Common errors and final checklist {#takeaway-19}
 

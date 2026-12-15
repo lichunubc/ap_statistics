@@ -48,6 +48,27 @@ try:
       assert 'Invalid entry' in box.locator('[data-box18-step]').inner_text()
       box.locator('[data-box18-action=reset]').click()
       assert float(box.get_attribute('data-median'))==12
+      box.locator('[data-box18-values]').fill('1,2,3,4,5,5,6,6,7,8,20,20')
+      box.locator('[data-box18-action=apply]').click()
+      for i in range(4):box.locator('[data-box18-action=next]').press('Enter')
+      assert box.locator('[data-box18-action=previous]').evaluate('x=>x===document.activeElement')
+      marks=box.locator('svg circle[r="6"]')
+      assert marks.count()==2 and marks.first.get_attribute('cx')==marks.last.get_attribute('cx')
+      assert abs(float(marks.first.get_attribute('cy'))-float(marks.last.get_attribute('cy')))>=14
+      assert '2 flagged trips' in box.locator('[data-box18-explanation]').inner_text()
+      page.emulate_media(media='print')
+      assert marks.first.is_visible() and marks.last.is_visible()
+      assert box.locator('[data-box18-explanation]').is_visible()
+      page.emulate_media(media='screen')
+      box.locator('[data-box18-style]').select_option('unmodified')
+      assert marks.count()==0 and box.get_attribute('data-whisker-right')=='20'
+      box.locator('[data-box18-action=reset]').click()
+      for extreme,flags in [('25.25','0'),('25.251','1')]:
+          box.locator('[data-box18-values]').fill('5,8,10,12,12,14,15,16,'+extreme)
+          box.locator('[data-box18-action=apply]').click()
+          assert box.get_attribute('data-flagged')==flags
+          assert box.locator('[data-box18-row] td').nth(4).inner_text()==extreme
+      box.locator('[data-box18-action=reset]').click()
       notes=page.locator('main details.math-note')
       assert notes.count()>=4
       assert notes.first.get_attribute('open') is None

@@ -4,7 +4,7 @@
   "topic": "2.1",
   "title": "Tabular and Graphical Representations for the Distributions of Two Categorical Variables",
   "rights": "Original teacher-authored public-safe practice; no private/secure assessments.",
-  "revision": 1,
+  "revision": 2,
   "items": [
     {
       "id": "MHS-U2-T21-001",
@@ -92,27 +92,30 @@
       "objectives": [
         "2.1.A"
       ],
-      "prompt": "Which comparison correctly describes Tea percentages by channel?",
+      "prompt": "What percentage of orders in each channel were for Tea?",
       "hint": "Use each group's row total as denominator.",
-      "solution": "Tea is 2/8=25% among App orders and 8/16=50% among Counter orders.",
+      "solution": "Tea accounts for $2/8=25\\%$ of App orders and $8/16=50\\%$ of Counter orders. Dividing by the ten Tea orders would give the channel mix among Tea orders instead.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "App 25%; Counter 50%."
+          "text": "App 25%, Counter 50%."
         },
         {
           "label": "B",
-          "text": "App 2/24; Counter 8/24."
+          "text": "App 8.3%, Counter 33.3%.",
+          "feedback": "Using all orders gives joint shares. Identify the orders eligible for each within-channel percentage."
         },
         {
           "label": "C",
-          "text": "App 2/10; Counter 8/10."
+          "text": "App 20%, Counter 80%.",
+          "feedback": "These percentages split tea orders by channel. Which variable should form the groups here?"
         },
         {
           "label": "D",
-          "text": "App 50%; Counter 25%."
+          "text": "App 50%, Counter 25%.",
+          "feedback": "Label the two fractions with the channel totals before converting to percentages."
         }
       ],
       "answer": "A"
@@ -131,21 +134,24 @@
       ],
       "prompt": "Both channels had 4 Coffee orders. What are their within-channel Coffee percentages?",
       "hint": "The group sizes are 8 and 16.",
-      "solution": "App Coffee=4/8=50%; Counter Coffee=4/16=25%. Equal counts need not yield equal percentages.",
+      "solution": "App and Counter have different row totals. Coffee accounts for $4/8=50\\%$ of App orders and $4/16=25\\%$ of Counter orders.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "Both 50%."
+          "text": "Both 50%.",
+          "feedback": "The same coffee count is divided by different channel totals. Check the larger group."
         },
         {
           "label": "B",
-          "text": "Both 25%."
+          "text": "Both 25%.",
+          "feedback": "The app has fewer total orders. What does this do to the same numerator?"
         },
         {
           "label": "C",
-          "text": "App 25%, Counter 50%."
+          "text": "App 25%, Counter 50%.",
+          "feedback": "With a fixed numerator, which denominator produces the larger percentage?"
         },
         {
           "label": "D",
@@ -205,25 +211,25 @@
       ],
       "prompt": "In a mosaic plot, what fraction of total area is the App–Tea cell?",
       "hint": "Multiply App group width by Tea height inside App.",
-      "solution": "Area=(8/24)(2/8)=2/24=1/12; mosaic area represents joint relative frequency.",
+      "solution": "Multiply the App width by the Tea height within App. The area is $(8/24)(2/8)=2/24=1/12$, the fraction of all orders that are both App and Tea.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
       "options": [
         {
           "label": "A",
-          "text": "2/8"
+          "text": "$\\frac{2}{8}$"
         },
         {
           "label": "B",
-          "text": "2/24"
+          "text": "$\\frac{2}{24}$"
         },
         {
           "label": "C",
-          "text": "8/24"
+          "text": "$\\frac{8}{24}$"
         },
         {
           "label": "D",
-          "text": "2/10"
+          "text": "$\\frac{2}{10}$"
         }
       ],
       "answer": "B"
@@ -277,9 +283,9 @@
       "objectives": [
         "2.1.B"
       ],
-      "prompt": "A different table has App 2,4,2 out of 8 and Counter 4,8,4 out of 16 for Coffee,Tea,Smoothie. What does that show?",
-      "hint": "Compare each category divided by its own row total.",
-      "solution": "Both channels have 25% Coffee, 50% Tea, 25% Smoothie, so there is no association in that constructed table.",
+      "prompt": "In a second café, the counts for Coffee, Tea and Smoothie are 2, 4 and 2 for App orders and 4, 8 and 4 for Counter orders, respectively. What would the 100% segmented bars show?",
+      "hint": "Imagine doubling each count in just one channel. What happens to its percentages?",
+      "solution": "Both channels have 25% Coffee, 50% Tea and 25% Smoothie. The segments line up exactly even though the Counter has twice as many orders. The second table shows no association.",
       "rights": "original",
       "provenance": "Maple Hill School original practice, November 2026",
       "options": [

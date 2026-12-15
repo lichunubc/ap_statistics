@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Interactive practice and lesson revisions
+
+- Revised Topics 1.1–1.13 and 2.1–2.6, including histogram construction, repeated outliers, standardized scores, sampling, simulation and two-way tables.
+- Added targeted feedback, a local retry list, draft retention during navigation and separate worksheet and solution print options in the shared practice reader.
+- Added regression checks for practice, keyboard navigation, narrow layouts and interactive edge cases.
+
 ## 2026-12-14 — Unit 2 through Topic 2.12
 
 Restored and extended Topic 2.7. Added Topics 2.8–2.12, original practice, six linked café investigations, interactive visualizations, objective maps and browser regression checks. Updated the landing pages, chapter sequence and source manifests. See [review notes](project/UNIT_2_REVIEW.md).

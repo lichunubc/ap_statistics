@@ -30,7 +30,7 @@ A **control group** is a comparison group, not necessarily a group receiving not
 
 An **extraneous variable** is a variable other than the explanatory variable of interest that may affect the response. In the coating study, the production batch and initial surface roughness could influence wear.
 
-A **confounding variable** is related to the explanatory variable in a way that makes it difficult to distinguish the explanatory variable's effect from the confounder's effect. For example, if **all** Batch 1 panels receive A and **all** Batch 2 panels receive B, a measured difference could reflect either coating or batch.
+A **confounding variable** is associated with the explanatory variable and can itself influence the response. Their effects can be difficult to separate. For example, if **all** Batch 1 panels receive A and **all** Batch 2 panels receive B, a measured difference could reflect either coating or batch.
 
 Not every extraneous variable is automatically a confounder. Random assignment reduces systematic connections between treatments and other variables; it does not physically remove all variation or guarantee perfectly equal groups in a single experiment. Direct control keeps feasible non-treatment conditions constant.
 
@@ -49,11 +49,13 @@ Blinding can reduce expectation-driven behavior and assessment bias. A **placebo
 
 Consider a *hypothetical add-on* cancer-treatment trial. Every consenting patient continues to receive established standard care. A random allocation compares **standard care plus Drug X** with **standard care plus a matching placebo**. Nothing in this example replaces effective care with an inactive pill. The outcome might be change in a measured tumor response after 12 weeks. Any real trial also requires appropriate consent, oversight, and safety review.
 
+**Which effect does this trial estimate?** It compares the active addition with the placebo addition. To estimate a placebo effect itself, a researcher would also need a comparable group receiving standard care alone.
+
 ## Three designs to recognize {#designs-113}
 
 ### Completely randomized design
 
-Start with one pool of experimental units. Assign the treatments to units entirely at random. For 24 panels, label the panels 01–24, randomly select 12 distinct labels for A, and assign B to the remaining 12. This is a **completely randomized design (CRD)** with fixed group sizes. No blocks are formed.
+Start with one pool of experimental units. Assign the treatments to units entirely at random. For 24 panels, label the panels 01–24, randomly select 12 distinct labels for A, and assign B to the remaining 12. This is a **completely randomized design (CRD)** with fixed group sizes. No blocks are formed. Equal group sizes are convenient but optional. Choosing 10 random labels for A and assigning the other 14 to B would still be a completely randomized design.
 
 ### Randomized block design
 
@@ -68,7 +70,7 @@ When batch contributes substantial response variation, comparing treatments with
 
 ### Matched pairs design
 
-A **matched pairs design** is a special randomized block design with two treatments. Each block is a pair of similar units, and one member is randomly assigned to each treatment. Alternatively, each unit can receive both treatments, with the order randomized when appropriate.
+A **matched pairs design** is a special randomized block design with two treatments. Each block is a pair of similar units, and one member is randomly assigned to each treatment. Alternatively, each unit can receive both treatments, with the order randomized.
 
 Suppose 20 typists test Keyboard A and Keyboard B using comparable passages. Randomly assign 10 typists to try A then B and 10 to try B then A. Each typist provides a paired comparison; differences in baseline typing speed are largely controlled by the matching. **Order effects** are a separate concern: practice or fatigue may affect the second trial, and residual carryover cannot always be removed simply by randomizing the order.
 
@@ -76,16 +78,22 @@ For paired numerical responses, calculate one difference per pair. If the questi
 
 ## Interactive assignment lab {#lab-113}
 
-Explore two legitimate methods of randomly allocating the **same 24 panels**. Twelve panels come from each manufacturing batch. Under the constructed model, Batch 2 tends to have greater wear; Coating B reduces wear by 8 mg on every panel. The simulation reveals what different random allocations can do to an *observed treatment difference*.
+Explore two legitimate methods of randomly allocating the **same 24 panels**. Twelve panels come from each manufacturing batch. Coating B reduces wear by 8 mg on every panel in this model. Each panel also varies slightly from its batch average. Start with Batch 2 wearing 32 mg more on average than Batch 1 under the same coating.
+
+**Predict first.** If more Batch 2 panels receive B than A, will B look more effective or less effective? Try one assignment and check the counts. Then compare 200 assignments under each design. Set the batch difference to zero and compare the **same assignments** again. The comparison replays a fixed set of 200 simulated assignments per design. When does blocking help most?
 
 ~~~{=html}
 <div class="experiment113" data-experiment113>
   <div class="experiment113-controls">
     <label for="e113-method">Allocation method
-      <select id="e113-method" data-e113-method><option value="crd">Completely randomized: 12 A and 12 B overall</option><option value="block">Randomized blocks: 6 A and 6 B per batch</option></select>
+      <select id="e113-method" data-e113-method><option value="crd">Completely randomized</option><option value="block">Blocked by batch</option></select>
+    </label>
+    <label for="e113-gap">Extra wear in Batch 2
+      <select id="e113-gap" data-e113-gap><option value="32">32 mg</option><option value="0">0 mg</option></select>
     </label>
     <div class="experiment113-buttons">
       <button type="button" data-e113-run>Randomly assign</button>
+      <button type="button" data-e113-compare>Compare 200 assignments</button>
       <button type="button" data-e113-reset>Reset</button>
     </div>
   </div>
@@ -94,14 +102,28 @@ Explore two legitimate methods of randomly allocating the **same 24 panels**. Tw
     <p>No assignment yet. Each panel will receive exactly one coating.</p>
   </div>
   <p data-e113-interpret>For each random allocation, compute the mean wear in the B group minus the mean wear in the A group. The simulated causal effect is -8 mg, but the observed difference can vary.</p>
+  <div data-e113-comparison hidden></div>
 </div>
 ~~~
 
-**Without JavaScript:** a valid blocked assignment could give 6 A and 6 B panels in Batch 1 and the same in Batch 2. A completely randomized assignment could by chance put 8 Batch 2 panels in A and only 4 in B, making treatment and batch appear less balanced.
+**Without JavaScript, try this by hand.** Ignore small differences within batches. Under A, panels from the two batches lose 38 and 70 mg. Under B, they lose 30 and 62 mg. Suppose B gets eight Batch 2 panels and four Batch 1 panels, leaving the reverse mix in A. Which coating *appears* better?
+
+<details><summary>Check how an imbalance can reverse the comparison</summary>
+
+$$
+\begin{aligned}
+\bar x_B&=\frac{4(30)+8(62)}{12}\approx 51.33\text{ mg}\\
+\bar x_A&=\frac{8(38)+4(70)}{12}\approx 48.67\text{ mg}
+\end{aligned}
+$$
+
+Using the unrounded means gives $\bar x_B-\bar x_A\approx +2.67$ mg. B appears to wear **more**, even though it reduces wear by 8 mg on every panel. With six panels from each batch in each group, the means are 46 mg for B and 54 mg for A. The difference is now $-8$ mg. Real panels can vary within each batch, so even a balanced allocation may miss the exact effect.
+
+</details>
 
 ## What conclusions can we make? {#scope-113}
 
-A well-implemented, randomized experiment reduces the potential for confounding and allows a **cause-and-effect conclusion** for the experimental units and the specific treatment conditions studied. Replication, direct control, and appropriate masking improve the quality of the evidence.
+A well-implemented, randomized experiment reduces the potential for confounding and allows a **cause-and-effect conclusion** for the experimental units and the specific treatment conditions studied. The design makes a causal comparison possible. To claim evidence of an effect, we still need to judge whether chance assignment alone could plausibly explain the result.
 
 **Generalization is a separate question.** If the tested panels came only from one supplier, random assignment does not prove the coating behaves identically on every possible metal or in every environment. Similarly, human clinical trials often enroll consenting volunteers rather than a random sample of all people; results must be applied cautiously beyond participants.
 
