@@ -155,7 +155,7 @@ A random sample need not resemble the population perfectly in one draw. Repeatin
 | 5 | B | 18 |
 | 6 | C | 24 |
 
-Across repeated *fairly randomized starts*, the average of these possible sample means is $(10+16+22+12+18+24)/6=17$ minutes—the actual population mean. Thus the estimator is **unbiased in this example**, even though a single systematic sample could be as low as 10 or as high as 24 minutes. **Lack of bias does not imply low variability or a representative individual sample.** The periodic roster produces high sampling variability because it selects only one grade each time.
+Across repeated *fairly randomized starts*, the average of these possible sample means is $\frac{10+16+22+12+18+24}{6}=17$ minutes—the actual population mean. Thus the estimator is **unbiased in this example**, even though a single systematic sample could be as low as 10 or as high as 24 minutes. **Lack of bias does not imply low variability or a representative individual sample.** The periodic roster produces high sampling variability because it selects only one grade each time.
 
 ::: {.callout-note collapse="true"}
 ## Optional derivation: why this random-start mean is unbiased here

@@ -111,6 +111,16 @@ with sync_playwright() as pw:
    page.set_viewport_size(dict(width=width,height=900))
    w=page.evaluate('document.documentElement.scrollWidth')
    assert w<=width+2,(t,width,w)
+   if width==320:
+    # Wide Linux system fonts exposed a clipped next link on the hosted runner.
+    style=page.add_style_tag(content='body,nav.page-navigation *:not(i){font-family:"DejaVu Sans",sans-serif!important}')
+    page.evaluate('document.fonts.ready')
+    wide=page.evaluate('document.documentElement.scrollWidth')
+    assert wide<=width+2,(t,width,wide,'wide font')
+    for link in page.locator('nav.page-navigation .pagination-link').all():
+     box=link.bounding_box()
+     assert box and box['x']>=-1 and box['x']+box['width']<=width+1,(t,box)
+    style.evaluate('el=>el.remove()')
   totals['chapters']+=1
   print(t,'ok',flush=True)
  browser.close()

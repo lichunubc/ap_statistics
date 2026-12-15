@@ -137,7 +137,16 @@ With $p=0$ all the mass lies at zero. With $p=1$ all of it lies at $n$. A factor
 
 </details>
 
-**Worked example.** Exactly four makes means the single miss can occur in any of five positions. Consequently $P(X=4)=5(0.70)^4(0.30)=0.36015$. Four makes are more likely than three, even though fewer orders give four.
+**Worked example.** Exactly four makes means the single miss can occur in any of five positions. The probability is
+
+$$
+\begin{aligned}
+P(X=4)&=5(0.70)^4(0.30)\\
+      &=0.36015.
+\end{aligned}
+$$
+
+Four makes are more likely than three, even though fewer orders give four.
 
 ## Shade the counts before using the CDF {#cdf210}
 
@@ -218,7 +227,16 @@ In the [Desmos Graphing Calculator](https://www.desmos.com/calculator), enter `D
 <details class="solution">
 <summary>Check the complement</summary>
 
-For five shots, the only way to make none is FFFFF. Therefore $P(X\ge1)=1-(0.30)^5=0.99757$. Under this model about $99.76\%$ of five-shot sets contain a make.
+For five shots, the only way to make none is FFFFF. Use the complement to find the probability of at least one make.
+
+$$
+\begin{aligned}
+P(X\ge1)&=1-(0.30)^5\\
+        &=0.99757.
+\end{aligned}
+$$
+
+Under this model about $99.76\%$ of five-shot sets contain a make.
 
 </details>
 

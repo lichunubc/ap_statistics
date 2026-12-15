@@ -32,3 +32,29 @@ main .original-answer, main .original-choice, main .original-prompt {
 @media print {
   main .callout .callout-collapse { display: block !important; height: auto !important; }
 }
+
+/* Let a long previous or next title use the full line on small screens. */
+@media screen and (max-width: 520px) {
+  nav.page-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+  }
+  nav.page-navigation .nav-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
+  }
+  nav.page-navigation :is(.pagination-link, .nav-page-text, .chapter-title) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  nav.page-navigation .pagination-link { min-height: 44px; align-items: center; }
+  nav.page-navigation .nav-page-next .pagination-link { justify-content: flex-end; }
+}
+nav.page-navigation .bi-arrow-left-short::before { content: '‹' !important; }
+nav.page-navigation .bi-arrow-right-short::before { content: '›' !important; }
