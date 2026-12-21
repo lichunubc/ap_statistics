@@ -1,0 +1,14 @@
+/* Pair counts on a common baseline. Allow the labels to wrap independently. */
+.u3lab[data-lab=setup] .s35-choices label {flex:1 1 15rem}
+.u3lab[data-lab=setup] .u3-actions button {flex:1 1 12rem}
+.u3lab[data-lab=setup] select:disabled {opacity:1;color:#38565d;background:#ebf3f2}
+.u3lab[data-lab=setup] [data-result] {margin-top:1rem}
+.u3lab[data-lab=setup] [data-design] {margin-top:0}
+.u3lab .s35-row,.u3lab .s35-products {
+  display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;
+  margin:.45rem 0;padding-top:.45rem;
+}
+.u3lab .s35-row {justify-content:space-between;border-top:1px solid #ccdada}
+.u3lab .s35-row > span {white-space:nowrap}
+.u3lab .s35-products {padding-top:0}
+.u3lab[data-lab=setup] [data-verdict][data-pass=false] {color:#873314}

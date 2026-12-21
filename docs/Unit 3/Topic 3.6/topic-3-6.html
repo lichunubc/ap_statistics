@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Topic 3.6 p-Values – AP Statistics: Learning from Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../Unit%204/unit-4.html" rel="next">
+<link href="../Topic%203.5/topic-3-5.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../Unit%201/Shared/assets/site.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.1/assets/foundations.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.3/assets/categorical-tables.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.4/assets/categorical-charts.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.2/assets/variables.css">
+<link rel="stylesheet" href="../../site/assets/navigation.css">
+<link rel="stylesheet" href="../../site/assets/student-presentation.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/practice.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/original-practice.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.7/assets/summary17.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.8/assets/box18.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.9/assets/compare19.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.10/assets/study110.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.11/assets/sampling111.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.12/assets/bias112.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.13/assets/experiment113.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.1/assets/cafe21.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.2/assets/relative22.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.3/assets/sim23.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.4/assets/intro24.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.5/assets/disjoint25.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.6/assets/condition26.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.7/assets/event27.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.8/assets/random28.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.9/assets/expected29.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.10/assets/binomial210.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.11/assets/normal211.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.12/assets/sampling212.css">
+<link rel="stylesheet" href="../Shared/assets/sampling3.css">
+<link rel="stylesheet" href="../Topic%203.3/assets/interval33.css">
+<link rel="stylesheet" href="../Topic%203.4/assets/claims34.css">
+<link rel="stylesheet" href="../Topic%203.5/assets/setup35.css">
+<link rel="stylesheet" href="assets/pvalues36.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-6.html"><span class="chapter-title">Topic 3.6 p-Values</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../..">Maple Hill School</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%201/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 1: Exploring One-Variable Data and Collecting Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.1/topic-1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.1 Introducing Statistics: What Can We Learn from Data?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.2/topic-1-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.2 Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.3/topic-1-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.3 Tabular Representation and Summary Statistics for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.4/topic-1-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.4 Graphical Representations for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.5/topic-1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.5 Graphical Representations for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.6/topic-1-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.6 Descriptions for One Quantitative Variable Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.7/topic-1-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.7 Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.8/topic-1-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.8 Graphical Representations of Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.9/topic-1-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.9 Comparisons of the Distributions for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.10/topic-1-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.10 The Investigative Question Revisited and Data Collection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.11/topic-1-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.11 Random Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.12/topic-1-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.12 Potential Problems with Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.13/topic-1-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.13 Experimental Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Shared/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practice and solutions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%202/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 2: Probability, Random Variables, and Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.1/topic-2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.1 Tabular and Graphical Representations for the Distributions of Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.2/topic-2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.2 Summary Statistics for Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.3/topic-2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.3 Estimating Probabilities Using Simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.4/topic-2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.4 Introduction to Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.5/topic-2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.5 Mutually Exclusive Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.6/topic-2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.6 Conditional Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.7/topic-2-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.7 Independent Events and Unions of Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.8/topic-2-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.8 Introduction to Random Variables and Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.9/topic-2-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.9 Parameters of Random Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.10/topic-2-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.10 The Binomial Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.11/topic-2-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.12/topic-2-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.12 Sampling Distributions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 3: Inference for Categorical Data: Proportions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.1/topic-3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.1 Estimators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.2/topic-3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.2 Sampling Distributions for Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.3/topic-3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.3 Constructing a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.4/topic-3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.4 Justifying a Claim Based on a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.5/topic-3-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.5 Setting Up a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="topic-3-6.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Topic 3.6 p-Values</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%204/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 4: Inference for Quantitative Data: Means</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%205/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 5: Regression Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Problem%20Bank/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problem Bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources and study resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#null36" id="toc-null36" class="nav-link active" data-scroll-target="#null36">Recreate the audit under the null</a></li>
+  <li><a href="#meaning36" id="toc-meaning36" class="nav-link" data-scroll-target="#meaning36">What does a p-value measure?</a></li>
+  <li><a href="#tails36" id="toc-tails36" class="nav-link" data-scroll-target="#tails36">Which observations are at least as extreme?</a></li>
+  <li><a href="#normal36" id="toc-normal36" class="nav-link" data-scroll-target="#normal36">Read a p-value from a normal curve</a></li>
+  <li><a href="#evidence36" id="toc-evidence36" class="nav-link" data-scroll-target="#evidence36">How strong is the evidence?</a></li>
+  <li><a href="#practice36" id="toc-practice36" class="nav-link" data-scroll-target="#practice36">Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-6.html"><span class="chapter-title">Topic 3.6 p-Values</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Topic 3.6 p-Values</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The visitor centre promised to keep long waits below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math>. In a random audit, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits involved a wait of more than six minutes. If the population rate were exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math>, we would expect <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math> long waits.</p>
+<p><strong>Is a shortfall of four surprising?</strong> Before you calculate anything, guess how often a random audit would produce <strong>36 or fewer</strong> long waits if the rate really were <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math>. Once in a hundred audits? Once in four? More than half the time?</p>
+<section id="null36" class="level2">
+<h2 class="anchored" data-anchor-id="null36">Recreate the audit under the null</h2>
+<p>In <a href="../Topic%203.5/topic-3-5.html#setup35">Topic 3.5</a> the manager chose the question before seeing the sample. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> be the proportion of all visits in the new reporting period with a wait longer than six minutes. The hypotheses are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.20</mn><mspace width="2.0em"></mspace><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.20</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_0:p=0.20 \qquad H_a:p&lt;0.20.
+</annotation></semantics></math></p>
+<p>Build a <strong>hypothetical file</strong> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">100{,}000</annotation></semantics></math> visits in which exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">20{,}000</annotation></semantics></math> involved long waits. Take a simple random sample of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits without replacement, record the number of long waits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>, then restore the full file for the next audit. This is the sampling method from <a href="../../Unit%202/Topic%202.12/topic-2-12.html#build212">Topic 2.12</a> with the population set to the null value.</p>
+<ol type="1">
+<li><strong>Draw one</strong> audit. Does it have to contain exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math> long waits? Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math> audits, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math>. Find the centre and locate the observed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math>.</li>
+<li>Predict which bars should count as evidence for <strong>fewer</strong> long waits. Choose <strong>Show tail</strong>. Did you include the bar at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math>?</li>
+<li>Keep the simulated audits and move the observed count down to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>28</mn><annotation encoding="application/x-tex">28</annotation></semantics></math>. Which result gives stronger evidence for the manager’s claim? Return to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> and investigate the questions <strong>more</strong> and <strong>different</strong>.</li>
+</ol>
+<div class="u3lab interactive" data-lab="null">
+<div class="u3-live" hidden="">
+  <div class="u3-actions">
+    <button type="button" data-add="1">Draw one</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" class="primary" data-add="2000">Add 2,000</button>
+    <button type="button" data-reset="">Reset</button>
+  </div>
+  <div class="u3-panel">
+    <div class="pv36-head"><strong>Audits under the null</strong><span data-total=""></span></div>
+    <div data-plot=""></div>
+    <div class="pv36-key" data-key=""></div>
+    <div class="u3-controls">
+      <label>Question
+        <select data-tail="">
+          <option value="less">Fewer than 20%</option>
+          <option value="greater">More than 20%</option>
+          <option value="both">Different from 20%</option>
+        </select>
+      </label>
+      <div data-alt=""></div>
+    </div>
+    <label for="observed36">Observed long waits <span data-count=""></span></label>
+    <input id="observed36" type="range" min="24" max="56" value="36" step="1" data-slider="">
+    <div class="u3-actions">
+      <button type="button" data-shade="" aria-pressed="false" class="primary">Show tail</button>
+      <button type="button" data-example="">Load worked run</button>
+    </div>
+    <div data-outcome="" role="status" aria-live="polite"></div>
+    <details data-details="" hidden="">
+      <summary>View audit frequencies</summary>
+      <div class="u3-freq" role="region" aria-label="Simulated long-wait counts" tabindex="0">
+        
+<table class="compact-table caption-top">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Long waits</th>
+<th data-quarto-table-cell-role="th" scope="col">Audits</th>
+<th data-quarto-table-cell-role="th" scope="col">Counted?</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+      </div>
+    </details>
+  </div>
+  <p class="u3-note">Moving the slider or changing the question keeps your audits. Load worked run replaces them with the same 2,000 audits each time and restores the original question.</p>
+</div>
+<div class="u3-paper">
+<p><strong>On paper.</strong> In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math> simulated audits under the null, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>451</mn><annotation encoding="application/x-tex">451</annotation></semantics></math> had fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> long waits, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>96</mn><annotation encoding="application/x-tex">96</annotation></semantics></math> had exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>929</mn><annotation encoding="application/x-tex">929</annotation></semantics></math> had between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>37</mn><annotation encoding="application/x-tex">37</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>43</mn><annotation encoding="application/x-tex">43</annotation></semantics></math> inclusive, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>524</mn><annotation encoding="application/x-tex">524</annotation></semantics></math> had at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>44</mn><annotation encoding="application/x-tex">44</annotation></semantics></math>. Circle the groups that count for each alternative. Keep the denominator at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math>.</p>
+</div>
+</div>
+<details class="solution">
+<summary>
+Compare your prediction with a reproducible run
+</summary>
+<p>Choose <strong>Load worked run</strong> and <strong>Show tail</strong>. Of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math> simulated audits, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>451</mn><annotation encoding="application/x-tex">451</annotation></semantics></math> had fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> long waits and another <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>96</mn><annotation encoding="application/x-tex">96</annotation></semantics></math> had exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math>. Include both groups.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mn>451</mn><mo>+</mo><mn>96</mn></mrow><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow></mfrac><mo>=</mo><mn>0.2735</mn></mrow><annotation encoding="application/x-tex">
+\frac{451+96}{2{,}000}=0.2735
+</annotation></semantics></math></p>
+<p>That is about one audit in four. With an observed count of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>28</mn><annotation encoding="application/x-tex">28</annotation></semantics></math>, just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> simulated audits had <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>28</mn><annotation encoding="application/x-tex">28</annotation></semantics></math> or fewer long waits, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.018</mn></mrow><annotation encoding="application/x-tex">36/2{,}000=0.018</annotation></semantics></math>. A count of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>28</mn><annotation encoding="application/x-tex">28</annotation></semantics></math> would be much harder to explain under the null.</p>
+<p>Each new run can give a different estimate. Adding simulations reduces simulation noise. It does not increase the number of visits in the actual audit.</p>
+</details>
+</section>
+<section id="meaning36" class="level2">
+<h2 class="anchored" data-anchor-id="meaning36">What does a p-value measure?</h2>
+<p>The <strong>null distribution</strong> describes how a statistic would vary in repeated samples if the null hypothesis were true. For these audits we can count <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> or use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mi>X</mi><mi>/</mi><mn>200</mn></mrow><annotation encoding="application/x-tex">\hat p=X/200</annotation></semantics></math>. Both put the samples in the same order.</p>
+<p>The <strong>p-value</strong> is the probability, assuming <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math> is true, of a test statistic at least as extreme as the observed one in the direction specified by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>a</mi></msub><annotation encoding="application/x-tex">H_a</annotation></semantics></math>. A simulation estimates this probability by counting qualifying samples and dividing by the total number simulated.</p>
+<p><strong>Interpret the worked run.</strong> If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math> of all visits in the reporting period involved long waits, a simple random sample of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits would have an estimated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27.35</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">27.35\%</annotation></semantics></math> chance of including <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> or fewer long waits.</p>
+<p>A result this common under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math> provides little evidence that the population rate is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math>. It leaves the actual rate uncertain. The sample rate of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">18\%</annotation></semantics></math> alone did not settle the manager’s claim in <a href="../Topic%203.4/topic-3-4.html#claim34">Topic 3.4</a> either.</p>
+<p><strong>Check the wording.</strong> A colleague says, “There is a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27.35</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">27.35\%</annotation></semantics></math> probability that the centre’s true rate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math>.” What did the colleague reverse?</p>
+<details class="solution">
+<summary>
+Separate the assumption from the random outcome
+</summary>
+<p>The simulation fixed the population rate at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math> for <strong>every</strong> draw. The sample counts varied. We estimated the chance of a count at or below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> under that assumption. We never drew possible values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, so the simulation cannot assign a probability to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math> itself.</p>
+<p>Another mistake is to report <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>96</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.048</mn></mrow><annotation encoding="application/x-tex">96/2{,}000=0.048</annotation></semantics></math>. That counts only exact ties and leaves out every sample with fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> long waits.</p>
+</details>
+</section>
+<section id="tails36" class="level2">
+<h2 class="anchored" data-anchor-id="tails36">Which observations are at least as extreme?</h2>
+<p>Imagine three teams chose different questions <strong>before</strong> sampling. Each happened to observe <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> long waits. For the two-sided question, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> is four below the null centre of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math>, so the mirror cutoff is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>44</mn><annotation encoding="application/x-tex">44</annotation></semantics></math>, four above it. Using the centred statistic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>−</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">X-40</annotation></semantics></math>, we count results with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>X</mi><mo>−</mo><mn>40</mn><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">|X-40|\ge 4</annotation></semantics></math>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Team’s alternative</th>
+<th style="text-align: left;">Counts to include</th>
+<th style="text-align: right;">Worked run</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">p&lt;0.20</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">X\le36</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>547</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">547/2{,}000</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">p&gt;0.20</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≥</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">X\ge36</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>549</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}549/2{,}000</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">p\ne0.20</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">X\le36</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≥</mo><mn>44</mn></mrow><annotation encoding="application/x-tex">X\ge44</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>071</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}071/2{,}000</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why don’t the two one-sided answers add to one?</strong> The simulations with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">X=36</annotation></semantics></math> qualify in both one-sided questions. The right tail includes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> even though it is <strong>below</strong> the null centre. The team’s question determines the direction.</p>
+<p>For the two-sided question, add the actual counts in the two tails, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>547</mn><mo>+</mo><mn>524</mn></mrow><annotation encoding="application/x-tex">547+524</annotation></semantics></math>. A finite simulation can be uneven, and the null distribution of counts need not be perfectly symmetric. If the observation were exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math>, every audit would be at least as far from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math> as the observation. Count each audit once.</p>
+<p>Choose the alternative before collecting evidence. Picking whichever tail looks smaller after seeing the result changes the question.</p>
+</section>
+<section id="normal36" class="level2">
+<h2 class="anchored" data-anchor-id="normal36">Read a p-value from a normal curve</h2>
+<p>Sometimes a problem gives a standardized test statistic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><annotation encoding="application/x-tex">z_{\mathrm{obs}}</annotation></semantics></math>. Use the standard normal model when it is appropriate. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> represents the statistic under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>. A negative observed value falls to the left of zero.</p>
+<p><strong>Predict first.</strong> A test gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>1.50</mn></mrow><annotation encoding="application/x-tex">z_{\mathrm{obs}}=-1.50</annotation></semantics></math>. Which question gives a p-value larger than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>? Which gives two shaded tails? Try all three, then move the observation to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1.50</mn></mrow><annotation encoding="application/x-tex">+1.50</annotation></semantics></math>.</p>
+<div class="u3lab interactive" data-lab="normal">
+<div class="u3-live" hidden="">
+  <div class="u3-controls">
+    <label>Alternative
+      <select data-direction="">
+        <option value="less">Less than</option>
+        <option value="greater">Greater than</option>
+        <option value="both">Different from</option>
+      </select>
+    </label>
+    <label>Observed statistic
+      <select data-z="">
+        <option value="-2">−2.00</option><option value="-1.5" selected="">−1.50</option>
+        <option value="0">0.00</option><option value="1.5">+1.50</option><option value="2">+2.00</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-panel">
+    <div class="pv36-head"><strong>Standard normal model</strong><span data-hypothesis=""></span></div>
+    <div data-curve=""></div>
+    <div class="u3-actions">
+      <button type="button" class="primary" data-area="" aria-pressed="false">Reveal area</button>
+      <button type="button" data-reset="">Reset</button>
+    </div>
+    <div data-probability="" role="status"></div>
+  </div>
+</div>
+<div class="u3-paper">
+<p><strong>On paper.</strong> Draw a bell curve centred at zero. Mark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.50</mn></mrow><annotation encoding="application/x-tex">-1.50</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.50</mn><annotation encoding="application/x-tex">1.50</annotation></semantics></math>. The area left of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.50</mn></mrow><annotation encoding="application/x-tex">-1.50</annotation></semantics></math> is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math>. Shade the correct region for each alternative before reading the table below.</p>
+</div>
+</div>
+<p><strong>Worked example.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mi>−</mi><mn>1.50</mn></mrow><annotation encoding="application/x-tex">z_{\mathrm{obs}}=-1.50</annotation></semantics></math>, the left-tail area is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math>. The right-tail area is the complement. For a two-sided alternative the normal curve is symmetric, so the two outer tails have equal areas.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Alternative</th>
+<th style="text-align: left;">Probability</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p&lt;p_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.50</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Z\le-1.50)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p&gt;p_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≥</mo><mi>−</mi><mn>1.50</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Z\ge-1.50)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9332</mn><annotation encoding="application/x-tex">0.9332</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">p\ne p_0</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="postfix">|</mo><mo>≥</mo><mn>1.50</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\lvert Z\rvert\ge1.50)</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1336</mn><annotation encoding="application/x-tex">0.1336</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For any observed statistic, the two-sided normal probability is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≥</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>z</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(Z\le -|z_{\mathrm{obs}}|)+P(Z\ge |z_{\mathrm{obs}}|).
+</annotation></semantics></math></p>
+<p>Doubling the smaller <strong>normal</strong> tail works because of symmetry. If the observed statistic changes sign, the two one-sided areas exchange places. The two-sided area stays the same.</p>
+</section>
+<section id="evidence36" class="level2">
+<h2 class="anchored" data-anchor-id="evidence36">How strong is the evidence?</h2>
+<p><strong>Worked example.</strong> A transit agency claims that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math> of its departures are on time. Two independent audits investigate whether the rate has fallen. Each uses a random sample of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math> departures from a very large timetable. The first audit reports a p-value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.3085</mn><annotation encoding="application/x-tex">0.3085</annotation></semantics></math> and the second reports <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0062</mn><annotation encoding="application/x-tex">0.0062</annotation></semantics></math>. Which gives stronger evidence, and can either establish that the agency’s claim is exactly true?</p>
+<details class="solution">
+<summary>
+Explain the two results to the transit agency
+</summary>
+<p>The second audit gives stronger evidence that the on-time rate is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>. If the population rate were <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>, the chance of an on-time sample proportion as low as or lower than the second audit’s would be about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.62</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.62\%</annotation></semantics></math>.</p>
+<p>The first audit’s result would be quite ordinary under the null. It provides little evidence of a decrease. A large p-value cannot establish that the rate equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>. A p-value also does not say how many percentage points the rate changed. For the size and precision of the difference, look at the estimate and an interval.</p>
+</details>
+<p><strong>Write your own conclusion.</strong> For the original visitor-centre audit, include the assumed population rate, the sample size, the outcome counted in the tail and what the evidence says about the goal.</p>
+<details class="solution">
+<summary>
+One possible report
+</summary>
+<p>If one fifth of all visits involved waits longer than six minutes, about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>27</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">27\%</annotation></semantics></math> of random samples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits would include <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> or fewer such waits, according to the worked simulation. The audit gives little evidence that the centre brought the proportion below one fifth.</p>
+</details>
+</section>
+<section id="practice36" class="level2">
+<h2 class="anchored" data-anchor-id="practice36">Practice</h2>
+<section class="original-practice" data-original-practice="3.6" data-bank-url="../../Problem%20Bank/original/unit-3/topic-3-6.json">
+<p class="original-loading">Loading practice…</p>
+<template data-practice-rich="" data-bank-revision="1.0">
+<article data-practice-id="MHS-U3-T36-001">
+<div data-field="prompt"><p>A theatre tests
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_0:p=0.50</annotation></semantics></math>
+against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_a:p&gt;0.50</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the proportion of all its members who prefer matinees. In a random
+sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+prefer matinees. A simulation under the null gives a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.028</mn><annotation encoding="application/x-tex">0.028</annotation></semantics></math>.
+What does this mean?</p></div>
+<div data-field="hint"><p>What does the simulation hold fixed? Which counts give at least as
+much support for the alternative?</p></div>
+<div data-field="solution"><p><strong>D.</strong> Assume half of all members prefer matinees. For
+random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+drawn the same way, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+would have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+or more members preferring matinees. The alternative points up, so the
+observed count and larger counts qualify. The simulation assumes the
+null value in every run and cannot assign a probability to that
+assumption.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+chance that exactly half of all members prefer matinees.</p></div>
+<div data-field="option-B"><p>If half prefer matinees, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+of such samples would have exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+preferring them.</p></div>
+<div data-field="option-C"><p>If half prefer matinees, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+of such samples would have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+or fewer preferring them.</p></div>
+<div data-field="option-D"><p>If half prefer matinees, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+of such samples would have at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+preferring them.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-002">
+<div data-field="prompt"><p>An orchard tests whether the proportion of bruised apples is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.12</mn><annotation encoding="application/x-tex">0.12</annotation></semantics></math>.
+The observed test statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.8</mn></mrow><annotation encoding="application/x-tex">+0.8</annotation></semantics></math>.
+For the standard normal null model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.7881</mn></mrow><annotation encoding="application/x-tex">P(Z\le0.8)\approx 0.7881</annotation></semantics></math>.
+Which area gives the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value?</p></div>
+<div data-field="hint"><p>Which direction was specified before inspecting the apples? Keep the
+observed statistic where it is.</p></div>
+<div data-field="solution"><p><strong>B.</strong> The alternative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">p&lt;0.12</annotation></semantics></math>
+makes smaller statistics more favourable to the claim. Starting at the
+observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.8</mn></mrow><annotation encoding="application/x-tex">+0.8</annotation></semantics></math>,
+include all values to its left. The area is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7881</mn><annotation encoding="application/x-tex">0.7881</annotation></semantics></math>.
+A positive statistic points away from a decrease, so a large left-tail
+probability makes sense.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≥</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.2119</mn></mrow><annotation encoding="application/x-tex">P(Z\ge0.8)\approx 0.2119</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.7881</mn></mrow><annotation encoding="application/x-tex">P(Z\le0.8)\approx 0.7881</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.2119</mn></mrow><annotation encoding="application/x-tex">P(Z\le-0.8)\approx 0.2119</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.4237</mn></mrow><annotation encoding="application/x-tex">P(|Z|\ge0.8)\approx 0.4237</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-003">
+<div data-field="prompt"><p>For a test of whether a neighbourhood’s recycling proportion differs
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.60</mn><annotation encoding="application/x-tex">0.60</annotation></semantics></math>,
+the observed statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">-1.5</annotation></semantics></math>.
+The null distribution is continuous and symmetric about zero, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.0668</mn></mrow><annotation encoding="application/x-tex">P(Z\le-1.5)=0.0668</annotation></semantics></math>.
+Which event and probability describe the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value?</p></div>
+<div data-field="hint"><p>Find the point on the opposite side of zero that is just as far from
+zero as the observed result.</p></div>
+<div data-field="solution"><p><strong>A.</strong> Either a decrease or an increase would answer the
+question. Count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\le-1.5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≥</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\ge1.5</annotation></semantics></math>.
+Symmetry gives each tail area
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math>.
+Because the events cannot overlap, the probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.0668</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.1336</mn></mrow><annotation encoding="application/x-tex">2(0.0668)=0.1336</annotation></semantics></math>.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">|Z|\ge1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1336</mn><annotation encoding="application/x-tex">0.1336</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\le-1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">|Z|\le1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8664</mn><annotation encoding="application/x-tex">0.8664</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≥</mo><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\ge-1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9332</mn><annotation encoding="application/x-tex">0.9332</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-004">
+<div data-field="prompt"><p>A cereal maker asks whether more than half of customers prefer a new
+flavour. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+randomly sampled customers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>
+prefer it. In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}000</annotation></semantics></math>
+samples of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+simulated with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">p=0.50</annotation></semantics></math>,
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>
+samples have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>
+successes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+have more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>.
+Estimate the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.</p></div>
+<div data-field="hint"><p>Mark every qualifying simulated sample. What counts as one
+repetition?</p></div>
+<div data-field="solution"><p><strong>C.</strong> Assuming half of customers prefer the new
+flavour, the estimated chance of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>
+preferences in a random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mi>/</mi><mn>1</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.021</mn></mrow><annotation encoding="application/x-tex">21/1{,}000=0.021</annotation></semantics></math>.
+This includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>
+ties and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+larger results. Each simulated sample contributes one result.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.007</mn><annotation encoding="application/x-tex">0.007</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.014</mn><annotation encoding="application/x-tex">0.014</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.021</mn><annotation encoding="application/x-tex">0.021</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.840</mn><annotation encoding="application/x-tex">0.840</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-005">
+<div data-field="prompt"><p>A radio station suspects fewer than half its listeners use its app. A
+random sample gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+users among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+listeners. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math>
+simulations of samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">p=0.50</annotation></semantics></math>,
+the counts were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>115</mn><annotation encoding="application/x-tex">115</annotation></semantics></math>
+samples below seven users,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>148</mn><annotation encoding="application/x-tex">148</annotation></semantics></math>
+at seven and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>737</mn></mrow><annotation encoding="application/x-tex">1{,}737</annotation></semantics></math>
+above seven. Which estimate matches the claim?</p></div>
+<div data-field="hint"><p>Translate “fewer than half” into a direction. Treat a sample matching
+the observation as equally extreme.</p></div>
+<div data-field="solution"><p><strong>B.</strong> Under the assumption that half the listeners use
+the app, samples with seven users or fewer favour the proposed decrease
+at least as strongly as the observation. There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>115</mn><mo>+</mo><mn>148</mn><mo>=</mo><mn>263</mn></mrow><annotation encoding="application/x-tex">115+148=263</annotation></semantics></math>
+such samples. The estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>263</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.1315</mn></mrow><annotation encoding="application/x-tex">263/2{,}000=0.1315</annotation></semantics></math>.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0575</mn><annotation encoding="application/x-tex">0.0575</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1315</mn><annotation encoding="application/x-tex">0.1315</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8685</mn><annotation encoding="application/x-tex">0.8685</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9425</mn><annotation encoding="application/x-tex">0.9425</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-006">
+<div data-field="prompt"><p>A test asks whether the proportion choosing route A differs from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>.
+The observed standardized statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">+2.0</annotation></semantics></math>.
+Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">5{,}000</annotation></semantics></math>
+simulated null statistics,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>143</mn><annotation encoding="application/x-tex">143</annotation></semantics></math>
+are at or below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">-2.0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>136</mn><annotation encoding="application/x-tex">136</annotation></semantics></math>
+are at or above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">+2.0</annotation></semantics></math>.
+Which estimate uses all the qualifying results exactly as simulated?</p></div>
+<div data-field="hint"><p>Two tails can have different observed counts even when the underlying
+model is symmetric.</p></div>
+<div data-field="solution"><p><strong>A.</strong> For a two-sided alternative, include all
+simulated values with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">|z|\ge2.0</annotation></semantics></math>.
+The two tails contain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>143</mn><mo>+</mo><mn>136</mn><mo>=</mo><mn>279</mn></mrow><annotation encoding="application/x-tex">143+136=279</annotation></semantics></math>
+values. The estimated probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>279</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.0558</mn></mrow><annotation encoding="application/x-tex">279/5{,}000=0.0558</annotation></semantics></math>.
+Doubling the right count would replace the observed left count with an
+estimate, even though both are available.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0558</mn><annotation encoding="application/x-tex">0.0558</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0544</mn><annotation encoding="application/x-tex">0.0544</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0272</mn><annotation encoding="application/x-tex">0.0272</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9442</mn><annotation encoding="application/x-tex">0.9442</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-007">
+<div data-field="prompt"><p>Two districts independently investigate whether more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30\%</annotation></semantics></math>
+of households compost. Each uses a valid right-sided test with its own
+random sample. District R reports a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.003</mn><annotation encoding="application/x-tex">0.003</annotation></semantics></math>
+and District S reports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.032</mn><annotation encoding="application/x-tex">0.032</annotation></semantics></math>.
+Which comparison follows from these results alone?</p></div>
+<div data-field="hint"><p>Separate the strength of evidence within each district from a
+comparison of the two true proportions.</p></div>
+<div data-field="solution"><p><strong>C.</strong> Under a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30\%</annotation></semantics></math>
+composting rate in each respective district, the chance of a result at
+least as far in the proposed direction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.3\%</annotation></semantics></math>
+for R and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">3.2\%</annotation></semantics></math>
+for S. The smaller probability in R means stronger evidence for its
+alternative. Different sample sizes could contribute to the difference
+in evidence.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>R must have a larger true composting proportion than S.</p></div>
+<div data-field="option-B"><p>S has stronger evidence because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.032</mn><annotation encoding="application/x-tex">0.032</annotation></semantics></math>
+is larger.</p></div>
+<div data-field="option-C"><p>R has stronger statistical evidence that its composting proportion
+exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>.</p></div>
+<div data-field="option-D"><p>There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.3\%</annotation></semantics></math>
+chance that R’s true proportion equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-008">
+<div data-field="prompt"><p>A random audit asks whether the proportion of invoices paid early has
+changed from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.40</mn><annotation encoding="application/x-tex">0.40</annotation></semantics></math>.
+A valid two-sided test gives a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.74</mn><annotation encoding="application/x-tex">0.74</annotation></semantics></math>.
+A manager announces that the audit has confirmed the rate stayed exactly
+the same. Which response is best supported?</p></div>
+<div data-field="hint"><p>If the old rate still held, would a result at least this far from the
+null centre be surprising?</p></div>
+<div data-field="solution"><p><strong>D.</strong> Assuming
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">40\%</annotation></semantics></math>
+of all current invoices are paid early, the probability of a test
+statistic at least as far from zero in either direction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.74</mn><annotation encoding="application/x-tex">0.74</annotation></semantics></math>.
+Such results are common under this assumption. The audit gives little
+evidence of a change and cannot establish exact equality. Small changes
+could be hard to detect.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The manager is correct because the probability of no change is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>74</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">74\%</annotation></semantics></math>.</p></div>
+<div data-field="option-B"><p>A change has probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">26\%</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.74</mn><mo>=</mo><mn>0.26</mn></mrow><annotation encoding="application/x-tex">1-0.74=0.26</annotation></semantics></math>.</p></div>
+<div data-field="option-C"><p>There is convincing evidence of a change because most simulated
+results would be more extreme.</p></div>
+<div data-field="option-D"><p>The audit gives little evidence of a change and leaves the exact rate
+uncertain.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T36-009">
+<div data-field="prompt"><p><strong>Refillable containers.</strong> A market wants evidence that
+fewer than half its shoppers bring a refillable container. A simple
+random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+shoppers includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+who do. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+be the proportion of all shoppers at this market who bring one. A class
+simulates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">10{,}000</annotation></semantics></math>
+samples of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+assuming
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">p=0.50</annotation></semantics></math>.
+The number bringing a container in each sample is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&lt;</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X&lt;30</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>92</mn><annotation encoding="application/x-tex">92</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X=30</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>74</mn><annotation encoding="application/x-tex">74</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">31\le X\le49</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>,</mo><mn>676</mn></mrow><annotation encoding="application/x-tex">9{,}676</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">X=50</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&gt;</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">X&gt;50</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>88</mn><annotation encoding="application/x-tex">88</annotation></semantics></math>
+samples</li>
+</ul>
+<p><strong>(a)</strong> State the hypotheses. Explain why the class used
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>
+instead of the sample proportion for its simulation.</p>
+<p><strong>(b)</strong> Estimate the one-sided
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.
+Interpret it in context and describe the evidence for the market’s
+claim.</p>
+<p><strong>(c)</strong> Suppose a second team had originally asked
+whether the proportion differed from half in either direction. Identify
+both extreme regions and estimate its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+using the same runs. Explain why the estimate need not exactly double
+your answer to (b).</p>
+<p><strong>(d)</strong> Another market conducts its own test for a
+decrease from half and reports a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.46</mn><annotation encoding="application/x-tex">0.46</annotation></semantics></math>.
+A student says this confirms that exactly half there bring a container
+and that the two markets must have different rates. Evaluate each
+statement.</p></div>
+<div data-field="hint"><p>Locate the null centre on the count scale. Mark the observed distance
+on both sides and include results exactly at each cutoff.</p></div>
+<div data-field="solution"><p><strong>(a)</strong> Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_0:p=0.50</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_a:p&lt;0.50</annotation></semantics></math>.
+We need to know what sample counts would occur if half of all shoppers
+brought a container. Simulating from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>30</mn><mi>/</mi><mn>80</mn><mo>=</mo><mn>0.375</mn></mrow><annotation encoding="application/x-tex">\hat p=30/80=0.375</annotation></semantics></math>
+would centre the model at the observed rate, answering a different
+question.</p>
+<p><strong>(b)</strong> Include
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X\le30</annotation></semantics></math>.
+There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>92</mn><mo>+</mo><mn>74</mn><mo>=</mo><mn>166</mn></mrow><annotation encoding="application/x-tex">92+74=166</annotation></semantics></math>
+qualifying runs, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>166</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.0166</mn></mrow><annotation encoding="application/x-tex">166/10{,}000=0.0166</annotation></semantics></math>.
+If half of all shoppers bring a container, the estimated probability
+that a random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+or fewer who do is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.66</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.66\%</annotation></semantics></math>.
+This would be unusual and gives strong evidence that the market’s
+proportion is below half.</p>
+<p><strong>(c)</strong> Under the null the expected count is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo stretchy="false" form="prefix">(</mo><mn>0.50</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">80(0.50)=40</annotation></semantics></math>.
+Thirty is ten below it, so the matching upper cutoff is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>.
+Include
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X\le30</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≥</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">X\ge50</annotation></semantics></math>.
+The upper tail has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mo>+</mo><mn>88</mn><mo>=</mo><mn>158</mn></mrow><annotation encoding="application/x-tex">70+88=158</annotation></semantics></math>
+runs. Together the tails give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>324</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.0324</mn></mrow><annotation encoding="application/x-tex">324/10{,}000=0.0324</annotation></semantics></math>.
+Random simulation variation makes the two observed tail counts unequal
+even under a symmetric null model.</p>
+<p><strong>(d)</strong> A value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.46</mn><annotation encoding="application/x-tex">0.46</annotation></semantics></math>
+gives little evidence of a decrease at the other market. If half there
+bring a container, a result at least as far in the proposed direction is
+quite common. This leaves the exact rate uncertain. The two studies each
+compare one rate with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>.
+Different strengths of evidence against one benchmark cannot establish a
+difference between the two market rates.</p></div>
+<div data-field="rubric"><p><strong>Self-check (10 points).</strong> Award 2 for (a), one for
+both hypotheses and one for the null model explanation. Award 3 for (b),
+one each for the inclusive fraction, conditional interpretation with
+population and sample size, and evidence in context. Award 3 for (c),
+one each for the two cutoffs with reasoning, combined estimate and
+simulation variation. Award 2 for (d), one for explaining the limits of
+a large p-value and one for explaining why the tests do not directly
+compare markets.</p></div>
+</article>
+</template><noscript><div class="original-nojs"><ol>
+<li><strong>Question 1</strong><p>A theatre tests
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_0:p=0.50</annotation></semantics></math>
+against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_a:p&gt;0.50</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is the proportion of all its members who prefer matinees. In a random
+sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+prefer matinees. A simulation under the null gives a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.028</mn><annotation encoding="application/x-tex">0.028</annotation></semantics></math>.
+What does this mean?</p>
+<div><strong>A.</strong> <p>There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+chance that exactly half of all members prefer matinees.</p></div>
+<div><strong>B.</strong> <p>If half prefer matinees, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+of such samples would have exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+preferring them.</p></div>
+<div><strong>C.</strong> <p>If half prefer matinees, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+of such samples would have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+or fewer preferring them.</p></div>
+<div><strong>D.</strong> <p>If half prefer matinees, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+of such samples would have at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+preferring them.</p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> Assume half of all members prefer matinees. For
+random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+drawn the same way, about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.8</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2.8\%</annotation></semantics></math>
+would have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+or more members preferring matinees. The alternative points up, so the
+observed count and larger counts qualify. The simulation assumes the
+null value in every run and cannot assign a probability to that
+assumption.</p>
+</details></li>
+<li><strong>Question 2</strong><p>An orchard tests whether the proportion of bruised apples is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.12</mn><annotation encoding="application/x-tex">0.12</annotation></semantics></math>.
+The observed test statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.8</mn></mrow><annotation encoding="application/x-tex">+0.8</annotation></semantics></math>.
+For the standard normal null model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.7881</mn></mrow><annotation encoding="application/x-tex">P(Z\le0.8)\approx 0.7881</annotation></semantics></math>.
+Which area gives the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≥</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.2119</mn></mrow><annotation encoding="application/x-tex">P(Z\ge0.8)\approx 0.2119</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.7881</mn></mrow><annotation encoding="application/x-tex">P(Z\le0.8)\approx 0.7881</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.2119</mn></mrow><annotation encoding="application/x-tex">P(Z\le-0.8)\approx 0.2119</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>0.8</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.4237</mn></mrow><annotation encoding="application/x-tex">P(|Z|\ge0.8)\approx 0.4237</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> The alternative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">p&lt;0.12</annotation></semantics></math>
+makes smaller statistics more favourable to the claim. Starting at the
+observed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.8</mn></mrow><annotation encoding="application/x-tex">+0.8</annotation></semantics></math>,
+include all values to its left. The area is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7881</mn><annotation encoding="application/x-tex">0.7881</annotation></semantics></math>.
+A positive statistic points away from a decrease, so a large left-tail
+probability makes sense.</p>
+</details></li>
+<li><strong>Question 3</strong><p>For a test of whether a neighbourhood’s recycling proportion differs
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.60</mn><annotation encoding="application/x-tex">0.60</annotation></semantics></math>,
+the observed statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">-1.5</annotation></semantics></math>.
+The null distribution is continuous and symmetric about zero, with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.5</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.0668</mn></mrow><annotation encoding="application/x-tex">P(Z\le-1.5)=0.0668</annotation></semantics></math>.
+Which event and probability describe the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">|Z|\ge1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1336</mn><annotation encoding="application/x-tex">0.1336</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\le-1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">|Z|\le1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8664</mn><annotation encoding="application/x-tex">0.8664</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≥</mo><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\ge-1.5</annotation></semantics></math>,
+with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9332</mn><annotation encoding="application/x-tex">0.9332</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> Either a decrease or an increase would answer the
+question. Count
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\le-1.5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>≥</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">Z\ge1.5</annotation></semantics></math>.
+Symmetry gives each tail area
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0668</mn><annotation encoding="application/x-tex">0.0668</annotation></semantics></math>.
+Because the events cannot overlap, the probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.0668</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.1336</mn></mrow><annotation encoding="application/x-tex">2(0.0668)=0.1336</annotation></semantics></math>.</p>
+</details></li>
+<li><strong>Question 4</strong><p>A cereal maker asks whether more than half of customers prefer a new
+flavour. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+randomly sampled customers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>
+prefer it. In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}000</annotation></semantics></math>
+samples of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+simulated with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">p=0.50</annotation></semantics></math>,
+exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>
+samples have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>
+successes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+have more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>.
+Estimate the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.007</mn><annotation encoding="application/x-tex">0.007</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.014</mn><annotation encoding="application/x-tex">0.014</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.021</mn><annotation encoding="application/x-tex">0.021</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.840</mn><annotation encoding="application/x-tex">0.840</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> Assuming half of customers prefer the new
+flavour, the estimated chance of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math>
+preferences in a random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mi>/</mi><mn>1</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.021</mn></mrow><annotation encoding="application/x-tex">21/1{,}000=0.021</annotation></semantics></math>.
+This includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>
+ties and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+larger results. Each simulated sample contributes one result.</p>
+</details></li>
+<li><strong>Question 5</strong><p>A radio station suspects fewer than half its listeners use its app. A
+random sample gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>
+users among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+listeners. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math>
+simulations of samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">p=0.50</annotation></semantics></math>,
+the counts were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>115</mn><annotation encoding="application/x-tex">115</annotation></semantics></math>
+samples below seven users,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>148</mn><annotation encoding="application/x-tex">148</annotation></semantics></math>
+at seven and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>737</mn></mrow><annotation encoding="application/x-tex">1{,}737</annotation></semantics></math>
+above seven. Which estimate matches the claim?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0575</mn><annotation encoding="application/x-tex">0.0575</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1315</mn><annotation encoding="application/x-tex">0.1315</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8685</mn><annotation encoding="application/x-tex">0.8685</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9425</mn><annotation encoding="application/x-tex">0.9425</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> Under the assumption that half the listeners use
+the app, samples with seven users or fewer favour the proposed decrease
+at least as strongly as the observation. There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>115</mn><mo>+</mo><mn>148</mn><mo>=</mo><mn>263</mn></mrow><annotation encoding="application/x-tex">115+148=263</annotation></semantics></math>
+such samples. The estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>263</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.1315</mn></mrow><annotation encoding="application/x-tex">263/2{,}000=0.1315</annotation></semantics></math>.</p>
+</details></li>
+<li><strong>Question 6</strong><p>A test asks whether the proportion choosing route A differs from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>.
+The observed standardized statistic is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">+2.0</annotation></semantics></math>.
+Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">5{,}000</annotation></semantics></math>
+simulated null statistics,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>143</mn><annotation encoding="application/x-tex">143</annotation></semantics></math>
+are at or below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">-2.0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>136</mn><annotation encoding="application/x-tex">136</annotation></semantics></math>
+are at or above
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2.0</mn></mrow><annotation encoding="application/x-tex">+2.0</annotation></semantics></math>.
+Which estimate uses all the qualifying results exactly as simulated?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0558</mn><annotation encoding="application/x-tex">0.0558</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0544</mn><annotation encoding="application/x-tex">0.0544</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0272</mn><annotation encoding="application/x-tex">0.0272</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9442</mn><annotation encoding="application/x-tex">0.9442</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> For a two-sided alternative, include all
+simulated values with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">|z|\ge2.0</annotation></semantics></math>.
+The two tails contain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>143</mn><mo>+</mo><mn>136</mn><mo>=</mo><mn>279</mn></mrow><annotation encoding="application/x-tex">143+136=279</annotation></semantics></math>
+values. The estimated probability is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>279</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.0558</mn></mrow><annotation encoding="application/x-tex">279/5{,}000=0.0558</annotation></semantics></math>.
+Doubling the right count would replace the observed left count with an
+estimate, even though both are available.</p>
+</details></li>
+<li><strong>Question 7</strong><p>Two districts independently investigate whether more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30\%</annotation></semantics></math>
+of households compost. Each uses a valid right-sided test with its own
+random sample. District R reports a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.003</mn><annotation encoding="application/x-tex">0.003</annotation></semantics></math>
+and District S reports
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.032</mn><annotation encoding="application/x-tex">0.032</annotation></semantics></math>.
+Which comparison follows from these results alone?</p>
+<div><strong>A.</strong> <p>R must have a larger true composting proportion than S.</p></div>
+<div><strong>B.</strong> <p>S has stronger evidence because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.032</mn><annotation encoding="application/x-tex">0.032</annotation></semantics></math>
+is larger.</p></div>
+<div><strong>C.</strong> <p>R has stronger statistical evidence that its composting proportion
+exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>.</p></div>
+<div><strong>D.</strong> <p>There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.3\%</annotation></semantics></math>
+chance that R’s true proportion equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>.</p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> Under a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30\%</annotation></semantics></math>
+composting rate in each respective district, the chance of a result at
+least as far in the proposed direction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.3\%</annotation></semantics></math>
+for R and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">3.2\%</annotation></semantics></math>
+for S. The smaller probability in R means stronger evidence for its
+alternative. Different sample sizes could contribute to the difference
+in evidence.</p>
+</details></li>
+<li><strong>Question 8</strong><p>A random audit asks whether the proportion of invoices paid early has
+changed from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.40</mn><annotation encoding="application/x-tex">0.40</annotation></semantics></math>.
+A valid two-sided test gives a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.74</mn><annotation encoding="application/x-tex">0.74</annotation></semantics></math>.
+A manager announces that the audit has confirmed the rate stayed exactly
+the same. Which response is best supported?</p>
+<div><strong>A.</strong> <p>The manager is correct because the probability of no change is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>74</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">74\%</annotation></semantics></math>.</p></div>
+<div><strong>B.</strong> <p>A change has probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>26</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">26\%</annotation></semantics></math>
+because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.74</mn><mo>=</mo><mn>0.26</mn></mrow><annotation encoding="application/x-tex">1-0.74=0.26</annotation></semantics></math>.</p></div>
+<div><strong>C.</strong> <p>There is convincing evidence of a change because most simulated
+results would be more extreme.</p></div>
+<div><strong>D.</strong> <p>The audit gives little evidence of a change and leaves the exact rate
+uncertain.</p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> Assuming
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">40\%</annotation></semantics></math>
+of all current invoices are paid early, the probability of a test
+statistic at least as far from zero in either direction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.74</mn><annotation encoding="application/x-tex">0.74</annotation></semantics></math>.
+Such results are common under this assumption. The audit gives little
+evidence of a change and cannot establish exact equality. Small changes
+could be hard to detect.</p>
+</details></li>
+<li><strong>Question 9</strong><p><strong>Refillable containers.</strong> A market wants evidence that
+fewer than half its shoppers bring a refillable container. A simple
+random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+shoppers includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+who do. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+be the proportion of all shoppers at this market who bring one. A class
+simulates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">10{,}000</annotation></semantics></math>
+samples of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+assuming
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">p=0.50</annotation></semantics></math>.
+The number bringing a container in each sample is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.</p>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&lt;</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X&lt;30</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>92</mn><annotation encoding="application/x-tex">92</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X=30</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>74</mn><annotation encoding="application/x-tex">74</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">31\le X\le49</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>,</mo><mn>676</mn></mrow><annotation encoding="application/x-tex">9{,}676</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">X=50</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>
+samples</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>&gt;</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">X&gt;50</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>88</mn><annotation encoding="application/x-tex">88</annotation></semantics></math>
+samples</li>
+</ul>
+<p><strong>(a)</strong> State the hypotheses. Explain why the class used
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>
+instead of the sample proportion for its simulation.</p>
+<p><strong>(b)</strong> Estimate the one-sided
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value.
+Interpret it in context and describe the evidence for the market’s
+claim.</p>
+<p><strong>(c)</strong> Suppose a second team had originally asked
+whether the proportion differed from half in either direction. Identify
+both extreme regions and estimate its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+using the same runs. Explain why the estimate need not exactly double
+your answer to (b).</p>
+<p><strong>(d)</strong> Another market conducts its own test for a
+decrease from half and reports a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-value
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.46</mn><annotation encoding="application/x-tex">0.46</annotation></semantics></math>.
+A student says this confirms that exactly half there bring a container
+and that the two markets must have different rates. Evaluate each
+statement.</p>
+<details><summary>Show solution</summary><p><strong>(a)</strong> Use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><mi>p</mi><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_0:p=0.50</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">H_a:p&lt;0.50</annotation></semantics></math>.
+We need to know what sample counts would occur if half of all shoppers
+brought a container. Simulating from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mn>30</mn><mi>/</mi><mn>80</mn><mo>=</mo><mn>0.375</mn></mrow><annotation encoding="application/x-tex">\hat p=30/80=0.375</annotation></semantics></math>
+would centre the model at the observed rate, answering a different
+question.</p>
+<p><strong>(b)</strong> Include
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X\le30</annotation></semantics></math>.
+There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>92</mn><mo>+</mo><mn>74</mn><mo>=</mo><mn>166</mn></mrow><annotation encoding="application/x-tex">92+74=166</annotation></semantics></math>
+qualifying runs, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>166</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.0166</mn></mrow><annotation encoding="application/x-tex">166/10{,}000=0.0166</annotation></semantics></math>.
+If half of all shoppers bring a container, the estimated probability
+that a random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+or fewer who do is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.66</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.66\%</annotation></semantics></math>.
+This would be unusual and gives strong evidence that the market’s
+proportion is below half.</p>
+<p><strong>(c)</strong> Under the null the expected count is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo stretchy="false" form="prefix">(</mo><mn>0.50</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">80(0.50)=40</annotation></semantics></math>.
+Thirty is ten below it, so the matching upper cutoff is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>.
+Include
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">X\le30</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≥</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">X\ge50</annotation></semantics></math>.
+The upper tail has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>70</mn><mo>+</mo><mn>88</mn><mo>=</mo><mn>158</mn></mrow><annotation encoding="application/x-tex">70+88=158</annotation></semantics></math>
+runs. Together the tails give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>324</mn><mi>/</mi><mn>10</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.0324</mn></mrow><annotation encoding="application/x-tex">324/10{,}000=0.0324</annotation></semantics></math>.
+Random simulation variation makes the two observed tail counts unequal
+even under a symmetric null model.</p>
+<p><strong>(d)</strong> A value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.46</mn><annotation encoding="application/x-tex">0.46</annotation></semantics></math>
+gives little evidence of a decrease at the other market. If half there
+bring a container, a result at least as far in the proposed direction is
+quite common. This leaves the exact rate uncertain. The two studies each
+compare one rate with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.50</mn><annotation encoding="application/x-tex">0.50</annotation></semantics></math>.
+Different strengths of evidence against one benchmark cannot establish a
+difference between the two market rates.</p>
+<p><strong>Self-check (10 points).</strong> Award 2 for (a), one for
+both hypotheses and one for the null model explanation. Award 3 for (b),
+one each for the inclusive fraction, conditional interpretation with
+population and sample size, and evidence in context. Award 3 for (c),
+one each for the two cutoffs with reasoning, combined estimate and
+simulation variation. Award 2 for (d), one for explaining the limits of
+a large p-value and one for explaining why the tests do not directly
+compare markets.</p>
+</details></li>
+</ol></div></noscript></section>
+<details class="lesson-sources">
+<summary>
+Sources
+</summary>
+<p>
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=99">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 94–95. The audit and transit examples are constructed for instruction. The worked simulation is reproducible in the activity.
+</p>
+</details>
+<template class="u3-formulae">
+<p><span class="u3-num36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math></span> <span class="u3-pct36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">11\%</annotation></semantics></math></span> <span class="u3-less36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">H_a:p&lt;0.20</annotation></semantics></math></span> <span class="u3-greater36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">H_a:p&gt;0.20</annotation></semantics></math></span> <span class="u3-both36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>≠</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">H_a:p\ne0.20</annotation></semantics></math></span> <span class="u3-nless36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&lt;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_a:p&lt;p_0</annotation></semantics></math></span> <span class="u3-ngreater36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>&gt;</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_a:p&gt;p_0</annotation></semantics></math></span> <span class="u3-nboth36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><mi>p</mi><mo>≠</mo><msub><mi>p</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">H_a:p\ne p_0</annotation></semantics></math></span> <span class="u3-low36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">X\le11</annotation></semantics></math></span> <span class="u3-high36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≥</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">X\ge11</annotation></semantics></math></span> <span class="u3-est36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>p</mi><mo accent="true">̂</mo></mover><mo>=</mo><mfrac><mn>11</mn><mn>200</mn></mfrac><mo>=</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">\hat p=\frac{11}{200}=22</annotation></semantics></math></span> <span class="u3-ratio36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>11</mn><mn>22</mn></mfrac><mo>=</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">\frac{11}{22}=33</annotation></semantics></math></span> <span class="u3-approx36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>11</mn><mn>22</mn></mfrac><mo>≈</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">\frac{11}{22}\approx33</annotation></semantics></math></span> <span class="u3-neg36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">-11</annotation></semantics></math></span> <span class="u3-left36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Z\le11)</annotation></semantics></math></span> <span class="u3-right36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≥</mo><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Z\ge11)</annotation></semantics></math></span> <span class="u3-leftneg36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≤</mo><mi>−</mi><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Z\le-11)</annotation></semantics></math></span> <span class="u3-rightneg36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>≥</mo><mi>−</mi><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(Z\ge-11)</annotation></semantics></math></span> <span class="u3-double36"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>Z</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><mn>11</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(|Z|\ge11)</annotation></semantics></math></span></p>
+</template>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../../Unit%201/Shared/assets/data.js"></script>
+<script src="../../Unit%201/Shared/assets/site.js"></script>
+<script src="../../Unit%201/Topic%201.1/assets/foundations.js"></script>
+<script src="../../Unit%201/Topic%201.3/assets/categorical-tables.js"></script>
+<script src="../../Unit%201/Topic%201.4/assets/categorical-charts.js"></script>
+<script src="../../Unit%201/Shared/assets/foundations-data.js"></script>
+<script src="../../Unit%201/Topic%201.2/assets/variables.js"></script>
+<script src="../../site/assets/navigation.js"></script>
+<script src="../../site/assets/student-presentation.js" defer=""></script>
+<script src="../../Problem%20Bank/assets/catalog.js"></script>
+<script src="../../Problem%20Bank/assets/practice.js"></script>
+<script src="../../Problem%20Bank/assets/original-practice.js"></script>
+<script src="../../Unit%201/Topic%201.7/assets/summary17.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18-math.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19-math.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19.js"></script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/study110.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/study110\.css(?:\?.*)?$/, 'study110.js');
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/sampling111.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/sampling111\.css(?:\?.*)?$/, 'sampling111.js');
+  script.defer = true;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/bias112.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/bias112\.css(?:\?.*)?$/,'bias112.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/experiment113.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/experiment113\.css(?:\?.*)?$/,'experiment113.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>(function(){const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(x=>x.href.includes('/cafe21.css'));if(!css)return;const s=document.createElement('script');s.src=css.href.replace(/cafe21\.css(?:\?.*)?$/,'cafe21.js');s.defer=true;document.body.appendChild(s)})();</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/relative22.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/relative22\.css(?:\?.*)?$/,'relative22.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sim23.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sim23\.css(?:\?.*)?$/,'sim23.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/intro24.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/intro24\.css(?:\?.*)?$/,'intro24.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/disjoint25.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/disjoint25\.css(?:\?.*)?$/,'disjoint25.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/condition26.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/condition26\.css(?:\?.*)?$/,'condition26.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const root=document.querySelector('[data-event27],[data-cards27]');
+ if(!root)return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/event27.css'));
+ if(!css)return;
+ const s=document.createElement('script');
+ s.src=new URL('event27.js',css.href).href;
+ s.defer=true;document.body.appendChild(s);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-random28]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/random28.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('random28.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector("[data-expected29]")) return;
+  const css = Array.from(document.styleSheets).find(sheet => sheet.href && /\/expected29\.css(?:\?.*)?$/.test(sheet.href));
+  if (!css) return;
+  const script = document.createElement("script");
+  script.src = new URL("expected29.js", css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-b210-sim]')) return;
+  const css = Array.from(document.styleSheets).find(s => s.href && s.href.includes('/binomial210.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('binomial210.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('[data-normal211]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/normal211.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('normal211.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ if(!document.querySelector("[data-sampling212]"))return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sampling212.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  const lab = document.querySelector('.u3lab');
+  if (!lab) return;
+  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+  const source = name => styles.find(s => s.href.includes('/' + name + '.css'));
+  const shared = source('sampling3'), original = source('sampling212');
+  if (!shared || !original) return;
+  // Ordered classic scripts work without imports, CDNs or an additional build step.
+  const lesson = {
+    timers: '../../Topic 3.1/assets/estimators31.js',
+    proportions: '../../Topic 3.2/assets/proportions32.js',
+    interval: '../../Topic 3.3/assets/interval33.js',
+    claim: '../../Topic 3.4/assets/claims34.js',
+    setup: '../../Topic 3.5/assets/setup35.js',
+    null: '../../Topic 3.6/assets/pvalues36.js'
+  }[lab.dataset.lab];
+  if (!lesson) return;
+  for (const url of [new URL('sampling212.js', original.href),
+                     new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = url.href;
+    document.body.append(script);
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lichunubc\.github\.io\/ap_statistics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Topic%203.5/topic-3-5.html" class="pagination-link" aria-label="Topic 3.5 Setting Up a Test for a Population Proportion">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Topic 3.5 Setting Up a Test for a Population Proportion</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../Unit%204/unit-4.html" class="pagination-link" aria-label="Unit 4: Inference for Quantitative Data: Means">
+        <span class="nav-page-text">Unit 4: Inference for Quantitative Data: Means</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Maple Hill School · Chun Li</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AP Statistics · Interactive course book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

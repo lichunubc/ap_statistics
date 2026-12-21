@@ -1,0 +1,31 @@
+.pv36-head,.pv36-key,.pv36-ratio {
+  display:flex;align-items:baseline;justify-content:space-between;gap:.28rem .85rem;flex-wrap:wrap
+}
+.pv36-head {color:var(--ink)}
+.pv36-head > span {color:#07565a;font-weight:650}
+.pv36-key {justify-content:center;font-size:.86em;padding-bottom:.65rem;border-bottom:1px solid #d4e4e2}
+.pv36-key span {display:inline-flex;gap:.3em;align-items:center;white-space:nowrap}
+.pv36-key span::before {display:inline-block;content:"";border-left:3px solid #193c4b;height:.9em}
+.pv36-key .pv36-centre::before {border-left:2px dashed #7f3718}
+.pv36-key .pv36-mirror::before {border-left:2px dotted #58317e}
+.pv36-axis {text-align:center;font-size:.82em;color:#3b5662;line-height:1.3;margin-bottom:.55rem}
+.pv36-observed-line {stroke:#193c4b;stroke-width:2.6}
+.pv36-null-line {stroke:#823414;stroke-dasharray:5 3;stroke-width:2}
+.pv36-reflection {stroke:#58317e;stroke-width:2;stroke-dasharray:2 2}
+.pv36-area {fill:#efad78}
+.pv36-curve {fill:none;stroke:#086a6e;stroke-width:2.2}
+.pv36-ratio {justify-content:flex-start;align-items:center;margin:.45rem 0;gap:.36rem .6rem}
+.pv36-ratio math {font-size:1.12em}
+.u3lab[data-lab="null"] [data-alt] {flex:1 1 8rem;padding:.35rem 0}
+.u3lab[data-lab="null"] [data-count] {display:inline-block;margin:.36rem 0 .12rem .3em;color:#07565a}
+.u3lab[data-lab="null"] [data-outcome],.u3lab[data-lab="normal"] [data-probability] {font-size:.95em}
+.u3lab[data-lab="null"] .u3-chart {height:9.5rem;margin:1.3rem 1rem 2rem 2.9rem;font-size:.86em}
+.u3lab[data-lab="normal"] .u3-chart {margin:1rem .6rem 2rem;height:8.6rem;font-size:.93em}
+.u3lab[data-lab="normal"] .u3-chart svg {border-left:0}
+.u3lab[data-lab="null"] button[aria-pressed=true],.u3lab[data-lab="normal"] button[aria-pressed=true] {color:#07565a}
+.u3lab[data-lab="null"] button[aria-pressed=true]:hover,.u3lab[data-lab="normal"] button[aria-pressed=true]:hover {color:white}
+@media(max-width:510px) {
+  .u3lab[data-lab="null"] .u3-actions button {flex-basis:44%;padding-inline:.3rem}
+  .u3lab[data-lab="null"] [data-alt] {flex-basis:100%;padding:0}
+  .u3lab[data-lab="null"] .u3-chart {font-size:.8em;margin-left:2.65rem;margin-right:.65rem}
+}
