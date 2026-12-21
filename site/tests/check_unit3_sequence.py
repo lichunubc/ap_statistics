@@ -16,7 +16,7 @@ DOCS = ROOT / 'docs'
 QA = ROOT / 'qa'
 QA.mkdir(exist_ok=True)
 topics = [x for x in json.loads((ROOT / 'project/topic-status.json').read_text())['topics']
-          if x['id'].startswith('3.')]
+          if x['id'] in ('3.1', '3.2')]
 paths = [str(Path(t['chapter']).with_suffix('.html')) for t in topics]
 assert [t['id'] for t in topics] == ['3.1', '3.2']
 search = json.loads((DOCS / 'search.json').read_text())

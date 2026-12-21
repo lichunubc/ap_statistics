@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.4",
+  "title": "Justifying a Claim Based on a Confidence Interval for a Population Proportion",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T34-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.1",
+        "3.3"
+      ],
+      "tags": [
+        "parameter",
+        "interval interpretation",
+        "scope of inference"
+      ],
+      "objectives": [
+        "3.4.A"
+      ],
+      "essential_knowledge": [
+        "3.4.A.1",
+        "3.4.A.3"
+      ],
+      "prompt": "A district selects a simple random sample of $900$ of the $18{,}000$ lunches served in its cafeterias last week. Of those sampled, $360$ included a piece of fruit. A $95\\%$ confidence interval is $(0.368,\\,0.432)$. Which interpretation is correct?",
+      "hint": "Identify the unit sampled and the period the records cover. What proportion is still unknown?",
+      "solution": "**B.** The sampling frame contains lunches served last week. The unknown quantity is the proportion of all those lunches that included fruit. We are $95\\%$ confident that this proportion lies between $0.368$ and $0.432$. The sample proportion is already known, $360/900=0.40$. A student could eat several lunches, and the records say nothing about whether anyone ate the fruit.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "We are $95\\%$ confident that between $36.8\\%$ and $43.2\\%$ of district students ate fruit last week.",
+          "feedback": "The records describe lunches served. They do not identify which students ate the fruit."
+        },
+        {
+          "label": "B",
+          "text": "We are $95\\%$ confident that between $36.8\\%$ and $43.2\\%$ of all district cafeteria lunches served last week included fruit."
+        },
+        {
+          "label": "C",
+          "text": "We are $95\\%$ confident that between $36.8\\%$ and $43.2\\%$ of the sampled lunches included fruit.",
+          "feedback": "The sample count is given. You already know the exact sample proportion."
+        },
+        {
+          "label": "D",
+          "text": "We expect $95\\%$ of next week’s cafeteria lunches to include fruit.",
+          "feedback": "The percentage attached to the confidence level describes the interval method. The records cover last week."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T34-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "2.12"
+      ],
+      "tags": [
+        "confidence level",
+        "repeated sampling",
+        "fixed parameter"
+      ],
+      "objectives": [
+        "3.4.A"
+      ],
+      "essential_knowledge": [
+        "3.4.A.1",
+        "3.4.A.2"
+      ],
+      "prompt": "A forestry team uses a random sample of $500$ trees to construct a $90\\%$ confidence interval for the proportion of all trees in a reserve with storm damage. The conditions are met. What does the $90\\%$ confidence level describe?",
+      "hint": "Imagine drawing another random sample of the same size and repeating the entire calculation. Which object changes from one repetition to the next?",
+      "solution": "**D.** The reserve has one fixed storm-damage proportion at the time of the study. Each random sample yields its own interval. Over many samples of $500$ trees under the same conditions, approximately $90\\%$ of the resulting intervals would capture that fixed proportion. A particular calculated interval either contains it or misses it.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "About $90\\%$ of trees in the reserve have storm damage.",
+          "feedback": "The confidence level gives no estimate of the proportion of damaged trees on its own."
+        },
+        {
+          "label": "B",
+          "text": "There is a $90\\%$ probability that the fixed population proportion falls in this particular interval after the endpoints are calculated.",
+          "feedback": "Once both endpoints are fixed, the interval either covers the fixed parameter or misses it. What would vary if we sampled again?"
+        },
+        {
+          "label": "C",
+          "text": "About $90\\%$ of new samples of $500$ trees would have their sample proportion in the original interval.",
+          "feedback": "In repeated sampling, construct a fresh interval for each sample instead of holding the original endpoints fixed."
+        },
+        {
+          "label": "D",
+          "text": "About $90\\%$ of intervals constructed in the same way from many random samples of $500$ trees would contain the reserve’s storm-damage proportion."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T34-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "2.3",
+        "2.12"
+      ],
+      "tags": [
+        "simulation",
+        "coverage",
+        "missed intervals"
+      ],
+      "objectives": [
+        "3.4.A"
+      ],
+      "essential_knowledge": [
+        "3.4.A.1",
+        "3.4.A.2"
+      ],
+      "prompt": "A simulation uses a population in which $40\\%$ of parcels arrive before noon. It generates $200$ independent random samples of the same size. Of the resulting $95\\%$ confidence intervals, $187$ contain $0.40$. Which conclusion is most appropriate?",
+      "hint": "Count the misses and compare the observed capture rate with the nominal confidence level. Is an exact match required?",
+      "solution": "**A.** The observed capture rate is $187/200=0.935$. The other $200-187=13$ intervals missed the fixed parameter. A method with approximately $95\\%$ coverage need not capture the parameter in exactly $190$ of every $200$ runs. Repeating the simulation can produce a different fraction.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The simulation captured the population proportion in $93.5\\%$ of runs. Some variation around $95\\%$ is expected."
+        },
+        {
+          "label": "B",
+          "text": "Exactly $10$ intervals should miss, so at least $3$ intervals must have been calculated incorrectly.",
+          "feedback": "The expected number of misses is a long-run average. Can the count vary from batch to batch?"
+        },
+        {
+          "label": "C",
+          "text": "The simulated population proportion should be revised from $0.40$ to $0.935$.",
+          "feedback": "The fraction of intervals capturing a parameter and the fraction of parcels arriving before noon have different denominators."
+        },
+        {
+          "label": "D",
+          "text": "Each of the $13$ missed intervals has a $5\\%$ chance of containing $0.40$.",
+          "feedback": "The simulation knows the true value. You can inspect whether it lies inside each calculated interval."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T34-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.3"
+      ],
+      "tags": [
+        "plausible values",
+        "majority claim",
+        "evidence"
+      ],
+      "objectives": [
+        "3.4.A",
+        "3.4.B"
+      ],
+      "essential_knowledge": [
+        "3.4.A.3",
+        "3.4.B.1"
+      ],
+      "prompt": "A random survey yields a $95\\%$ confidence interval of $(0.41,\\,0.49)$ for the proportion of all town residents who support a proposed pier. An organiser says support is exactly $45\\%$. A councillor says fewer than half of residents support the pier. Which assessment is justified?",
+      "hint": "Compare the full range of plausible values with one half. Then ask whether the interval singles out one exact proportion.",
+      "solution": "**C.** The upper endpoint is $0.49$, below $0.50$. Every value in the interval is below half, so the survey provides convincing evidence for the councillor’s claim. The organiser’s $0.45$ lies inside the interval, along with many other plausible proportions. Its position at the midpoint does not establish exact equality.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The survey establishes support of exactly $45\\%$ because $0.45$ is the midpoint.",
+          "feedback": "An interval describes a range of plausible parameter values. How many values are consistent with this result?"
+        },
+        {
+          "label": "B",
+          "text": "The councillor’s claim lacks support because $0.50$ is outside the interval.",
+          "feedback": "The councillor claims that support is below half. Which side of one half contains the whole interval?"
+        },
+        {
+          "label": "C",
+          "text": "The survey supports the councillor’s claim. The organiser’s figure is plausible, but exact equality remains uncertain."
+        },
+        {
+          "label": "D",
+          "text": "The organiser’s claim is contradicted because neither endpoint equals $0.45$.",
+          "feedback": "Check the interior of the interval as well as the endpoints."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T34-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.3"
+      ],
+      "tags": [
+        "threshold claim",
+        "strength of evidence",
+        "point estimate"
+      ],
+      "objectives": [
+        "3.4.A",
+        "3.4.B"
+      ],
+      "essential_knowledge": [
+        "3.4.A.3",
+        "3.4.B.1"
+      ],
+      "prompt": "A packaging line aims to keep its fraction of underfilled boxes below $0.06$. A random sample yields an estimate of $0.052$ and a $95\\%$ confidence interval of $(0.041,\\,0.063)$. Which conclusion best describes the evidence for meeting the target?",
+      "hint": "Do any plausible values fail to meet the target? Do any plausible values meet it?",
+      "solution": "**D.** The point estimate lies below $0.06$. However, the interval includes values below the target, such as $0.05$, and values above it, such as $0.062$. The data therefore give insufficient evidence to conclude the line meets the target. They also leave open the possibility that it does meet the target.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The line meets the target because $0.052<0.06$.",
+          "feedback": "The point estimate is subject to sampling variation. Inspect the full interval."
+        },
+        {
+          "label": "B",
+          "text": "The line fails to meet the target because the upper endpoint exceeds $0.06$.",
+          "feedback": "The upper endpoint describes just one end of the plausible range. Are values below the target also plausible?"
+        },
+        {
+          "label": "C",
+          "text": "The line meets the target because more than half the interval lies below $0.06$.",
+          "feedback": "The fraction of the interval’s length on one side of a threshold cannot measure the probability of a claim."
+        },
+        {
+          "label": "D",
+          "text": "The interval provides insufficient evidence that the underfill proportion is below $0.06$, because values on both sides remain plausible."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T34-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.3"
+      ],
+      "tags": [
+        "confidence level",
+        "critical value",
+        "margin of error",
+        "width"
+      ],
+      "objectives": [
+        "3.4.C"
+      ],
+      "essential_knowledge": [
+        "3.4.C.1",
+        "3.4.C.1.i",
+        "3.4.C.1.ii",
+        "3.4.C.1.iii"
+      ],
+      "prompt": "Using the same random sample of cycling trips, a researcher changes a $90\\%$ confidence interval for the proportion made after sunset to a $99\\%$ confidence interval. Both use the one-sample $z$ procedure. Which quantities change?",
+      "hint": "Write the margin of error as the product of a critical value and a standard error. Which factor depends on the chosen confidence level?",
+      "solution": "**B.** The sample size and observed proportion stay fixed, so the centre and standard error stay fixed. The positive critical value increases from approximately $1.645$ to $2.576$. Multiplying the same standard error by a larger critical value increases the margin of error. The full width, twice that margin, increases too.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The critical value increases, the standard error decreases and the interval width stays the same.",
+          "feedback": "What sample information changes when the researcher selects a different confidence level?"
+        },
+        {
+          "label": "B",
+          "text": "The critical value, margin of error and interval width all increase. The centre stays the same."
+        },
+        {
+          "label": "C",
+          "text": "The critical value decreases, so the margin of error and width both decrease.",
+          "feedback": "A larger central area under a standard normal curve requires the two boundaries to move farther apart."
+        },
+        {
+          "label": "D",
+          "text": "The critical value and the centre both increase, but the margin of error stays the same.",
+          "feedback": "The centre is the observed sample proportion. Changing the confidence level leaves the data untouched."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T34-007",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.3"
+      ],
+      "tags": [
+        "sample size",
+        "inverse square root",
+        "width ratio"
+      ],
+      "objectives": [
+        "3.4.C"
+      ],
+      "essential_knowledge": [
+        "3.4.C.2"
+      ],
+      "prompt": "Two surveys estimate the proportion of city residents who use a park. Both use the same confidence level, and each reports $\\hat p=0.50$. The first has $200$ responses and the second has $1{,}250$. Both meet the conditions for a one-sample $z$-interval. What is the width of the second interval divided by the width of the first?",
+      "hint": "Cancel the factors shared by the two widths. Which sample size goes in the numerator of the remaining ratio?",
+      "solution": "**C.** Each width is twice the critical value times the standard error. The confidence level and sample proportions agree, so only the factors $1/\\sqrt n$ differ. The second width divided by the first is $\\sqrt{\\frac{200}{1{,}250}}=\\sqrt{0.16}=0.40$. Increasing the sample size by a factor of $6.25$ divides the width by $2.5$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.16$",
+          "feedback": "The ratio of sample sizes still needs a square root."
+        },
+        {
+          "label": "B",
+          "text": "$0.20$",
+          "feedback": "Both widths include a factor of two. That factor cancels when you form the ratio."
+        },
+        {
+          "label": "C",
+          "text": "$0.40$"
+        },
+        {
+          "label": "D",
+          "text": "$2.50$",
+          "feedback": "The second sample is larger. Check the order of the requested ratio."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T34-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.3"
+      ],
+      "tags": [
+        "competing effects",
+        "precision",
+        "confidence level and sample size"
+      ],
+      "objectives": [
+        "3.4.C"
+      ],
+      "essential_knowledge": [
+        "3.4.C.1",
+        "3.4.C.1.i",
+        "3.4.C.1.ii",
+        "3.4.C.1.iii",
+        "3.4.C.2"
+      ],
+      "prompt": "A utility estimates the proportion of homes with a heat pump. Its first survey uses $400$ homes and $95\\%$ confidence. Its second uses $1{,}600$ homes and $99\\%$ confidence. Both sample proportions equal $0.30$, and both surveys meet the conditions. Using critical values $1.96$ and $2.576$, how does the second interval’s width compare with the first?",
+      "hint": "Calculate one factor for the change in sample size and a second for the change in critical value. Combine their effects.",
+      "solution": "**A.** Quadrupling the sample size halves the standard error when the sample proportion stays fixed. Changing the confidence level multiplies the critical value by $2.576/1.96\\approx1.314$. The combined width ratio is $0.5\\left(\\frac{2.576}{1.96}\\right)\\approx0.657$. The larger sample more than offsets the increase in the critical value.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The second width is about $65.7\\%$ of the first."
+        },
+        {
+          "label": "B",
+          "text": "The second width is about $32.9\\%$ of the first.",
+          "feedback": "The sample size increases by a factor of four. How does the square root in the standard error affect the multiplier?"
+        },
+        {
+          "label": "C",
+          "text": "The second width is exactly $50\\%$ of the first.",
+          "feedback": "This accounts for the sample size change alone. Include the new confidence level too."
+        },
+        {
+          "label": "D",
+          "text": "The second width is about $131.4\\%$ of the first.",
+          "feedback": "The ratio of critical values captures only one change. The second survey has a larger sample too."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T34-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.4",
+      "secondary_topics": [
+        "3.2",
+        "3.3"
+      ],
+      "tags": [
+        "interval interpretation",
+        "confidence level",
+        "majority claim",
+        "precision"
+      ],
+      "objectives": [
+        "3.4.A",
+        "3.4.B",
+        "3.4.C"
+      ],
+      "essential_knowledge": [
+        "3.4.A.1",
+        "3.4.A.2",
+        "3.4.A.3",
+        "3.4.B.1",
+        "3.4.C.1",
+        "3.4.C.1.i",
+        "3.4.C.1.ii",
+        "3.4.C.1.iii",
+        "3.4.C.2"
+      ],
+      "prompt": "**Saturday pool hours.** A recreation district selects a simple random sample of $400$ of its $24{,}000$ pass holders. All respond. Of these, $224$ prefer extending Saturday hours. An analyst reports two one-sample $z$-intervals for the proportion of all district pass holders who prefer the extension.\n\n- Interval I, $90\\%$ confidence, $(0.5192,\\,0.6008)$\n- Interval II, $99\\%$ confidence, $(0.4961,\\,0.6239)$\n\n**(a)** Interpret Interval I in context. Then explain what the $90\\%$ confidence level means in repeated sampling.\n\n**(b)** The director wants convincing evidence that a majority of all pass holders prefer the extension. Evaluate the claim separately using each interval.\n\n**(c)** An analyst says the wider interval must come from a larger standard error. Explain whether this is correct. Include the roles of the critical value and margin of error.\n\n**(d)** Suppose a new random sample of $1{,}600$ pass holders produces the same sample proportion. Estimate the new $99\\%$ interval using the earlier results. Would it support the majority claim? Show your reasoning.",
+      "hint": "For each majority claim, locate the entire interval relative to one half. For the larger sample, scale the old margin of error while keeping the centre fixed.",
+      "solution": "**(a)** We are $90\\%$ confident that between $51.92\\%$ and $60.08\\%$ of all district pass holders prefer the extension. If we repeatedly drew random samples of $400$ pass holders under the same conditions and constructed intervals this way, about $90\\%$ of those intervals would contain the fixed population proportion. Interval I either contains it or misses it.\n\n**(b)** Interval I gives convincing evidence of majority support because its lower endpoint, $0.5192$, exceeds $0.50$. Interval II includes $0.50$ and values on both sides. It gives insufficient evidence of majority support at $99\\%$ confidence. A majority remains plausible.\n\n**(c)** The same $400$ responses give the same $\\hat p=224/400=0.56$ and the same standard error. Raising confidence increases $z^*$ from about $1.645$ to $2.576$. The margin of error increases from about $0.0408$ to $0.0639$. Doubling each margin gives the corresponding width. The analyst’s explanation is incorrect.\n\n**(d)** The sample size increases by a factor of $4$. With $\\hat p$ and the confidence level held fixed, the standard error and margin of error both halve. From the rounded endpoints of Interval II the new margin is about $0.0639/2=0.03195$. The interval is approximately $(0.528,\\,0.592)$. Its lower endpoint exceeds $0.50$, so this interval supports the majority claim.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 2 for (a), one for the interval in context and one for repeated capture of the fixed proportion. Award 2 for (b), one for each conclusion supported by a comparison with one half. Award 3 for (c), one each for the unchanged standard error, larger critical value and effect on margin and width. Award 3 for (d), one each for halving the margin, finding the interval and using its lower endpoint to justify the claim."
+    }
+  ]
+}

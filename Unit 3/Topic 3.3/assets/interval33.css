@@ -1,0 +1,51 @@
+/* Topic 3.3 uses the shared book controls, disclosure styles and type scale. */
+.u3lab[data-lab=interval] .i33-ruler {
+  position:relative; height:3.9rem; margin:.45rem 1rem .2rem;
+}
+.u3lab .i33-ruler .i33-line,.u3lab .i33-ruler .i33-range,.u3lab .i33-ruler .i33-dot {
+  position:absolute; top:1.1rem; transform:translateY(-50%);
+}
+.u3lab .i33-ruler .i33-line {
+  width:100%; height:1px; background:#6d8287;
+}
+.u3lab .i33-range {height:.38rem; background:#087e83}
+.u3lab .i33-range::before,.u3lab .i33-range::after {
+  content:""; position:absolute; height:1.15rem; width:3px; background:#07565a;
+  top:50%; transform:translate(-50%,-50%);
+}
+.u3lab .i33-range::before {left:0}
+.u3lab .i33-range::after {left:100%}
+.u3lab .i33-dot {
+  left:50%; margin-left:-.49rem; width:.98rem; height:.98rem; border-radius:50%;
+  background:#193c4b; border:2px solid #fff; box-shadow:0 0 0 1px #193c4b;
+}
+.u3lab .i33-axis {display:flex;justify-content:space-between;padding-top:1.9rem;font-size:.88em}
+.u3lab .i33-axis span {position:relative;display:flex;width:0;justify-content:center;white-space:nowrap}
+.u3lab .i33-axis span::before {
+  content:""; position:absolute; top:-.65rem; width:1px; height:.35rem; background:#6d8287;
+}
+.u3lab .i33-metrics {display:flex; gap:.3rem 1rem; flex-wrap:wrap; align-items:baseline}
+.u3lab[data-lab=interval] [data-ends] {font-weight:650;color:#07565a;margin-top:.4rem}
+.u3lab .i33-reveal {margin:.45rem 0 0;border-top:1px solid #ccdada}
+.u3lab .i33-picture {position:relative; max-width:29rem; margin:.4rem auto 2rem}
+.u3lab .i33-picture svg {display:block; width:100%;height:6.3rem}
+.u3lab .i33-picture b {position:absolute;top:57%;left:50%;transform:translate(-50%,-50%);color:#193c4b;font-size:1.1em}
+.u3lab .i33-picture span {position:absolute;top:100%;transform:translateX(-50%);white-space:nowrap}
+.u3lab .i33-tail {fill:#edc49b}
+.u3lab .i33-middle {fill:#a2d9d1}
+.u3lab .i33-outline {fill:none;stroke:#07565a;stroke-width:2}
+.u3lab .i33-cutoff {stroke:#873314;stroke-dasharray:4 3;stroke-width:1.7}
+.u3lab .i33-baseline {stroke:#193c4b}
+.u3lab .i33-planner {min-width:0; border:0; padding:0; margin-top:1.1rem}
+.u3lab .i33-planner legend {
+  float:none; font-size:1em; font-weight:700; padding:.8rem 0 0; margin:0;
+  width:100%; border-top:1px solid #b7cecd;
+}
+.u3lab .i33-planner .u3-controls label {flex-basis:13rem}
+.u3lab .i33-planner [data-required] {border-left:3px solid var(--teal);background:white;padding:.6rem .75rem}
+.u3lab .i33-planner [data-required] p {margin-bottom:0}
+@media(max-width:430px){
+ .u3lab[data-lab=interval] .u3-controls label {flex-basis:100%}
+ .u3lab[data-lab=interval] .u3-panel {font-size:.97em}
+ .u3lab[data-lab=interval] .i33-ruler {margin-inline:.8rem}
+}

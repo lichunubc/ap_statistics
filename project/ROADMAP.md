@@ -1,8 +1,12 @@
 # AP Statistics course roadmap
 
+## December 21, 2026 — One-proportion confidence intervals
+
+The local draft adds Topics 3.3 and 3.4. Students construct an interval, choose a planned sample size and use both endpoints to judge a claim. A repeated-sampling activity connects confidence with long-run coverage.
+
 ## December 21, 2026 — Unit 3 opening lessons
 
-[Topics 3.1 and 3.2](<../Unit 3/README.md>) extend the visitor-centre sampling activity to bias and sample proportions. Each chapter includes eight multiple-choice questions and a written investigation. This entry records a local source revision only.
+[Topics 3.1 and 3.2](<../Unit 3/README.md>) extend the visitor-centre sampling activity to bias and sample proportions. Each chapter includes eight multiple-choice questions and a written investigation. [The release workflow](https://github.com/lichunubc/ap_statistics/actions/runs/50864338495) published these two chapters and verified the live pages.
 
 ## Goal
 

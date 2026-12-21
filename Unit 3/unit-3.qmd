@@ -27,4 +27,18 @@ Record the fraction of long waits. Change the population proportion and sample s
 
 [Open Topic 3.2 →](<Topic 3.2/topic-3-2.qmd>)
 :::
+::: {.route-card}
+**Topic 3.3 Constructing a Confidence Interval for a Population Proportion**
+
+Build an interval around a sample proportion. Check the conditions, change the confidence level and plan a sample size for a chosen margin of error.
+
+[Open Topic 3.3 →](<Topic 3.3/topic-3-3.qmd>)
+:::
+::: {.route-card}
+**Topic 3.4 Justifying a Claim Based on a Confidence Interval for a Population Proportion**
+
+Decide whether the centre met its goal. Draw repeated samples to see which intervals capture the population proportion and how the width changes.
+
+[Open Topic 3.4 →](<Topic 3.4/topic-3-4.qmd>)
+:::
 :::

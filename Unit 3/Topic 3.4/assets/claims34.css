@@ -1,0 +1,34 @@
+.ci34-threshold {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.2rem}
+.ci34-threshold label {min-width:8.5rem}
+.ci34-threshold [data-value] {display:inline-block;margin-left:.4em;font-weight:650;color:#07565a}
+.ci34-graph {margin:1.1rem 1.35rem .45rem 1rem}
+.ci34-field {position:relative;padding:.5rem 0}
+.ci34-guide,.ci34-ref {position:absolute;top:0;bottom:0;width:0;border-left:1px solid #c3d4d7}
+.ci34-ref {border-left:2px dashed #8b390e;z-index:1}
+.ci34-row {height:1.03rem;position:relative;color:#087478}
+.ci34-line {position:absolute;top:50%;height:3px;background:currentColor;transform:translateY(-50%)}
+.ci34-line::before,.ci34-line::after {content:"";position:absolute;top:50%;width:2px;background:currentColor;height:9px;transform:translate(-50%,-50%)}
+.ci34-line::after {left:100%}
+.ci34-dot {position:absolute;top:50%;width:.49rem;height:.49rem;transform:translate(-50%,-50%);background:currentColor;border-radius:50%;z-index:2}
+.ci34-symbol {position:absolute;left:calc(100% + .35rem);top:50%;transform:translateY(-50%);font-weight:750;font-size:.85rem}
+.ci34-graph.single .ci34-row {height:3rem}
+.ci34-graph.single .ci34-line {height:5px}
+.ci34-graph.single .ci34-line::before,.ci34-graph.single .ci34-line::after {height:1.15rem;width:3px}
+.ci34-graph.single .ci34-dot {height:.82rem;width:.82rem;border:2px solid white;box-shadow:0 0 0 1px currentColor}
+.ci34-miss,.ci34-row.miss {color:#9b3c10}
+.ci34-row.miss .ci34-dot {border-radius:0;transform:translate(-50%,-50%) rotate(45deg)}
+.ci34-ticks {display:flex;justify-content:space-between;align-items:center;font-size:.83rem;margin-top:.25rem}
+.ci34-ticks span {display:flex;justify-content:center;width:0;white-space:nowrap}
+.ci34-key {display:flex;flex-wrap:wrap;gap:.2rem 1rem;color:#385564;font-size:.87rem;align-items:center;margin:.5rem 0}
+.ci34-ends {margin:.5rem 0;font-weight:650;color:#064f54}
+.u3lab[data-lab=claim] .u3-meta math {margin-right:.5rem}
+.u3lab[data-lab=coverage] tbody tr:last-child {background:#ebf5f3}
+.u3lab[data-lab=coverage] [data-summary] {margin:.6rem 0 0}
+.u3lab[data-lab=coverage] .compact-table td:nth-child(3) {white-space:nowrap}
+@media(max-width:480px) {
+  .ci34-ticks {font-size:.75rem}
+  .ci34-key {gap:.22rem .72rem}
+  .ci34-graph {margin-inline:.8rem 1rem}
+  .u3lab[data-lab=coverage] .u3-freq table {font-size:.9em}
+  .u3lab[data-lab=coverage] .u3-freq :is(td,th) {padding-inline:.13rem}
+}
