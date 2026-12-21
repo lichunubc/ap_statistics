@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.3",
+  "title": "Constructing a Confidence Interval for a Population Proportion",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T33-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "1.2",
+        "3.1"
+      ],
+      "tags": [
+        "parameter",
+        "response variable",
+        "one-sample procedure"
+      ],
+      "objectives": [
+        "3.3.A"
+      ],
+      "essential_knowledge": [
+        "3.3.A.1",
+        "3.3.A.2"
+      ],
+      "prompt": "A museum selects a simple random sample of $250$ tickets sold last month. Of those, $92$ were bought online. The director wants an interval estimate of the share of last month’s ticket sales made online. Which parameter and procedure match the question?",
+      "hint": "Decide what one row of the data represents. Then ask whether the quantity of interest is already known from the sample.",
+      "solution": "**A.** Each ticket has a binary response, online purchase or other purchase. The unknown $p$ is the proportion of **all tickets sold last month** bought online. One sample estimates one proportion, so a one-sample $z$-interval is appropriate. The value $92/250=0.368$ is the observed estimate. A customer could buy several tickets, so a proportion of customers would address a different question.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The proportion of all tickets sold last month bought online, using a one-sample $z$-interval for a proportion."
+        },
+        {
+          "label": "B",
+          "text": "The proportion of the $250$ sampled tickets bought online, using a one-sample $z$-interval for a proportion.",
+          "feedback": "You can compute this quantity exactly from the given sample. Which larger group interests the director?"
+        },
+        {
+          "label": "C",
+          "text": "The proportion of all customers last month who bought online, using a one-sample $z$-interval for a proportion.",
+          "feedback": "One customer can buy multiple tickets. Which unit did the museum select?"
+        },
+        {
+          "label": "D",
+          "text": "The difference between the online and in-person purchase proportions, using an interval for two independent populations.",
+          "feedback": "One ticket file supplies a single group. The two response categories come from that same group."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T33-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "1.11",
+        "3.2"
+      ],
+      "tags": [
+        "observed counts",
+        "prior information",
+        "sampling fraction"
+      ],
+      "objectives": [
+        "3.3.B"
+      ],
+      "essential_knowledge": [
+        "3.3.B.1",
+        "3.3.B.1.i",
+        "3.3.B.1.ii",
+        "3.3.B.1.iii"
+      ],
+      "prompt": "Last year $20\\%$ of a club’s members used the equipment loan service. This year a simple random sample of $100$ of the club’s $1{,}600$ current members, selected without replacement, contains $9$ users. Which assessment of a one-sample $z$-interval for this year’s proportion is correct?",
+      "hint": "The current population proportion is unknown. What do this year’s data tell you about the two counts used for the interval?",
+      "solution": "**C.** The sample is random and $100\\le160$, so the sampling fraction meets the $10\\%$ condition. This year’s observed counts are $9$ users and $91$ nonusers. The count of users falls below $10$, so the normality condition for the interval fails. Last year’s rate cannot replace the current observed proportion in this check.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Use the interval because last year’s rate predicts $20$ users and $80$ nonusers.",
+          "feedback": "An interval for this year uses the counts actually observed in this year’s sample."
+        },
+        {
+          "label": "B",
+          "text": "Use the interval because the sample is random and contains at least $30$ members.",
+          "feedback": "A large total can still leave few observations in one category."
+        },
+        {
+          "label": "C",
+          "text": "The interval is unjustified because only $9$ users were observed."
+        },
+        {
+          "label": "D",
+          "text": "The interval is unjustified because the sample contains less than $10\\%$ of the membership.",
+          "feedback": "A small sampling fraction helps when sampling without replacement. Check the direction of the inequality."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T33-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "1.11",
+        "1.12"
+      ],
+      "tags": [
+        "sampling design",
+        "boundary cases",
+        "successes and failures"
+      ],
+      "objectives": [
+        "3.3.B"
+      ],
+      "essential_knowledge": [
+        "3.3.B.1",
+        "3.3.B.1.i",
+        "3.3.B.1.ii",
+        "3.3.B.1.iii"
+      ],
+      "prompt": "A school has $800$ students. Each proposed survey asks whether the student walked to school today. Which sample and result satisfy all conditions for a one-sample $z$-interval for the schoolwide proportion? Each sample contains distinct students, and every selected student answers.",
+      "hint": "Check how the sample was chosen, how many students it contains and how many answered each way.",
+      "solution": "**D.** The upper limit for the sample size is $0.10(800)=80$. Choice D uses random selection, reaches that limit exactly and has $70$ walkers and $80-70=10$ nonwalkers. Both counts are at least $10$. A lacks random selection, B exceeds the sample-size limit and C has only $9$ nonwalkers.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The first $80$ students entering the gym, including $40$ walkers.",
+          "feedback": "The counts work, but the first arrivals at one location may differ from other students."
+        },
+        {
+          "label": "B",
+          "text": "A simple random sample of $81$ students, including $40$ walkers.",
+          "feedback": "Calculate one tenth of the student population and compare it with the sample size."
+        },
+        {
+          "label": "C",
+          "text": "A simple random sample of $80$ students, including $71$ walkers.",
+          "feedback": "Check the number who did not walk."
+        },
+        {
+          "label": "D",
+          "text": "A simple random sample of $80$ students, including $70$ walkers."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T33-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "2.11"
+      ],
+      "tags": [
+        "critical value",
+        "central area",
+        "normal percentile"
+      ],
+      "objectives": [
+        "3.3.C"
+      ],
+      "essential_knowledge": [
+        "3.3.C.1"
+      ],
+      "prompt": "A researcher wants a two-sided $90\\%$ confidence interval for a population proportion. For a standard normal variable $Z$, which statement identifies the positive critical value $z^*$?",
+      "hint": "Sketch the middle $90\\%$ and divide the remaining area equally between the two tails.",
+      "solution": "**B.** The total area outside the middle is $1-0.90=0.10$. Each tail has area $0.05$. The area to the left of the positive boundary is $0.90+0.05=0.95$. The $95$th percentile of the standard normal distribution is about $1.645$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$P(Z\\le z^*)=0.90$, so $z^*\\approx1.282$.",
+          "feedback": "Using the confidence level as the left-tail area puts the entire excluded area on one side."
+        },
+        {
+          "label": "B",
+          "text": "$P(Z\\le z^*)=0.95$, so $z^*\\approx1.645$."
+        },
+        {
+          "label": "C",
+          "text": "$P(Z\\le z^*)=0.975$, so $z^*\\approx1.960$.",
+          "feedback": "This leaves 2.5% in each tail. What central area does that give?"
+        },
+        {
+          "label": "D",
+          "text": "$P(Z\\le z^*)=0.995$, so $z^*\\approx2.576$.",
+          "feedback": "This leaves only 0.5% in each tail. Check the requested confidence level."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T33-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "3.2"
+      ],
+      "tags": [
+        "standard error",
+        "variation across samples",
+        "percentage points"
+      ],
+      "objectives": [
+        "3.3.D"
+      ],
+      "essential_knowledge": [
+        "3.3.D.1",
+        "3.3.D.2"
+      ],
+      "prompt": "In a simple random sample of $300$ of a company’s $8{,}000$ parcels, $75$ required a signature. Which statement best describes the estimated standard error of the sample proportion?",
+      "hint": "Estimate the unknown proportion with the sample proportion. Picture the results of many samples, each containing the same number of parcels.",
+      "solution": "**A.** The observed proportion is $\\hat p=75/300=0.25$. Its estimated variance is $\\frac{0.25(0.75)}{300}=0.000625$. Taking the square root gives $\\mathrm{SE}=0.025$. In repeated random samples of $300$ parcels, the sample proportion would typically differ from the population proportion by about $2.5$ percentage points. This describes the estimated scale of sampling variation.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.025$, the estimated typical distance of a sample proportion from the population proportion across samples of $300$ parcels."
+        },
+        {
+          "label": "B",
+          "text": "$0.025$, the largest possible distance between the sample proportion and the population proportion.",
+          "feedback": "A standard error estimates typical variation. More extreme samples can occur."
+        },
+        {
+          "label": "C",
+          "text": "$0.000625$, the estimated typical distance of a sample proportion from the population proportion.",
+          "feedback": "You have calculated an estimated variance. Which operation converts it to a standard error?"
+        },
+        {
+          "label": "D",
+          "text": "$0.25$, the estimated fraction of samples of $300$ parcels that require a signature on every parcel.",
+          "feedback": "The observed fraction refers to individual parcels in the sample. Think about how that fraction varies across samples."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T33-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "3.1",
+        "3.2"
+      ],
+      "tags": [
+        "estimate",
+        "standard error",
+        "interval endpoints"
+      ],
+      "objectives": [
+        "3.3.C",
+        "3.3.D"
+      ],
+      "essential_knowledge": [
+        "3.3.C.2",
+        "3.3.D.1",
+        "3.3.D.3"
+      ],
+      "prompt": "A survey of a simple random sample of $225$ out of $9{,}000$ festival ticket holders finds that $90$ plan to take the shuttle. Using $z^*=1.96$, which is the approximate $95\\%$ confidence interval for the proportion of all ticket holders planning to take the shuttle?",
+      "hint": "Find the observed proportion first. Compute the standard error, then decide how far each endpoint lies from the estimate.",
+      "solution": "**D.** The sample is random, $225\\le900$, and the observed counts are $90$ and $135$. The centre is $\\hat p=90/225=0.40$. The standard error is $\\sqrt{\\frac{0.40(0.60)}{225}}\\approx0.03266$. Multiply by $1.96$ to obtain a margin of about $0.0640$. The endpoints are $0.40-0.0640=0.3360$ and $0.40+0.0640=0.4640$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$(0.3673,\\,0.4327)$",
+          "feedback": "These endpoints are one standard error from the estimate. What multiplier gives 95% confidence?"
+        },
+        {
+          "label": "B",
+          "text": "$(0.5360,\\,0.6640)$",
+          "feedback": "The centre of this interval describes the ticket holders who do not plan to take the shuttle."
+        },
+        {
+          "label": "C",
+          "text": "$(0.2720,\\,0.5280)$",
+          "feedback": "The full width is twice the margin of error. How far should each endpoint be from the centre?"
+        },
+        {
+          "label": "D",
+          "text": "$(0.3360,\\,0.4640)$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T33-007",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "2.11"
+      ],
+      "tags": [
+        "reverse calculation",
+        "interval width",
+        "critical value"
+      ],
+      "objectives": [
+        "3.3.C",
+        "3.3.D"
+      ],
+      "essential_knowledge": [
+        "3.3.C.1",
+        "3.3.C.2",
+        "3.3.D.3"
+      ],
+      "prompt": "A published one-sample $z$-interval is $(0.451,\\,0.549)$. The estimated standard error is $0.025$, but the confidence level is missing. Which critical value and confidence level are consistent with the report?",
+      "hint": "Find the distance from the midpoint to one endpoint. How many standard errors make up that distance?",
+      "solution": "**B.** The full width is $0.549-0.451=0.098$, so the margin of error is $0.049$. Because the margin equals $z^*$ times the standard error, $z^*=0.049/0.025=1.96$. The middle area between $-1.96$ and $1.96$ is approximately $0.95$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$z^*=1.645$ for $90\\%$ confidence.",
+          "feedback": "Multiply the proposed critical value by the given standard error and compare the result with half the width."
+        },
+        {
+          "label": "B",
+          "text": "$z^*=1.96$ for $95\\%$ confidence."
+        },
+        {
+          "label": "C",
+          "text": "$z^*=2.576$ for $99\\%$ confidence.",
+          "feedback": "This multiplier produces a margin larger than the distance from the midpoint to an endpoint."
+        },
+        {
+          "label": "D",
+          "text": "$z^*=3.92$ for more than $99\\%$ confidence.",
+          "feedback": "Dividing the full width by the standard error counts the distance on both sides of the estimate."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T33-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "1.11"
+      ],
+      "tags": [
+        "sample size planning",
+        "conservative estimate",
+        "rounding up"
+      ],
+      "objectives": [
+        "3.3.D"
+      ],
+      "essential_knowledge": [
+        "3.3.D.3",
+        "3.3.D.4"
+      ],
+      "prompt": "A city will randomly sample from $80{,}000$ households to estimate the proportion with a rain barrel. The city has no prior estimate. At $95\\%$ confidence, what is the smallest planned sample size that keeps the usual margin of error at most $3$ percentage points for any sample proportion? Use $z^*=1.96$.",
+      "hint": "Which planning proportion maximizes the product of the proportion and its complement? Use the target margin in decimal form.",
+      "solution": "**C.** The product $p(1-p)$ is largest at $p=0.50$, where it equals $0.25$. Require $1.96\\sqrt{0.25/n}\\le0.03$. Rearranging gives $n\\ge0.25(1.96/0.03)^2$, or $n\\ge1{,}067.11\\ldots$. The minimum whole number is $1{,}068$. The sample also falls below the $10\\%$ limit of $8{,}000$. The city must still check the observed counts after sampling.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$267$",
+          "feedback": "This uses six percentage points as the margin. The question gives the allowable distance from the centre to one endpoint."
+        },
+        {
+          "label": "B",
+          "text": "$1{,}067$",
+          "feedback": "A sample just below the calculated lower bound can give a margin slightly above the target."
+        },
+        {
+          "label": "C",
+          "text": "$1{,}068$"
+        },
+        {
+          "label": "D",
+          "text": "$752$",
+          "feedback": "Check the critical value. This size uses the multiplier for 90% confidence."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T33-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.3",
+      "secondary_topics": [
+        "1.11",
+        "3.1",
+        "3.2"
+      ],
+      "tags": [
+        "one-proportion interval",
+        "random sample",
+        "sample size planning"
+      ],
+      "objectives": [
+        "3.3.A",
+        "3.3.B",
+        "3.3.C",
+        "3.3.D"
+      ],
+      "essential_knowledge": [
+        "3.3.A.1",
+        "3.3.A.2",
+        "3.3.B.1",
+        "3.3.B.1.i",
+        "3.3.B.1.ii",
+        "3.3.B.1.iii",
+        "3.3.C.1",
+        "3.3.C.2",
+        "3.3.D.1",
+        "3.3.D.2",
+        "3.3.D.3",
+        "3.3.D.4"
+      ],
+      "prompt": "**Transit payments.** A transit agency recorded $40{,}000$ fare payments in June. A simple random sample of $400$ payments without replacement includes $144$ made by tapping a smartphone. A rider can make more than one payment.\n\n**(a)** Define the parameter of interest for June and identify an appropriate confidence interval procedure.\n\n**(b)** Verify the conditions for your procedure using the study design and the observed counts.\n\n**(c)** Calculate and explain the estimated standard error. Construct a $90\\%$ confidence interval using $z^*=1.645$. Show the margin of error and endpoints.\n\n**(d)** July also has $40{,}000$ recorded payments. For a new simple random sample, use June’s estimate to plan a $95\\%$ interval with a margin of at most $2.5$ percentage points. Use $z^*=1.96$. Find the minimum planned sample size and explain why the actual July margin could exceed the target.",
+      "hint": "Identify what was selected from the records. For July, separate the proportion used in planning from the proportion that will actually be observed.",
+      "solution": "**(a)** Let $p$ be the proportion of all $40{,}000$ June fare payments made by tapping a smartphone. A rider who made several payments contributes several records. Use a one-sample $z$-interval for a population proportion.\n\n**(b)** The agency took a simple random sample. It sampled $400/40{,}000=0.01$, so the $10\\%$ condition supports approximate independence. The observed counts are $144$ smartphone payments and $256$ other payments. Both are at least $10$, which supports the normal approximation.\n\n**(c)** The estimate is $\\hat p=144/400=0.36$. The estimated variance is $\\frac{0.36(0.64)}{400}=0.000576$, so $\\mathrm{SE}=0.024$. Across random samples of $400$ June payments, the sample proportion would typically differ from the June population proportion by an estimated $2.4$ percentage points.\n\nThe margin is $1.645(0.024)=0.03948$. Subtract and add this amount to $0.36$. The interval is $(0.32052,\\,0.39948)$.\n\n**(d)** For planning, require $n\\ge\\frac{1.96^2(0.36)(0.64)}{0.025^2}$. The result is about $1{,}416.17$, so plan for at least $1{,}417$ payments. This is below the sampling limit of $4{,}000$. July’s observed proportion could be closer to $0.50$ than June’s. This could increase the estimated standard error enough to push the actual margin over $0.025$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 2 for (a), one for the June payment parameter in context and one for the procedure. Award 3 for (b), one each for random selection, sampling fraction and both observed counts. Award 3 for (c), one for the estimate and standard error, one for the standard error interpretation and one for the margin and interval. Award 2 for (d), one for the planning calculation with upward rounding and one for explaining how a different July proportion could increase the margin."
+    }
+  ]
+}

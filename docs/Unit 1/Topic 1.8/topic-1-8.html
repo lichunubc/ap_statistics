@@ -103,6 +103,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../Unit%202/Topic%202.11/assets/normal211.css">
 <link rel="stylesheet" href="../../Unit%202/Topic%202.12/assets/sampling212.css">
 <link rel="stylesheet" href="../../Unit%203/Shared/assets/sampling3.css">
+<link rel="stylesheet" href="../../Unit%203/Topic%203.3/assets/interval33.css">
+<link rel="stylesheet" href="../../Unit%203/Topic%203.4/assets/claims34.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light">
@@ -314,6 +316,16 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../Unit%203/Topic%203.2/topic-3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.2 Sampling Distributions for Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%203/Topic%203.3/topic-3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.3 Constructing a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%203/Topic%203.4/topic-3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.4 Justifying a Claim Based on a Confidence Interval for a Population Proportion</span></a>
   </div>
 </li>
       </ul>
@@ -1181,8 +1193,13 @@ Sources
   const shared = source('sampling3'), original = source('sampling212');
   if (!shared || !original) return;
   // Ordered classic scripts work without imports, CDNs or an additional build step.
-  const lesson = lab.dataset.lab === 'timers' ?
-    '../../Topic 3.1/assets/estimators31.js' : '../../Topic 3.2/assets/proportions32.js';
+  const lesson = {
+    timers: '../../Topic 3.1/assets/estimators31.js',
+    proportions: '../../Topic 3.2/assets/proportions32.js',
+    interval: '../../Topic 3.3/assets/interval33.js',
+    claim: '../../Topic 3.4/assets/claims34.js'
+  }[lab.dataset.lab];
+  if (!lesson) return;
   for (const url of [new URL('sampling212.js', original.href),
                      new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
     const script = document.createElement('script');
