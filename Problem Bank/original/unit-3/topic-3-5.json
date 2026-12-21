@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.5",
+  "title": "Setting Up a Test for a Population Proportion",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T35-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.1"
+      ],
+      "tags": [
+        "parameter",
+        "observational unit",
+        "population"
+      ],
+      "objectives": [
+        "3.5.A"
+      ],
+      "essential_knowledge": [
+        "3.5.A.2"
+      ],
+      "prompt": "An animal shelter draws a simple random sample of $150$ of its $2{,}400$ adoptions last year. Of the sampled adoptions, $18$ involved a senior animal. The shelter wants to test whether senior animals accounted for more than $10\\%$ of last year’s adoptions. Which quantity is the parameter?",
+      "hint": "Whose records were eligible for selection? Identify what the shelter still needs to learn.",
+      "solution": "**C.** Each record describes one adoption. The unknown $p$ is the fraction of all $2{,}400$ adoptions last year that involved senior animals. The sample supplies $\\hat p=18/150=0.12$. The claim compares $p$ with the benchmark $p_0=0.10$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The proportion of the $150$ sampled adoptions involving senior animals",
+          "feedback": "This fraction can already be calculated from the sample records."
+        },
+        {
+          "label": "B",
+          "text": "The proportion of all senior animals at the shelter that were adopted last year",
+          "feedback": "This denominator includes only senior animals, including those never adopted."
+        },
+        {
+          "label": "C",
+          "text": "The proportion of all the shelter’s adoptions last year involving senior animals"
+        },
+        {
+          "label": "D",
+          "text": "The benchmark proportion of $0.10$",
+          "feedback": "The benchmark is the proposed value. The actual population proportion is unknown."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T35-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.3"
+      ],
+      "tags": [
+        "procedure selection",
+        "binary outcome",
+        "benchmark"
+      ],
+      "objectives": [
+        "3.5.A"
+      ],
+      "essential_knowledge": [
+        "3.5.A.1",
+        "3.5.A.2"
+      ],
+      "prompt": "A ferry operator randomly samples departures from this summer’s schedule and records whether each ferry departed no more than five minutes late. The operator asks whether the on-time proportion exceeds a fixed target of $0.85$. Assuming conditions hold, which procedure directly tests this claim?",
+      "hint": "Count the samples. What is recorded for each departure, and what question is being asked?",
+      "solution": "**A.** There is one sample. Each departure is either on time by the operator’s definition or late. The goal is to evaluate a claim about $p$, the proportion of all this summer’s departures that were on time, against the fixed value $0.85$. A one-sample $z$-test for a population proportion answers this question.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "A one-sample $z$-test for a population proportion"
+        },
+        {
+          "label": "B",
+          "text": "A one-sample $z$-interval for a population proportion",
+          "feedback": "An interval estimates a range of plausible proportions. The question asks for a test procedure."
+        },
+        {
+          "label": "C",
+          "text": "A test comparing two population proportions",
+          "feedback": "The target is a fixed number. It does not come from a second sample."
+        },
+        {
+          "label": "D",
+          "text": "A test for the mean number of minutes late",
+          "feedback": "The operator only records whether a departure met the criterion. The actual delays are unknown."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T35-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.1"
+      ],
+      "tags": [
+        "left-sided alternative",
+        "sample statistic",
+        "null value"
+      ],
+      "objectives": [
+        "3.5.B"
+      ],
+      "essential_knowledge": [
+        "3.5.B.1",
+        "3.5.B.2",
+        "3.5.B.3"
+      ],
+      "prompt": "Historically, $16\\%$ of all books returned to a library were overdue. Before sampling, a librarian predicts a lower proportion this term. A random sample gives $\\hat p=0.13$. For $p$, the proportion of this term’s book returns that were overdue, which hypotheses match the prediction?",
+      "hint": "What was the comparison value before any books were sampled?",
+      "solution": "**D.** The historical proportion gives $H_0:p=0.16$. A decrease is the claim for which the librarian seeks evidence, so $H_a:p<0.16$. The observed $0.13$ will help assess that claim. It cannot set the benchmark for this test.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$H_0:p=0.13$ and $H_a:p<0.13$",
+          "feedback": "This substitutes the observed proportion for the historical comparison value."
+        },
+        {
+          "label": "B",
+          "text": "$H_0:\\hat p=0.16$ and $H_a:\\hat p<0.16$",
+          "feedback": "Hypotheses concern the population. The sample proportion has already been observed."
+        },
+        {
+          "label": "C",
+          "text": "$H_0:p=0.16$ and $H_a:p>0.16$",
+          "feedback": "This seeks evidence of an increase in overdue returns."
+        },
+        {
+          "label": "D",
+          "text": "$H_0:p=0.16$ and $H_a:p<0.16$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T35-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.1"
+      ],
+      "tags": [
+        "two-sided test",
+        "prespecified question",
+        "change"
+      ],
+      "objectives": [
+        "3.5.B"
+      ],
+      "essential_knowledge": [
+        "3.5.B.1",
+        "3.5.B.2",
+        "3.5.B.3"
+      ],
+      "prompt": "A park manager wants to learn whether the proportion $p$ of all campers arriving by bicycle has changed in either direction from $0.24$. A random sample gives $0.29$. A colleague proposes a right-sided test because $0.29>0.24$. Which response best preserves the original question?",
+      "hint": "Would an equally large decrease have interested the manager before seeing the sample?",
+      "solution": "**B.** The null uses the earlier value, $H_0:p=0.24$. Both increases and decreases matter, so $H_a:p\\ne0.24$ is two-sided. Choosing the direction from the sample would change which results the study treats as evidence.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Use $H_a:p>0.24$ because the observed difference is positive.",
+          "feedback": "The sample points upward, but the study was designed to detect a change in either direction."
+        },
+        {
+          "label": "B",
+          "text": "Use $H_a:p\\ne0.24$ because either direction matters."
+        },
+        {
+          "label": "C",
+          "text": "Use $H_a:p\\ne0.29$ because the sample is more recent.",
+          "feedback": "The observed proportion describes this sample. The comparison concerns the earlier value."
+        },
+        {
+          "label": "D",
+          "text": "Use $H_a:p=0.24$ because the manager has no preferred direction.",
+          "feedback": "Equality represents the unchanged benchmark. A change in either direction requires an inequality."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T35-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.2"
+      ],
+      "tags": [
+        "null boundary",
+        "right-sided test",
+        "null model"
+      ],
+      "objectives": [
+        "3.5.B"
+      ],
+      "essential_knowledge": [
+        "3.5.B.1",
+        "3.5.B.2",
+        "3.5.B.3"
+      ],
+      "prompt": "A supplier claims that at most $4\\%$ of the bulbs in a shipment are faulty. An inspector looks for evidence that the faulty proportion $p$ exceeds the limit. Which value should the inspector use for the null model in AP Statistics, and what is the alternative?",
+      "hint": "Locate the point where the supplier’s claim meets the values the inspector suspects.",
+      "solution": "**A.** “At most” describes $p\\le0.04$. The one-sided test uses the boundary $H_0:p=0.04$. Values above that limit violate the specification, giving $H_a:p>0.04$. A lower faulty proportion would satisfy the supplier’s claim.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$p_0=0.04$ and $H_a:p>0.04$"
+        },
+        {
+          "label": "B",
+          "text": "$p_0=0.04$ and $H_a:p<0.04$",
+          "feedback": "Fewer faulty bulbs would be consistent with the supplier’s claim."
+        },
+        {
+          "label": "C",
+          "text": "$p_0=0.04$ and $H_a:p\\ne0.04$",
+          "feedback": "This would also look for a decrease, which does not violate the limit."
+        },
+        {
+          "label": "D",
+          "text": "$p_0=0$ and $H_a:p>0$",
+          "feedback": "The supplier allows some faulty bulbs. Zero is not the boundary of the stated limit."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T35-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.2",
+        "3.3"
+      ],
+      "tags": [
+        "expected counts",
+        "observed counts",
+        "normality"
+      ],
+      "objectives": [
+        "3.5.C"
+      ],
+      "essential_knowledge": [
+        "3.5.C.1",
+        "3.5.C.1.i",
+        "3.5.C.1.ii",
+        "3.5.C.1.iii"
+      ],
+      "prompt": "A seed bank samples $100$ of $5{,}000$ packets by simple random sampling without replacement. Of these, $14$ have damaged labels. The proposed test uses $H_0:p=0.08$ for the proportion of all packets with damage. Which assessment is correct?",
+      "hint": "The normal approximation describes samples generated under a particular assumption. Which proportion defines it?",
+      "solution": "**D.** The selection was random and $100\\le500$, so the $10\\%$ condition holds. Under $H_0$ we expect $100(0.08)=8$ damaged packets and $100(0.92)=92$ undamaged packets. Eight falls short of ten, so the normal approximation for this test is questionable even though the observed counts are $14$ and $86$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "All conditions hold because $14$ and $86$ are both at least $10$.",
+          "feedback": "Those are observed counts. The test checks expected counts under the null model."
+        },
+        {
+          "label": "B",
+          "text": "The $10\\%$ condition fails because $14\\%$ of sampled packets are damaged.",
+          "feedback": "Compare the sample size with the population size, regardless of how many packets are damaged."
+        },
+        {
+          "label": "C",
+          "text": "Randomization fails because a packet cannot be sampled twice.",
+          "feedback": "A simple random sample can be drawn without replacement."
+        },
+        {
+          "label": "D",
+          "text": "Normality fails because the expected damaged count is $8$."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T35-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "2.12",
+        "3.2"
+      ],
+      "tags": [
+        "sampling design",
+        "boundary cases",
+        "conditions"
+      ],
+      "objectives": [
+        "3.5.C"
+      ],
+      "essential_knowledge": [
+        "3.5.C.1",
+        "3.5.C.1.i",
+        "3.5.C.1.ii",
+        "3.5.C.1.iii"
+      ],
+      "prompt": "An orchestra has $1{,}000$ subscribers. It will test $H_0:p=0.90$, where $p$ is the proportion planning to renew. Each design selects distinct subscribers and everyone selected responds. Which design meets all three conditions for the one-sample $z$-test?",
+      "hint": "Check both the maximum allowable sample size and the expected count in the smaller group.",
+      "solution": "**B.** A simple random sample meets the randomization condition. The largest permitted sample is $0.10(1{,}000)=100$. In a sample of $100$, the null model predicts $90$ renewals and $10$ nonrenewals. Both boundaries allow equality. A smaller sample gives too few expected nonrenewals, while a larger one exceeds the sampling limit.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The first $100$ subscribers to arrive at a concert",
+          "feedback": "Early arrivals may differ from other subscribers. They were selected by convenience."
+        },
+        {
+          "label": "B",
+          "text": "A simple random sample of $100$ subscribers"
+        },
+        {
+          "label": "C",
+          "text": "A simple random sample of $99$ subscribers",
+          "feedback": "The expected number of nonrenewals is 9.9. Do not round this up to meet a condition."
+        },
+        {
+          "label": "D",
+          "text": "A simple random sample of $101$ subscribers",
+          "feedback": "This design samples more than one tenth of all subscribers."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T35-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.2"
+      ],
+      "tags": [
+        "feasibility",
+        "minimum sample size",
+        "rare outcome"
+      ],
+      "objectives": [
+        "3.5.C"
+      ],
+      "essential_knowledge": [
+        "3.5.C.1",
+        "3.5.C.1.ii",
+        "3.5.C.1.iii"
+      ],
+      "prompt": "A studio has $3{,}200$ archived recordings. It plans a simple random sample without replacement to test whether the proportion with a sound defect exceeds $0.03$. Which statement correctly evaluates the possible sample sizes for a one-sample $z$-test?",
+      "hint": "Find an upper bound from the population size and a lower bound from expected defects. Do the ranges overlap?",
+      "solution": "**C.** The $10\\%$ condition requires $n\\le320$. Even at $320$, only $320(0.03)=9.6$ defects are expected under $H_0$. To reach ten requires $n\\ge10/0.03$, so the smallest integer is $334$. No size satisfies both requirements. This rules out the planned normal approximation under these conditions.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Use $n=320$ since $9.6$ expected defects rounds to $10$.",
+          "feedback": "The condition applies to the unrounded expectation, which can be fractional."
+        },
+        {
+          "label": "B",
+          "text": "Use $n=334$ since both expected counts reach $10$ or more.",
+          "feedback": "That number satisfies the count requirement but exceeds one tenth of the archive."
+        },
+        {
+          "label": "C",
+          "text": "No size works because the minimum is $334$ and the maximum is $320$."
+        },
+        {
+          "label": "D",
+          "text": "Use $n=300$ because only the expected count of defect-free recordings needs to reach $10$.",
+          "feedback": "Both categories must meet the expected-count requirement. At 300 the expected defect count is only nine."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T35-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.5",
+      "secondary_topics": [
+        "3.2",
+        "3.3"
+      ],
+      "tags": [
+        "study design",
+        "hypotheses",
+        "conditions",
+        "coding outcomes"
+      ],
+      "objectives": [
+        "3.5.A",
+        "3.5.B",
+        "3.5.C"
+      ],
+      "essential_knowledge": [
+        "3.5.A.1",
+        "3.5.A.2",
+        "3.5.B.1",
+        "3.5.B.2",
+        "3.5.B.3",
+        "3.5.C.1",
+        "3.5.C.1.i",
+        "3.5.C.1.ii",
+        "3.5.C.1.iii"
+      ],
+      "prompt": "**A bike-share audit.** Last summer, $5\\%$ of the city’s bike-share trips ended outside a marked bay. Before reviewing this summer’s trips, planners ask whether that proportion fell. An analyst selects a simple random sample of $200$ of this summer’s $12{,}000$ trips without replacement. Seven sampled trips ended outside a bay.\n\n**(a)** Define the parameter and name the appropriate test. Explain why it fits the data and question.\n\n**(b)** State the hypotheses. Explain why the proposed direction is appropriate even before the seven trips are counted.\n\n**(c)** Verify each condition. A colleague says a normal approximation is inappropriate because only seven trips ended outside a bay. Evaluate the objection.\n\n**(d)** Another analyst codes a trip ending inside a marked bay as a success. Every trip ends either inside or outside. Define the new parameter and give the revised hypotheses. Explain what happens to the expected counts and the research question.",
+      "hint": "Start with one trip. Recode it in part (d) and consider which proportion would grow if parking improved.",
+      "solution": "**(a)** Let $p$ be the proportion of all $12{,}000$ city bike-share trips this summer ending outside a marked bay. Use a one-sample $z$-test for a population proportion. One random sample gives a binary outcome per trip, and the historical proportion is a fixed benchmark.\n\n**(b)** Use $H_0:p=0.05$ and $H_a:p<0.05$. Planners specified a decrease in outside parking in advance. The observed $\\hat p=7/200=0.035$ describes the data and plays no role in selecting the direction.\n\n**(c)** The simple random sample satisfies randomization. The sample size $200$ is below $10\\%$ of $12{,}000$, or $1{,}200$. Under $H_0$, the expected counts are $200(0.05)=10$ outside and $200(0.95)=190$ inside. Both are at least ten. The colleague used the observed count where the test requires a null expectation. The normality condition holds at its boundary.\n\n**(d)** Let $q=1-p$ be the proportion of all city bike-share trips this summer ending inside a marked bay. Use $H_0:q=0.95$ and $H_a:q>0.95$. The expected success and failure counts exchange places, becoming $190$ and $10$. A rise in inside parking is exactly the decrease in outside parking the planners wanted to investigate.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 2 for (a), one for a parameter with the population and response, one for the named test with justification. Award 2 for (b), one for the null and one for the alternative with reasoning. Award 3 for (c), one each for random selection, the sampling fraction and both expected counts with a response to the objection. Award 3 for (d), one each for the complementary parameter, both revised hypotheses and explaining the count reversal with the same research question."
+    }
+  ]
+}

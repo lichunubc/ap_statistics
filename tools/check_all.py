@@ -65,6 +65,10 @@ CHECKS = [
     'Unit 3/Topic 3.4/tests/check_claims34.py',
     'site/tests/check_interval_practice.py',
     'site/tests/check_confidence_browser.py',
+    'Unit 3/Topic 3.5/tests/check_setup35.py',
+    'Unit 3/Topic 3.6/tests/check_pvalues36.py',
+    'site/tests/check_test_practice.py',
+    'site/tests/check_hypothesis_browser.py',
 ]
 
 

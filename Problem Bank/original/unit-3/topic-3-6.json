@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.6",
+  "title": "p-Values",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T36-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "3.5"
+      ],
+      "tags": [
+        "conditional probability",
+        "interpretation",
+        "upper tail"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.1",
+        "3.6.A.1.i",
+        "3.6.A.3"
+      ],
+      "prompt": "A theatre tests $H_0:p=0.50$ against $H_a:p>0.50$, where $p$ is the proportion of all its members who prefer matinees. In a random sample of $100$, $60$ prefer matinees. A simulation under the null gives a $p$-value of about $0.028$. What does this mean?",
+      "hint": "What does the simulation hold fixed? Which counts give at least as much support for the alternative?",
+      "solution": "**D.** Assume half of all members prefer matinees. For random samples of $100$ drawn the same way, about $2.8\\%$ would have $60$ or more members preferring matinees. The alternative points up, so the observed count and larger counts qualify. The simulation assumes the null value in every run and cannot assign a probability to that assumption.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "There is a $2.8\\%$ chance that exactly half of all members prefer matinees.",
+          "feedback": "The simulation treats the population proportion as fixed at one half in every run."
+        },
+        {
+          "label": "B",
+          "text": "If half prefer matinees, about $2.8\\%$ of such samples would have exactly $60$ preferring them.",
+          "feedback": "Samples with more than 60 provide even stronger evidence in the proposed direction."
+        },
+        {
+          "label": "C",
+          "text": "If half prefer matinees, about $2.8\\%$ of such samples would have $60$ or fewer preferring them.",
+          "feedback": "This tail includes counts below 50, which point away from the proposed increase."
+        },
+        {
+          "label": "D",
+          "text": "If half prefer matinees, about $2.8\\%$ of such samples would have at least $60$ preferring them."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T36-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "3.5"
+      ],
+      "tags": [
+        "lower tail",
+        "observed sign",
+        "null distribution"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.1",
+        "3.6.A.1.ii"
+      ],
+      "prompt": "An orchard tests whether the proportion of bruised apples is below $0.12$. The observed test statistic is $+0.8$. For the standard normal null model, $P(Z\\le0.8)\\approx 0.7881$. Which area gives the $p$-value?",
+      "hint": "Which direction was specified before inspecting the apples? Keep the observed statistic where it is.",
+      "solution": "**B.** The alternative $p<0.12$ makes smaller statistics more favourable to the claim. Starting at the observed $+0.8$, include all values to its left. The area is $0.7881$. A positive statistic points away from a decrease, so a large left-tail probability makes sense.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$P(Z\\ge0.8)\\approx 0.2119$",
+          "feedback": "This would be the tail for an increase in bruising."
+        },
+        {
+          "label": "B",
+          "text": "$P(Z\\le0.8)\\approx 0.7881$"
+        },
+        {
+          "label": "C",
+          "text": "$P(Z\\le-0.8)\\approx 0.2119$",
+          "feedback": "The direction determines the tail. It does not change the sign of the observed statistic."
+        },
+        {
+          "label": "D",
+          "text": "$P(|Z|\\ge0.8)\\approx 0.4237$",
+          "feedback": "Both tails would count for a change in either direction. The orchard specified a decrease."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T36-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "3.5"
+      ],
+      "tags": [
+        "two-sided alternative",
+        "symmetry",
+        "absolute value"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.1",
+        "3.6.A.1.iii"
+      ],
+      "prompt": "For a test of whether a neighbourhood’s recycling proportion differs from $0.60$, the observed statistic is $-1.5$. The null distribution is continuous and symmetric about zero, with $P(Z\\le-1.5)=0.0668$. Which event and probability describe the $p$-value?",
+      "hint": "Find the point on the opposite side of zero that is just as far from zero as the observed result.",
+      "solution": "**A.** Either a decrease or an increase would answer the question. Count $Z\\le-1.5$ and $Z\\ge1.5$. Symmetry gives each tail area $0.0668$. Because the events cannot overlap, the probability is $2(0.0668)=0.1336$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$|Z|\\ge1.5$, with probability $0.1336$"
+        },
+        {
+          "label": "B",
+          "text": "$Z\\le-1.5$, with probability $0.0668$",
+          "feedback": "This includes only the lower of the two qualifying tails."
+        },
+        {
+          "label": "C",
+          "text": "$|Z|\\le1.5$, with probability $0.8664$",
+          "feedback": "Values close to zero are less extreme than the observed statistic."
+        },
+        {
+          "label": "D",
+          "text": "$Z\\ge-1.5$, with probability $0.9332$",
+          "feedback": "This includes zero and omits the extreme negative values."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T36-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "2.12",
+        "3.5"
+      ],
+      "tags": [
+        "simulation",
+        "upper tail",
+        "ties"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.2",
+        "3.6.A.2.i",
+        "3.6.A.3"
+      ],
+      "prompt": "A cereal maker asks whether more than half of customers prefer a new flavour. Of $25$ randomly sampled customers, $18$ prefer it. In $1{,}000$ samples of size $25$ simulated with $p=0.50$, exactly $14$ samples have $18$ successes and $7$ have more than $18$. Estimate the $p$-value.",
+      "hint": "Mark every qualifying simulated sample. What counts as one repetition?",
+      "solution": "**C.** Assuming half of customers prefer the new flavour, the estimated chance of at least $18$ preferences in a random sample of $25$ is $21/1{,}000=0.021$. This includes $14$ ties and $7$ larger results. Each simulated sample contributes one result.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.007$",
+          "feedback": "This counts only samples above the observed result. Include the ties."
+        },
+        {
+          "label": "B",
+          "text": "$0.014$",
+          "feedback": "This includes ties alone. Larger results also favour the new flavour."
+        },
+        {
+          "label": "C",
+          "text": "$0.021$"
+        },
+        {
+          "label": "D",
+          "text": "$0.840$",
+          "feedback": "The denominator is the number of simulated samples. The 25 customers are in a single sample."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T36-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "2.12",
+        "3.5"
+      ],
+      "tags": [
+        "simulation",
+        "lower tail",
+        "ties"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.2",
+        "3.6.A.2.ii",
+        "3.6.A.3"
+      ],
+      "prompt": "A radio station suspects fewer than half its listeners use its app. A random sample gives $7$ users among $20$ listeners. For $2{,}000$ simulations of samples of $20$ with $p=0.50$, the counts were $115$ samples below seven users, $148$ at seven and $1{,}737$ above seven. Which estimate matches the claim?",
+      "hint": "Translate “fewer than half” into a direction. Treat a sample matching the observation as equally extreme.",
+      "solution": "**B.** Under the assumption that half the listeners use the app, samples with seven users or fewer favour the proposed decrease at least as strongly as the observation. There are $115+148=263$ such samples. The estimate is $263/2{,}000=0.1315$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0575$",
+          "feedback": "This omits all samples matching the observed seven users."
+        },
+        {
+          "label": "B",
+          "text": "$0.1315$"
+        },
+        {
+          "label": "C",
+          "text": "$0.8685$",
+          "feedback": "These samples have more than seven users, on the other side of the observed cutoff."
+        },
+        {
+          "label": "D",
+          "text": "$0.9425$",
+          "feedback": "This includes seven or more users, which reverses the tail."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T36-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "2.12",
+        "3.5"
+      ],
+      "tags": [
+        "two tails",
+        "empirical frequencies",
+        "symmetry"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.2",
+        "3.6.A.2.iii"
+      ],
+      "prompt": "A test asks whether the proportion choosing route A differs from $0.50$. The observed standardized statistic is $+2.0$. Of $5{,}000$ simulated null statistics, $143$ are at or below $-2.0$ and $136$ are at or above $+2.0$. Which estimate uses all the qualifying results exactly as simulated?",
+      "hint": "Two tails can have different observed counts even when the underlying model is symmetric.",
+      "solution": "**A.** For a two-sided alternative, include all simulated values with $|z|\\ge2.0$. The two tails contain $143+136=279$ values. The estimated probability is $279/5{,}000=0.0558$. Doubling the right count would replace the observed left count with an estimate, even though both are available.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0558$"
+        },
+        {
+          "label": "B",
+          "text": "$0.0544$",
+          "feedback": "This doubles the observed right count. The simulation supplies a different count on the left."
+        },
+        {
+          "label": "C",
+          "text": "$0.0272$",
+          "feedback": "This keeps only the positive tail for a question about either direction."
+        },
+        {
+          "label": "D",
+          "text": "$0.9442$",
+          "feedback": "This counts the central values, which lie closer to zero than the observation."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T36-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "3.5"
+      ],
+      "tags": [
+        "strength of evidence",
+        "effect size",
+        "conditional probability"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.3",
+        "3.6.A.4"
+      ],
+      "prompt": "Two districts independently investigate whether more than $30\\%$ of households compost. Each uses a valid right-sided test with its own random sample. District R reports a $p$-value of $0.003$ and District S reports $0.032$. Which comparison follows from these results alone?",
+      "hint": "Separate the strength of evidence within each district from a comparison of the two true proportions.",
+      "solution": "**C.** Under a $30\\%$ composting rate in each respective district, the chance of a result at least as far in the proposed direction is $0.3\\%$ for R and $3.2\\%$ for S. The smaller probability in R means stronger evidence for its alternative. Different sample sizes could contribute to the difference in evidence.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "R must have a larger true composting proportion than S.",
+          "feedback": "Each test compares its district with a benchmark. Neither test directly compares the two districts."
+        },
+        {
+          "label": "B",
+          "text": "S has stronger evidence because $0.032$ is larger.",
+          "feedback": "Results that are rarer under the benchmark provide stronger evidence against it."
+        },
+        {
+          "label": "C",
+          "text": "R has stronger statistical evidence that its composting proportion exceeds $0.30$."
+        },
+        {
+          "label": "D",
+          "text": "There is a $0.3\\%$ chance that R’s true proportion equals $0.30$.",
+          "feedback": "The calculation assumes that benchmark. It gives a probability for possible sample results."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T36-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "3.5"
+      ],
+      "tags": [
+        "large p-value",
+        "two-sided evidence",
+        "null hypothesis"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.1",
+        "3.6.A.1.iii",
+        "3.6.A.3",
+        "3.6.A.5"
+      ],
+      "prompt": "A random audit asks whether the proportion of invoices paid early has changed from $0.40$. A valid two-sided test gives a $p$-value of $0.74$. A manager announces that the audit has confirmed the rate stayed exactly the same. Which response is best supported?",
+      "hint": "If the old rate still held, would a result at least this far from the null centre be surprising?",
+      "solution": "**D.** Assuming $40\\%$ of all current invoices are paid early, the probability of a test statistic at least as far from zero in either direction is $0.74$. Such results are common under this assumption. The audit gives little evidence of a change and cannot establish exact equality. Small changes could be hard to detect.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The manager is correct because the probability of no change is $74\\%$.",
+          "feedback": "The probability refers to possible test statistics under an assumed rate. It does not measure the chance of no change."
+        },
+        {
+          "label": "B",
+          "text": "A change has probability $26\\%$ because $1-0.74=0.26$.",
+          "feedback": "The complement describes less extreme test statistics under the same null assumption."
+        },
+        {
+          "label": "C",
+          "text": "There is convincing evidence of a change because most simulated results would be more extreme.",
+          "feedback": "If such results are common under the old rate, the observation gives little reason to doubt that rate."
+        },
+        {
+          "label": "D",
+          "text": "The audit gives little evidence of a change and leaves the exact rate uncertain."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T36-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.6",
+      "secondary_topics": [
+        "2.12",
+        "3.5"
+      ],
+      "tags": [
+        "simulation",
+        "conditional interpretation",
+        "alternative direction",
+        "strength of evidence"
+      ],
+      "objectives": [
+        "3.6.A"
+      ],
+      "essential_knowledge": [
+        "3.6.A.1",
+        "3.6.A.1.ii",
+        "3.6.A.1.iii",
+        "3.6.A.2",
+        "3.6.A.2.ii",
+        "3.6.A.2.iii",
+        "3.6.A.3",
+        "3.6.A.4",
+        "3.6.A.5"
+      ],
+      "prompt": "**Refillable containers.** A market wants evidence that fewer than half its shoppers bring a refillable container. A simple random sample of $80$ shoppers includes $30$ who do. Let $p$ be the proportion of all shoppers at this market who bring one. A class simulates $10{,}000$ samples of size $80$ assuming $p=0.50$. The number bringing a container in each sample is $X$.\n\n- $X<30$ in $92$ samples\n- $X=30$ in $74$ samples\n- $31\\le X\\le49$ in $9{,}676$ samples\n- $X=50$ in $70$ samples\n- $X>50$ in $88$ samples\n\n**(a)** State the hypotheses. Explain why the class used $0.50$ instead of the sample proportion for its simulation.\n\n**(b)** Estimate the one-sided $p$-value. Interpret it in context and describe the evidence for the market’s claim.\n\n**(c)** Suppose a second team had originally asked whether the proportion differed from half in either direction. Identify both extreme regions and estimate its $p$-value using the same runs. Explain why the estimate need not exactly double your answer to (b).\n\n**(d)** Another market conducts its own test for a decrease from half and reports a $p$-value of $0.46$. A student says this confirms that exactly half there bring a container and that the two markets must have different rates. Evaluate each statement.",
+      "hint": "Locate the null centre on the count scale. Mark the observed distance on both sides and include results exactly at each cutoff.",
+      "solution": "**(a)** Use $H_0:p=0.50$ and $H_a:p<0.50$. We need to know what sample counts would occur if half of all shoppers brought a container. Simulating from $\\hat p=30/80=0.375$ would centre the model at the observed rate, answering a different question.\n\n**(b)** Include $X\\le30$. There are $92+74=166$ qualifying runs, giving $166/10{,}000=0.0166$. If half of all shoppers bring a container, the estimated probability that a random sample of $80$ includes $30$ or fewer who do is $1.66\\%$. This would be unusual and gives strong evidence that the market’s proportion is below half.\n\n**(c)** Under the null the expected count is $80(0.50)=40$. Thirty is ten below it, so the matching upper cutoff is $50$. Include $X\\le30$ or $X\\ge50$. The upper tail has $70+88=158$ runs. Together the tails give $324/10{,}000=0.0324$. Random simulation variation makes the two observed tail counts unequal even under a symmetric null model.\n\n**(d)** A value of $0.46$ gives little evidence of a decrease at the other market. If half there bring a container, a result at least as far in the proposed direction is quite common. This leaves the exact rate uncertain. The two studies each compare one rate with $0.50$. Different strengths of evidence against one benchmark cannot establish a difference between the two market rates.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 2 for (a), one for both hypotheses and one for the null model explanation. Award 3 for (b), one each for the inclusive fraction, conditional interpretation with population and sample size, and evidence in context. Award 3 for (c), one each for the two cutoffs with reasoning, combined estimate and simulation variation. Award 2 for (d), one for explaining the limits of a large p-value and one for explaining why the tests do not directly compare markets."
+    }
+  ]
+}

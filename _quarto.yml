@@ -67,6 +67,8 @@ book:
         - "Unit 3/Topic 3.2/topic-3-2.qmd"
         - "Unit 3/Topic 3.3/topic-3-3.qmd"
         - "Unit 3/Topic 3.4/topic-3-4.qmd"
+        - "Unit 3/Topic 3.5/topic-3-5.qmd"
+        - "Unit 3/Topic 3.6/topic-3-6.qmd"
     - "Unit 4/unit-4.qmd"
     - "Unit 5/unit-5.qmd"
     - "Problem Bank/practice.qmd"
@@ -114,6 +116,8 @@ format:
       - "Unit 3/Shared/assets/sampling3.css"
       - "Unit 3/Topic 3.3/assets/interval33.css"
       - "Unit 3/Topic 3.4/assets/claims34.css"
+      - "Unit 3/Topic 3.5/assets/setup35.css"
+      - "Unit 3/Topic 3.6/assets/pvalues36.css"
     toc: true
     toc-depth: 2
     number-sections: false

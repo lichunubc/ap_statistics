@@ -1,0 +1,243 @@
+# Topic 3.5 Setting Up a Test for a Population Proportion
+
+The visitor centre wants **fewer than one in five visits** to involve a wait of more than six minutes. Return to the moment before the manager opened the audit in [Topic 3.4](<../Topic 3.4/topic-3-4.qmd#claim34>). She selected a simple random sample of $200$ visits without replacement from the $100{,}000$ visits in the new reporting period.
+
+## Decide what would count as evidence {#setup35}
+
+Suppose the sample showed an unusually **high** proportion of long waits. Would that support the manager's claim that the centre met its goal? What about an unusually **low** proportion?
+
+1. Name the quantity the manager cares about. Choose a procedure for testing her claim, a benchmark and a direction. Commit to that plan before opening the audit.
+2. Compare the two rows of counts. Which row could you have calculated before opening the audit?
+3. Try the two smaller audits. Predict which would qualify for a test. Then check what happens when the sample takes too large a share of the population or volunteers supply the data.
+
+:::: {.u3lab .interactive data-lab="setup"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls s35-choices">
+    <label>Quantity of interest
+      <select data-parameter>
+        <option value="">Choose a quantity</option>
+        <option value="sample">Sample proportion</option>
+        <option value="population">Population proportion</option>
+        <option value="mean">Mean wait time</option>
+      </select>
+    </label>
+    <label>Procedure
+      <select data-method>
+        <option value="">Choose a method</option>
+        <option value="interval">Proportion interval</option>
+        <option value="mean">Test of a mean</option>
+        <option value="test">One-proportion z-test</option>
+      </select>
+    </label>
+    <label>Null benchmark
+      <select data-null>
+        <option value="">Choose a rate</option>
+        <option value="10">10%</option><option value="20">20%</option><option value="50">50%</option>
+      </select>
+    </label>
+    <label>Alternative claim
+      <select data-direction>
+        <option value="">Choose a direction</option>
+        <option value="greater">Above the benchmark</option>
+        <option value="less">Below the benchmark</option>
+        <option value="different">Different either way</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-commit aria-controls="s35-results" aria-expanded="false">Check plan and reveal</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div class="u3-check" data-feedback role="status" hidden></div>
+  <div id="s35-results" data-result hidden>
+    <div class="u3-controls">
+      <label>Compare audits
+        <select data-case>
+          <option value="audit">Original audit</option>
+          <option value="edge">50 of 500 visits</option>
+          <option value="sparse">45 of 500 visits</option>
+          <option value="large">100 of 900 visits</option>
+          <option value="volunteer">Volunteer responses</option>
+        </select>
+      </label>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="u3-panel">
+        <p data-design></p>
+        <div data-estimate></div>
+        <p class="u3-note">Each row gives long waits first, then all other visits.</p>
+        <div class="s35-row"><strong>Observed</strong><span data-observed></span></div>
+        <div class="s35-row"><strong>Expected under the null</strong><span data-expected></span></div>
+      </div>
+      <div data-checks></div>
+      <p class="u3-status" data-verdict></p>
+    </div>
+  </div>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Write your plan before uncovering the next paragraph. Give the population, outcome, numerical benchmark and direction of evidence.
+
+The audit found $36$ long waits. Compute the two counts you would expect if exactly one visit in five had a long wait. Compare them with the actual counts. Repeat for random samples of $50$ and $45$ visits from a file of $500$, with $8$ and $12$ long waits respectively. What if the manager had sampled $100$ visits from $900$ or asked for volunteers instead?
+:::
+::::
+
+<details class="solution">
+<summary>Which numbers could you predict in advance?</summary>
+
+The manager needs evidence that the population proportion is **below** $0.20$. Under the benchmark, $200(0.20)=40$ long waits and $200(0.80)=160$ other visits are expected. Those predictions use only the plan. Opening the audit reveals the observed counts of $36$ and $164$. The difference raises a question. Could random sampling alone easily explain four fewer long waits than expected?
+
+</details>
+
+## Name the parameter and choose a method {#method35}
+
+A **hypothesis test** uses sample evidence to make a decision about a claim concerning a population parameter. Begin by saying what the parameter measures and whom or what it describes.
+
+> Let $p$ be the proportion of **all visits** to this visitor centre during the new reporting period for which the wait **exceeded six minutes**.
+
+A visit is the unit. Even if one person came twice, the two visits each count. A wait of exactly six minutes belongs in the other category.
+
+Each visit produces a yes or no response. There is one sample, and the question asks whether the population proportion is below a specified value. The appropriate procedure, if the conditions hold, is a **one-sample $z$-test for a population proportion**.
+
+**Change the question.** Which method would help estimate the proportion of visits with a long wait? Could either proportion procedure address the average wait in minutes?
+
+<details class="solution">
+<summary>Match the method to the question</summary>
+
+For a range of plausible values for $p$, use the [one-sample proportion interval](<../Topic 3.3/topic-3-3.qmd#choose33>). A question about the average number of minutes targets a population mean $\mu$. We would need quantitative wait times to investigate that mean.
+
+</details>
+
+## Translate the claim into hypotheses {#hypotheses35}
+
+The **null hypothesis** $H_0$ supplies the starting assumption. Use it to describe what to expect unless the data provide convincing evidence against it. The **alternative hypothesis** $H_a$ states the claim for which we seek evidence. Both concern the population parameter $p$.
+
+Let $p_0$ denote the benchmark. Write the null at the value where equality holds.
+
+$$
+H_0\colon p=p_0
+$$
+
+The research question selects the alternative **before** we look at the data.
+
+| Evidence sought | Alternative | Test |
+|:--|:--|:--|
+| A decrease | $H_a\colon p<p_0$ | One-sided |
+| An increase | $H_a\colon p>p_0$ | One-sided |
+| A change either way | $H_a\colon p\ne p_0$ | Two-sided |
+
+**Worked example · The centre's goal.** The manager wants evidence of fewer than one in five. Her plan is
+
+$$
+H_0\colon p=0.20
+$$
+
+$$
+H_a\colon p<0.20.
+$$
+
+In words, the goal would be unmet for $p\ge0.20$. For a one-sided test a null statement can include an inequality such as $\ge$ or $\le$. In AP Statistics we test at its **equality boundary**, here $p=0.20$.
+
+**Suppose the audit had found $47$ long waits instead.** Would you switch to $H_a\colon p>0.20$?
+
+<details class="solution">
+<summary>Keep the original question in view</summary>
+
+No. A high sample proportion points away from the manager's claim. Choosing the direction after seeing the sample lets either extreme count as evidence while planning for only one. If a change in either direction matters, specify a two-sided alternative at the outset.
+
+The actual sample gives $\hat p=36/200=0.18$. This known statistic supplies the evidence. The hypotheses concern the unknown $p$, and the benchmark remains $0.20$.
+
+</details>
+
+## Worked example · Check the audit {#conditions35}
+
+1. **Randomization.** The manager took a simple random sample from all visits during the reporting period.
+2. **10% condition.** Sampling was without replacement. Since $200\le0.10(100{,}000)=10{,}000$, treating the draws as approximately independent is reasonable.
+3. **Normality.** To judge the sample against a world in which $H_0$ holds, use the **expected** numbers of successes and failures in that world. Each must be at least ten.
+
+$$
+np_0=200(0.20)=40\ge10
+$$
+
+$$
+n(1-p_0)=200(0.80)=160\ge10
+$$
+
+All three checks support using the one-sample $z$-test. Passing these checks tells us the method is appropriate. We still have to assess the strength of the evidence.
+
+### Why the interval and test can disagree about counts
+
+For the interval in [Topic 3.3](<../Topic 3.3/topic-3-3.qmd#conditions33>), we estimated the unknown rate from the sample and checked **observed** counts $n\hat p$ and $n(1-\hat p)$. For the test we have a specific rate to examine under $H_0$. That changes which numbers we check.
+
+**Try two smaller audits.** Both are simple random samples without replacement from $500$ visits. Use $p_0=0.20$. In each case, which procedure meets its count condition?
+
+- Audit A has $8$ long waits in $50$ visits.
+- Audit B has $12$ long waits in $45$ visits.
+
+<details class="solution">
+<summary>Compare observed and expected counts</summary>
+
+**Audit A.** Sampling exactly $10\%$ of the population passes the size check. The observed counts of $8$ and $42$ fail the interval check. For the test the expected counts are $50(0.20)=10$ and $50(0.80)=40$. Both pass. Equality at ten is enough.
+
+**Audit B.** The sampling fraction is $45/500=0.09$. Observed counts of $12$ and $33$ pass the interval check. Under the null we expect $45(0.20)=9$ and $45(0.80)=36$. The first count falls short, so we cannot justify the normal approximation for the test.
+
+</details>
+
+**One more change.** A random sample of $100$ visits from $900$ produces $18$ long waits. Would the test be justified? What if $100$ visitors volunteered their reports from a file of $100{,}000$ visits?
+
+<details class="solution">
+<summary>Find the condition that fails</summary>
+
+In the first case, $100>0.10(900)=90$. The sampling fraction is too large for the usual independence approximation. In the second, the volunteers may be more likely to respond after a long wait. Randomization fails. Expected counts of $20$ and $80$ in both cases cannot repair either problem.
+
+</details>
+
+## A different claim {#transfer35}
+
+A library's historical late-return rate is $8\%$. Before collecting data, the librarian asks whether the rate **has changed**. A simple random sample without replacement of $150$ of this year's $6{,}000$ loans includes $17$ late returns. Set up the test and justify your choice.
+
+<details class="solution">
+<summary>See a complete setup</summary>
+
+Let $p$ be the proportion of all loans from this library this year that were returned late. A change in either direction matters.
+
+$$
+H_0\colon p=0.08
+$$
+
+$$
+H_a\colon p\ne0.08
+$$
+
+One sample records a binary outcome for each loan. Use a two-sided one-sample $z$-test for a population proportion. The sample was random, and $150\le600$ meets the 10% condition. The null predicts $150(0.08)=12$ late returns and $150(0.92)=138$ other loans. Both counts are at least ten. The observed $17$ late returns will help measure the evidence in the next step.
+
+</details>
+
+**Back at the centre.** If the true long-wait rate were $0.20$, how unusual would a sample proportion of $0.18$ or lower be? [Topic 3.6](<../Topic 3.6/topic-3-6.qmd#null36>) uses the original audit to investigate that question.
+
+## Practice {#practice35}
+
+::: {.original-practice-host data-original-practice="3.5"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=97">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 92–93. The audit continues the constructed visitor-centre example in Topics 3.3 and 3.4. The other samples are original teaching examples.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-s35number}
+[$H_0\colon p=0.20$]{.u3-s35null}
+[$H_a\colon p<0.20$]{.u3-s35less}
+[$\hat p=\frac{11}{22}=33$]{.u3-s35exact}
+[$\hat p=\frac{11}{22}\approx33$]{.u3-s35approx}
+[$11\le 0.10(22)=33$]{.u3-s35ok}
+[$11>0.10(22)=33$]{.u3-s35large}
+[$11(0.20)=22$]{.u3-s35long}
+[$11(0.80)=22$]{.u3-s35short}
+
+~~~{=html}
+</template>
+~~~

@@ -1,0 +1,234 @@
+# Topic 3.6 p-Values
+
+The visitor centre promised to keep long waits below $20\%$. In a random audit, $36$ of $200$ visits involved a wait of more than six minutes. If the population rate were exactly $20\%$, we would expect $40$ long waits.
+
+**Is a shortfall of four surprising?** Before you calculate anything, guess how often a random audit would produce **36 or fewer** long waits if the rate really were $20\%$. Once in a hundred audits? Once in four? More than half the time?
+
+## Recreate the audit under the null {#null36}
+
+In [Topic 3.5](<../Topic 3.5/topic-3-5.qmd#setup35>) the manager chose the question before seeing the sample. Let $p$ be the proportion of all visits in the new reporting period with a wait longer than six minutes. The hypotheses are
+
+$$
+H_0:p=0.20 \qquad H_a:p<0.20.
+$$
+
+Build a **hypothetical file** of $100{,}000$ visits in which exactly $20{,}000$ involved long waits. Take a simple random sample of $200$ visits without replacement, record the number of long waits $X$, then restore the full file for the next audit. This is the sampling method from [Topic 2.12](<../../Unit 2/Topic 2.12/topic-2-12.qmd#build212>) with the population set to the null value.
+
+1. **Draw one** audit. Does it have to contain exactly $40$ long waits? Add $100$ audits, then $2{,}000$. Find the centre and locate the observed $36$.
+2. Predict which bars should count as evidence for **fewer** long waits. Choose **Show tail**. Did you include the bar at $36$?
+3. Keep the simulated audits and move the observed count down to $28$. Which result gives stronger evidence for the manager's claim? Return to $36$ and investigate the questions **more** and **different**.
+
+:::: {.u3lab .interactive data-lab="null"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-actions">
+    <button type="button" data-add="1">Draw one</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" class="primary" data-add="2000">Add 2,000</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div class="u3-panel">
+    <div class="pv36-head"><strong>Audits under the null</strong><span data-total></span></div>
+    <div data-plot></div>
+    <div class="pv36-key" data-key></div>
+    <div class="u3-controls">
+      <label>Question
+        <select data-tail>
+          <option value="less">Fewer than 20%</option>
+          <option value="greater">More than 20%</option>
+          <option value="both">Different from 20%</option>
+        </select>
+      </label>
+      <div data-alt></div>
+    </div>
+    <label for="observed36">Observed long waits <span data-count></span></label>
+    <input id="observed36" type="range" min="24" max="56" value="36" step="1" data-slider>
+    <div class="u3-actions">
+      <button type="button" data-shade aria-pressed="false" class="primary">Show tail</button>
+      <button type="button" data-example>Load worked run</button>
+    </div>
+    <div data-outcome role="status" aria-live="polite"></div>
+    <details data-details hidden>
+      <summary>View audit frequencies</summary>
+      <div class="u3-freq" role="region" aria-label="Simulated long-wait counts" tabindex="0">
+        <table class="compact-table">
+          <thead><tr><th scope="col">Long waits</th><th scope="col">Audits</th><th scope="col">Counted?</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+  <p class="u3-note">Moving the slider or changing the question keeps your audits. Load worked run replaces them with the same 2,000 audits each time and restores the original question.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** In $2{,}000$ simulated audits under the null, $451$ had fewer than $36$ long waits, $96$ had exactly $36$, $929$ had between $37$ and $43$ inclusive, and $524$ had at least $44$. Circle the groups that count for each alternative. Keep the denominator at $2{,}000$.
+:::
+::::
+
+<details class="solution">
+<summary>Compare your prediction with a reproducible run</summary>
+
+Choose **Load worked run** and **Show tail**. Of the $2{,}000$ simulated audits, $451$ had fewer than $36$ long waits and another $96$ had exactly $36$. Include both groups.
+
+$$
+\frac{451+96}{2{,}000}=0.2735
+$$
+
+That is about one audit in four. With an observed count of $28$, just $36$ simulated audits had $28$ or fewer long waits, giving $36/2{,}000=0.018$. A count of $28$ would be much harder to explain under the null.
+
+Each new run can give a different estimate. Adding simulations reduces simulation noise. It does not increase the number of visits in the actual audit.
+
+</details>
+
+## What does a p-value measure? {#meaning36}
+
+The **null distribution** describes how a statistic would vary in repeated samples if the null hypothesis were true. For these audits we can count $X$ or use $\hat p=X/200$. Both put the samples in the same order.
+
+The **p-value** is the probability, assuming $H_0$ is true, of a test statistic at least as extreme as the observed one in the direction specified by $H_a$. A simulation estimates this probability by counting qualifying samples and dividing by the total number simulated.
+
+**Interpret the worked run.** If $20\%$ of all visits in the reporting period involved long waits, a simple random sample of $200$ visits would have an estimated $27.35\%$ chance of including $36$ or fewer long waits.
+
+A result this common under $H_0$ provides little evidence that the population rate is below $20\%$. It leaves the actual rate uncertain. The sample rate of $18\%$ alone did not settle the manager's claim in [Topic 3.4](<../Topic 3.4/topic-3-4.qmd#claim34>) either.
+
+**Check the wording.** A colleague says, “There is a $27.35\%$ probability that the centre's true rate is $20\%$.” What did the colleague reverse?
+
+<details class="solution">
+<summary>Separate the assumption from the random outcome</summary>
+
+The simulation fixed the population rate at $20\%$ for **every** draw. The sample counts varied. We estimated the chance of a count at or below $36$ under that assumption. We never drew possible values of $p$, so the simulation cannot assign a probability to $H_0$ itself.
+
+Another mistake is to report $96/2{,}000=0.048$. That counts only exact ties and leaves out every sample with fewer than $36$ long waits.
+
+</details>
+
+## Which observations are at least as extreme? {#tails36}
+
+Imagine three teams chose different questions **before** sampling. Each happened to observe $36$ long waits. For the two-sided question, $36$ is four below the null centre of $40$, so the mirror cutoff is $44$, four above it. Using the centred statistic $X-40$, we count results with $|X-40|\ge 4$.
+
+| Team's alternative | Counts to include | Worked run |
+|:--|:--|--:|
+| $p<0.20$ | $X\le36$ | $547/2{,}000$ |
+| $p>0.20$ | $X\ge36$ | $1{,}549/2{,}000$ |
+| $p\ne0.20$ | $X\le36$ or $X\ge44$ | $1{,}071/2{,}000$ |
+
+**Why don't the two one-sided answers add to one?** The simulations with $X=36$ qualify in both one-sided questions. The right tail includes $36$ even though it is **below** the null centre. The team's question determines the direction.
+
+For the two-sided question, add the actual counts in the two tails, $547+524$. A finite simulation can be uneven, and the null distribution of counts need not be perfectly symmetric. If the observation were exactly $40$, every audit would be at least as far from $40$ as the observation. Count each audit once.
+
+Choose the alternative before collecting evidence. Picking whichever tail looks smaller after seeing the result changes the question.
+
+## Read a p-value from a normal curve {#normal36}
+
+Sometimes a problem gives a standardized test statistic $z_{\mathrm{obs}}$. Use the standard normal model when it is appropriate. Here $Z$ represents the statistic under $H_0$. A negative observed value falls to the left of zero.
+
+**Predict first.** A test gives $z_{\mathrm{obs}}=-1.50$. Which question gives a p-value larger than $0.5$? Which gives two shaded tails? Try all three, then move the observation to $+1.50$.
+
+:::: {.u3lab .interactive data-lab="normal"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Alternative
+      <select data-direction>
+        <option value="less">Less than</option>
+        <option value="greater">Greater than</option>
+        <option value="both">Different from</option>
+      </select>
+    </label>
+    <label>Observed statistic
+      <select data-z>
+        <option value="-2">−2.00</option><option value="-1.5" selected>−1.50</option>
+        <option value="0">0.00</option><option value="1.5">+1.50</option><option value="2">+2.00</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-panel">
+    <div class="pv36-head"><strong>Standard normal model</strong><span data-hypothesis></span></div>
+    <div data-curve></div>
+    <div class="u3-actions">
+      <button type="button" class="primary" data-area aria-pressed="false">Reveal area</button>
+      <button type="button" data-reset>Reset</button>
+    </div>
+    <div data-probability role="status"></div>
+  </div>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Draw a bell curve centred at zero. Mark $-1.50$ and $1.50$. The area left of $-1.50$ is about $0.0668$. Shade the correct region for each alternative before reading the table below.
+:::
+::::
+
+**Worked example.** For $z_{\mathrm{obs}}=-1.50$, the left-tail area is about $0.0668$. The right-tail area is the complement. For a two-sided alternative the normal curve is symmetric, so the two outer tails have equal areas.
+
+| Alternative | Probability | p-value |
+|:--|:--|--:|
+| $p<p_0$ | $P(Z\le-1.50)$ | $0.0668$ |
+| $p>p_0$ | $P(Z\ge-1.50)$ | $0.9332$ |
+| $p\ne p_0$ | $P(\lvert Z\rvert\ge1.50)$ | $0.1336$ |
+
+For any observed statistic, the two-sided normal probability is
+
+$$
+P(Z\le -|z_{\mathrm{obs}}|)+P(Z\ge |z_{\mathrm{obs}}|).
+$$
+
+Doubling the smaller **normal** tail works because of symmetry. If the observed statistic changes sign, the two one-sided areas exchange places. The two-sided area stays the same.
+
+## How strong is the evidence? {#evidence36}
+
+**Worked example.** A transit agency claims that $90\%$ of its departures are on time. Two independent audits investigate whether the rate has fallen. Each uses a random sample of $400$ departures from a very large timetable. The first audit reports a p-value of $0.3085$ and the second reports $0.0062$. Which gives stronger evidence, and can either establish that the agency's claim is exactly true?
+
+<details class="solution">
+<summary>Explain the two results to the transit agency</summary>
+
+The second audit gives stronger evidence that the on-time rate is below $90\%$. If the population rate were $90\%$, the chance of an on-time sample proportion as low as or lower than the second audit's would be about $0.62\%$.
+
+The first audit's result would be quite ordinary under the null. It provides little evidence of a decrease. A large p-value cannot establish that the rate equals $90\%$. A p-value also does not say how many percentage points the rate changed. For the size and precision of the difference, look at the estimate and an interval.
+
+</details>
+
+**Write your own conclusion.** For the original visitor-centre audit, include the assumed population rate, the sample size, the outcome counted in the tail and what the evidence says about the goal.
+
+<details class="solution">
+<summary>One possible report</summary>
+
+If one fifth of all visits involved waits longer than six minutes, about $27\%$ of random samples of $200$ visits would include $36$ or fewer such waits, according to the worked simulation. The audit gives little evidence that the centre brought the proportion below one fifth.
+
+</details>
+
+## Practice {#practice36}
+
+::: {.original-practice-host data-original-practice="3.6"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=99">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 94–95. The audit and transit examples are constructed for instruction. The worked simulation is reproducible in the activity.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-num36}
+[$11\%$]{.u3-pct36}
+[$H_a:p<0.20$]{.u3-less36}
+[$H_a:p>0.20$]{.u3-greater36}
+[$H_a:p\ne0.20$]{.u3-both36}
+[$H_a:p<p_0$]{.u3-nless36}
+[$H_a:p>p_0$]{.u3-ngreater36}
+[$H_a:p\ne p_0$]{.u3-nboth36}
+[$X\le11$]{.u3-low36}
+[$X\ge11$]{.u3-high36}
+[$\hat p=\frac{11}{200}=22$]{.u3-est36}
+[$\frac{11}{22}=33$]{.u3-ratio36}
+[$\frac{11}{22}\approx33$]{.u3-approx36}
+[$-11$]{.u3-neg36}
+[$P(Z\le11)$]{.u3-left36}
+[$P(Z\ge11)$]{.u3-right36}
+[$P(Z\le-11)$]{.u3-leftneg36}
+[$P(Z\ge-11)$]{.u3-rightneg36}
+[$P(|Z|\ge11)$]{.u3-double36}
+
+~~~{=html}
+</template>
+~~~

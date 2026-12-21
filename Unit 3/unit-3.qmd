@@ -41,4 +41,18 @@ Decide whether the centre met its goal. Draw repeated samples to see which inter
 
 [Open Topic 3.4 →](<Topic 3.4/topic-3-4.qmd>)
 :::
+::: {.route-card}
+**Topic 3.5 Setting Up a Test for a Population Proportion**
+
+Decide what evidence would support the claim before opening the audit. Compare observed counts with the counts expected under the null.
+
+[Open Topic 3.5 →](<Topic 3.5/topic-3-5.qmd>)
+:::
+::: {.route-card}
+**Topic 3.6 p-Values**
+
+Simulate audits under a claimed population rate. Choose a tail, count results at least as extreme and interpret the evidence.
+
+[Open Topic 3.6 →](<Topic 3.6/topic-3-6.qmd>)
+:::
 :::

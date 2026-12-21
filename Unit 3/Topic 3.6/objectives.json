@@ -1,0 +1,86 @@
+{
+  "topic": "3.6",
+  "title": "p-Values",
+  "official_title": "p-Values",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=99",
+  "ced_printed_pages": [
+    94,
+    95
+  ],
+  "pdf_zero_index_pages": [
+    98,
+    99
+  ],
+  "learning_objectives": [
+    "3.6.A"
+  ],
+  "essential_knowledge": [
+    "3.6.A.1",
+    "3.6.A.1.i",
+    "3.6.A.1.ii",
+    "3.6.A.1.iii",
+    "3.6.A.2",
+    "3.6.A.2.i",
+    "3.6.A.2.ii",
+    "3.6.A.2.iii",
+    "3.6.A.3",
+    "3.6.A.4",
+    "3.6.A.5"
+  ],
+  "skills": [
+    "4.F"
+  ],
+  "coverage": [
+    {
+      "section": "#null36",
+      "ids": [
+        "3.6.A.1",
+        "3.6.A.2",
+        "3.6.A.2.ii",
+        "3.6.A.3",
+        "3.6.A.4",
+        "3.6.A.5"
+      ]
+    },
+    {
+      "section": "#meaning36",
+      "ids": [
+        "3.6.A.1",
+        "3.6.A.2",
+        "3.6.A.3",
+        "3.6.A.5"
+      ]
+    },
+    {
+      "section": "#tails36",
+      "ids": [
+        "3.6.A.1.i",
+        "3.6.A.1.ii",
+        "3.6.A.1.iii",
+        "3.6.A.2",
+        "3.6.A.2.i",
+        "3.6.A.2.ii",
+        "3.6.A.2.iii"
+      ]
+    },
+    {
+      "section": "#normal36",
+      "ids": [
+        "3.6.A.1",
+        "3.6.A.1.i",
+        "3.6.A.1.ii",
+        "3.6.A.1.iii"
+      ]
+    },
+    {
+      "section": "#evidence36",
+      "ids": [
+        "3.6.A.3",
+        "3.6.A.4",
+        "3.6.A.5"
+      ]
+    }
+  ],
+  "rights": "Original visitor-centre simulation, problems and explanations. The population size is shared with the constructed file from Topic 2.12."
+}

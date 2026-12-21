@@ -1,8 +1,12 @@
 # AP Statistics course roadmap
 
+## December 21, 2026 — Setting up tests and interpreting p-values
+
+Topics 3.5 and 3.6 return to the visitor-centre audit. Students choose a test before seeing results, verify the conditions, simulate null samples and compare one- and two-sided evidence. Each lesson has nine original practice problems with solutions.
+
 ## December 21, 2026 — One-proportion confidence intervals
 
-The local draft adds Topics 3.3 and 3.4. Students construct an interval, choose a planned sample size and use both endpoints to judge a claim. A repeated-sampling activity connects confidence with long-run coverage.
+[The 3.3 and 3.4 release](https://github.com/lichunubc/ap_statistics/actions/runs/50900408076) adds two lessons on interval estimates. Students construct an interval, choose a planned sample size and use both endpoints to judge a claim. A repeated-sampling activity connects confidence with long-run coverage.
 
 ## December 21, 2026 — Unit 3 opening lessons
 
