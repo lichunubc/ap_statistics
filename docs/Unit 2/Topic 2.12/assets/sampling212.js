@@ -111,9 +111,14 @@
   function sample(n) {
     const ids = new Set();
     while (ids.size < n) ids.add(Math.floor(Math.random() * ends[ends.length - 1]));
-    const raw = Array.from(ids, id => 1 + ends.findIndex(end => id < end)).sort((a, b) => a - b);
-    return {raw, mean:mean(raw), median:(raw[Math.floor((n - 1) / 2)] + raw[Math.floor(n / 2)]) / 2};
+    const raw = Array.from(ids, id => 1 + ends.findIndex(end => id < end));
+    const first = raw[0];
+    raw.sort((a, b) => a - b);
+    return {raw, first, mean:mean(raw), median:(raw[Math.floor((n - 1) / 2)] + raw[Math.floor(n / 2)]) / 2};
   }
+
+  // A single visitor file and SRS procedure for the follow-up investigations in Unit 3.
+  window.MHSVisitorFile = Object.freeze({sample, counts: Object.freeze(counts)});
 
   function builder(root, find, status, output) {
     const size = find('[data-size]'), column = find('[data-column]');

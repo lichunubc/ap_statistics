@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 
-<link href="../../site_libs/bootstrap/bootstrap-ccf5ec71b0f1328980051c76e7807bb3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -102,6 +102,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../../Unit%202/Topic%202.10/assets/binomial210.css">
 <link rel="stylesheet" href="../../Unit%202/Topic%202.11/assets/normal211.css">
 <link rel="stylesheet" href="../../Unit%202/Topic%202.12/assets/sampling212.css">
+<link rel="stylesheet" href="../../Unit%203/Shared/assets/sampling3.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light">
@@ -296,12 +297,27 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../Unit%203/unit-3.html" class="sidebar-item-text sidebar-link">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%203/unit-3.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Unit 3: Inference for Categorical Data: Proportions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%203/Topic%203.1/topic-3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.1 Estimators</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%203/Topic%203.2/topic-3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.2 Sampling Distributions for Sample Proportions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../Unit%204/unit-4.html" class="sidebar-item-text sidebar-link">
@@ -848,6 +864,26 @@ Sources
  const script=document.createElement('script');
  script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
  script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  const lab = document.querySelector('.u3lab');
+  if (!lab) return;
+  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+  const source = name => styles.find(s => s.href.includes('/' + name + '.css'));
+  const shared = source('sampling3'), original = source('sampling212');
+  if (!shared || !original) return;
+  // Ordered classic scripts work without imports, CDNs or an additional build step.
+  const lesson = lab.dataset.lab === 'timers' ?
+    '../../Topic 3.1/assets/estimators31.js' : '../../Topic 3.2/assets/proportions32.js';
+  for (const url of [new URL('sampling212.js', original.href),
+                     new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = url.href;
+    document.body.append(script);
+  }
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.1",
+  "title": "Estimators",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T31-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "1.3"
+      ],
+      "tags": [
+        "point estimate",
+        "combined sample"
+      ],
+      "objectives": [
+        "3.1.B"
+      ],
+      "essential_knowledge": [
+        "3.1.B.1"
+      ],
+      "prompt": "A simple random sample of $50$ museum visitors includes $30$ morning visitors and $20$ afternoon visitors. Of these, $18$ morning visitors and $15$ afternoon visitors used the audio guide. What is the sample proportion for estimating the fraction of all visitors who used the guide?",
+      "hint": "How many people used a guide in the entire sample? Give each person the same weight.",
+      "solution": "**B.** There were $18+15=33$ guide users among $30+20=50$ sampled visitors. The point estimate is $\\hat p=33/50=0.66$. Averaging the two group proportions would give $0.675$ and would give the smaller afternoon group too much weight.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.34$",
+          "feedback": "That fraction counts visitors who skipped the guide."
+        },
+        {
+          "label": "B",
+          "text": "$0.66$"
+        },
+        {
+          "label": "C",
+          "text": "$0.675$",
+          "feedback": "The two groups have different sizes. Count visitors before dividing."
+        },
+        {
+          "label": "D",
+          "text": "$0.75$",
+          "feedback": "That figure describes only the afternoon group."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T31-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "1.7"
+      ],
+      "tags": [
+        "sample mean",
+        "estimator and estimate"
+      ],
+      "objectives": [
+        "3.1.B"
+      ],
+      "essential_knowledge": [
+        "3.1.B.1"
+      ],
+      "prompt": "A technician estimates the mean repair time for all jobs by averaging the times in a random sample. The five times, in minutes, are $2,3,4,7,14$. Which pair gives the estimator the technician uses and the resulting point estimate?",
+      "hint": "Name the calculation that could be repeated on a new sample, then do it on these five times.",
+      "solution": "**D.** The rule is the sample mean $\\bar X$. The observed total is $30$ minutes, so the estimate is $\\bar x=30/5=6$ minutes. The middle value of $4$ minutes comes from a different rule, and the population mean $\\mu$ is the target.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Population mean $\\mu$ and $6$ minutes",
+          "feedback": "The population mean is the unknown quantity the technician wants to estimate."
+        },
+        {
+          "label": "B",
+          "text": "Sample median and $4$ minutes",
+          "feedback": "The middle time is four minutes. Which calculation did the technician specify?"
+        },
+        {
+          "label": "C",
+          "text": "Sample mean $\\bar X$ and $30$ minutes",
+          "feedback": "The total still needs to be converted to a per-job estimate."
+        },
+        {
+          "label": "D",
+          "text": "Sample mean $\\bar X$ and $6$ minutes"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T31-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "2.12"
+      ],
+      "tags": [
+        "unbiasedness",
+        "one sample"
+      ],
+      "objectives": [
+        "3.1.A"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1"
+      ],
+      "prompt": "A complete inventory shows that $30\\%$ of a garden’s plants are native. A student repeatedly takes simple random samples of five plants. The mean of the exact sampling distribution of $\\hat p$ is $0.30$, but the student never gets $\\hat p=0.30$. How can both facts be true?",
+      "hint": "List the possible counts of native plants in a sample of five. Can the average of several numbers fall between those numbers?",
+      "solution": "**A.** The possible sample proportions are multiples of $1/5=0.20$. Hitting $0.30$ would require $1.5$ native plants. The probability-weighted mean of the possible proportions still equals the population proportion. That equality makes the estimator unbiased.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The estimator is unbiased even though $0.30$ is impossible in a single sample."
+        },
+        {
+          "label": "B",
+          "text": "The estimator is biased because some sampling error occurs every time.",
+          "feedback": "An individual error can be positive or negative. Consider the signed errors together."
+        },
+        {
+          "label": "C",
+          "text": "The estimator must overestimate because the next possible value above $0.30$ is $0.40$.",
+          "feedback": "Samples with fewer native plants can also occur."
+        },
+        {
+          "label": "D",
+          "text": "After enough repetitions, exactly $30\\%$ of the five plants in some sample will be native.",
+          "feedback": "Repetition cannot change the possible counts in a sample of five."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T31-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "2.9"
+      ],
+      "tags": [
+        "expected value",
+        "direction of bias"
+      ],
+      "objectives": [
+        "3.1.A"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1"
+      ],
+      "prompt": "A district knows that the proportion of households with a library card is $0.45$. Under a proposed sampling plan an estimator $T$ takes values $0.30$, $0.40$ and $0.60$ with probabilities $0.20$, $0.50$ and $0.30$, respectively. Which conclusion follows?",
+      "hint": "Find the probability-weighted mean of the three values, then subtract the district proportion.",
+      "solution": "**C.** The three contributions to $E(T)$ are $0.30(0.20)=0.06$, $0.40(0.50)=0.20$ and $0.60(0.30)=0.18$. They total $0.44$. The signed bias is $0.44-0.45=-0.01$, so the plan underestimates the proportion by one percentage point on average.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$T$ is unbiased because the smallest and largest values are equally far from $0.45$.",
+          "feedback": "The endpoints are equally far away, but their probabilities differ. Include the middle value as well."
+        },
+        {
+          "label": "B",
+          "text": "$T$ overestimates by $0.01$ on average.",
+          "feedback": "Check the order of subtraction when finding the signed error."
+        },
+        {
+          "label": "C",
+          "text": "$T$ underestimates by $0.01$ on average."
+        },
+        {
+          "label": "D",
+          "text": "$T$ underestimates by $0.05$ on average.",
+          "feedback": "The most likely value need not be the mean of the distribution."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T31-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "2.12"
+      ],
+      "tags": [
+        "bias and variability",
+        "comparing estimators"
+      ],
+      "objectives": [
+        "3.1.A"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1"
+      ],
+      "prompt": "The mean fill volume of a batch is $500$ mL. A bottler compares four estimators under the same sampling plan. Each option gives the mean and standard deviation of an estimator’s sampling distribution in mL. Which estimator has the least variability among the unbiased estimators?",
+      "hint": "First screen the means against the known fill volume. Compare spreads only among the remaining estimators.",
+      "solution": "**D.** Both C and D have sampling means of $500$ mL, so both are unbiased for this batch. D has the smaller standard deviation, $3$ mL versus $8$ mL. A and B vary less but centre below or above the target.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mean $499$, standard deviation $1$",
+          "feedback": "A very small spread can still surround the wrong volume."
+        },
+        {
+          "label": "B",
+          "text": "Mean $502$, standard deviation $2$",
+          "feedback": "Compare this centre with the batch mean before comparing spreads."
+        },
+        {
+          "label": "C",
+          "text": "Mean $500$, standard deviation $8$",
+          "feedback": "This rule is unbiased. Another unbiased rule varies less."
+        },
+        {
+          "label": "D",
+          "text": "Mean $500$, standard deviation $3$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T31-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "2.12"
+      ],
+      "tags": [
+        "simulation evidence",
+        "sampling variation"
+      ],
+      "objectives": [
+        "3.1.A"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1"
+      ],
+      "prompt": "A simulation draws $2{,}000$ independent samples from a population with mean $18$ minutes. The resulting estimates have an average of $18.03$ minutes. Which statement best describes what this run establishes about bias?",
+      "hint": "Would another run of the same length have to give exactly the same average?",
+      "solution": "**A.** The simulated average misses the target by $18.03-18=0.03$ minute. It estimates the mean error of the rule, but it fluctuates across runs. An unbiased rule could produce this result. To establish exact unbiasedness, show that the mean over the full sampling distribution is $18$ minutes.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The run suggests a small average error, but the exact bias is still unknown."
+        },
+        {
+          "label": "B",
+          "text": "The exact bias is $+0.03$ minute because every possible sample occurs in a simulation this long.",
+          "feedback": "Independent samples can repeat and some possible samples may never appear."
+        },
+        {
+          "label": "C",
+          "text": "The rule is certainly unbiased because $18.03$ rounds to $18$.",
+          "feedback": "Rounding can conceal a real difference in centres."
+        },
+        {
+          "label": "D",
+          "text": "Increasing the number of simulations will remove any bias in the rule.",
+          "feedback": "More runs improve the picture of the same rule. What determines its true centre?"
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T31-007",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "2.9"
+      ],
+      "tags": [
+        "signed errors",
+        "frequency and magnitude"
+      ],
+      "objectives": [
+        "3.1.A"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1"
+      ],
+      "prompt": "A sensor estimates a tank’s actual volume of $100$ L. It reports $98$ L on $80\\%$ of readings and $108$ L on the remaining $20\\%$. Which statement about the reading as an estimator of volume is correct?",
+      "hint": "How many two-litre shortfalls would one eight-litre excess offset?",
+      "solution": "**C.** The errors are $-2$ and $+8$ L. Their contributions to the mean error are $0.80(-2)=-1.6$ L and $0.20(8)=1.6$ L. They cancel, so the mean reading is $100$ L. An unbiased estimator can fall short far more often than it overshoots.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is biased low because most readings are low.",
+          "feedback": "How far does each reading miss the target? Frequency alone ignores that information."
+        },
+        {
+          "label": "B",
+          "text": "It is biased high because the midpoint of the readings is $103$ L.",
+          "feedback": "A midpoint weights both readings equally. Check the stated probabilities."
+        },
+        {
+          "label": "C",
+          "text": "It is unbiased because its larger positive errors offset its more frequent negative errors on average."
+        },
+        {
+          "label": "D",
+          "text": "It is biased because an unbiased sensor must give the correct volume at least half the time.",
+          "feedback": "Consider what unbiasedness requires of the long-run average."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T31-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "2.9"
+      ],
+      "tags": [
+        "bias correction",
+        "transformation",
+        "point estimate"
+      ],
+      "objectives": [
+        "3.1.A",
+        "3.1.B"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1",
+        "3.1.B.1"
+      ],
+      "prompt": "A field method produces a count $T$ of nesting birds. For every true population size $N$, the sampling mean of $T$ is $0.80N$. A survey gives $T=64$. Which rule is unbiased for $N$, and what estimate does it give?",
+      "hint": "Find the multiplier that turns $0.80N$ into $N$. Apply it to the observed count.",
+      "solution": "**B.** For a fixed multiplier $c$, the sampling mean of $cT$ is $c(0.80N)$. Setting $0.80c=1$ gives $c=1.25$. Thus $T/0.80$ is unbiased and the point estimate is $64/0.80=80$ birds. Adding $20\\%$ of the observed count would recover only $1.20(0.80N)=0.96N$ on average.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.80T$, giving $51.2$ birds",
+          "feedback": "The raw count already falls short on average. Check what another reduction would do."
+        },
+        {
+          "label": "B",
+          "text": "$T/0.80$, giving $80$ birds"
+        },
+        {
+          "label": "C",
+          "text": "$1.20T$, giving $76.8$ birds",
+          "feedback": "The missing share is measured relative to the true population, while this increase uses the observed count."
+        },
+        {
+          "label": "D",
+          "text": "$T+20$, giving $84$ birds",
+          "feedback": "A fixed addition assumes the same number of birds is missed for every population size."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T31-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.1",
+      "secondary_topics": [
+        "1.11",
+        "2.9",
+        "2.12"
+      ],
+      "tags": [
+        "simple random sample",
+        "exact distribution",
+        "comparing estimators"
+      ],
+      "objectives": [
+        "3.1.A",
+        "3.1.B"
+      ],
+      "essential_knowledge": [
+        "3.1.A.1",
+        "3.1.B.1"
+      ],
+      "prompt": "**Bikes at four stations.** At noon the four stations on a route hold $2$, $4$, $6$ and $12$ bikes. To test two ways of estimating the mean number of bikes per station, a planner takes a simple random sample of two stations without replacement. Rule $A$ reports the mean of the two counts. Rule $B$ reports the larger count.\n\n**(a)** Find the population mean. For the sample with counts $4$ and $6$, give the two point estimates.\n\n**(b)** List every possible pair of counts once. Give the values of $A$ and $B$ for each pair and explain why the rows are equally likely.\n\n**(c)** Calculate the mean of each sampling distribution. Justify whether each rule is unbiased for the population mean. For any biased rule, give the direction and size of the bias.\n\n**(d)** The planner likes rule $B$ because it hit the target in part (a). Use your results to evaluate that reasoning.",
+      "hint": "Pair the station with two bikes with each of the other three stations. Continue without repeating any pair. Keep outcomes that give the same estimate on different rows.",
+      "solution": "**(a)** The total is $24$ bikes across four stations, so $\\mu=24/4=6$ bikes per station. The sample gives $A=(4+6)/2=5$ and $B=6$ bikes per station.\n\n**(b)** A simple random sample gives each of the $\\binom{4}{2}=6$ unordered pairs probability $1/6$.\n\n| Counts | $A$ | $B$ |\n|:---|---:|---:|\n| $2,4$ | $3$ | $4$ |\n| $2,6$ | $4$ | $6$ |\n| $2,12$ | $7$ | $12$ |\n| $4,6$ | $5$ | $6$ |\n| $4,12$ | $8$ | $12$ |\n| $6,12$ | $9$ | $12$ |\n\n**(c)** The six entries in column $A$ sum to $36$, so $E(A)=36/6=6$. The mean equals the route mean, making $A$ unbiased. Column $B$ sums to $52$, so $E(B)=52/6=26/3$. Rule $B$ overestimates by $26/3-6=8/3$ bikes per station on average.\n\n**(d)** Rule $B$ wins for that particular pair. In half the possible samples it reports $12$, twice the target. Its two exact hits cannot offset those high values and the one low value. The full distribution favours $A$ if the goal is an unbiased rule.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 2 for (a), one for the target with units and one for both estimates. Award 3 for (b), one each for the complete list, correct columns and equal-probability reasoning. Award 4 for (c), one per sampling mean, one for comparing both with the target and one for the signed bias with units. Award 1 for (d) for using repeated-sampling results to address the single hit."
+    }
+  ]
+}
