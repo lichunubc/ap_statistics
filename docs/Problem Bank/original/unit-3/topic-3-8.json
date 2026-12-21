@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.8",
+  "title": "Potential Errors When Performing Tests",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T38-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.7"
+      ],
+      "tags": [
+        "Type I error",
+        "false positive",
+        "consequence"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.D"
+      ],
+      "essential_knowledge": [
+        "3.8.A.1",
+        "3.8.D.1"
+      ],
+      "prompt": "A town will fund a weekend shuttle if it finds convincing evidence that more than $60\\%$ of residents would use it. The town tests $H_0:p=0.60$ against $H_a:p>0.60$. Which outcome is a Type I error?",
+      "hint": "Start by assuming the benchmark is correct. Which decision would then be a mistake?",
+      "solution": "**D.** A Type I error occurs when a true null hypothesis is rejected. Here the town concludes that support for using the shuttle exceeds $60\\%$ and funds the service when the true proportion who would use it is only $60\\%$. The town may commit funds without the level of demand it requires.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The town does not fund the shuttle when $70\\%$ would use it.",
+          "feedback": "The benchmark is false and the town misses genuine demand. That is a Type II error."
+        },
+        {
+          "label": "B",
+          "text": "The town funds the shuttle when $70\\%$ would use it.",
+          "feedback": "The evidence correctly identifies demand above the benchmark."
+        },
+        {
+          "label": "C",
+          "text": "The town does not fund the shuttle when $60\\%$ would use it.",
+          "feedback": "The town has kept a true null hypothesis in consideration. This is a correct decision."
+        },
+        {
+          "label": "D",
+          "text": "The town funds the shuttle when $60\\%$ would use it."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T38-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.5",
+        "3.7"
+      ],
+      "tags": [
+        "Type II error",
+        "false negative",
+        "consequence"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.D"
+      ],
+      "essential_knowledge": [
+        "3.8.A.2",
+        "3.8.D.1"
+      ],
+      "prompt": "A furniture maker will switch to a lighter shipping carton only if a test provides convincing evidence that fewer than $5\\%$ of shipments in the new carton arrive damaged. It tests $H_0:p=0.05$ against $H_a:p<0.05$. Which outcome describes a Type II error and a possible consequence?",
+      "hint": "Assume the lighter carton really meets the goal. Which test result would prevent the switch?",
+      "solution": "**A.** When the damage rate is $0.03$, the new carton meets the goal. If the sample does not provide convincing evidence of a rate below $0.05$, the maker fails to reject a false null hypothesis. The company keeps the old carton and forgoes potential savings.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The rate is $3\\%$. The maker keeps the old carton and misses a chance to lower shipping costs."
+        },
+        {
+          "label": "B",
+          "text": "The rate is $5\\%$. The maker switches and risks more damage than its target permits.",
+          "feedback": "This describes rejection at the null rate, a Type I error."
+        },
+        {
+          "label": "C",
+          "text": "The rate is $3\\%$. The maker switches and saves money.",
+          "feedback": "The test correctly supports adopting a carton that meets the goal."
+        },
+        {
+          "label": "D",
+          "text": "The rate is $5\\%$. The maker keeps the old carton and continues paying existing costs.",
+          "feedback": "The target is strictly below five percent. At the boundary the decision to keep the old carton is correct."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T38-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "2.9",
+        "3.7"
+      ],
+      "tags": [
+        "significance level",
+        "power",
+        "expected counts"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.B"
+      ],
+      "essential_knowledge": [
+        "3.8.A.3",
+        "3.8.B.1",
+        "3.8.B.2"
+      ],
+      "prompt": "An automated review applies the same test at $\\alpha=0.025$ to many production runs. For $800$ runs the null hypothesis is true. For another $500$ runs the same particular alternative is true, at which the test has power $0.88$. Using the nominal Type I error probability, how many Type I and Type II errors are expected, respectively?",
+      "hint": "Separate the two groups by which hypothesis is true. In which group can each type of error occur?",
+      "solution": "**B.** Only the $800$ runs with a true null can produce Type I errors. Their expected number is $800(0.025)=20$. Among the $500$ runs at the specified alternative, the probability of missing the change is $1-0.88=0.12$, so the expected number of Type II errors is $500(0.12)=60$. Actual counts will vary.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$20$ and $440$",
+          "feedback": "The second count uses power, which counts correct detections rather than missed changes."
+        },
+        {
+          "label": "B",
+          "text": "$20$ and $60$"
+        },
+        {
+          "label": "C",
+          "text": "$32.5$ and $156$",
+          "feedback": "These expectations apply both probabilities to every run. Each error requires a different true state."
+        },
+        {
+          "label": "D",
+          "text": "$60$ and $20$",
+          "feedback": "The pair reverses the roles of rejecting a true null and missing a false null."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T38-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "2.10",
+        "3.6"
+      ],
+      "tags": [
+        "simulation",
+        "power",
+        "conditional denominators"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.B"
+      ],
+      "essential_knowledge": [
+        "3.8.A.1",
+        "3.8.A.2",
+        "3.8.A.3",
+        "3.8.B.1",
+        "3.8.B.2"
+      ],
+      "prompt": "A game designer tests $H_0:p=0.50$ against $H_a:p>0.50$, where $p$ is the chance the first player wins. A test rejects for at least $59$ wins in $100$ independent games. In $2{,}000$ simulated tests at $p=0.50$, the rule rejects $93$ times. In $5{,}000$ simulated tests at $p=0.60$, it rejects $3{,}100$ times. Which estimates of the Type I error probability and power at $p=0.60$ are correct?",
+      "hint": "Use only simulations at the null rate for the first probability. For power, look for correct rejections at the specified alternative.",
+      "solution": "**C.** At $p=0.50$, rejection is a Type I error. The estimate is $93/2{,}000=0.0465$. At $p=0.60$, rejection correctly detects an advantage. Estimated power is $3{,}100/5{,}000=0.62$. The other $1{,}900$ tests at this higher rate miss the advantage, giving an estimated Type II error probability of $0.38$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0465$ and $0.38$",
+          "feedback": "The second number counts missed advantages. Power counts detected advantages."
+        },
+        {
+          "label": "B",
+          "text": "$0.9535$ and $0.62$",
+          "feedback": "The first number includes the correct decisions made when the game was fair."
+        },
+        {
+          "label": "C",
+          "text": "$0.0465$ and $0.62$"
+        },
+        {
+          "label": "D",
+          "text": "$0.0133$ and $0.4429$",
+          "feedback": "Each probability has its own conditioning group. Pooling all seven thousand simulations changes both denominators."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T38-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.7"
+      ],
+      "tags": [
+        "significance level",
+        "trade-off",
+        "rejection region"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.B",
+        "3.8.C"
+      ],
+      "essential_knowledge": [
+        "3.8.A.3",
+        "3.8.B.1",
+        "3.8.B.2",
+        "3.8.C.1",
+        "3.8.C.1.iv"
+      ],
+      "prompt": "A manufacturer tests $H_0:p=0.12$ against $H_a:p>0.12$ for the proportion of batteries needing a repair. Before sampling, the team considers raising $\\alpha$ from $0.01$ to $0.05$. The sample size and the method stay fixed. Under the normal model, what happens to the Type I error probability and the Type II error probability at $p=0.16$?",
+      "hint": "Would a test result with a $p$-value of $0.03$ lead to rejection under both plans? Consider the effect of the extra rejections in each possible state.",
+      "solution": "**C.** Raising $\\alpha$ includes more outcomes in the rejection region. At the null rate the nominal chance of false rejection rises from $0.01$ to $0.05$. At $p=0.16$, more rejections mean more correct detections. Power increases and the chance of a Type II error falls.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both increase.",
+          "feedback": "More rejections create more false alarms at the null rate, but they also detect more genuine increases."
+        },
+        {
+          "label": "B",
+          "text": "The Type I probability decreases and the Type II probability increases.",
+          "feedback": "Those changes describe making rejection more difficult."
+        },
+        {
+          "label": "C",
+          "text": "The Type I probability increases and the Type II probability decreases."
+        },
+        {
+          "label": "D",
+          "text": "The Type I probability is unchanged and the Type II probability decreases.",
+          "feedback": "Changing the significance level explicitly changes the nominal false-alarm probability."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T38-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.2",
+        "3.7"
+      ],
+      "tags": [
+        "sample size",
+        "standard error",
+        "power"
+      ],
+      "objectives": [
+        "3.8.B",
+        "3.8.C"
+      ],
+      "essential_knowledge": [
+        "3.8.B.1",
+        "3.8.C.1",
+        "3.8.C.1.i",
+        "3.8.C.1.ii"
+      ],
+      "prompt": "A mobile app tests whether the proportion of users turning on captions exceeds $0.25$. Under the normal model, compare random samples of $225$ and $900$ users from a very large population. Both plans use $\\alpha=0.05$. If the true proportion is $0.29$, how does the larger sample affect the null standard deviation of $\\hat p$ and the power?",
+      "hint": "In the null standard deviation, the sample size is inside a square root. Think about how many standard deviations separate the two population rates.",
+      "solution": "**B.** The null standard deviation is approximately $\\sqrt{0.25(0.75)/n}$. Quadrupling $n$ multiplies it by $\\sqrt{225/900}=1/2$. With a smaller standard error, the same four-percentage-point difference is easier to distinguish from random variation. Power at $p=0.29$ increases while the nominal Type I probability stays at $0.05$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The standard deviation is quartered and power increases.",
+          "feedback": "The variance is quartered. Take the square root to obtain the change in standard deviation."
+        },
+        {
+          "label": "B",
+          "text": "The standard deviation is halved and power increases."
+        },
+        {
+          "label": "C",
+          "text": "The standard deviation is halved and power stays fixed.",
+          "feedback": "The fixed significance level controls false rejections. Detection of a real increase also depends on sample size."
+        },
+        {
+          "label": "D",
+          "text": "The standard deviation doubles and power decreases.",
+          "feedback": "Larger samples make a proportion less variable across samples."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T38-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.2",
+        "3.7"
+      ],
+      "tags": [
+        "distance from null",
+        "power",
+        "Type II comparison"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.B",
+        "3.8.C"
+      ],
+      "essential_knowledge": [
+        "3.8.A.3",
+        "3.8.B.2",
+        "3.8.C.1",
+        "3.8.C.1.iii"
+      ],
+      "prompt": "A museum will test $H_0:p=0.40$ against $H_a:p<0.40$ for the proportion of members who let their memberships lapse. It has chosen a fixed sample size and level. Let $\\beta(r)$ be the probability of a Type II error if the true proportion is $r$. Which ordering is correct?",
+      "hint": "Which of these true rates is farthest into the alternative? Which would be hardest to distinguish from the benchmark?",
+      "solution": "**A.** The rates $0.25$, $0.32$ and $0.38$ are respectively $0.15$, $0.08$ and $0.02$ below the benchmark. At $0.25$ the test most easily detects a decrease, giving the greatest power and smallest miss probability. At $0.38$ the decrease is hardest to detect, giving the largest miss probability. The same level and sample size apply throughout.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$\\beta(0.25)<\\beta(0.32)$ and $\\beta(0.32)<\\beta(0.38)$"
+        },
+        {
+          "label": "B",
+          "text": "$\\beta(0.25)>\\beta(0.32)$ and $\\beta(0.32)>\\beta(0.38)$",
+          "feedback": "This orders the probabilities of correct rejection. Miss probabilities move in the opposite direction."
+        },
+        {
+          "label": "C",
+          "text": "All three probabilities equal $\\alpha$.",
+          "feedback": "The significance level refers to the null rate. These rates all satisfy the alternative."
+        },
+        {
+          "label": "D",
+          "text": "All three probabilities equal $1-\\alpha$.",
+          "feedback": "This complement describes retaining a true null under the nominal model. All three proposed rates are below the null rate."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T38-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.7"
+      ],
+      "tags": [
+        "study planning",
+        "costs of errors",
+        "sample size"
+      ],
+      "objectives": [
+        "3.8.B",
+        "3.8.C",
+        "3.8.D"
+      ],
+      "essential_knowledge": [
+        "3.8.B.1",
+        "3.8.C.1",
+        "3.8.C.1.i",
+        "3.8.C.1.iv",
+        "3.8.D.1",
+        "3.8.D.2",
+        "3.8.D.3"
+      ],
+      "prompt": "A warehouse will close a packaging line for inspection if there is convincing evidence the fraction of damaged cartons exceeds $0.02$. A needless closure is costly. Management wants a smaller nominal probability of such a closure at the benchmark while preserving at least the current power to detect a damage rate of $0.04$. Which planning strategy can meet both goals?",
+      "hint": "First identify which design choice sets the nominal probability of an unnecessary closure. Then find a different way to recover lost power.",
+      "solution": "**D.** An unnecessary closure at the benchmark is a Type I error, so choose a lower $\\alpha$. On its own this makes rejection harder and reduces power at $p=0.04$. A larger random sample reduces sampling variability. Compare power at $0.04$ for candidate sample sizes and choose one that restores at least the original power before collecting data.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Raise $\\alpha$ and collect a larger sample.",
+          "feedback": "A larger sample helps detect excess damage, but raising the level allows more unnecessary closures at the benchmark."
+        },
+        {
+          "label": "B",
+          "text": "Keep $\\alpha$ fixed and double the sample size.",
+          "feedback": "A larger sample can increase power while leaving the nominal false-alarm rate unchanged."
+        },
+        {
+          "label": "C",
+          "text": "Lower $\\alpha$ and keep the same sample size.",
+          "feedback": "With the same sample, a stricter rejection rule reduces power under the normal model."
+        },
+        {
+          "label": "D",
+          "text": "Lower $\\alpha$ and increase the sample size enough to recover the original power at $0.04$."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T38-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.8",
+      "secondary_topics": [
+        "3.5",
+        "3.7"
+      ],
+      "tags": [
+        "decision consequences",
+        "error probabilities",
+        "power calculations",
+        "design constraints"
+      ],
+      "objectives": [
+        "3.8.A",
+        "3.8.B",
+        "3.8.C",
+        "3.8.D"
+      ],
+      "essential_knowledge": [
+        "3.8.A.1",
+        "3.8.A.2",
+        "3.8.A.3",
+        "3.8.B.1",
+        "3.8.B.2",
+        "3.8.C.1",
+        "3.8.C.1.i",
+        "3.8.C.1.ii",
+        "3.8.C.1.iii",
+        "3.8.C.1.iv",
+        "3.8.D.1",
+        "3.8.D.2",
+        "3.8.D.3"
+      ],
+      "prompt": "**A nursery’s seedling inspection.** A nursery will replace a shipment of seedlings if there is convincing evidence that more than $8\\%$ of the seedlings have damaged roots. It will test $H_0:p=0.08$ against $H_a:p>0.08$, where $p$ is the damaged proportion in the shipment. A replacement delays planting. Keeping a badly damaged shipment reduces the harvest.\n\nThe nursery can afford any of the three random sampling plans below. Assume the test conditions hold. A statistician supplies approximate powers under a normal model when $p=0.12$.\n\n- Plan A uses $n=400$, $\\alpha=0.05$, power $0.862$.\n- Plan B uses $n=400$, $\\alpha=0.01$, power $0.698$.\n- Plan C uses $n=900$, $\\alpha=0.01$, power $0.960$.\n\n**(a)** Describe a Type I error at the benchmark and a Type II error at $p=0.12$. Give one consequence of each.\n\n**(b)** For Plan B, give the nominal probability of a Type I error. Calculate and interpret the Type II error probability at $p=0.12$.\n\n**(c)** The nursery requires a Type I error probability of at most $0.02$ and a Type II error probability of at most $0.10$ at $p=0.12$. Choose a plan and justify the choice by checking all three.\n\n**(d)** Explain the power changes from A to B and B to C. For Plan C, predict how power would change if the true damage rate were $0.10$ instead of $0.12$. Explain without calculating a new power.",
+      "hint": "Make one column for the chance of an unnecessary replacement at the benchmark and another for the chance of keeping a shipment when the damage rate is $12\\%$.",
+      "solution": "**(a)** A Type I error means concluding that more than $8\\%$ of seedlings have damaged roots and replacing the shipment when the true rate is $8\\%$. The unnecessary replacement delays planting. A Type II error at $p=0.12$ means failing to find convincing evidence that the damage rate exceeds $8\\%$ when it is actually $12\\%$. The nursery keeps the shipment and risks a smaller harvest.\n\n**(b)** Plan B has nominal Type I probability $\\alpha=0.01$. At $p=0.12$, its Type II probability is approximately $1-0.698=0.302$. Across many shipments with $12\\%$ root damage, this plan would miss the excess damage and keep the shipment about $30.2\\%$ of the time.\n\n**(c)** Plan A has a false-alarm probability of $0.05$ and a miss probability of approximately $1-0.862=0.138$. Both exceed the limits. Plan B meets the false-alarm limit but misses about $30.2\\%$ of the excessive damage cases at $p=0.12$. Plan C has a false-alarm probability of $0.01$ and a miss probability of approximately $1-0.960=0.040$. Only Plan C meets both requirements.\n\n**(d)** At the same sample size, B’s smaller significance level requires stronger evidence to trigger replacement. This reduces false alarms but also decreases power. Moving from B to C holds the level fixed and increases the sample size. The standard error falls to $\\sqrt{400/900}=2/3$ of its former size, improving detection. At $0.10$ the true rate is closer to $0.08$ than at $0.12$. The smaller excess is harder to detect, so Plan C’s power would decrease.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 3 for (a), one per error stated with truth and decision, and one for both consequences. Award 2 for (b), one for the nominal level and one for the calculated and interpreted miss probability. Award 2 for (c), one for checking A and B and one for justifying C against both limits. Award 3 for (d), one each for the effect of the level, the sample size with a spread explanation, and the distance from the benchmark."
+    }
+  ]
+}

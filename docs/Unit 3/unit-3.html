@@ -107,6 +107,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="Topic%203.4/assets/claims34.css">
 <link rel="stylesheet" href="Topic%203.5/assets/setup35.css">
 <link rel="stylesheet" href="Topic%203.6/assets/pvalues36.css">
+<link rel="stylesheet" href="Topic%203.7/assets/test37.css">
+<link rel="stylesheet" href="Topic%203.8/assets/power38.css">
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -340,6 +342,16 @@ ul.task-list li input[type="checkbox"] {
   <a href="Topic%203.6/topic-3-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.6 p-Values</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="Topic%203.7/topic-3-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.7 Carrying Out a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="Topic%203.8/topic-3-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.8 Potential Errors When Performing Tests</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -428,6 +440,16 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Topic 3.6 p-Values</strong></p>
 <p>Simulate audits under a claimed population rate. Choose a tail, count results at least as extreme and interpret the evidence.</p>
 <p><a href="Topic%203.6/topic-3-6.html">Open Topic 3.6 →</a></p>
+</div>
+<div class="route-card">
+<p><strong>Topic 3.7 Carrying Out a Test for a Population Proportion</strong></p>
+<p>Find the sample result that would convince the manager. Compute a test statistic, compare its p-value with the significance level and explain the decision.</p>
+<p><a href="Topic%203.7/topic-3-7.html">Open Topic 3.7 →</a></p>
+</div>
+<div class="route-card">
+<p><strong>Topic 3.8 Potential Errors When Performing Tests</strong></p>
+<p>Identify which decisions lead to mistakes. Compare two sampling distributions to see how sample size and the significance level affect power.</p>
+<p><a href="Topic%203.8/topic-3-8.html">Open Topic 3.8 →</a></p>
 </div>
 </div>
 
@@ -615,7 +637,9 @@ ul.task-list li input[type="checkbox"] {
     interval: '../../Topic 3.3/assets/interval33.js',
     claim: '../../Topic 3.4/assets/claims34.js',
     setup: '../../Topic 3.5/assets/setup35.js',
-    null: '../../Topic 3.6/assets/pvalues36.js'
+    null: '../../Topic 3.6/assets/pvalues36.js',
+    test: '../../Topic 3.7/assets/test37.js',
+    errors: '../../Topic 3.8/assets/power38.js'
   }[lab.dataset.lab];
   if (!lesson) return;
   for (const url of [new URL('sampling212.js', original.href),
