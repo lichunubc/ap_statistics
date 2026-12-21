@@ -12,6 +12,8 @@ project:
     - "Unit 1/**/data/**"
     - "Unit 2/**/assets/**"
     - "Unit 2/**/data/**"
+    - "Unit 3/**/assets/**"
+    - "Unit 3/**/data/**"
     - site/assets/
     - "Problem Bank/assets/"
     - "Problem Bank/catalog.json"
@@ -59,7 +61,10 @@ book:
         - "Unit 2/Topic 2.10/topic-2-10.qmd"
         - "Unit 2/Topic 2.11/topic-2-11.qmd"
         - "Unit 2/Topic 2.12/topic-2-12.qmd"
-    - "Unit 3/unit-3.qmd"
+    - part: "Unit 3/unit-3.qmd"
+      chapters:
+        - "Unit 3/Topic 3.1/topic-3-1.qmd"
+        - "Unit 3/Topic 3.2/topic-3-2.qmd"
     - "Unit 4/unit-4.qmd"
     - "Unit 5/unit-5.qmd"
     - "Problem Bank/practice.qmd"
@@ -104,6 +109,7 @@ format:
       - "Unit 2/Topic 2.10/assets/binomial210.css"
       - "Unit 2/Topic 2.11/assets/normal211.css"
       - "Unit 2/Topic 2.12/assets/sampling212.css"
+      - "Unit 3/Shared/assets/sampling3.css"
     toc: true
     toc-depth: 2
     number-sections: false
@@ -134,4 +140,5 @@ format:
       - "Unit 2/Topic 2.10/assets/binomial210-footer.html"
       - "Unit 2/Topic 2.11/assets/normal211-footer.html"
       - "Unit 2/Topic 2.12/assets/sampling212-footer.html"
+      - "Unit 3/Shared/assets/sampling3-footer.html"
 lang: en

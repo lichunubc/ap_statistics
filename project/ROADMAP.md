@@ -1,5 +1,9 @@
 # AP Statistics course roadmap
 
+## December 21, 2026 — Unit 3 opening lessons
+
+[Topics 3.1 and 3.2](<../Unit 3/README.md>) extend the visitor-centre sampling activity to bias and sample proportions. Each chapter includes eight multiple-choice questions and a written investigation. This entry records a local source revision only.
+
 ## Goal
 
 Maintain one reusable, expandable Quarto course book for Chun Li's Maple Hill School AP Statistics course. Preserve editable chapters, original practice, datasets/provenance, activity code, objective mappings and reproducible tests across course iterations.

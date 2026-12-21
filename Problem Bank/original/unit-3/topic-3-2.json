@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.2",
+  "title": "Sampling Distributions for Sample Proportions",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T32-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "2.10"
+      ],
+      "tags": [
+        "count versus proportion",
+        "mean",
+        "standard deviation"
+      ],
+      "objectives": [
+        "3.2.A"
+      ],
+      "essential_knowledge": [
+        "3.2.A.1"
+      ],
+      "prompt": "A seed bank samples $64$ packets independently with replacement. Exactly $20\\%$ of its packets contain wildflowers. What are the mean and standard deviation of the sample proportion of wildflower packets?",
+      "hint": "If you start with the number of wildflower packets, what must you divide by to get a proportion?",
+      "solution": "**C.** The mean is $\\mu_{\\hat p}=p=0.20$. The variance is $0.20(0.80)/64=0.0025$. Taking the square root gives $\\sigma_{\\hat p}=0.05$. For the count the corresponding values would be $64(0.20)=12.8$ and $64(0.05)=3.2$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mean $12.8$, standard deviation $3.2$",
+          "feedback": "Those values describe a count of packets. Check the units of the statistic."
+        },
+        {
+          "label": "B",
+          "text": "Mean $0.20$, standard deviation $0.0025$",
+          "feedback": "You have found the variance. One operation remains."
+        },
+        {
+          "label": "C",
+          "text": "Mean $0.20$, standard deviation $0.05$"
+        },
+        {
+          "label": "D",
+          "text": "Mean $0.20$, standard deviation $0.40$",
+          "feedback": "That spread describes the indicator for one packet. How does averaging affect spread?"
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T32-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "1.11"
+      ],
+      "tags": [
+        "boundary cases",
+        "randomization",
+        "expected counts"
+      ],
+      "objectives": [
+        "3.2.B"
+      ],
+      "essential_knowledge": [
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2"
+      ],
+      "prompt": "Of the $1{,}000$ passes issued by a ski club, $90\\%$ were renewed. The club selects a simple random sample of $100$ passes without replacement. Which statement best justifies a normal approximation for the sample proportion renewed?",
+      "hint": "Check the fraction sampled and the expected number of passes in each category. Pay attention to equality.",
+      "solution": "**A.** The sample is random and $100/1{,}000=0.10$, so the sample fraction meets the upper limit for treating draws as approximately independent. The expected counts are $100(0.90)=90$ renewals and $100(0.10)=10$ nonrenewals. Both meet the lower limit of $10$. Equality is allowed at both boundaries.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The sample is random, the sample fraction is at most $10\\%$, and both expected counts are at least $10$."
+        },
+        {
+          "label": "B",
+          "text": "The approximation fails because the sample fraction must be strictly below $10\\%$.",
+          "feedback": "Check whether the upper limit for the sample fraction includes equality."
+        },
+        {
+          "label": "C",
+          "text": "The approximation fails because the expected number of nonrenewals must exceed $10$.",
+          "feedback": "Is the minimum expected count inclusive?"
+        },
+        {
+          "label": "D",
+          "text": "The sample size exceeds $30$, which is sufficient for any population proportion.",
+          "feedback": "Consider how many nonrenewals one would expect if renewals were even more common."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T32-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "1.11"
+      ],
+      "tags": [
+        "sampling without replacement",
+        "independence",
+        "normal approximation"
+      ],
+      "objectives": [
+        "3.2.B"
+      ],
+      "essential_knowledge": [
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2"
+      ],
+      "prompt": "A fish hatchery has tagged half of its $400$ fish. A biologist selects a simple random sample of $80$ fish without replacement. Which concern applies to using the usual independent-draw standard deviation for $\\hat p$ with a normal approximation?",
+      "hint": "Calculate the fraction of the entire hatchery in this sample. Which part of the model does that fraction affect?",
+      "solution": "**D.** The sample is random and the expected counts are $40$ tagged and $40$ untagged fish. But $80/400=0.20$, above the $10\\%$ guideline. Removing that much of the population makes dependence important for the spread. Both expected counts can be large even when the independent-draw SD formula is a poor choice.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The expected number of untagged fish is too small.",
+          "feedback": "Half of the sampled fish are expected to be untagged. Find that count."
+        },
+        {
+          "label": "B",
+          "text": "The sample cannot be random because each fish can be selected only once.",
+          "feedback": "Random selection and replacement describe different aspects of a design."
+        },
+        {
+          "label": "C",
+          "text": "Both expected counts exceed $10$, so there is no concern about the standard deviation.",
+          "feedback": "Large counts address the shape of the distribution. Examine the sampling fraction too."
+        },
+        {
+          "label": "D",
+          "text": "The sample exceeds $10\\%$ of the population, so the usual independence approximation is questionable."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T32-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "2.10"
+      ],
+      "tags": [
+        "expected versus observed counts",
+        "rare outcome"
+      ],
+      "objectives": [
+        "3.2.B"
+      ],
+      "essential_knowledge": [
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2"
+      ],
+      "prompt": "Of the $5{,}000$ books in an archive, $6\\%$ need new bindings. A simple random sample of $150$ books without replacement contains $12$ such books. Which assessment of the normal approximation for $\\hat p$ uses the population model correctly?",
+      "hint": "The archive supplies the population proportion. Which counts would you calculate before seeing the sample?",
+      "solution": "**B.** The random sample covers $150/5{,}000=0.03$ of the archive, so the sampling fraction is small enough. The expected number needing new bindings is $150(0.06)=9$. The other expected count is $150-9=141$. The first falls below $10$. Observing $12$ in one sample leaves the model’s expected count unchanged.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Use it because the observed counts are $12$ and $138$.",
+          "feedback": "Use the given population proportion to predict the counts before sampling."
+        },
+        {
+          "label": "B",
+          "text": "Avoid it because the expected count needing new bindings is $9$."
+        },
+        {
+          "label": "C",
+          "text": "Avoid it because the sample contains fewer than $10\\%$ of the books.",
+          "feedback": "A small sampling fraction helps justify approximate independence."
+        },
+        {
+          "label": "D",
+          "text": "Use it because the expected count of books with good bindings is $141$.",
+          "feedback": "One category passes. What about the other category?"
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T32-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "2.12"
+      ],
+      "tags": [
+        "interpretation",
+        "percentage points"
+      ],
+      "objectives": [
+        "3.2.A",
+        "3.2.C"
+      ],
+      "essential_knowledge": [
+        "3.2.A.1",
+        "3.2.C.1"
+      ],
+      "prompt": "A ticket office randomly selects $75$ transactions independently with replacement. The population proportion involving a discount is $0.25$. The sampling distribution of $\\hat p$ has standard deviation $0.05$. What does this standard deviation describe?",
+      "hint": "Picture many samples with one dot for the proportion in each. What is the horizontal distance from a typical dot to the centre measuring?",
+      "solution": "**A.** Each sample of $75$ transactions contributes one discount proportion. The centre is $0.25$ and $\\sqrt{\\frac{0.25(0.75)}{75}}=0.05$. Thus the sample proportions typically differ from $25\\%$ by about five percentage points. The SD describes the scale of variation, with no fixed limit on the size of a single sampling error.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Across samples of $75$, the discount proportion typically differs from $0.25$ by about $0.05$."
+        },
+        {
+          "label": "B",
+          "text": "Exactly $5\\%$ of transactions in each sample involve a discount.",
+          "feedback": "Which number gives the long-run share of discounted transactions?"
+        },
+        {
+          "label": "C",
+          "text": "Every sample of $75$ has a discount proportion between $0.20$ and $0.30$.",
+          "feedback": "A standard deviation describes typical variation. Can more extreme samples occur?"
+        },
+        {
+          "label": "D",
+          "text": "The population proportion changes by about $0.05$ whenever a new sample is taken.",
+          "feedback": "The population stays fixed as the samples change."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T32-006",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "1.11",
+        "1.12"
+      ],
+      "tags": [
+        "voluntary response",
+        "randomization",
+        "population of interest"
+      ],
+      "objectives": [
+        "3.2.B"
+      ],
+      "essential_knowledge": [
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2"
+      ],
+      "prompt": "A city knows that $40\\%$ of its $12{,}000$ transit pass holders travel on weekends. It asks all pass holders to complete a poll and analyses the first $200$ distinct volunteers. A student proposes the usual normal model for random samples of $200$ pass holders. Which response is most appropriate?",
+      "hint": "Check how people entered this sample. Could a weekend rider and a weekday-only rider differ in their chances of responding promptly?",
+      "solution": "**D.** The first respondents select themselves. Weekend travellers might be especially interested in the poll, so these responses need not behave like a simple random sample. For a random sample the expected counts would be $80$ and $120$, and $200<1{,}200$. Passing these numerical checks cannot supply the missing random selection.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The model is justified because the poll invitation went to every pass holder.",
+          "feedback": "Receiving an invitation and appearing among the first respondents are different events."
+        },
+        {
+          "label": "B",
+          "text": "The model is justified because $200$ is below $10\\%$ of the population and both expected counts exceed $10$.",
+          "feedback": "The numerical checks leave one question about how the sample was obtained."
+        },
+        {
+          "label": "C",
+          "text": "The model is unjustified because taking $200$ responses violates the $10\\%$ condition.",
+          "feedback": "Calculate one tenth of the number of pass holders."
+        },
+        {
+          "label": "D",
+          "text": "The model is unjustified because the first volunteers may differ systematically from all pass holders."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T32-007",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "2.12"
+      ],
+      "tags": [
+        "sample size planning",
+        "expected failures",
+        "finite population"
+      ],
+      "objectives": [
+        "3.2.B"
+      ],
+      "essential_knowledge": [
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2"
+      ],
+      "prompt": "Exactly $92\\%$ of a district’s $1{,}500$ school laptops have the latest update. A technician plans to take a simple random sample without replacement. Which of the listed sample sizes is the smallest that meets both expected-count checks and the $10\\%$ condition?",
+      "hint": "Let the less common category determine the lower limit on sample size. Use the population size to find the upper limit.",
+      "solution": "**B.** Only $8\\%$ of laptops lack the update. To expect at least $10$ of them, require $0.08n\\ge 10$, or $n\\ge125$. At $125$ the expected counts are $115$ and $10$. The sample fraction condition requires $n\\le150$, so every integer from $125$ through $150$ works. The smallest is $125$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$124$",
+          "feedback": "Compute the expected number without the update. Compare before rounding."
+        },
+        {
+          "label": "B",
+          "text": "$125$"
+        },
+        {
+          "label": "C",
+          "text": "$150$",
+          "feedback": "This size works. Is it the smallest one that works?"
+        },
+        {
+          "label": "D",
+          "text": "$200$",
+          "feedback": "The expected counts are large enough, but check the fraction of the district’s laptops selected."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T32-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "2.11"
+      ],
+      "tags": [
+        "central area",
+        "standardizing",
+        "probability in context"
+      ],
+      "objectives": [
+        "3.2.A",
+        "3.2.B",
+        "3.2.C"
+      ],
+      "essential_knowledge": [
+        "3.2.A.1",
+        "3.2.B.2",
+        "3.2.C.1"
+      ],
+      "prompt": "A nursery draws $400$ seedling records independently with replacement. In the full file, $20\\%$ of seedlings flowered early. Using a normal approximation, about what fraction of such samples have an early-flowering proportion between $0.17$ and $0.23$?",
+      "hint": "Find the SD of the proportion, then express each endpoint as a signed distance in standard deviations from $0.20$.",
+      "solution": "**C.** The expected counts are $80$ and $320$, so a normal approximation is reasonable. The centre is $0.20$ and the SD is $\\sqrt{\\frac{0.2(0.8)}{400}}=0.02$. The cutoffs are $0.03$ on either side of the centre, or $1.5$ SDs away. The standard normal area is $\\Phi(1.5)-\\Phi(-1.5)$, about $0.9332-0.0668=0.8664$. About $86.6\\%$ of repeated samples of $400$ records would have an early-flowering proportion in this range.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0668$",
+          "feedback": "This is one tail beyond the interval. The question asks for the area between two cutoffs."
+        },
+        {
+          "label": "B",
+          "text": "$0.1336$",
+          "feedback": "That is the combined area in both tails. Which region do the requested sample proportions occupy?"
+        },
+        {
+          "label": "C",
+          "text": "$0.8664$"
+        },
+        {
+          "label": "D",
+          "text": "$0.9332$",
+          "feedback": "This includes everything below the upper endpoint. Remove the area below the lower endpoint."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T32-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.2",
+      "secondary_topics": [
+        "1.11",
+        "2.11",
+        "2.12"
+      ],
+      "tags": [
+        "sampling distribution",
+        "normal probability",
+        "sample size and spread"
+      ],
+      "objectives": [
+        "3.2.A",
+        "3.2.B",
+        "3.2.C"
+      ],
+      "essential_knowledge": [
+        "3.2.A.1",
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2",
+        "3.2.C.1"
+      ],
+      "prompt": "**Library lockers.** A library system has $12{,}000$ completed holds on file. Patrons collected $36\\%$ of them from a self-service locker. An auditor draws a simple random sample of $144$ holds without replacement. Let $\\hat p$ be the proportion of sampled holds collected from a locker.\n\n**(a)** Justify using an approximately normal sampling distribution with the usual standard deviation for independent draws.\n\n**(b)** Calculate the mean and approximate standard deviation of $\\hat p$. Interpret each in context.\n\n**(c)** Using that normal model, estimate $P(\\hat p>0.40)$. Explain what this probability means for repeated audits.\n\n**(d)** The auditor considers sampling $576$ holds instead. Would a sample proportion above $0.40$ become more likely, less likely or equally likely? Support your answer with the model and check that it still applies.",
+      "hint": "For each audit size, compare the sample with the full file and count the expected locker and non-locker pickups. Track how many standard deviations separate the cutoff from the centre.",
+      "solution": "**(a)** The auditor uses a simple random sample. The $10\\%$ limit is $1{,}200$ holds. Since $144<1{,}200$, we can treat the draws as approximately independent. The expected counts are $144(0.36)=51.84$ locker pickups and $144(0.64)=92.16$ other pickups. Both exceed $10$, supporting a normal approximation.\n\n**(b)** The mean is $\\mu_{\\hat p}=0.36$. Over many random audits of $144$ holds, the locker pickup proportions would average $36\\%$. The approximate SD is $\\sqrt{\\frac{0.36(0.64)}{144}}=0.04$. These sample proportions typically differ from the file’s $36\\%$ by about four percentage points.\n\n**(c)** The cutoff has $z=\\frac{0.40-0.36}{0.04}=1$. The area to the right is $1-\\Phi(1)\\approx0.1587$. About $16\\%$ of random audits of $144$ holds would find that more than $40\\%$ of sampled holds were collected from a locker.\n\n**(d)** With the same random design, $576<1{,}200$ and the expected counts rise to $207.36$ and $368.64$. Quadrupling the sample size halves the approximate SD to $0.02$. The centre stays at $0.36$, so the cutoff is now two SDs above the mean. The upper tail shrinks to about $0.0228$, making this event less likely.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 3 for (a), one each for random selection, the sampling fraction and both expected counts. Award 3 for (b), one for each calculation and one for both contextual interpretations. Award 2 for (c), one for the upper-tail calculation and one for its repeated-audit meaning. Award 2 for (d), one for checking the new conditions and one for connecting the reduced spread to a smaller upper tail."
+    }
+  ]
+}

@@ -58,6 +58,9 @@ CHECKS = [
     'Unit 2/Topic 2.12/tests/check_sampling212_browser.py',
     'site/tests/check_editorial_practice.py',
     'site/tests/check_unit2_sequence.py',
+    'Unit 3/Topic 3.1/tests/check_estimators31.py',
+    'Unit 3/Topic 3.2/tests/check_proportions32.py',
+    'site/tests/check_unit3_sequence.py',
 ]
 
 

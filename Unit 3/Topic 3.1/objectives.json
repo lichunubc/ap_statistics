@@ -1,0 +1,54 @@
+{
+  "topic": "3.1",
+  "title": "Estimators",
+  "official_title": "Estimators",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=91",
+  "ced_printed_pages": [
+    86
+  ],
+  "pdf_zero_index_pages": [
+    90
+  ],
+  "learning_objectives": [
+    "3.1.A",
+    "3.1.B"
+  ],
+  "essential_knowledge": [
+    "3.1.A.1",
+    "3.1.B.1"
+  ],
+  "skills": [
+    "4.B",
+    "3.D"
+  ],
+  "coverage": [
+    {
+      "section": "#compare31",
+      "ids": [
+        "3.1.A.1",
+        "3.1.B.1"
+      ]
+    },
+    {
+      "section": "#target31",
+      "ids": [
+        "3.1.A.1",
+        "3.1.B.1"
+      ]
+    },
+    {
+      "section": "#exact31",
+      "ids": [
+        "3.1.A.1"
+      ]
+    },
+    {
+      "section": "#estimate31",
+      "ids": [
+        "3.1.B.1"
+      ]
+    }
+  ],
+  "rights": "Original practice and constructed examples. Visitor population from Chun Li’s Topic 2.12 classroom model."
+}

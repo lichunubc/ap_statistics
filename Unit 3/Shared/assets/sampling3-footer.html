@@ -1,0 +1,20 @@
+<script>
+(() => {
+  const lab = document.querySelector('.u3lab');
+  if (!lab) return;
+  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+  const source = name => styles.find(s => s.href.includes('/' + name + '.css'));
+  const shared = source('sampling3'), original = source('sampling212');
+  if (!shared || !original) return;
+  // Ordered classic scripts work without imports, CDNs or an additional build step.
+  const lesson = lab.dataset.lab === 'timers' ?
+    '../../Topic 3.1/assets/estimators31.js' : '../../Topic 3.2/assets/proportions32.js';
+  for (const url of [new URL('sampling212.js', original.href),
+                     new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = url.href;
+    document.body.append(script);
+  }
+})();
+</script>

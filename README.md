@@ -10,7 +10,7 @@ In the one-question practice reader, check an answer, use a hint, or revisit a m
 
 ## Five-unit course entrance
 
-The welcome page (`index.qmd`) shows the five officially named units. Each card opens its own `Unit N/unit-N.qmd` landing page. **Unit 1** has thirteen topics. **Unit 2** has twelve topics. Units 3–5 remain under construction.
+The welcome page (`index.qmd`) shows the five officially named units. Each card opens its own `Unit N/unit-N.qmd` landing page. **Unit 1** has thirteen topics. **Unit 2** has twelve topics. [Unit 3](<Unit 3/README.md>) opens with Estimators and Sampling Distributions for Sample Proportions. Units 4 and 5 remain under construction.
 
 Sidebar topic lists start collapsed on every page load. A unit title opens its landing page; the adjacent keyboard-accessible arrow button shows/hides its topics. Whole-book navigation assets and tests live in `site/`, not inside any one topic. [Unit status](project/unit-status.json) records the five landing pages independently of the detailed topic manifest.
 

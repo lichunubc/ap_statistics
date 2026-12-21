@@ -38,9 +38,9 @@ Explore two-way tables, probability, random variables, binomial and normal model
 ::: {.route-card .unit-card data-unit="3"}
 ### [Unit 3: Inference for Categorical Data: Proportions](<Unit 3/unit-3.qmd>)
 
-<span class="unit-state" data-unit-status="under-construction">Under construction</span>
+<span class="unit-state" data-unit-status="partial">Topics 3.1–3.2 available</span>
 
-A place for future lessons. No topics have been published yet.
+Compare estimators, simulate sample proportions and decide when a normal approximation is reasonable.
 :::
 ::: {.route-card .unit-card data-unit="4"}
 ### [Unit 4: Inference for Quantitative Data: Means](<Unit 4/unit-4.qmd>)

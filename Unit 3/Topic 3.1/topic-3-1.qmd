@@ -1,0 +1,179 @@
+# Topic 3.1 Estimators
+
+A visitor centre buys a timer that stops at six minutes. A visitor who waits eleven minutes gets recorded as six. The manager proposes timing more visitors to make up for the faulty timer. **Would a larger sample solve the problem?**
+
+## Two timers, one sample {#compare31}
+
+Go back to the $100{,}000$ visits in [Topic 2.12](<../../Unit 2/Topic 2.12/topic-2-12.qmd#build212>). The full file tells us the mean wait is $\mu=4$ minutes. We know the answer here so we can test two ways of estimating it.
+
+| Timer | Five recorded waits in minutes | Mean |
+|:--|:--|--:|
+| A · Full time | $1,2,3,3,11$ | $20/5=4$ |
+| B · Stops at six | $1,2,3,3,6$ | $15/5=3$ |
+
+**Predict first.** Sketch where the two sets of means will pile up. Will one be more tightly clustered? Which visits could give the two timers different readings?
+
+1. Draw one simple random sample without replacement. Start again from the full file for each new sample. Check both means by hand. Both timers see the **same visitors**.
+2. Add $2{,}000$ samples. Compare each centre with the dashed line. Compare the spreads separately. Then reveal the exact centres.
+3. Change the sample size from $5$ to $80$. Try **First draw** instead of the capped timer. What does each rule do with the other $79$ waits?
+
+:::: {.u3lab .interactive data-lab="timers"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Visits per sample
+      <select data-n><option>5</option><option>20</option><option>80</option></select>
+    </label>
+    <label>Compare the full mean with
+      <select data-rule><option value="cap">Timer B · Stops at six</option><option value="first">First draw</option></select>
+    </label>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-add="1">Draw one</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" data-add="2000">Add 2,000</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <p class="u3-status" data-status role="status"></p>
+  <div data-record hidden>
+    <div data-waits></div>
+    <p data-latest></p>
+  </div>
+  <div class="u3-actions u3-options">
+    <label><input type="checkbox" data-exact> Show exact centres and bias</label>
+  </div>
+  <div data-plots></div>
+  <p class="u3-note">The dashed line marks the population mean of 4 minutes. Each bar shows the percentage of samples in an interval of 0.2 minute. Changing the sample size draws up to 2,000 fresh samples. Switching rules keeps the same visits.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Try two more samples, $(1,1,2,4,5)$ and $(2,3,4,5,8)$. The full means are $2.6$ and $4.4$. The capped means are $2.6$ and $4.0$. Which rule gets closer to four in the second sample? Could the capped mean ever exceed the full mean for the same sample?
+:::
+::::
+
+<details class="solution">
+<summary>Why can the narrower cluster miss the target?</summary>
+
+The second timer changes only the long waits, and always changes them downward. For $2,3,4,5,8$ this happens to move the mean **closer** to four. For $1,2,3,3,11$ it moves the mean **away** from four.
+
+Over the whole file, the timer erases $42{,}050$ of the $400{,}000$ minutes. It records a total of $357{,}950$ minutes, so its long-run centre is
+
+$$
+\frac{357{,}950}{100{,}000}=3.5795\text{ minutes}.
+$$
+
+A larger sample makes each average more stable. Timer B gives increasingly consistent estimates of the mean **recorded** wait. The manager wants the mean **actual** wait.
+
+The first draw has the same chances as a single randomly selected visitor. It averages four minutes across samples but ignores the remaining visits. Its spread stays the same as the sample size grows.
+
+</details>
+
+## A rule and the number it gives {#target31}
+
+The **parameter** is a fixed feature of the population. An **estimator** is a rule for using sample data to estimate that parameter. Its value varies from sample to sample. A **point estimate** is the single number the rule gives for the sample in hand.
+
+For the five actual waits above, the target is $\mu$, the rule is the sample mean $\bar X$, and our point estimate is $\bar x=4$ minutes. Another sample could give $\bar x=2.6$ minutes without changing either the rule or the population.
+
+**How do we judge the rule?** Imagine repeating the sampling procedure and calculating the statistic $T$ each time. If the mean of its sampling distribution equals the target $\theta$, the estimator is **unbiased** for $\theta$.
+
+$$
+\operatorname{Bias}(T)=E(T)-\theta
+$$
+
+- A positive bias means the rule overestimates on average. A negative bias means it underestimates on average.
+- **Variability** describes how far the estimates typically fall from their own centre. Among unbiased rules for the same target, a smaller standard deviation gives more precise estimates.
+
+For a simple random sample, every draw has the same expected wait as the full file. Averaging those expectations gives $E(\bar X)=4$. The same reasoning applied to the capped records gives a bias of $3.5795-4=-0.4205$ minutes for Timer B. This calculation explains a pattern that a finite simulation can only suggest.
+
+**Check your reasoning.** A run of $2{,}000$ full means averages $4.013$ minutes. Does this establish a positive bias?
+
+<details class="solution">
+<summary>Compare the simulation with the sampling distribution</summary>
+
+No. The gap of $0.013$ minutes describes one simulation. The average from another run could fall below four. Unbiasedness concerns the mean over **all possible samples**, weighted by their probabilities. Increasing the number of repetitions improves our picture of that mean. Increasing the number of visitors per sample changes the spread of the sample means.
+
+</details>
+
+## Worked example · Every possible sample {#exact31}
+
+A shuttle makes three trips with delays of $2,4,6$ minutes. We want the mean delay, $\mu=4$. Pick one trip at random, replace it and pick again independently. Would the **shorter** of the two delays be an unbiased estimator? List the nine ordered pairs and find the shorter delay for each before opening the solution.
+
+<details class="solution">
+<summary>Weight each row by the number of ordered pairs</summary>
+
+| Draws, in order | Mean | Shorter delay |
+|:--|--:|--:|
+| $(2,2)$ | $2$ | $2$ |
+| $(2,4),(4,2)$ | $3$ | $2$ |
+| $(2,6),(6,2)$ | $4$ | $2$ |
+| $(4,4)$ | $4$ | $4$ |
+| $(4,6),(6,4)$ | $5$ | $4$ |
+| $(6,6)$ | $6$ | $6$ |
+
+Each of the nine ordered pairs has probability $1/9$. The six rows group those pairs, so a row containing two pairs carries twice the weight of a row containing one.
+
+The sample means $2,3,4,5,6$ occur $1,2,3,2,1$ times. Their weighted mean is
+
+$$
+E(\bar X)=\frac{2+6+12+10+6}{9}.
+$$
+
+This gives $36/9=4$ minutes.
+
+The shorter delay $M$ is two for five pairs, four for three pairs and six for one pair. Thus
+
+$$
+E(M)=\frac{5(2)+3(4)+1(6)}9.
+$$
+
+The centre is $28/9$ minutes. Its bias is $28/9-4=-8/9$ minute. The sample mean is unbiased for the population mean. The shorter delay underestimates that mean by about $0.89$ minute on average, even though it can give the correct answer or an overestimate.
+
+</details>
+
+## Worked example · A new question about the same waits {#estimate31}
+
+The manager now asks, “What proportion of visitors wait **more than six minutes**?” For a sample of $n$ visits, let $X$ count waits over six minutes. Each qualifying wait is a success, even though a long wait is undesirable. Our point estimator for the population proportion $p$ is the **sample proportion**
+
+$$
+\hat p=\frac{X}{n}.
+$$
+
+A random sample gives actual waits of $2,7,6,3,9,1,8,5$ minutes. Estimate both the mean wait and the proportion that exceed six minutes. What would the capped timer report for the proportion?
+
+<details class="solution">
+<summary>Choose the statistic that matches each question</summary>
+
+**Mean wait.** The eight waits total $41$ minutes. Our point estimate for $\mu$ is $\bar x=41/8=5.125$ minutes.
+
+**Proportion of long waits.** Only $7,9,8$ qualify. A wait of exactly six minutes falls outside the event. We estimate that
+
+$$
+\hat p=\frac{3}{8}=0.375
+$$
+
+or $37.5\%$ of all visits involve a wait over six minutes. The denominator includes all eight visits.
+
+**Measurement matters.** The capped timer reports $0/8=0$ and would do so for every sample. It cannot distinguish a six-minute wait from a longer one. Random selection alone cannot recover that missing information.
+
+</details>
+
+<!-- Compiled by Quarto for the dynamic readouts. Only numeric placeholders change. -->
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-value}
+[$-11$]{.u3-negative}
+[$11\to22$]{.u3-cap}
+
+~~~{=html}
+</template>
+~~~
+
+## Practice {#practice31}
+
+::: {.original-practice-host data-original-practice="3.1"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=91">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed page 86. The visitor file and three-value population come from Chun Li’s Topic 2.12 teaching examples. The timer investigation, shuttle context and practice questions are original.</p></details>

@@ -1,0 +1,280 @@
+# Topic 3.2 Sampling Distributions for Sample Proportions
+
+Two groups of visitors use the same service. In one group, $3$ of $20$ wait more than six minutes. In the other, $6$ of $20$ do. **Could the proportion double even if the service stayed exactly the same?**
+
+## One dot for a group of visits {#build32}
+
+Use the actual waits from [Topic 3.1](<../Topic 3.1/topic-3-1.qmd#estimate31>). Replace each wait over six minutes with a $1$ and every other wait with a $0$.
+
+| | Eight visits, in order |
+|:--|:--|
+| Minutes | $2,\ 7,\ 6,\ 3,\ 9,\ 1,\ 8,\ 5$ |
+| Long wait? | $0,\ 1,\ 0,\ 0,\ 1,\ 0,\ 1,\ 0$ |
+
+The mean of the second row is $3/8=0.375$. This is exactly the proportion of long waits. A **sample proportion is a sample mean of zeros and ones**. That connects this question to [the sample means in Topic 2.12](<../../Unit 2/Topic 2.12/topic-2-12.qmd#compare212>).
+
+In the full file, $16{,}690$ visits out of $100{,}000$ exceed six minutes, so $p=0.1669$. For this experiment we put each record back **after every draw**. The visits are independent. Choosing a different $p$ lets us model another centre.
+
+**Predict before you draw.** Where will the sample proportions cluster? Could a sample of $20$ have a proportion of exactly $0.1669$?
+
+:::: {.u3lab .interactive data-lab="proportions"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Population proportion
+      <select data-p>
+        <option value="100">0.01</option><option value="500">0.05</option>
+        <option value="1000">0.10</option><option value="1669" selected>0.1669 · Visitor file</option>
+        <option value="2000">0.20</option><option value="2500">0.25</option>
+        <option value="5000">0.50</option><option value="7500">0.75</option>
+        <option value="8000">0.80</option><option value="9000">0.90</option>
+        <option value="9500">0.95</option><option value="9900">0.99</option>
+      </select>
+    </label>
+    <label class="u3-size">Visits per sample
+      <input data-n type="number" min="5" max="500" step="1" value="20" inputmode="numeric">
+    </label>
+    <input type="range" aria-label="Adjust visits per sample" data-slide min="5" max="500" step="1" value="20">
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-add="1">Draw one</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" data-add="2000">Add 2,000</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <p class="u3-status" data-status role="status"></p>
+  <div data-record hidden>
+    <div data-strip aria-hidden="true"></div>
+    <div data-latest></div>
+  </div>
+  <div data-plots></div>
+  <div class="u3-actions u3-options">
+    <label><input type="checkbox" data-overlay> Compare with normal curve</label>
+    <label><input type="checkbox" data-tail> Mark 0.28 and above</label>
+  </div>
+  <p data-counts hidden></p>
+  <p data-tail-result hidden></p>
+  <div class="u3-actions">
+    <button type="button" data-pin disabled>Keep for comparison</button>
+    <button type="button" data-clear hidden>Remove comparison</button>
+  </div>
+  <div data-saved></div>
+  <p class="u3-note">Each bar shows the percentage of samples with one particular proportion. The dashed line marks the population proportion. Changing a setting draws a fresh set of the same size, up to 2,000 samples. The saved sample data stay fixed. The curve and tail controls apply to both graphs.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** For six groups of $20$ visits, the long-wait counts are $1,4,2,6,3,4$. Plot the six proportions on a number line. Their mean is $20/120\approx0.1667$. Mark $0.1669$ on the same axis. Can an individual dot land there?
+:::
+::::
+
+**Try three comparisons.**
+
+1. Draw one group, then add $2{,}000$. Look for $0.15$ and $0.30$ in the frequency table. Explain how each value could arise from the same population.
+2. Set $p=0.20$ and $n=25$. Choose **Keep for comparison**, then change $n$ to $100$. Compare centres and standard deviations. What would adding another $2{,}000$ samples change?
+3. Hold $n=100$ fixed. Try $p=0.05$, $0.50$ and $0.95$. Sketch each shape before turning on **Compare with normal curve**. What do the expected counts tell you about the two skewed graphs?
+
+<details class="solution">
+<summary>Check your predictions</summary>
+
+For $n=20$ the possible proportions are spaced $1/20=0.05$ apart. Both $3/20$ and $6/20$ are possible under the same model. A sample cannot have $20(0.1669)=3.338$ long waits, yet the distribution can be centred at $0.1669$.
+
+At $p=0.20$, increasing $n$ from $25$ to $100$ halves the theoretical standard deviation, from $0.08$ to $0.04$. Both centres stay at $0.20$. Adding repetitions makes the picture more stable.
+
+With $100$ observations, $p=0.05$ gives only five expected successes. Many proportions lie near zero, with room for a longer tail on the right. At $p=0.95$ there are only five expected failures and the tail points left. The middle case is symmetric with the largest spread of the three.
+
+</details>
+
+## From counts to proportions {#model32}
+
+Let $X$ count successes in $n$ independent trials with the same success probability $p$. Dividing this count by $n$ changes the units from successes to a proportion. The **sampling distribution of $\hat p$** describes the possible values of $X/n$ and their probabilities over repeated samples of that size.
+
+For independent draws,
+
+$$
+\boxed{\mu_{\hat p}=p}
+\qquad
+\boxed{\sigma_{\hat p}=\sqrt{\frac{p(1-p)}{n}}}.
+$$
+
+The first equation tells us that $\hat p$ is unbiased for $p$. The second describes how much sample proportions vary around $p$. Both results apply even when the graph is very skewed.
+
+<details class="solution">
+<summary>Why does dividing the count by the sample size work?</summary>
+
+From [Topic 2.10](<../../Unit 2/Topic 2.10/topic-2-10.qmd>), the binomial count has mean $np$ and standard deviation $\sqrt{np(1-p)}$. Dividing every possible count by the positive constant $n$ divides both quantities by $n$.
+
+$$
+E(\hat p)=\frac{E(X)}{n}=\frac{np}{n}=p
+$$
+
+$$
+\operatorname{SD}(\hat p)
+=\frac{\sqrt{np(1-p)}}{n}.
+$$
+
+Move the divisor under the square root by squaring it, then cancel one factor of $n$.
+
+$$
+\sqrt{\frac{np(1-p)}{n^2}}
+=\sqrt{\frac{p(1-p)}{n}}
+$$
+
+For fixed $n$, replacing $p$ by $1-p$ leaves the product $p(1-p)$ unchanged. The two distributions have equal spreads and mirror-image shapes.
+
+</details>
+
+**Worked example · What does a spread of $0.04$ mean?** At a second centre, one visit in five involves a long wait. Take $100$ independent visits.
+
+$$
+\mu_{\hat p}=0.20
+$$
+
+$$
+\sigma_{\hat p}=\sqrt{\frac{0.20(0.80)}{100}}=0.04.
+$$
+
+Across many such samples of $100$ visits, the long-wait proportions average $20\%$. A sample proportion typically differs from $20\%$ by about **four percentage points**. The standard deviation describes variation **between groups of 100 visits**. Each individual visit has only two outcomes.
+
+## When does the curve fit? {#conditions32}
+
+A district keeps a list of $1{,}000$ library members. Exactly $10\%$ use home delivery. Suppose we sample different members **without replacement**. Which sample size would you choose for a normal model, $99$, $100$ or $101$? Try each before reading the rules.
+
+:::: {.u3lab .interactive data-lab="conditions"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Selection
+      <select data-design><option value="srs">Simple random sample</option><option value="volunteer">Volunteers</option></select>
+    </label>
+    <label>Members on list
+      <select data-pop><option>500</option><option selected>1000</option><option>2000</option><option>5000</option></select>
+    </label>
+    <label>Use delivery
+      <select data-percent><option>5%</option><option selected>10%</option><option>50%</option><option>90%</option><option>95%</option></select>
+    </label>
+  </div>
+  <div class="u3-controls">
+    <label>Members sampled
+      <input data-n type="number" inputmode="numeric" min="1" max="500" step="1" value="99">
+    </label>
+    <div class="u3-actions">
+      <button type="button" data-size="99">99</button>
+      <button type="button" data-size="100">100</button>
+      <button type="button" data-size="101">101</button>
+    </div>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-check>Check my design</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div data-checks></div>
+  <p class="u3-status" data-status role="status"></p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** For each proposed size, calculate the fraction of the list sampled and the expected numbers of delivery users and nonusers. Which size samples at most one tenth of the list and expects at least ten people of each kind?
+:::
+::::
+
+With $n=100$, change the proportion to $90\%$. Which expected count now limits the sample size? Keep the numbers fixed and switch to **Volunteers**. Which part of the argument breaks?
+
+**Check the design first.**
+
+- **Randomization.** Describe how a random sample was selected. Volunteers may have different delivery habits from other members.
+- **10% condition.** With a simple random sample without replacement, the draws are dependent. If $n\le 0.10N$, where $N$ is the population size, we treat the draws as approximately independent for the usual standard deviation formula. Independent sampling with replacement needs no sampling-fraction check.
+
+**Then check the shape.** A normal approximation for the sample proportion is reasonable under that sampling model when **both** expected counts meet the large-counts condition.
+
+$$
+np\ge 10\qquad\text{and}\qquad n(1-p)\ge 10
+$$
+
+Use the population proportion $p$ given in the model. The observed count in one sample cannot tell us what the model expects. A blanket rule such as $n\ge30$ can fail badly for rare outcomes.
+
+<details class="solution">
+<summary>Worked example · Why does only one size pass?</summary>
+
+For the random sample with $N=1{,}000$ and $p=0.10$, the largest size meeting the 10% condition is $100$. The expected number of delivery users reaches ten for the first time at $n=100$.
+
+| Size | Sampled | Users expected | Others expected |
+|--:|--:|--:|--:|
+| $99$ | $9.9\%$ | $9.9$ | $89.1$ |
+| $100$ | $10\%$ | $10$ | $90$ |
+| $101$ | $10.1\%$ | $10.1$ | $90.9$ |
+
+Only $100$ meets every check. Equality counts, and $9.9$ cannot be rounded up to pass. At $p=0.90$ the expected counts switch places.
+
+At $n=101$, the large counts still support a bell shape, but the usual independence approximation for spread fails the course guideline. A larger population would reduce the sampling fraction. A volunteer sample would still lack random selection.
+
+</details>
+
+## Worked example · How often would we see this? {#probability32}
+
+Return to the second centre, where $p=0.20$. In a group of $100$ independent, randomly chosen visits, how likely is it that **at least $28\%$** involve a long wait? Estimate the probability using a normal model.
+
+**1. Justify the model.** The draws are independent and random. The expected counts are $100(0.20)=20$ long waits and $100(0.80)=80$ other waits. Both are at least ten. The sampling distribution is approximately normal with mean $0.20$ and standard deviation $0.04$.
+
+**2. Identify the tail.** The cutoff lies above the mean. Standardize using the spread of the sample proportion.
+
+$$
+z=\frac{0.28-0.20}{0.04}=2
+$$
+
+$$
+P(\hat p\ge0.28)\approx P(Z\ge2)
+$$
+
+$$
+P(Z\ge2)=1-\Phi(2)\approx\boxed{0.0228}.
+$$
+
+Here $\Phi(2)$ is the standard normal area to the left of $2$. Subtracting it from one gives the upper tail.
+
+**3. Interpret.** The normal model predicts that about $2.3\%$ of repeated groups of $100$ visits would contain at least $28$ long waits. The probability for **one visit** is still $0.20$.
+
+**Test that prediction.** In the [simulation](#build32), set $p=0.20$ and $n=100$, add several thousand samples and choose **Mark 0.28 and above**. Why might the observed fraction stay closer to $0.034$?
+
+<details class="solution">
+<summary>Compare the approximation with an exact count</summary>
+
+Under independent sampling, the number of long waits is $X\sim\operatorname{Binomial}(100,0.20)$. The event includes exactly $28$ long waits, so the exact probability is
+
+$$
+P(X\ge28)=1-P(X\le27).
+$$
+
+A binomial calculation gives $P(X\le27)\approx0.9658$. The upper tail is about $1-0.9658=0.0342$.
+
+The count model places probability at individual values. The normal curve spreads area continuously. Even with both expected counts above ten, a normal tail can differ appreciably from the exact answer. More repetitions reduce simulation noise and reveal the discrete probability more clearly. They leave the normal approximation unchanged.
+
+</details>
+
+<!-- Compiled by Quarto for the dynamic readouts. Only numeric placeholders change. -->
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-value}
+[$\hat p=\frac{11}{22}=33$]{.u3-equal}
+[$p=11$]{.u3-p}
+[$n=11$]{.u3-n}
+[$\hat p=\frac{11}{22}\approx33$]{.u3-fraction}
+[$np=11$]{.u3-success}
+[$n(1-p)=11$]{.u3-failure}
+[$n/N=11/22=33\%$]{.u3-share}
+[$P(\hat p\ge0.28)$]{.u3-event}
+[$\mu_{\hat p}=11$]{.u3-mu}
+[$\sigma_{\hat p}\approx11$]{.u3-sd}
+
+~~~{=html}
+</template>
+~~~
+
+## Practice {#practice32}
+
+::: {.original-practice-host data-original-practice="3.2"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=92">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed page 87. The initial proportion is derived from the Topic 2.12 visitor file. The other centres, delivery example and practice scenarios are constructed for this lesson.</p></details>

@@ -1,5 +1,9 @@
 # Changelog
 
+## December 21, 2026 — Unit 3 opening lessons
+
+[Topics 3.1 and 3.2](<Unit 3/README.md>) extend the visitor-centre sampling activity to bias and sample proportions. Each chapter includes eight multiple-choice questions and a written investigation. This entry records a local source revision only.
+
 ## 2026-12-14 — Interactive practice and lesson revisions
 
 - Revised Topics 1.1–1.13 and 2.1–2.6, including histogram construction, repeated outliers, standardized scores, sampling, simulation and two-way tables.

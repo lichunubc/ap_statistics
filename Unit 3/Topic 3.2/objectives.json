@@ -1,0 +1,66 @@
+{
+  "topic": "3.2",
+  "title": "Sampling Distributions for Sample Proportions",
+  "official_title": "Sampling Distributions for Sample Proportions",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=92",
+  "ced_printed_pages": [
+    87
+  ],
+  "pdf_zero_index_pages": [
+    91
+  ],
+  "learning_objectives": [
+    "3.2.A",
+    "3.2.B",
+    "3.2.C"
+  ],
+  "essential_knowledge": [
+    "3.2.A.1",
+    "3.2.B.1",
+    "3.2.B.1.i",
+    "3.2.B.1.ii",
+    "3.2.B.2",
+    "3.2.C.1"
+  ],
+  "skills": [
+    "3.D",
+    "4.E",
+    "4.D"
+  ],
+  "coverage": [
+    {
+      "section": "#build32",
+      "ids": [
+        "3.2.A.1",
+        "3.2.B.2",
+        "3.2.C.1"
+      ]
+    },
+    {
+      "section": "#model32",
+      "ids": [
+        "3.2.A.1",
+        "3.2.C.1"
+      ]
+    },
+    {
+      "section": "#conditions32",
+      "ids": [
+        "3.2.B.1",
+        "3.2.B.1.i",
+        "3.2.B.1.ii",
+        "3.2.B.2"
+      ]
+    },
+    {
+      "section": "#probability32",
+      "ids": [
+        "3.2.A.1",
+        "3.2.B.2",
+        "3.2.C.1"
+      ]
+    }
+  ],
+  "rights": "Original practice and constructed examples. Visitor population from Chun Li’s Topic 2.12 classroom model."
+}

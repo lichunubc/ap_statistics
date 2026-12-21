@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "titles_source": "Official unit titles supplied by Chun Li on 2026-10-13",
   "publication": "Landing pages are distinct from topic implementation. GitHub Actions and live checks establish publication.",
   "units": [
@@ -49,8 +49,11 @@
       "id": 3,
       "title": "Inference for Categorical Data: Proportions",
       "landing": "Unit 3/unit-3.qmd",
-      "status": "under_construction",
-      "available_topics": []
+      "status": "partially_implemented",
+      "available_topics": [
+        "3.1",
+        "3.2"
+      ]
     },
     {
       "id": 4,

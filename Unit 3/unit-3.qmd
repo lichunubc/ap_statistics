@@ -6,12 +6,25 @@ toc: false
 
 [← All units](../index.qmd)
 
-::: {.callout-note .construction-note data-unit="3"}
-## Under construction
-
-This unit is being prepared. No lessons, activities, or practice sets have been published for Unit 3 yet.
-
-Topics will appear here as they are added. For now, you can study the available topics in Unit 1.
+::: {.chapter-lead}
+**How much can one sample tell us?** Return to the visitor centre from [Topic 2.12](<../Unit 2/Topic 2.12/topic-2-12.qmd#build212>). A manager wants to know how long visitors wait and how often a wait exceeds six minutes. The same records can answer both questions, but each calls for a different statistic.
 :::
 
-[Explore Unit 1](<../Unit 1/unit-1.qmd>) · [Return to all five units](../index.qmd)
+## Choose a topic
+
+::: {.route-grid .topic-grid}
+::: {.route-card}
+**Topic 3.1 Estimators**
+
+Compare rules that use the same sample. See how a recording limit changes the centre of the estimates, then use all possible samples to check a claim about bias.
+
+[Open Topic 3.1 →](<Topic 3.1/topic-3-1.qmd>)
+:::
+::: {.route-card}
+**Topic 3.2 Sampling Distributions for Sample Proportions**
+
+Record the fraction of long waits. Change the population proportion and sample size, test a normal model and interpret a probability for repeated samples.
+
+[Open Topic 3.2 →](<Topic 3.2/topic-3-2.qmd>)
+:::
+:::
