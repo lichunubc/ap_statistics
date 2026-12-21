@@ -1,0 +1,270 @@
+# Topic 3.8 Potential Errors When Performing Tests
+
+The visitor centre plans to move a staff member away from the front desk if the manager can show that fewer than one visit in five involves a long wait. A long wait lasts more than six minutes.
+
+**What could go wrong?** Suppose the staff member moves and visitors still face frequent long waits. Now suppose the staff member stays even though the centre has met its goal. Who bears the cost of each decision?
+
+## One decision, two possible realities {#errors38}
+
+Recall the test from [Topic 3.7](<../Topic 3.7/topic-3-7.qmd#audit37>). Let $p$ be the proportion of all visits in this reporting period with a wait longer than six minutes.
+
+$$
+H_0:p=0.20 \qquad H_a:p<0.20
+$$
+
+The manager chose $\alpha=0.05$ in advance. Each possible audit below is a simple random sample of $200$ visits from the $100{,}000$ in the period.
+
+1. Start with the original audit of $36$ long waits. Suppose the true rate is $20\%$. Would the manager be making a mistake by keeping the staff member at the desk?
+2. Keep the sample fixed and change the true rate to $14\%$. Predict what changes about the decision and its consequences. Then **reveal the outcome**.
+3. Try the audit with $30$ long waits under both possible rates. Find one way the centre could make each kind of mistake.
+
+:::: {.u3lab .interactive data-lab="errors"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <strong>Choose an audit result</strong>
+  <div class="u3-actions e38-choices" role="group" aria-label="Long waits out of 200 visits">
+    <button type="button" data-action="retain" aria-pressed="true">36 long waits</button>
+    <button type="button" data-action="reject" aria-pressed="false">30 long waits</button>
+  </div>
+  <div class="u3-panel" data-audit></div>
+  <div class="u3-controls">
+    <label>Suppose the true long-wait rate is
+      <select data-truth>
+        <option value="null">20% of all visits</option>
+        <option value="alternative">14% of all visits</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-actions">
+    <button class="primary" type="button" data-reveal>Reveal the outcome</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div data-feedback role="status"></div>
+  <div class="e38-grid" data-matrix aria-label="Outcomes discovered" role="group"></div>
+  <p class="u3-note">Explore all four combinations. Each cell records a possible result. In an actual study the population rate is unknown.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Draw a grid with the two decisions as rows and true rates of $20\%$ and $14\%$ as columns. The audit with $36$ long waits has a p-value of about $0.2398$. The audit with $30$ has a p-value of about $0.0385$. At $\alpha=0.05$, which row fits each audit? Describe what happens in each of the four cells.
+:::
+::::
+
+<details class="solution">
+<summary>Compare the decisions and the two mistakes</summary>
+
+With $36$ long waits, $0.2398>0.05$, so we fail to reject $H_0$. If $p=0.20$, the decision is correct. If $p=0.14$, the goal has been met but the audit failed to detect it. The staff member stays at the desk when another team could use the help.
+
+With $30$ long waits, $0.0385<0.05$, so we reject $H_0$. If $p=0.14$, the audit correctly detects the improvement. If $p=0.20$, the manager wrongly concludes the rate is below the target and may move help away from a busy desk.
+
+Once we know the sample and the test plan, we know the **decision**. To know whether the decision was correct, we would also need the **truth**.
+
+</details>
+
+## Name the mistake {#classify38}
+
+A **Type I error** occurs when we reject a true null hypothesis. We claim convincing evidence for an effect that is absent. A **Type II error** occurs when we fail to reject the null hypothesis even though the alternative is true. We miss a real effect.
+
+| Test decision | $H_0$ true | $H_a$ true |
+|:--|:--|:--|
+| Reject $H_0$ | Type I error | Correct detection |
+| Fail to reject $H_0$ | Correct decision | Type II error |
+
+**Try it.** A classmate says, “The audit found only $18\%$ long waits and we failed to reject. That must be a Type II error.” What information is missing?
+
+<details class="solution">
+<summary>Which percentage would settle the question?</summary>
+
+The observed $18\%$ describes the sample. A Type II error would require the **population** rate to be below $20\%$. The sample alone cannot tell us whether that is true. We can describe a possible error even when we cannot identify the actual outcome.
+
+</details>
+
+## How often would we detect an improvement? {#power38}
+
+Suppose the population rate really is $14\%$. Would the original test reliably pick up the improvement? Predict what will happen if we ask for stronger evidence by lowering $\alpha$. Then predict what will happen if we sample more visits instead.
+
+The **power** of a test is its probability of rejecting $H_0$ when a specified alternative is true. The probability of a Type II error at that same alternative is denoted by $\beta$.
+
+1. Choose **Show the two models**. The top curve assumes $p=0.20$. The bottom curve assumes the lower rate you select. The vertical line marks the **same decision boundary** on both curves. A sample proportion to its left leads to rejection.
+2. **Save comparison** at the starting settings. Lower $\alpha$ from $0.05$ to $0.01$. How did the risk of a false claim change? What happened to the chance of missing a real improvement?
+3. Restore $\alpha=0.05$. Increase the sample size from $200$ to $400$. Then return to $200$ and change the true rate from $14\%$ to $18\%$. Explain which improvement is easier to detect.
+
+:::: {.u3lab .interactive data-lab="power"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Visits sampled
+      <select data-n>
+        <option>100</option><option selected>200</option><option>400</option><option>800</option>
+      </select>
+    </label>
+    <label>Significance level
+      <select data-level>
+        <option value="0.01">1%</option><option value="0.05" selected>5%</option><option value="0.10">10%</option>
+      </select>
+    </label>
+    <label>True lower rate
+      <select data-rate>
+        <option value="0.18">18%</option><option value="0.16">16%</option>
+        <option value="0.14" selected>14%</option><option value="0.12">12%</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-actions">
+    <button type="button" data-show class="primary" aria-expanded="false" aria-controls="models38">Show the two models</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <p data-prompt>Which samples would make you conclude the rate has fallen?</p>
+  <div id="models38" data-results hidden>
+    <div class="u3-panel">
+      <div class="e38-rule" data-boundary></div>
+      <div class="e38-scale"><span>Reject</span><span>Fail to reject</span></div>
+      <div data-curves></div>
+      <div class="e38-axis">Sample proportion of long waits</div>
+      <div class="e38-key"><span>Correct decision</span><span>Error</span></div>
+    </div>
+    <div class="e38-readout" aria-live="polite" aria-atomic="true">
+      <div><strong>Type I</strong><span data-alpha></span></div>
+      <div><strong>Type II</strong><span data-beta></span></div>
+      <div><strong>Power</strong><span data-power></span></div>
+    </div>
+    <div class="u3-actions">
+      <button type="button" data-pin>Save comparison</button>
+      <button type="button" data-clear hidden>Clear comparison</button>
+    </div>
+    <div class="u3-panel" data-saved hidden></div>
+    <p class="u3-note">Each curve represents repeated samples under one assumed population rate. Areas are normal-model approximations. The graphs share the same horizontal scale.</p>
+  </div>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** In the following designs the true rate is $14\%$. Compute the probability of a missed improvement for each row. Which designs use the same significance level?
+
+| Sample size | $\alpha$ | Power |
+|--:|--:|--:|
+| $200$ | $0.05$ | $0.7086$ |
+| $200$ | $0.01$ | $0.4066$ |
+| $400$ | $0.05$ | $0.9409$ |
+:::
+::::
+
+<details class="solution">
+<summary>Explain the changes in the curves</summary>
+
+With $200$ visits and $\alpha=0.05$, the estimated power at $p=0.14$ is $0.7086$. Tightening the level to $0.01$ makes the rejection region smaller, dropping the power to about $0.4066$. At the original level, sampling $400$ visits instead raises the power to about $0.9409$. The corresponding chances of missing the improvement are $0.2914$, $0.5934$ and $0.0591$.
+
+Back at $200$ visits and $\alpha=0.05$, a true rate of $18\%$ gives power of only about $0.1644$. The $18\%$ and $20\%$ curves overlap much more than the $14\%$ and $20\%$ curves.
+
+</details>
+
+## Find the right denominator {#probabilities38}
+
+Which population are we imagining when we calculate an error probability?
+
+- **When the null is true**, the probability of rejecting it is the significance level $\alpha$ in the test model. The probability of correctly failing to reject it is $1-\alpha$.
+- **At a particular true alternative**, there are two possibilities. We either detect the effect or miss it. Their probabilities add to one.
+
+$$
+\text{Power}=1-\beta
+\qquad
+\beta=1-\text{Power}
+$$
+
+**Worked example · Two sets of audits.** Suppose a design uses $\alpha=0.05$ and has power $0.80$ when $p=0.14$. Imagine $1{,}000$ audits of a population with $p=0.20$ and, separately, $1{,}000$ audits of a population with $p=0.14$. This is a new design with a stated power.
+
+| True rate | Expected rejections | Expected failures to reject |
+|:--|--:|--:|
+| $0.20$ | $50$ | $950$ |
+| $0.14$ | $800$ | $200$ |
+
+Among the first group, the expected number of Type I errors is $1{,}000(0.05)=50$. In the second group the Type II error probability is $1-0.80=0.20$, so we expect $1{,}000(0.20)=200$ misses.
+
+**Why isn't $\beta=1-\alpha$?** The two probabilities refer to different assumptions about the population. In the first row $1-\alpha=0.95$ describes correctly leaving the null unrejected. We need the second row to find $\beta$. Neither row gives the probability that the null hypothesis is true after observing a sample.
+
+<details class="solution">
+<summary>How the graph finds its decision boundary</summary>
+
+The activity uses two continuous normal models. For a lower-tail test, let $z_\alpha$ have area $\alpha$ to its left under the standard normal curve. The cutoff for the sample proportion is
+
+$$
+c=p_0+z_\alpha\sqrt{\frac{p_0(1-p_0)}{n}}.
+$$
+
+For $p_0=0.20$, $n=200$ and $\alpha=0.05$, the cutoff is about $0.1535$. The model rejects for $\hat p\le c$. If $p=0.14$, the lower curve has centre $0.14$ and standard deviation
+
+$$
+\sqrt{\frac{0.14(0.86)}{200}}\approx0.02454.
+$$
+
+The area to the left of $c$ under that curve is the power. The area to its right is $\beta$. The activity uses unrounded values. Actual counts are whole numbers, so exact long-run rates can differ slightly from the continuous approximation.
+
+</details>
+
+## Design a test around the consequences {#design38}
+
+Hold the other features of the study fixed as you compare each change.
+
+| Change | What happens to power? |
+|:--|:--|
+| Increase the sample size | Power increases as the sampling distribution narrows. |
+| Decrease the standard error | Less sampling variation makes it easier to distinguish the true effect from the null. |
+| Move the true parameter farther from the null in the direction of the alternative | Power increases because the distributions are farther apart. |
+| Increase $\alpha$ | Power increases because the rejection region grows. The risk of a Type I error also increases. |
+
+In each case, as power rises, the probability of a Type II error falls. Increasing the sample size is one way to reduce standard error. It can improve detection while keeping the chosen Type I error rate fixed.
+
+**Worked example · A different cost.** A parts supplier normally has a $2\%$ defect rate. A buyer plans to test $H_0:p=0.02$ against $H_a:p>0.02$, where $p$ is the proportion of defective parts in a large shipment. If the buyer finds convincing evidence of an increase, the shipment will be held for inspection. Describe both errors, a consequence of each and one design choice to address each risk.
+
+<details class="solution">
+<summary>Weigh a needless delay against an overlooked defect problem</summary>
+
+A **Type I error** would mean concluding that the defect rate exceeds $2\%$ when it is actually $2\%$. Holding a satisfactory shipment delays production. If that cost is especially serious, the buyer could choose a smaller $\alpha$ before sampling.
+
+A **Type II error** would mean failing to detect a defect rate above $2\%$ when the shipment really has an elevated rate. More faulty parts could reach customers. To improve the chance of detecting a meaningful increase, the buyer could plan a larger random sample while keeping $\alpha$ fixed. The larger sample costs more to inspect.
+
+There is no universally more serious error. The consequences of the decision matter. In planning, the buyer should specify an increase worth detecting before asking how much power is needed.
+
+</details>
+
+**Return to the visitor centre.** Management wants to limit the probability of claiming success at the $20\%$ benchmark to $0.05$ and detect a true rate of $14\%$ with at least $90\%$ power. Would the original $200$ visits suffice? Use the activity to recommend a sample size from the available choices.
+
+<details class="solution">
+<summary>Choose a design that meets both goals</summary>
+
+At $\alpha=0.05$, the original design has power about $0.7086$ when $p=0.14$. Sampling $400$ visits raises it to about $0.9409$ while keeping the chosen level at $0.05$. This is the smallest offered sample size that meets both goals. A sample of $800$ visits would also work.
+
+</details>
+
+## Practice {#practice38}
+
+::: {.original-practice-host data-original-practice="3.8"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=103">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 98–99. The scenarios are original teaching examples. The normal models illustrate approximate long-run probabilities.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-v38}
+[$p=11$]{.u3-p38}
+[$n=11$]{.u3-n38}
+[$\hat p=\frac{11}{200}=22$]{.u3-phat38}
+[$\text{p-value}\approx11$]{.u3-pvalue38}
+[$\alpha=11$]{.u3-alpha38}
+[$\beta\approx11$]{.u3-beta38}
+[$\text{Power}\approx11$]{.u3-power38}
+[$\beta<0.0001$]{.u3-tiny38}
+[$\text{Power}>0.9999$]{.u3-high38}
+[$>0.9999$]{.u3-nearone38}
+[$<0.0001$]{.u3-nearzero38}
+[$c\approx11$]{.u3-cut38}
+[$\hat p\le c$]{.u3-left38}
+[$\hat p>c$]{.u3-right38}
+[$H_0$]{.u3-null38}
+[$H_a$]{.u3-alt38}
+
+~~~{=html}
+</template>
+~~~

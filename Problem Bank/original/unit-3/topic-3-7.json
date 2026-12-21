@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.7",
+  "title": "Carrying Out a Test for a Population Proportion",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T37-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.2",
+        "3.5"
+      ],
+      "tags": [
+        "test statistic",
+        "null standard deviation",
+        "standardization"
+      ],
+      "objectives": [
+        "3.7.A"
+      ],
+      "essential_knowledge": [
+        "3.7.A.1"
+      ],
+      "prompt": "A seed company tests whether more than $20\\%$ of the seeds in a shipment sprout within three days. In a simple random sample of $400$ seeds, $96$ sprout within three days. All test conditions are met. What is the one-sample $z$ statistic?",
+      "hint": "The numerator compares the observed proportion with the benchmark. Which proportion belongs in the denominator for a test?",
+      "solution": "**B.** The observed fraction is $\\hat p=96/400=0.24$. Under $H_0$, the standard deviation of $\\hat p$ is approximately $\\sqrt{\\frac{0.20(0.80)}{400}}=0.020$. The statistic is $z=\\frac{0.24-0.20}{0.020}=2.00$. The sample result lies two null standard deviations above the benchmark.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$1.87$",
+          "feedback": "This uses the observed sprouting rate to estimate spread. The test starts by assuming the benchmark rate."
+        },
+        {
+          "label": "B",
+          "text": "$2.00$"
+        },
+        {
+          "label": "C",
+          "text": "$-2.00$",
+          "feedback": "The observed rate exceeds the benchmark. Subtract the benchmark from the observed rate."
+        },
+        {
+          "label": "D",
+          "text": "$0.04$",
+          "feedback": "This is the difference in proportions before standardization."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T37-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.2",
+        "3.6"
+      ],
+      "tags": [
+        "null model",
+        "sample proportion",
+        "standard normal"
+      ],
+      "objectives": [
+        "3.7.A"
+      ],
+      "essential_knowledge": [
+        "3.7.A.1",
+        "3.7.A.2"
+      ],
+      "prompt": "An airline tests $H_0:p=0.80$ using a random sample of $625$ checked bags. Here $p$ is the proportion of all bags on this route delivered to the carousel within $20$ minutes. The observed proportion is $0.76$. Conditions are met. Which statement correctly describes the models used for this test?",
+      "hint": "Imagine repeating the sampling with the null rate fixed. What changes when the sample proportion is standardized?",
+      "solution": "**D.** Under $H_0$, the distribution of $\\hat p$ has mean $0.80$ and approximate standard deviation $\\sqrt{\\frac{0.80(0.20)}{625}}=0.016$. Large expected counts of $500$ and $125$ support the normal approximation. Subtracting $0.80$ and dividing by $0.016$ gives a statistic with an approximately standard normal null distribution. The observed $0.76$ gives one value, $z=-2.50$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The null distribution of $\\hat p$ is centred at $0.76$ with standard deviation about $0.016$.",
+          "feedback": "The centre comes from the null hypothesis. The sample rate is one possible observation."
+        },
+        {
+          "label": "B",
+          "text": "Under $H_0$, $\\hat p$ itself is approximately standard normal.",
+          "feedback": "A sample proportion has its own centre and spread. Standardization changes both."
+        },
+        {
+          "label": "C",
+          "text": "Under $H_0$, the $z$ statistic has mean $0.80$ and standard deviation $0.016$.",
+          "feedback": "These numbers describe the proportion on its original scale."
+        },
+        {
+          "label": "D",
+          "text": "The null distribution of $\\hat p$ is centred at $0.80$ with standard deviation about $0.016$, and the $z$ statistic is approximately standard normal."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T37-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.6"
+      ],
+      "tags": [
+        "lower tail",
+        "significance level",
+        "evidence"
+      ],
+      "objectives": [
+        "3.7.A",
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.A.1",
+        "3.7.A.3",
+        "3.7.B.1",
+        "3.7.B.2",
+        "3.7.B.3"
+      ],
+      "prompt": "A publisher tests whether the proportion of copies with a binding flaw is below $0.10$. A random sample of $400$ copies contains $31$ flawed copies. The conditions for a one-proportion $z$-test hold. Two editors separately proposed levels of $0.05$ and $0.10$ before sampling. Which comparison is correct?",
+      "hint": "Find the area below the observed statistic. Use the same area for both proposed levels.",
+      "solution": "**C.** Here $\\hat p=31/400=0.0775$. Under the null, the standard deviation is approximately $\\sqrt{\\frac{0.10(0.90)}{400}}=0.015$. Thus $z=\\frac{0.0775-0.10}{0.015}=-1.50$. The lower-tail probability is $P(Z\\le-1.50)\\approx0.0668$. Since $0.05<0.0668<0.10$, only the editor using $0.10$ would find convincing evidence of a flaw rate below $10\\%$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Reject at both levels because the sample proportion is below $0.10$.",
+          "feedback": "Being below the benchmark establishes direction. You still need to measure how unusual the result is."
+        },
+        {
+          "label": "B",
+          "text": "Reject only at $0.05$ because it is the stricter level.",
+          "feedback": "A result that passes the stricter threshold will also pass the more generous one."
+        },
+        {
+          "label": "C",
+          "text": "Reject only at $0.10$ because the $p$-value is about $0.0668$."
+        },
+        {
+          "label": "D",
+          "text": "Fail to reject at both levels because the $p$-value is about $0.1336$.",
+          "feedback": "This doubles the lower-tail probability even though the question specifies a decrease."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T37-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.5",
+        "3.6"
+      ],
+      "tags": [
+        "two-sided test",
+        "normal area",
+        "decision"
+      ],
+      "objectives": [
+        "3.7.A",
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.A.1",
+        "3.7.A.3",
+        "3.7.B.2",
+        "3.7.B.5"
+      ],
+      "prompt": "A school asks whether the proportion of all students who prefer a later start differs from one half. In a simple random sample of $400$ students, $221$ prefer the later start. Assume all conditions hold. At $\\alpha=0.02$, which approximate $p$-value and decision are correct?",
+      "hint": "Would a sufficiently low sample proportion also provide evidence of a difference?",
+      "solution": "**A.** The alternative is $p\\ne0.50$. The sample gives $\\hat p=0.5525$ and the null standard deviation is about $\\sqrt{\\frac{0.50(0.50)}{400}}=0.025$. This yields $z=2.10$. Both tails count, giving $2P(Z\\ge2.10)\\approx0.0357$. Since $0.0357>0.02$, fail to reject $H_0$. At this level, the evidence is insufficient to conclude that the proportion of all students favouring a later start differs from half.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0357$, fail to reject $H_0$"
+        },
+        {
+          "label": "B",
+          "text": "$0.0179$, reject $H_0$",
+          "feedback": "This includes only the upper tail. The school asked about a difference in either direction."
+        },
+        {
+          "label": "C",
+          "text": "$0.0357$, reject $H_0$",
+          "feedback": "Compare the two-sided area with the specified two percent level."
+        },
+        {
+          "label": "D",
+          "text": "$0.9821$, fail to reject $H_0$",
+          "feedback": "This is the area to the left of the positive statistic. The extreme regions are the two outer tails."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T37-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.6"
+      ],
+      "tags": [
+        "decision boundary",
+        "predetermined level",
+        "significance"
+      ],
+      "objectives": [
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.B.1",
+        "3.7.B.2",
+        "3.7.B.3",
+        "3.7.B.4"
+      ],
+      "prompt": "A recycling programme tests $H_0:p=0.60$ against $H_a:p>0.60$, where $p$ is the share of all eligible households that participate. The team chose $\\alpha=0.05$ in advance. For this decision exercise, take the $p$-value to be exactly $0.05$ before rounding. Which conclusion follows the AP Statistics decision rule?",
+      "hint": "Decide where equality belongs in the rule. Then express the evidence in terms of the participating households.",
+      "solution": "**C.** The AP Statistics rule rejects $H_0$ when the $p$-value is less than or equal to $\\alpha$. Equality holds here. At the chosen level, the evidence supports participation above $60\\%$ among all eligible households. Rejection is a statistical decision that still allows for error. If only a rounded display were available, we would check the unrounded value first.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Fail to reject $H_0$ because rejection requires a $p$-value strictly below $0.05$.",
+          "feedback": "The specified decision rule includes equality in the rejection region."
+        },
+        {
+          "label": "B",
+          "text": "Fail to reject $H_0$ because the matching numbers confirm a participation rate of $60\\%$.",
+          "feedback": "The two numbers being compared are probabilities used to make a decision. Neither gives the population rate."
+        },
+        {
+          "label": "C",
+          "text": "Reject $H_0$. There is convincing evidence that more than $60\\%$ of eligible households participate."
+        },
+        {
+          "label": "D",
+          "text": "Reject $H_0$. The chance that participation exceeds $60\\%$ is exactly $95\\%$.",
+          "feedback": "The significance level does not yield a probability that the alternative is true."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T37-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.5",
+        "3.6"
+      ],
+      "tags": [
+        "observed direction",
+        "large p-value",
+        "claims"
+      ],
+      "objectives": [
+        "3.7.A",
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.A.3",
+        "3.7.B.2",
+        "3.7.B.4",
+        "3.7.B.6"
+      ],
+      "prompt": "A ferry operator investigates whether the proportion $p$ of all crossings this season that departed late has fallen below $0.15$. For this planned lower-tail test the observed statistic is $z=+1.80$. At $\\alpha=0.05$, which report is justified?",
+      "hint": "Locate a positive statistic on the curve. Which area is relevant to a planned test for a decrease?",
+      "solution": "**D.** The operator specified $H_a:p<0.15$. The lower-tail area is $P(Z\\le1.80)\\approx0.9641$. Since $0.9641>0.05$, fail to reject $H_0$. A positive statistic points away from a decrease. The result gives insufficient evidence for the proposed decrease and cannot establish an exact population rate.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The $p$-value is about $0.0359$, so there is convincing evidence of a decrease.",
+          "feedback": "A positive statistic leaves a small area on the right. A test for a decrease uses the left."
+        },
+        {
+          "label": "B",
+          "text": "The $p$-value is about $0.0359$, so change the alternative and report an increase.",
+          "feedback": "Switching the direction after seeing the statistic changes the planned test."
+        },
+        {
+          "label": "C",
+          "text": "The $p$-value is about $0.9641$, confirming that exactly $15\\%$ of crossings departed late.",
+          "feedback": "Failing to reject cannot establish that the population proportion equals the benchmark."
+        },
+        {
+          "label": "D",
+          "text": "The $p$-value is about $0.9641$. There is insufficient evidence that fewer than $15\\%$ of all crossings this season departed late."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T37-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.5"
+      ],
+      "tags": [
+        "scope of inference",
+        "population",
+        "causal claim"
+      ],
+      "objectives": [
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.B.2",
+        "3.7.B.3",
+        "3.7.B.5",
+        "3.7.B.6"
+      ],
+      "prompt": "A town added night lighting to a trail. Previously, $40\\%$ of all recorded trips occurred after sunset. From the town’s complete list of trips on this trail this month, a researcher draws a simple random sample. A valid test against $H_a:p>0.40$ gives a $p$-value of $0.012$ at a prespecified level of $0.05$. Which statement is best supported?",
+      "hint": "Identify the units on the sampling list. Was the lighting randomly assigned?",
+      "solution": "**A.** Because $0.012<0.05$, reject $H_0:p=0.40$. Random sampling supports a conclusion about all trips on this trail this month. An individual could make several trips. In addition, the lighting was introduced without a randomized comparison, so factors such as daylight hours may also explain a difference.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "There is convincing evidence that over $40\\%$ of all trips on this trail this month occurred after sunset."
+        },
+        {
+          "label": "B",
+          "text": "There is convincing evidence that over $40\\%$ of the town’s residents used the trail after sunset this month.",
+          "feedback": "The sampling list contains trips, and one resident may account for several of them."
+        },
+        {
+          "label": "C",
+          "text": "The test establishes that installing lights caused the increase in the fraction of night trips.",
+          "feedback": "Random sampling of trips cannot isolate the effect of an intervention from other changes."
+        },
+        {
+          "label": "D",
+          "text": "The test gives a $1.2\\%$ probability that the share of after-sunset trips is still $40\\%$.",
+          "feedback": "A test begins by assuming the benchmark. Its tail area does not measure the chance that the benchmark holds."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T37-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.6"
+      ],
+      "tags": [
+        "critical count",
+        "integer boundary",
+        "lower tail"
+      ],
+      "objectives": [
+        "3.7.A",
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.A.1",
+        "3.7.A.2",
+        "3.7.A.3",
+        "3.7.B.1",
+        "3.7.B.2"
+      ],
+      "prompt": "A laboratory will test $H_0:p=0.20$ against $H_a:p<0.20$ for the proportion of vials with a label defect. It will select a simple random sample of $400$ vials from a very large lot. Use the usual one-proportion $z$-test without continuity correction. At $\\alpha=0.05$, the lower critical value is about $-1.645$. What is the largest possible number of defective labels that would lead to rejection?",
+      "hint": "Write the test statistic in terms of the count $X$. Check the two integers adjacent to the boundary.",
+      "solution": "**B.** Under the null, the expected number of defects is $400(0.20)=80$. The standard deviation of the count is approximately $\\sqrt{400(0.20)(0.80)}=8$. Thus $z=(X-80)/8$. For rejection we need $z\\le-1.645$, or $X\\le66.84$ approximately. With $66$ defects, $z=-1.75$ and the lower-tail area is about $0.0401$. With $67$, $z=-1.625$ and the area is about $0.0521$. Only the first meets the criterion.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$64$",
+          "feedback": "This uses a two-sided critical value near 1.96 in magnitude. The entire significance level belongs in the lower tail."
+        },
+        {
+          "label": "B",
+          "text": "$66$"
+        },
+        {
+          "label": "C",
+          "text": "$67$",
+          "feedback": "Rounding the boundary to the nearest integer can move the count outside the rejection region."
+        },
+        {
+          "label": "D",
+          "text": "$80$",
+          "feedback": "This is the null expected count. A sample at the null centre has a lower-tail area of one half."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T37-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.7",
+      "secondary_topics": [
+        "3.5",
+        "3.6"
+      ],
+      "tags": [
+        "one-sample z-test",
+        "contextual conclusion",
+        "changing the benchmark"
+      ],
+      "objectives": [
+        "3.7.A",
+        "3.7.B"
+      ],
+      "essential_knowledge": [
+        "3.7.A.1",
+        "3.7.A.2",
+        "3.7.A.3",
+        "3.7.B.1",
+        "3.7.B.2",
+        "3.7.B.3",
+        "3.7.B.4",
+        "3.7.B.5",
+        "3.7.B.6"
+      ],
+      "prompt": "**Archives on schedule.** Last year, $30\\%$ of requests at a city archive took more than three working days to fill. The director wants to know whether the proportion fell this year. Before opening the records, the director selects $\\alpha=0.05$. A simple random sample of $525$ of this year’s $12{,}000$ requests, selected without replacement, contains $126$ that took more than three days.\n\n**(a)** Define the parameter, state the hypotheses and name an appropriate procedure.\n\n**(b)** Verify the conditions. Calculate the sample proportion and the test statistic. Give the approximate null distribution of the standardized statistic.\n\n**(c)** Find and interpret the $p$-value. Make a decision and state a conclusion for the archive.\n\n**(d)** An independent reviewer had set a more ambitious goal of fewer than $25\\%$ of requests taking over three days. Use the same data to test this separate claim at the same level. Explain why the two decisions can differ even though the observed proportion is below both benchmarks.",
+      "hint": "Treat last year’s proportion as a fixed value. In part (d), recompute the standard deviation as well as the difference from the benchmark.",
+      "solution": "**(a)** Let $p$ be the proportion of all requests at this archive this year that took more than three working days to fill. Use a one-sample $z$-test for a population proportion with $H_0:p=0.30$ and $H_a:p<0.30$.\n\n**(b)** The sample was random and $525$ is below $10\\%$ of $12{,}000$, or $1{,}200$. Expected counts under $H_0$ are $157.5$ and $367.5$, both at least ten. The sample proportion is $\\hat p=126/525=0.24$. The null standard deviation is approximately $\\sqrt{\\frac{0.30(0.70)}{525}}=0.020$. Thus $z=\\frac{0.24-0.30}{0.020}=-3$. Under $H_0$ the standardized statistic is approximately standard normal.\n\n**(c)** The $p$-value is $P(Z\\le-3)\\approx0.00135$. If $30\\%$ of this year’s requests took more than three days, a simple random sample of $525$ would have about a $0.135\\%$ chance of containing $126$ or fewer such requests under the normal approximation. Since $0.00135<0.05$, reject $H_0$. There is convincing evidence that fewer than $30\\%$ of all requests this year took more than three working days.\n\n**(d)** Use $H_0:p=0.25$ and $H_a:p<0.25$. The design is unchanged. The new expected counts are $131.25$ and $393.75$, both adequate. Now the null standard deviation is approximately $\\sqrt{\\frac{0.25(0.75)}{525}}\\approx0.01890$. The statistic is $z\\approx-0.5292$, giving a lower-tail probability of about $0.2984$. Because $0.2984>0.05$, fail to reject $H_0$. There is insufficient evidence that fewer than $25\\%$ of this year’s requests exceeded three days. The observed $24\\%$ is three null standard deviations below the first benchmark but only about half of one below the second. The second result does not establish a true rate of $25\\%$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Award 2 for (a), one for the parameter and one for both hypotheses with the procedure. Award 3 for (b), one for randomization and the sampling fraction, one for both expected counts, and one for the estimate, statistic and null model. Award 3 for (c), one each for the tail area, its conditional interpretation and a justified decision in context. Award 2 for (d), one for the revised calculation with adequate counts and one for the decision with an explanation of the contrast."
+    }
+  ]
+}

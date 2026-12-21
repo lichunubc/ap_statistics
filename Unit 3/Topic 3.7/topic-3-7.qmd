@@ -1,0 +1,259 @@
+# Topic 3.7 Carrying Out a Test for a Population Proportion
+
+The visitor centre wants to announce that fewer than $20\%$ of visits involved a wait of more than six minutes. The audit found $36$ long waits in $200$ visits. Suppose it had found $30$ instead. **Would you approve the announcement in either case?** Both samples are below the goal. Decide how much evidence you would need.
+
+## How few long waits would convince you? {#audit37}
+
+In [Topic 3.5](<../Topic 3.5/topic-3-5.qmd#setup35>), we chose a lower-tailed test. Under the null hypothesis we expect $40$ long waits. In [Topic 3.6](<../Topic 3.6/topic-3-6.qmd#null36>), we counted how often a simulated audit produced a result at least as far down that tail as ours.
+
+This time, agree **before sampling** to call the evidence convincing if the p-value is at most $0.05$. Predict the largest number of long waits that would meet that rule.
+
+1. Choose **Run test** for the original $36$ long waits. The shaded area gives the p-value from a normal model. Is it small enough?
+2. Reduce the count one visit at a time. Find two neighbouring counts that lead to different decisions. Check your prediction.
+3. Set the count to $30$. Imagine another team chose a stricter cutoff of $0.01$ in advance. Which parts of the display change? Return to $0.05$ and try a team that asked whether the rate **differs** from $20\%$ in either direction.
+
+:::: {.u3lab .interactive data-lab="test"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Alternative
+      <select data-tail>
+        <option value="less">Below 20%</option>
+        <option value="greater">Above 20%</option>
+        <option value="both">Different from 20%</option>
+      </select>
+    </label>
+    <label>Significance level
+      <select data-level>
+        <option value="0.01">1%</option>
+        <option value="0.05" selected>5%</option>
+        <option value="0.10">10%</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-meta" data-plan></div>
+  <label for="waits37">Long waits in the sample <span data-count></span></label>
+  <input id="waits37" type="range" min="24" max="56" step="1" value="36" data-k>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-run aria-controls="result37" aria-expanded="false">Run test</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div data-result id="result37" hidden>
+    <div class="u3-panel">
+      <strong>Standard normal model under the null</strong>
+      <div class="u3-meta"><span data-spread></span><span data-stat></span></div>
+      <div data-plot></div>
+      <div class="t37-key">
+        <span class="t37-solid">Observed statistic</span>
+        <span class="t37-dash">Rejection cutoff</span>
+        <span class="t37-shade">p-value</span>
+      </div>
+      <div class="t37-reading"><span data-area></span><span data-pvalue></span></div>
+    </div>
+    <div class="u3-check" data-decision role="status" aria-live="polite"></div>
+  </div>
+  <p class="u3-note">Each setting represents a possible study. In an actual study, choose the alternative and significance level before seeing the results.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** For the lower-tailed test, use these normal model p-values. Which counts would convince a team using $0.05$? Which would convince one using $0.01$?
+
+| Long waits | $36$ | $31$ | $30$ | $26$ |
+|:--|--:|--:|--:|--:|
+| p-value | $0.2398$ | $0.0558$ | $0.0385$ | $0.0067$ |
+:::
+::::
+
+<details class="solution">
+<summary>Where does the decision change?</summary>
+
+At $31$ long waits, the lower-tail area is about $0.0558$, above $0.05$. At $30$, it drops to about $0.0385$. The original team would announce that it has convincing evidence of meeting the goal with **at most 30 long waits**. The actual count was $36$.
+
+At $30$ long waits, choosing $0.01$ moves the dashed cutoff farther left. The p-value remains about $0.0385$, too large for the stricter rule. That team would need $26$ or fewer long waits. At $27$, the p-value is about $0.0108$.
+
+For a two-sided question about the same $30$ long waits, both tails count. The p-value becomes about $0.0771$, above $0.05$. The calculation uses the unrounded one-tail area.
+
+</details>
+
+## From a sample proportion to a test statistic {#statistic37}
+
+A shortfall of four long waits has more meaning when we know how much variation to expect from one audit to another. We can measure the distance from the hypothesized proportion in **standard deviations under the null**.
+
+**Worked example · The actual audit.** Let $p$ be the proportion of all visits to this centre in the reporting period with waits longer than six minutes. We test
+
+$$
+H_0\colon p=0.20
+\qquad H_a\colon p<0.20
+$$
+
+at a significance level of $\alpha=0.05$.
+
+**1. Choose and justify the method.** Each visit has a binary outcome. We have one sample and a claim about one population proportion. Check the conditions for a one-sample $z$-test for a population proportion.
+
+- The centre took a simple random sample of $200$ visits.
+- Sampling was without replacement from $100{,}000$ visits. Since $200\le0.10(100{,}000)$, treating the draws as approximately independent is reasonable.
+- Under $H_0$, we expect $200(0.20)=40$ long waits and $200(0.80)=160$ other visits. Both counts are at least ten.
+
+**2. Measure the expected spread.** The sample gives $\hat p=36/200=0.18$. The null model assumes $p_0=0.20$, so its standard deviation for $\hat p$ is approximately
+
+$$
+\sigma_0=\sqrt{\frac{p_0(1-p_0)}{n}}
+$$
+
+$$
+=\sqrt{\frac{0.20(0.80)}{200}}
+\approx 0.02828.
+$$
+
+A typical distance from the null rate is about $2.83$ percentage points. The actual shortfall was only two percentage points.
+
+**3. Standardize.** Subtract the null rate from the observed rate and divide by the null standard deviation.
+
+$$
+\boxed{z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}}
+$$
+
+$$
+z=\frac{0.18-0.20}{\sqrt{0.20(0.80)/200}}
+\approx-0.7071.
+$$
+
+The negative sign tells us the sample rate fell below the benchmark. Its distance was about $0.71$ standard deviations.
+
+<details class="solution">
+<summary>Why does the denominator use the benchmark?</summary>
+
+The question is how much $\hat p$ would vary if $H_0$ were true. That assumption supplies $p_0$ in both the centre and the spread. When constructing a confidence interval in [Topic 3.3](<../Topic 3.3/topic-3-3.qmd#calculate33>), we had no specified null rate and estimated the spread using $\hat p$ instead.
+
+</details>
+
+**4. Find the p-value.** When the conditions hold, the null distribution of the standardized statistic is approximately standard normal. The alternative points left. For a standard normal random variable $Z$,
+
+$$
+P(Z\le z_{\mathrm{obs}})\approx0.2398.
+$$
+
+Use the unrounded statistic with a normal cumulative distribution function. A table using $z=-0.71$ gives $0.2389$, close enough for the same decision. If the population rate were $20\%$, the normal model puts about $24\%$ of samples of this size at a sample proportion of $0.18$ or below.
+
+<details class="solution">
+<summary>Why did the simulation give 0.2735?</summary>
+
+In the [worked run](<../Topic 3.6/topic-3-6.qmd#null36>), $547$ of $2{,}000$ simulated audits produced at most $36$ long waits. That included all $96$ audits with exactly $36$ long waits.
+
+A count takes whole-number values. The smooth normal model gives zero probability to any single point, so the area ending at the observed value can differ from the share of audits including the full bar there. There is also random variation across simulations. More repetitions reduce that variation, but the difference between a discrete distribution and its normal approximation can remain. Both results exceed $0.05$.
+
+</details>
+
+## Make the decision and answer the question {#decision37}
+
+The **significance level** $\alpha$ is the probability of rejecting $H_0$ when it is true under the test model. The team sets this level in advance. The sample determines the p-value.
+
+| Compare | Formal decision | Evidence for $H_a$ |
+|:--|:--|:--|
+| p-value $\le\alpha$ | Reject $H_0$ | Convincing |
+| p-value $>\alpha$ | Fail to reject $H_0$ | Insufficient |
+
+A result is **statistically significant** at the chosen level when we reject $H_0$. Compare the unrounded p-value with $\alpha$. If the two are exactly equal, reject $H_0$.
+
+**5. Conclude in context.** Since $0.2398>0.05$, we fail to reject $H_0$. The sample does not provide convincing statistical evidence that fewer than $20\%$ of all visits to the centre in this reporting period involved a wait longer than six minutes.
+
+**Critique the manager's report.** “We have proved that exactly one in five visits had a long wait.” What can we say instead?
+
+<details class="solution">
+<summary>Separate the decision from the population claim</summary>
+
+The sample rate was $18\%$. A result that low is quite plausible under the null, so the audit gives insufficient evidence for the manager's claim that the population rate is below $20\%$. Other rates could also produce this sample. Failing to reject $H_0$ leaves the population rate uncertain.
+
+</details>
+
+**Try a different sample.** Write the conclusion you would give for $30$ long waits, keeping the original question and $\alpha=0.05$.
+
+<details class="solution">
+<summary>State the evidence for meeting the goal</summary>
+
+The sample rate would be $30/200=0.15$, giving $z\approx-1.7678$. The lower-tail p-value is about $0.0385$. Since $0.0385<0.05$, we reject $H_0$. There is convincing statistical evidence that fewer than $20\%$ of all visits to the centre during this period involved waits longer than six minutes.
+
+</details>
+
+## Worked example · A change in either direction {#library37}
+
+Return to the [library in Topic 3.5](<../Topic 3.5/topic-3-5.qmd#transfer35>). Historically, $8\%$ of loans were returned late. The librarian suspects this year's rate **has changed**. A simple random sample of $150$ of this year's $6{,}000$ loans includes $17$ late returns. At $\alpha=0.05$, is there convincing evidence of a change?
+
+**Predict first.** Should a large decrease count as evidence too? Decide whether to use one or two tails before computing the statistic.
+
+<details class="solution">
+<summary>Carry out the full test</summary>
+
+Let $p$ be the proportion of all loans from this library this year that were returned late. Either an increase or a decrease counts as a change, so test
+
+$$
+H_0\colon p=0.08
+\qquad H_a\colon p\ne0.08.
+$$
+
+Use a one-sample $z$-test for a population proportion. The sample was random, $150\le0.10(6{,}000)$, and the expected counts under $H_0$ are $150(0.08)=12$ and $150(0.92)=138$. Both are at least ten.
+
+The sample proportion is $17/150\approx0.1133$. Using the exact fraction,
+
+$$
+z=\frac{17/150-0.08}{\sqrt{0.08(0.92)/150}}
+\approx1.5048.
+$$
+
+The normal model has equal areas in the two outer tails, so
+
+$$
+P(|Z|\ge |z_{\mathrm{obs}}|)\approx0.1324.
+$$
+
+Since $0.1324>0.05$, we fail to reject $H_0$. The sample provides insufficient statistical evidence that the proportion of all loans returned late at this library this year differs from $8\%$.
+
+</details>
+
+**One last check.** A p-value of $0.0504$ displays as $0.05$ to two decimals. At $\alpha=0.05$, should the team reject?
+
+<details class="solution">
+<summary>Check the comparison before rounding</summary>
+
+No. The original value $0.0504$ exceeds $0.05$. Fail to reject $H_0$. In contrast, a p-value of exactly $0.0500$ meets the rejection rule.
+
+</details>
+
+Even a well-designed study can lead to the wrong decision. [Topic 3.8](<../Topic 3.8/topic-3-8.qmd#errors38>) examines what those errors would mean for the centre.
+
+## Practice {#practice37}
+
+::: {.original-practice-host data-original-practice="3.7"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=101">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 96–97. The visitor centre and library continue the constructed examples in Topics 3.5 and 3.6.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-t37num}
+[$-11$]{.u3-t37neg}
+[$\hat p=\frac{11}{200}=22$]{.u3-t37estimate}
+[$H_0\colon p=0.20$]{.u3-t37null}
+[$H_a\colon p<0.20$]{.u3-t37less}
+[$H_a\colon p>0.20$]{.u3-t37greater}
+[$H_a\colon p\ne0.20$]{.u3-t37both}
+[$\alpha=11$]{.u3-t37level}
+[$\sigma_0\approx0.02828$]{.u3-t37sd}
+[$z\approx-11$]{.u3-t37below}
+[$z\approx11$]{.u3-t37above}
+[$z=0.0000$]{.u3-t37zero}
+[$P(Z\le z_{\mathrm{obs}})$]{.u3-t37left}
+[$P(Z\ge z_{\mathrm{obs}})$]{.u3-t37right}
+[$P(|Z|\ge |z_{\mathrm{obs}}|)$]{.u3-t37double}
+[$11<22$]{.u3-t37lt}
+[$11>22$]{.u3-t37gt}
+[$11=22$]{.u3-t37eq}
+[$H_0$]{.u3-t37h0}
+[$20\%$]{.u3-t37rate}
+
+~~~{=html}
+</template>
+~~~

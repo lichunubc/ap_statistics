@@ -1,0 +1,79 @@
+{
+  "topic": "3.7",
+  "title": "Carrying Out a Test for a Population Proportion",
+  "official_title": "Carrying Out a Test for a Population Proportion",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=101",
+  "ced_printed_pages": [
+    96,
+    97
+  ],
+  "pdf_zero_index_pages": [
+    100,
+    101
+  ],
+  "learning_objectives": [
+    "3.7.A",
+    "3.7.B"
+  ],
+  "essential_knowledge": [
+    "3.7.A.1",
+    "3.7.A.2",
+    "3.7.A.3",
+    "3.7.B.1",
+    "3.7.B.2",
+    "3.7.B.3",
+    "3.7.B.4",
+    "3.7.B.5",
+    "3.7.B.6"
+  ],
+  "skills": [
+    "3.E",
+    "4.G"
+  ],
+  "coverage": [
+    {
+      "section": "#audit37",
+      "ids": [
+        "3.7.A.1",
+        "3.7.A.2",
+        "3.7.A.3",
+        "3.7.B.1",
+        "3.7.B.2",
+        "3.7.B.3"
+      ]
+    },
+    {
+      "section": "#statistic37",
+      "ids": [
+        "3.7.A.1",
+        "3.7.A.2",
+        "3.7.A.3"
+      ]
+    },
+    {
+      "section": "#decision37",
+      "ids": [
+        "3.7.B.1",
+        "3.7.B.2",
+        "3.7.B.3",
+        "3.7.B.4",
+        "3.7.B.5",
+        "3.7.B.6"
+      ]
+    },
+    {
+      "section": "#library37",
+      "ids": [
+        "3.7.A.1",
+        "3.7.A.2",
+        "3.7.A.3",
+        "3.7.B.2",
+        "3.7.B.3",
+        "3.7.B.5",
+        "3.7.B.6"
+      ]
+    }
+  ],
+  "rights": "Original lesson using the constructed visitor-centre audit and library examples from Topics 3.5 and 3.6."
+}

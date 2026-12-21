@@ -55,4 +55,18 @@ Simulate audits under a claimed population rate. Choose a tail, count results at
 
 [Open Topic 3.6 →](<Topic 3.6/topic-3-6.qmd>)
 :::
+::: {.route-card}
+**Topic 3.7 Carrying Out a Test for a Population Proportion**
+
+Find the sample result that would convince the manager. Compute a test statistic, compare its p-value with the significance level and explain the decision.
+
+[Open Topic 3.7 →](<Topic 3.7/topic-3-7.qmd>)
+:::
+::: {.route-card}
+**Topic 3.8 Potential Errors When Performing Tests**
+
+Identify which decisions lead to mistakes. Compare two sampling distributions to see how sample size and the significance level affect power.
+
+[Open Topic 3.8 →](<Topic 3.8/topic-3-8.qmd>)
+:::
 :::

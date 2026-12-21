@@ -1,8 +1,12 @@
 # Changelog
 
+## December 21, 2026 — One-proportion tests, errors and power
+
+Topics 3.7 and 3.8 complete the visitor-centre test, compare potential errors and investigate the power of alternative designs. Each chapter adds eight multiple-choice problems and one written investigation with solutions.
+
 ## December 21, 2026 — Setting up tests and interpreting p-values
 
-Topics 3.5 and 3.6 return to the visitor-centre audit. Students choose a test before seeing results, verify the conditions, simulate null samples and compare one- and two-sided evidence. Each lesson has nine original practice problems with solutions.
+[Topics 3.5 and 3.6](https://github.com/lichunubc/ap_statistics/actions/runs/50910197041) return to the visitor-centre audit. Students choose a test before seeing results, verify the conditions, simulate null samples and compare one- and two-sided evidence. Each lesson has nine original practice problems with solutions.
 
 ## December 21, 2026 — One-proportion confidence intervals
 

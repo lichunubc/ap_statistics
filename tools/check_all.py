@@ -69,6 +69,10 @@ CHECKS = [
     'Unit 3/Topic 3.6/tests/check_pvalues36.py',
     'site/tests/check_test_practice.py',
     'site/tests/check_hypothesis_browser.py',
+    'Unit 3/Topic 3.7/tests/check_test37.py',
+    'Unit 3/Topic 3.8/tests/check_power38.py',
+    'site/tests/check_inference_practice.py',
+    'site/tests/check_decisions_browser.py',
 ]
 
 
