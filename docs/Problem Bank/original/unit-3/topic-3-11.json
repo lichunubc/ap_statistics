@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.11",
+  "title": "Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T311-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.4",
+        "3.10"
+      ],
+      "tags": [
+        "confidence interval",
+        "direction",
+        "percentage points"
+      ],
+      "objectives": [
+        "3.11.A"
+      ],
+      "essential_knowledge": [
+        "3.11.A.1",
+        "3.11.A.3"
+      ],
+      "prompt": "A transit agency takes independent random samples of weekday trips on the Blue and Gold lines. A $95\\%$ confidence interval for the difference in the proportions of all weekday trips that arrived on time last month, Blue minus Gold, is $(-0.084,-0.016)$. Which interpretation is correct?",
+      "hint": "Read the subtraction order first. Which line must have the larger rate if both endpoints are negative?",
+      "solution": "**C.** Both endpoints are negative, so the on-time proportion for Blue is lower. The magnitude of the gap ranges from $0.016$ to $0.084$, or $1.6$ to $8.4$ percentage points. The interval estimates the difference for all weekday trips on those lines last month. The sample difference is already known once the records are collected.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "We are $95\\%$ confident that Blue’s on-time rate for all weekday trips last month was $1.6$ to $8.4$ percentage points higher than Gold’s.",
+          "feedback": "Check the sign of Blue minus Gold. A positive difference would put Blue ahead."
+        },
+        {
+          "label": "B",
+          "text": "We are $95\\%$ confident that between $1.6\\%$ and $8.4\\%$ of all Blue weekday trips last month arrived late.",
+          "feedback": "A difference of two on-time rates does not determine either line’s late rate."
+        },
+        {
+          "label": "C",
+          "text": "We are $95\\%$ confident that Blue’s on-time rate for all weekday trips last month was $1.6$ to $8.4$ percentage points lower than Gold’s."
+        },
+        {
+          "label": "D",
+          "text": "We are $95\\%$ confident that the observed on-time rate in the Blue sample was $1.6$ to $8.4$ percentage points lower than in the Gold sample.",
+          "feedback": "The two observed rates are known. The interval addresses the populations of trips."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T311-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "2.12",
+        "3.4"
+      ],
+      "tags": [
+        "confidence level",
+        "repeated sampling",
+        "fixed parameter"
+      ],
+      "objectives": [
+        "3.11.A"
+      ],
+      "essential_knowledge": [
+        "3.11.A.1",
+        "3.11.A.2"
+      ],
+      "prompt": "A botanist independently samples $150$ plants from one large greenhouse and $240$ from another. She constructs a $90\\%$ confidence interval for the difference in the proportions of all plants currently in bloom. All conditions hold. What does the $90\\%$ describe?",
+      "hint": "Imagine repeating both random samples while holding the greenhouses and the time of observation fixed.",
+      "solution": "**B.** Each repetition uses a fresh sample of $150$ plants from the first greenhouse and $240$ from the second. The samples and endpoints vary. The population difference stays fixed. In many repetitions, approximately $90\\%$ of the resulting intervals would include that difference. The interval already calculated either covers it or misses it.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "About $90\\%$ of plants in each greenhouse are in bloom.",
+          "feedback": "The confidence level gives no estimate of either greenhouse’s bloom rate."
+        },
+        {
+          "label": "B",
+          "text": "About $90\\%$ of intervals made by repeating this sampling and calculation with the same sample sizes would contain the true difference in bloom proportions."
+        },
+        {
+          "label": "C",
+          "text": "About $90\\%$ of future sample differences from these greenhouses will lie in this particular interval.",
+          "feedback": "Long-run coverage counts intervals that contain a fixed population difference. This choice fixes the interval and counts sample differences."
+        },
+        {
+          "label": "D",
+          "text": "There is a $90\\%$ probability that the already calculated interval contains the true difference.",
+          "feedback": "Once the endpoints are observed, coverage of the fixed parameter is settled even if the botanist cannot tell which outcome occurred."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T311-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.4",
+        "3.10"
+      ],
+      "tags": [
+        "zero in interval",
+        "insufficient evidence",
+        "equality"
+      ],
+      "objectives": [
+        "3.11.A",
+        "3.11.B"
+      ],
+      "essential_knowledge": [
+        "3.11.A.3",
+        "3.11.B.1"
+      ],
+      "prompt": "A college estimates the difference in the proportions of first-year and returning students who use its food co-op. A valid $95\\%$ confidence interval for first-year minus returning is $(-0.018,0.072)$. A student argues that the midpoint settles which group has the higher population rate. What does the interval support?",
+      "hint": "Find a positive value, a negative value and the equality value. Which lie inside the interval?",
+      "solution": "**D.** The midpoint is $(-0.018+0.072)/2=0.027$. The sample rate was higher for first-year students, but the interval also contains $0$ and negative differences. The data do not provide convincing evidence of a difference in the two population rates. Exact equality remains possible alongside unequal rates.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "First-year students have the higher population rate because the midpoint is positive.",
+          "feedback": "A positive point estimate can occur even when the true difference is zero or negative."
+        },
+        {
+          "label": "B",
+          "text": "The two population rates are equal because the interval contains zero.",
+          "feedback": "Compatibility with equality does not establish equality. The interval also includes nonzero values."
+        },
+        {
+          "label": "C",
+          "text": "Returning students have the higher population rate because the lower endpoint is negative.",
+          "feedback": "The lower endpoint represents one end of a range that also includes positive differences."
+        },
+        {
+          "label": "D",
+          "text": "The interval gives insufficient evidence that the population rates differ."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T311-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.4",
+        "3.10"
+      ],
+      "tags": [
+        "practical threshold",
+        "lower endpoint",
+        "claim"
+      ],
+      "objectives": [
+        "3.11.A",
+        "3.11.B"
+      ],
+      "essential_knowledge": [
+        "3.11.A.3",
+        "3.11.B.1"
+      ],
+      "prompt": "An independent audit gives a $95\\%$ confidence interval of $(0.024,0.096)$ for the difference in the proportions of all parcels delivered the next day by firms A and B, A minus B. A store will switch to A only if the evidence supports a lead of more than $5$ percentage points. Which statement is supported by the interval?",
+      "hint": "Locate both $0$ and $0.05$ relative to the endpoints. Is the entire interval above either benchmark?",
+      "solution": "**A.** Every value in the interval exceeds $0$, so the interval supports a higher next-day rate for A. The proposed threshold is $0.05$. The interval includes gaps as small as $0.03$ as well as gaps larger than $0.05$. Even though the midpoint is $0.060$, the evidence is insufficient to establish the required lead.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "A has a higher rate, but the evidence does not establish a lead greater than $5$ percentage points."
+        },
+        {
+          "label": "B",
+          "text": "A’s lead exceeds $5$ percentage points because the midpoint exceeds $0.05$.",
+          "feedback": "The midpoint gives the estimated advantage. Other plausible differences fall below the store’s threshold."
+        },
+        {
+          "label": "C",
+          "text": "A’s lead is less than $5$ percentage points because the lower endpoint is below $0.05$.",
+          "feedback": "A value below the threshold is plausible. Larger differences are plausible as well."
+        },
+        {
+          "label": "D",
+          "text": "There is insufficient evidence that A has a higher rate at all.",
+          "feedback": "Inspect the lower endpoint. Even the smallest displayed difference is positive."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T311-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.9",
+        "3.10"
+      ],
+      "tags": [
+        "reversing order",
+        "endpoints",
+        "claim"
+      ],
+      "objectives": [
+        "3.11.A",
+        "3.11.B"
+      ],
+      "essential_knowledge": [
+        "3.11.A.3",
+        "3.11.B.1"
+      ],
+      "prompt": "A $90\\%$ confidence interval for the difference in the proportions of registered voters who voted early in two towns, Lake minus Hill, is $(-0.124,-0.036)$. An editor wants to report Hill minus Lake. Which revision preserves both the evidence and the confidence level?",
+      "hint": "Reflect the entire interval across zero. Read the reflected points from left to right.",
+      "solution": "**B.** Write $D=p_L-p_H$. The new parameter is $-D$. Negating both endpoints reverses their order, giving $(0.036,0.124)$. The original upper endpoint becomes the new lower one. Every plausible difference in this order is positive, so both descriptions support a higher early-voting rate in Hill.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$(-0.124,-0.036)$, with a higher early-voting rate in Lake.",
+          "feedback": "Changing the order changes the signs. The original evidence points to Hill having the higher rate."
+        },
+        {
+          "label": "B",
+          "text": "$(0.036,0.124)$, with a higher early-voting rate in Hill."
+        },
+        {
+          "label": "C",
+          "text": "$(0.036,0.124)$, with a higher early-voting rate in Lake.",
+          "feedback": "A positive difference puts the first town in the revised order ahead."
+        },
+        {
+          "label": "D",
+          "text": "$(-0.036,0.124)$, with no convincing evidence of a difference.",
+          "feedback": "Reversing the order cannot introduce zero into an interval that excluded it."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T311-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.3",
+        "3.10"
+      ],
+      "tags": [
+        "confidence level",
+        "zero",
+        "width"
+      ],
+      "objectives": [
+        "3.11.A",
+        "3.11.B"
+      ],
+      "essential_knowledge": [
+        "3.11.A.3",
+        "3.11.B.1"
+      ],
+      "prompt": "A recycling audit compares the proportions of bins containing glass in two districts, East minus West. The same samples give a $90\\%$ confidence interval of $(0.0026,0.0974)$ and a $95\\%$ interval of $(-0.0064,0.1064)$. Both are valid. What explains the different conclusions about whether the population rates differ?",
+      "hint": "Compare both midpoints and both margins of error. Then look for zero.",
+      "solution": "**D.** Both intervals are centred at $0.0500$. The higher confidence level uses a larger critical value, expanding the margin from about $0.0474$ to $0.0564$. The $90\\%$ interval excludes $0$ and supports a higher rate in East. The $95\\%$ interval includes $0$, so at that level the evidence is insufficient to conclude the rates differ.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The $95\\%$ interval establishes equality because it contains zero.",
+          "feedback": "Zero is one of many plausible differences in the wider interval."
+        },
+        {
+          "label": "B",
+          "text": "The $95\\%$ interval gives stronger evidence of a positive gap because its upper endpoint is higher.",
+          "feedback": "Inspect the lower endpoint too. The wider interval also allows negative gaps."
+        },
+        {
+          "label": "C",
+          "text": "The sample rates must have changed to move the lower endpoint below zero.",
+          "feedback": "The same data give the same point estimate. A change in confidence can move both endpoints."
+        },
+        {
+          "label": "D",
+          "text": "The $90\\%$ interval supports a difference. The larger margin at $95\\%$ makes zero plausible."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T311-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "2.12",
+        "3.4"
+      ],
+      "tags": [
+        "coverage simulation",
+        "misses",
+        "fixed difference"
+      ],
+      "objectives": [
+        "3.11.A"
+      ],
+      "essential_knowledge": [
+        "3.11.A.1",
+        "3.11.A.2"
+      ],
+      "prompt": "A teacher simulates two populations in which the proportions of books with illustrations are $0.42$ and $0.36$. For each of $200$ independent repetitions, students draw a fresh random sample of $400$ books from each population and construct a $90\\%$ confidence interval for the first proportion minus the second. Of these intervals, $178$ contain $0.06$. How should students report this result?",
+      "hint": "Calculate the proportion of intervals that capture the known population difference. Is the number of captures fixed before the simulation?",
+      "solution": "**A.** The target is $0.42-0.36=0.06$. The observed capture rate is $178/200=0.89$. That leaves $22$ misses. A $90\\%$ procedure aims to capture the true gap in approximately $90\\%$ of repetitions over the long run. Random variation in a batch of $200$ can readily account for this small discrepancy.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The observed coverage is $89\\%$, consistent with the approximate $90\\%$ long-run target."
+        },
+        {
+          "label": "B",
+          "text": "The method failed because exactly $180$ intervals should have captured $0.06$.",
+          "feedback": "An expected count can differ from the count actually seen in one batch."
+        },
+        {
+          "label": "C",
+          "text": "The remaining $22$ intervals show that the population difference changed on those repetitions.",
+          "feedback": "The teacher fixed the two population rates. The interval endpoints vary from repetition to repetition."
+        },
+        {
+          "label": "D",
+          "text": "The simulation shows that $89\\%$ of the observed sample differences were exactly $0.06$.",
+          "feedback": "Capturing a value only requires that the endpoints surround it. The midpoint can differ from the parameter."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T311-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.3",
+        "3.10"
+      ],
+      "tags": [
+        "overlap",
+        "difference interval",
+        "evidence"
+      ],
+      "objectives": [
+        "3.11.A",
+        "3.11.B"
+      ],
+      "essential_knowledge": [
+        "3.11.A.3",
+        "3.11.B.1"
+      ],
+      "prompt": "Independent random samples from two large schools estimate the proportions of students who walk to school. Separate $95\\%$ intervals are $(0.5218,0.6582)$ for North and $(0.4108,0.5492)$ for South. A valid $95\\%$ interval for North minus South is $(0.0128,0.2072)$. A reporter sees the overlap between the first two intervals. Which conclusion should the reporter draw?",
+      "hint": "Which of the three intervals estimates the parameter that would equal zero if the population rates agreed?",
+      "solution": "**C.** The separate intervals overlap from $0.5218$ to $0.5492$. The question concerns $p_N-p_S$, so use its own interval. Its lower endpoint is $0.0128>0$. The data support a higher walking rate in North. The two-sample procedure combines the estimated variances before taking the square root. Subtracting the outer endpoints of the separate intervals gives a different margin.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "There is insufficient evidence of a difference because the individual intervals overlap.",
+          "feedback": "Overlap of separate intervals is an unreliable shortcut. Use the interval for the difference."
+        },
+        {
+          "label": "B",
+          "text": "There is a difference because neither individual interval contains $0$.",
+          "feedback": "Checking each school against a zero walking rate answers a different question from checking equal rates."
+        },
+        {
+          "label": "C",
+          "text": "The interval for the difference supports a higher population walking rate in North despite the overlap."
+        },
+        {
+          "label": "D",
+          "text": "The gap must exceed $11$ percentage points because that is the midpoint of the interval for the difference.",
+          "feedback": "The midpoint is the point estimate. The interval includes values well below it."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T311-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.11",
+      "secondary_topics": [
+        "3.4",
+        "3.10"
+      ],
+      "tags": [
+        "interpretation",
+        "confidence level",
+        "equality",
+        "practical threshold"
+      ],
+      "objectives": [
+        "3.11.A",
+        "3.11.B"
+      ],
+      "essential_knowledge": [
+        "3.11.A.1",
+        "3.11.A.2",
+        "3.11.A.3",
+        "3.11.B.1"
+      ],
+      "prompt": "**Accessible performances.** A festival network audits last year’s performances. It draws independent simple random samples of $400$ plays and $400$ concerts from two large lists. Of these, $272$ plays and $236$ concerts offered live captions. A valid $95\\%$ confidence interval for the difference in the proportions offering live captions, plays minus concerts, is $(0.0236,0.1564)$.\n\n**(a)** Calculate the point estimate. Interpret the interval in context.\n\n**(b)** The director claims that the two population rates were equal. A sponsor claims that the rate for plays was more than $8$ percentage points higher. Assess each claim using the interval.\n\n**(c)** A report will present the difference in the opposite order. Give the interval for concerts minus plays. Explain whether the evidence about equality changes.\n\n**(d)** A journalist writes, “There is a $95\\%$ chance that the true gap lies in the interval we calculated.” Correct the statement by describing what $95\\%$ confidence means here.",
+      "hint": "Keep the sign attached to the group named first. Mark both benchmarks on a number line, then imagine repeating the entire audit.",
+      "solution": "**(a)** The sample proportions are $272/400=0.68$ and $236/400=0.59$. The estimate is $0.68-0.59=0.09$. We are $95\\%$ confident that among all performances in the network last year, the proportion offering live captions was between $2.36$ and $15.64$ percentage points higher for plays than for concerts.\n\n**(b)** Equality would require a difference of $0$. The entire interval is positive, providing convincing evidence against equality and in favour of a higher rate for plays. The sponsor needs the gap to exceed $0.08$. That value lies inside the interval, which also includes smaller gaps. The estimate of $0.09$ alone does not establish the sponsor’s claim.\n\n**(c)** Negate the upper endpoint first, then the lower endpoint. The new interval is $(-0.1564,-0.0236)$. It still excludes $0$. The negative values express the same conclusion, a lower captioning rate for concerts.\n\n**(d)** The actual difference for last year’s performances is fixed. This particular interval either contains it or misses it. If we repeatedly took independent random samples of $400$ plays and $400$ concerts from those same lists and applied the same method each time, approximately $95\\%$ of the resulting intervals would contain the true difference in captioning proportions.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Give 3 for (a), one for the estimate, one for the confidence level and population context and one for correctly ordered percentage-point bounds. Give 3 for (b), one for assessing equality using zero, one for identifying the sponsor’s threshold and one for justifying why the evidence falls short. Give 2 for (c), one for the reflected interval and one for the unchanged conclusion. Give 2 for (d), one for distinguishing fixed coverage of this interval from repeated sampling and one for describing the long-run capture rate with both sample sizes."
+    }
+  ]
+}

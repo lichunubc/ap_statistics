@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions – AP Statistics: Learning from Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../Topic%203.12/topic-3-12.html" rel="next">
+<link href="../Topic%203.10/topic-3-10.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../Unit%201/Shared/assets/site.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.1/assets/foundations.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.3/assets/categorical-tables.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.4/assets/categorical-charts.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.2/assets/variables.css">
+<link rel="stylesheet" href="../../site/assets/navigation.css">
+<link rel="stylesheet" href="../../site/assets/student-presentation.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/practice.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/original-practice.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.7/assets/summary17.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.8/assets/box18.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.9/assets/compare19.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.10/assets/study110.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.11/assets/sampling111.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.12/assets/bias112.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.13/assets/experiment113.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.1/assets/cafe21.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.2/assets/relative22.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.3/assets/sim23.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.4/assets/intro24.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.5/assets/disjoint25.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.6/assets/condition26.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.7/assets/event27.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.8/assets/random28.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.9/assets/expected29.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.10/assets/binomial210.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.11/assets/normal211.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.12/assets/sampling212.css">
+<link rel="stylesheet" href="../Shared/assets/sampling3.css">
+<link rel="stylesheet" href="../Topic%203.3/assets/interval33.css">
+<link rel="stylesheet" href="../Topic%203.4/assets/claims34.css">
+<link rel="stylesheet" href="../Topic%203.5/assets/setup35.css">
+<link rel="stylesheet" href="../Topic%203.6/assets/pvalues36.css">
+<link rel="stylesheet" href="../Topic%203.7/assets/test37.css">
+<link rel="stylesheet" href="../Topic%203.8/assets/power38.css">
+<link rel="stylesheet" href="../Topic%203.9/assets/difference39.css">
+<link rel="stylesheet" href="../Topic%203.10/assets/interval310.css">
+<link rel="stylesheet" href="assets/claims311.css">
+<link rel="stylesheet" href="../Topic%203.12/assets/pooled312.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-11.html"><span class="chapter-title">Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../..">Maple Hill School</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%201/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 1: Exploring One-Variable Data and Collecting Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.1/topic-1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.1 Introducing Statistics: What Can We Learn from Data?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.2/topic-1-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.2 Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.3/topic-1-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.3 Tabular Representation and Summary Statistics for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.4/topic-1-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.4 Graphical Representations for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.5/topic-1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.5 Graphical Representations for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.6/topic-1-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.6 Descriptions for One Quantitative Variable Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.7/topic-1-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.7 Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.8/topic-1-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.8 Graphical Representations of Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.9/topic-1-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.9 Comparisons of the Distributions for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.10/topic-1-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.10 The Investigative Question Revisited and Data Collection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.11/topic-1-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.11 Random Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.12/topic-1-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.12 Potential Problems with Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.13/topic-1-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.13 Experimental Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Shared/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practice and solutions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%202/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 2: Probability, Random Variables, and Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.1/topic-2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.1 Tabular and Graphical Representations for the Distributions of Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.2/topic-2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.2 Summary Statistics for Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.3/topic-2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.3 Estimating Probabilities Using Simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.4/topic-2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.4 Introduction to Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.5/topic-2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.5 Mutually Exclusive Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.6/topic-2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.6 Conditional Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.7/topic-2-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.7 Independent Events and Unions of Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.8/topic-2-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.8 Introduction to Random Variables and Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.9/topic-2-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.9 Parameters of Random Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.10/topic-2-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.10 The Binomial Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.11/topic-2-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.12/topic-2-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.12 Sampling Distributions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 3: Inference for Categorical Data: Proportions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.1/topic-3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.1 Estimators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.2/topic-3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.2 Sampling Distributions for Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.3/topic-3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.3 Constructing a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.4/topic-3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.4 Justifying a Claim Based on a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.5/topic-3-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.5 Setting Up a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.6/topic-3-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.6 p-Values</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.7/topic-3-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.7 Carrying Out a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.8/topic-3-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.8 Potential Errors When Performing Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.9/topic-3-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.10/topic-3-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="topic-3-11.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.12/topic-3-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%204/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 4: Inference for Quantitative Data: Means</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%205/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 5: Regression Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Problem%20Bank/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problem Bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources and study resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#claims311" id="toc-claims311" class="nav-link active" data-scroll-target="#claims311">Which claims survive the audit?</a></li>
+  <li><a href="#meaning311" id="toc-meaning311" class="nav-link" data-scroll-target="#meaning311">Whose proportions do the endpoints describe?</a></li>
+  <li><a href="#coverage311" id="toc-coverage311" class="nav-link" data-scroll-target="#coverage311">What does the confidence level promise?</a></li>
+  <li><a href="#maps311" id="toc-maps311" class="nav-link" data-scroll-target="#maps311">Worked example · Did the new map help?</a></li>
+  <li><a href="#practice311" id="toc-practice311" class="nav-link" data-scroll-target="#practice311">Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-11.html"><span class="chapter-title">Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Harbour wants funding for a second service desk. The manager says, “Our long-wait rate is higher than Ridge’s.” A funding rule requires evidence that the rate is <strong>more than five percentage points higher</strong>.</p>
+<p><strong>Could the same audit support the manager’s statement and still fall short of the funding rule?</strong> Sketch a number line and mark the two gaps you would need to check.</p>
+<section id="claims311" class="level2">
+<h2 class="anchored" data-anchor-id="claims311">Which claims survive the audit?</h2>
+<p>In <a href="../Topic%203.10/topic-3-10.html#audit310">Topic 3.10</a>, the auditors took independent simple random samples of visits. A long wait lasted <strong>more than six minutes</strong>. Harbour had <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math> long waits among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits. Ridge had <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math> among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>H</mi></msub><annotation encoding="application/x-tex">p_H</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>R</mi></msub><annotation encoding="application/x-tex">p_R</annotation></semantics></math> for the proportions of <strong>all visits</strong> during this reporting period with a long wait at Harbour and Ridge, respectively. The observed difference was</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>H</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>R</mi></msub><mo>=</mo><mn>0.21</mn><mo>−</mo><mn>0.12</mn><mo>=</mo><mn>0.09</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat p_H-\hat p_R=0.21-0.12=0.09.
+</annotation></semantics></math></p>
+<ol type="1">
+<li>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> confidence, locate the entire interval relative to zero. Predict the answer before choosing <strong>Check claim</strong>.</li>
+<li>Change the target to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> percentage points. Find one value inside the interval that would qualify for funding and another that would not.</li>
+<li>Choose <strong>Swap order</strong>. Predict how the inequality must change to describe the same funding rule. Does the evidence change?</li>
+<li>Reset, then choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99\%</annotation></semantics></math> confidence. Which new possibility appears? Try <strong>Different from</strong> with a target of zero.</li>
+</ol>
+<div class="u3lab interactive" data-lab="claims">
+<div class="u3-live" hidden="">
+  <strong>Claim about Harbour minus Ridge</strong>
+  <div class="u3-controls">
+    <label>Comparison
+      <select data-direction="">
+        <option value="greater" selected="">Greater than</option>
+        <option value="less">Less than</option>
+        <option value="different">Different from</option>
+      </select>
+    </label>
+    <label>Target in points
+      <select data-cut="">
+        <option value="0" selected="">0</option><option value="2">2</option>
+        <option value="5">5</option><option value="18">18</option>
+      </select>
+    </label>
+    <label>Confidence level
+      <select data-level="">
+        <option value="90">90%</option><option value="95" selected="">95%</option><option value="99">99%</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-panel">
+    <div class="c311-heading" aria-live="polite" aria-atomic="true">
+      <strong data-order=""></strong>
+      <span data-claim=""></span>
+    </div>
+    <div data-plot=""></div>
+    <div class="c311-key"><span>● Estimate</span><span class="c311-refkey">Target</span></div>
+    <div class="c311-heading"><span data-confidence=""></span><span data-ends=""></span></div>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-decide="">Check claim</button>
+    <button type="button" data-swap="" aria-pressed="false">Swap order</button>
+    <button type="button" data-reset="">Reset</button>
+  </div>
+  <div data-feedback="" class="u3-check" role="status" hidden=""></div>
+  <p class="u3-note">Each point means one percentage point. Swapping changes how the same claim is written and plotted. The menus keep the original order.</p>
+</div>
+<div class="u3-paper">
+<p><strong>On paper.</strong> Draw the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0132</mn><mo>,</mo><mn>0.1668</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0132,0.1668)</annotation></semantics></math>. Mark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>. Reflect the whole drawing across zero, including both marks. Then draw the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99\%</annotation></semantics></math> interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.0109</mn><mo>,</mo><mn>0.1909</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.0109,0.1909)</annotation></semantics></math> in the original order. Which intervals include zero?</p>
+</div>
+</div>
+<details class="solution">
+<summary>
+Worked example · What can the manager report?
+</summary>
+<p>The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0132</mn><mo>,</mo><mn>0.1668</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0132,0.1668)</annotation></semantics></math> lies entirely above zero. There is convincing evidence that a larger proportion of Harbour visits than Ridge visits involved a long wait during the reporting period.</p>
+<p>For funding, the claim is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&gt;</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p_H-p_R&gt;0.05</annotation></semantics></math>. A gap of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.07</mn><annotation encoding="application/x-tex">0.07</annotation></semantics></math> would qualify and a gap of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.03</mn><annotation encoding="application/x-tex">0.03</annotation></semantics></math> would fall short. Both are inside the interval. The audit therefore provides <strong>insufficient evidence</strong> that Harbour meets the funding rule, even though the observed gap was nine percentage points.</p>
+<p>In Ridge minus Harbour order the interval is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.1668</mn><mo>,</mo><mi>−</mi><mn>0.0132</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.1668,-0.0132)</annotation></semantics></math>. The same claim becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&lt;</mo><mi>−</mi><mn>0.05</mn></mrow><annotation encoding="application/x-tex">p_R-p_H&lt;-0.05</annotation></semantics></math>. The target is still inside, so the funding conclusion stays the same.</p>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99\%</annotation></semantics></math> confidence, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.0109</mn><mo>,</mo><mn>0.1909</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.0109,0.1909)</annotation></semantics></math> includes zero. At this level we lack convincing evidence of a difference. Equal population rates are one plausible explanation. Unequal rates are also plausible.</p>
+</details>
+</section>
+<section id="meaning311" class="level2">
+<h2 class="anchored" data-anchor-id="meaning311">Whose proportions do the endpoints describe?</h2>
+<p><strong>Interpret the original interval.</strong> We are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> confident that during the reporting period, the proportion of all visits involving waits longer than six minutes was between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.32</mn><annotation encoding="application/x-tex">1.32</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16.68</mn><annotation encoding="application/x-tex">16.68</annotation></semantics></math> percentage points higher at Harbour than at Ridge.</p>
+<p>This statement names the two populations, the outcome, the direction and the units. The sample difference is known. The population difference is fixed but unknown, and our interval could miss it.</p>
+<p><strong>Why percentage points?</strong> Subtracting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">12\%</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>21</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">21\%</annotation></semantics></math> gives a gap of <strong>nine percentage points</strong>. A relative increase uses a different calculation, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.21</mn><mo>−</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.12</mn><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">(0.21-0.12)/0.12=0.75</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">75\%</annotation></semantics></math>. The interval estimates a difference in proportions.</p>
+<section id="use-both-endpoints" class="level3">
+<h3 class="anchored" data-anchor-id="use-both-endpoints">Use both endpoints</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\Delta=p_1-p_2</annotation></semantics></math> and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> be the lower and upper confidence limits. For a proposed value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, decide which values in the interval would satisfy the claim.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Claim</th>
+<th style="text-align: left;">When does the interval give convincing evidence?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>&gt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta&gt;c</annotation></semantics></math></td>
+<td style="text-align: left;">The lower limit is above the target, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>&gt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">L&gt;c</annotation></semantics></math>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>&lt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta&lt;c</annotation></semantics></math></td>
+<td style="text-align: left;">The upper limit is below the target, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&lt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">U&lt;c</annotation></semantics></math>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>≠</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">\Delta\ne c</annotation></semantics></math></td>
+<td style="text-align: left;">The target falls outside the interval, on either side.</td>
+</tr>
+</tbody>
+</table>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≤</mo><mi>c</mi><mo>≤</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">L\le c\le U</annotation></semantics></math>, the data at this confidence level leave <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> plausible. Including zero does <strong>not</strong> establish equal rates. If the target appears to match an endpoint after rounding, check the unrounded limits.</p>
+<p><strong>Try it.</strong> A colleague reads “Harbour’s rate is higher” as “visiting Harbour causes a longer wait.” Is that justified?</p>
+<details class="solution">
+<summary>
+Check the design
+</summary>
+<p>The random samples allow a comparison of the two centres’ visits in this period. Visitors were never randomly assigned to a centre. Differences in arrival times or service needs could help explain the gap. Also, the outcome measures how often waits exceed six minutes. It gives no direct estimate of the mean waiting time.</p>
+</details>
+</section>
+</section>
+<section id="coverage311" class="level2">
+<h2 class="anchored" data-anchor-id="coverage311">What does the confidence level promise?</h2>
+<p>Imagine a study in which we can check the answer. Return to the <a href="../Topic%203.9/topic-3-9.html#difference39">hypothetical populations from Topic 3.9</a>. Harbour’s rate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.20</mn><annotation encoding="application/x-tex">0.20</annotation></semantics></math> and Ridge’s is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.12</mn><annotation encoding="application/x-tex">0.12</annotation></semantics></math>. Every repetition draws independent random samples <strong>with replacement</strong>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits from Harbour and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math> from Ridge.</p>
+<ol type="1">
+<li>Draw one pair of samples. What would you have to know to decide if its interval succeeded?</li>
+<li>Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math> pairs. Before revealing the true gap, predict which intervals will miss. Turn on <strong>Show true gap</strong>.</li>
+<li>Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math> more pairs. Compare the share of captures with the confidence level. Should they match exactly?</li>
+<li>Use the same samples at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99\%</annotation></semantics></math>. Can an interval that captured the gap at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math> miss it when widened to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>99</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">99\%</annotation></semantics></math>?</li>
+</ol>
+<div class="u3lab interactive" data-lab="coverage311">
+<div class="u3-live" hidden="">
+  <div class="u3-controls u3-options">
+    <label>Confidence level
+      <select data-level="">
+        <option value="90">90%</option><option value="95" selected="">95%</option><option value="99">99%</option>
+      </select>
+    </label>
+    <label><input type="checkbox" data-reveal="">Show true gap</label>
+  </div>
+  <div class="u3-actions">
+    <button class="primary" type="button" data-add="1">Draw one pair</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" data-add="2000">Add 2,000</button>
+    <button type="button" data-reset="">Reset</button>
+  </div>
+  <div data-summary="" role="status" aria-atomic="true"></div>
+  <div class="u3-panel" data-results="" hidden="">
+    <strong data-heading=""></strong>
+    <div data-plot=""></div>
+    <div data-key="" class="c311-key"></div>
+    <details>
+      <summary>Counts and limits</summary>
+      <div class="u3-freq" tabindex="0" role="region" aria-label="Most recent intervals and long-wait counts">
+        
+<table class="compact-table caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Long waits<br>
+H / R</th>
+<th data-quarto-table-cell-role="th" scope="col">Interval</th>
+<th data-quarto-table-cell-role="th" scope="col">Hit?</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+      </div>
+    </details>
+  </div>
+  <p class="u3-note">The graph shows up to 20 recent intervals, newest at the bottom. The summary counts all intervals built. A pair is skipped if any observed count is below ten. Changing the confidence level reuses all sample pairs.</p>
+</div>
+<div class="u3-paper">
+<p><strong>On paper.</strong> Three pairs of samples produced the following <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> intervals. Mark the fixed population difference on all three and count captures.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Long waits at Harbour and Ridge</th>
+<th style="text-align: left;">Interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0132</mn><mo>,</mo><mn>0.1668</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0132,0.1668)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>34</mn><annotation encoding="application/x-tex">34</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>24</mn><annotation encoding="application/x-tex">24</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.0684</mn><mo>,</mo><mn>0.0884</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.0684,0.0884)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>28</mn><annotation encoding="application/x-tex">28</annotation></semantics></math></td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.1163</mn><mo>,</mo><mn>0.0429</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.1163,0.0429)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details class="solution">
+<summary>
+Which intervals capture the true difference?
+</summary>
+<p>The parameter in the simulation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.20</mn><mo>−</mo><mn>0.12</mn><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.20-0.12=0.08</annotation></semantics></math>. An interval captures it if the interval reaches the fixed line at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>. In the paper example, the first two intervals contain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>. The third ends below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math> and misses.</p>
+<p>The second interval contains <strong>both</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>. It captured the true difference yet failed to give convincing evidence that the population rates differ. Capturing a parameter and ruling out zero answer separate questions.</p>
+<p>For a given sample pair, a higher confidence level increases the margin of error without moving the midpoint. An interval that already captured the difference keeps it. Some misses may become captures.</p>
+</details>
+<p><strong>Interpret the confidence level.</strong> If we repeatedly drew independent random samples of these same sizes from the same two populations and constructed intervals by this method, approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> intervals would contain the true difference in long-wait proportions.</p>
+<p>The simulation reports captures among pairs meeting the four observed-count checks. Random variation, the normal approximation and this screening can all affect the observed share. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math> describes the procedure’s long-run performance. Once we compute one interval, its endpoints and the population gap are fixed. That interval either captured the gap or missed it.</p>
+</section>
+<section id="maps311" class="level2">
+<h2 class="anchored" data-anchor-id="maps311">Worked example · Did the new map help?</h2>
+<p>In the <a href="../Topic%203.10/topic-3-10.html#experiment310">museum experiment</a>, volunteers were randomly assigned one of two maps. Success meant finding the exit in under two minutes. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math> interval for the success proportion using the new map minus that using the old map was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0460</mn><mo>,</mo><mn>0.2740</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0460,0.2740)</annotation></semantics></math>.</p>
+<p><strong>The designer claims the new map helps. The director wants an improvement of more than ten percentage points.</strong> Interpret the interval and evaluate each claim.</p>
+<details class="solution">
+<summary>
+Separate the direction from the size of the improvement
+</summary>
+<p>We are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math> confident that for people like these volunteers, the proportion who would find the exit in under two minutes using the new map is between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.60</mn><annotation encoding="application/x-tex">4.60</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>27.40</mn><annotation encoding="application/x-tex">27.40</annotation></semantics></math> percentage points higher than with the old map.</p>
+<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0460</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0.0460&gt;0</annotation></semantics></math>, the entire interval favours the new map. Random assignment supports a causal conclusion for the participants. But <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.10</mn><annotation encoding="application/x-tex">0.10</annotation></semantics></math> lies inside the interval, so the evidence is insufficient to conclude that the improvement exceeds ten percentage points. The volunteers were not a random sample of all museum visitors, which limits generalization.</p>
+</details>
+</section>
+<section id="practice311" class="level2">
+<h2 class="anchored" data-anchor-id="practice311">Practice</h2>
+<section class="original-practice" data-original-practice="3.11" data-bank-url="../../Problem%20Bank/original/unit-3/topic-3-11.json">
+<p class="original-loading">Loading practice…</p>
+<template data-practice-rich="" data-bank-revision="1.0">
+<article data-practice-id="MHS-U3-T311-001">
+<div data-field="prompt"><p>A transit agency takes independent random samples of weekday trips on
+the Blue and Gold lines. A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval for the difference in the proportions of all weekday
+trips that arrived on time last month, Blue minus Gold, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.084</mn><mo>,</mo><mi>−</mi><mn>0.016</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.084,-0.016)</annotation></semantics></math>.
+Which interpretation is correct?</p></div>
+<div data-field="hint"><p>Read the subtraction order first. Which line must have the larger
+rate if both endpoints are negative?</p></div>
+<div data-field="solution"><p><strong>C.</strong> Both endpoints are negative, so the on-time
+proportion for Blue is lower. The magnitude of the gap ranges from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.016</mn><annotation encoding="application/x-tex">0.016</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.084</mn><annotation encoding="application/x-tex">0.084</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points. The interval estimates the difference for all weekday
+trips on those lines last month. The sample difference is already known
+once the records are collected.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that Blue’s on-time rate for all weekday trips last month was
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points higher than Gold’s.</p></div>
+<div data-field="option-B"><p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.6\%</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8.4\%</annotation></semantics></math>
+of all Blue weekday trips last month arrived late.</p></div>
+<div data-field="option-C"><p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that Blue’s on-time rate for all weekday trips last month was
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points lower than Gold’s.</p></div>
+<div data-field="option-D"><p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that the observed on-time rate in the Blue sample was
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points lower than in the Gold sample.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-002">
+<div data-field="prompt"><p>A botanist independently samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+plants from one large greenhouse and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>240</mn><annotation encoding="application/x-tex">240</annotation></semantics></math>
+from another. She constructs a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval for the difference in the proportions of all plants
+currently in bloom. All conditions hold. What does the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+describe?</p></div>
+<div data-field="hint"><p>Imagine repeating both random samples while holding the greenhouses
+and the time of observation fixed.</p></div>
+<div data-field="solution"><p><strong>B.</strong> Each repetition uses a fresh sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+plants from the first greenhouse and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>240</mn><annotation encoding="application/x-tex">240</annotation></semantics></math>
+from the second. The samples and endpoints vary. The population
+difference stays fixed. In many repetitions, approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of the resulting intervals would include that difference. The interval
+already calculated either covers it or misses it.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of plants in each greenhouse are in bloom.</p></div>
+<div data-field="option-B"><p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of intervals made by repeating this sampling and calculation with the
+same sample sizes would contain the true difference in bloom
+proportions.</p></div>
+<div data-field="option-C"><p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of future sample differences from these greenhouses will lie in this
+particular interval.</p></div>
+<div data-field="option-D"><p>There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+probability that the already calculated interval contains the true
+difference.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-003">
+<div data-field="prompt"><p>A college estimates the difference in the proportions of first-year
+and returning students who use its food co-op. A valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval for first-year minus returning is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.018</mn><mo>,</mo><mn>0.072</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.018,0.072)</annotation></semantics></math>.
+A student argues that the midpoint settles which group has the higher
+population rate. What does the interval support?</p></div>
+<div data-field="hint"><p>Find a positive value, a negative value and the equality value. Which
+lie inside the interval?</p></div>
+<div data-field="solution"><p><strong>D.</strong> The midpoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.018</mn><mo>+</mo><mn>0.072</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.027</mn></mrow><annotation encoding="application/x-tex">(-0.018+0.072)/2=0.027</annotation></semantics></math>.
+The sample rate was higher for first-year students, but the interval
+also contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and negative differences. The data do not provide convincing evidence of
+a difference in the two population rates. Exact equality remains
+possible alongside unequal rates.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>First-year students have the higher population rate because the
+midpoint is positive.</p></div>
+<div data-field="option-B"><p>The two population rates are equal because the interval contains
+zero.</p></div>
+<div data-field="option-C"><p>Returning students have the higher population rate because the lower
+endpoint is negative.</p></div>
+<div data-field="option-D"><p>The interval gives insufficient evidence that the population rates
+differ.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-004">
+<div data-field="prompt"><p>An independent audit gives a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.024</mn><mo>,</mo><mn>0.096</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.024,0.096)</annotation></semantics></math>
+for the difference in the proportions of all parcels delivered the next
+day by firms A and B, A minus B. A store will switch to A only if the
+evidence supports a lead of more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points. Which statement is supported by the interval?</p></div>
+<div data-field="hint"><p>Locate both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>
+relative to the endpoints. Is the entire interval above either
+benchmark?</p></div>
+<div data-field="solution"><p><strong>A.</strong> Every value in the interval exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+so the interval supports a higher next-day rate for A. The proposed
+threshold is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.
+The interval includes gaps as small as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.03</mn><annotation encoding="application/x-tex">0.03</annotation></semantics></math>
+as well as gaps larger than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.
+Even though the midpoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.060</mn><annotation encoding="application/x-tex">0.060</annotation></semantics></math>,
+the evidence is insufficient to establish the required lead.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>A has a higher rate, but the evidence does not establish a lead
+greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points.</p></div>
+<div data-field="option-B"><p>A’s lead exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points because the midpoint exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.</p></div>
+<div data-field="option-C"><p>A’s lead is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points because the lower endpoint is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.</p></div>
+<div data-field="option-D"><p>There is insufficient evidence that A has a higher rate at all.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-005">
+<div data-field="prompt"><p>A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval for the difference in the proportions of registered
+voters who voted early in two towns, Lake minus Hill, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.124</mn><mo>,</mo><mi>−</mi><mn>0.036</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.124,-0.036)</annotation></semantics></math>.
+An editor wants to report Hill minus Lake. Which revision preserves both
+the evidence and the confidence level?</p></div>
+<div data-field="hint"><p>Reflect the entire interval across zero. Read the reflected points
+from left to right.</p></div>
+<div data-field="solution"><p><strong>B.</strong> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>p</mi><mi>L</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">D=p_L-p_H</annotation></semantics></math>.
+The new parameter is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">-D</annotation></semantics></math>.
+Negating both endpoints reverses their order, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.036,0.124)</annotation></semantics></math>.
+The original upper endpoint becomes the new lower one. Every plausible
+difference in this order is positive, so both descriptions support a
+higher early-voting rate in Hill.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.124</mn><mo>,</mo><mi>−</mi><mn>0.036</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.124,-0.036)</annotation></semantics></math>,
+with a higher early-voting rate in Lake.</p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.036,0.124)</annotation></semantics></math>,
+with a higher early-voting rate in Hill.</p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.036,0.124)</annotation></semantics></math>,
+with a higher early-voting rate in Lake.</p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.036,0.124)</annotation></semantics></math>,
+with no convincing evidence of a difference.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-006">
+<div data-field="prompt"><p>A recycling audit compares the proportions of bins containing glass
+in two districts, East minus West. The same samples give a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0026</mn><mo>,</mo><mn>0.0974</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0026,0.0974)</annotation></semantics></math>
+and a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.0064</mn><mo>,</mo><mn>0.1064</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.0064,0.1064)</annotation></semantics></math>.
+Both are valid. What explains the different conclusions about whether
+the population rates differ?</p></div>
+<div data-field="hint"><p>Compare both midpoints and both margins of error. Then look for
+zero.</p></div>
+<div data-field="solution"><p><strong>D.</strong> Both intervals are centred at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0500</mn><annotation encoding="application/x-tex">0.0500</annotation></semantics></math>.
+The higher confidence level uses a larger critical value, expanding the
+margin from about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0474</mn><annotation encoding="application/x-tex">0.0474</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0564</mn><annotation encoding="application/x-tex">0.0564</annotation></semantics></math>.
+The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+interval excludes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and supports a higher rate in East. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+so at that level the evidence is insufficient to conclude the rates
+differ.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval establishes equality because it contains zero.</p></div>
+<div data-field="option-B"><p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval gives stronger evidence of a positive gap because its upper
+endpoint is higher.</p></div>
+<div data-field="option-C"><p>The sample rates must have changed to move the lower endpoint below
+zero.</p></div>
+<div data-field="option-D"><p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+interval supports a difference. The larger margin at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+makes zero plausible.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-007">
+<div data-field="prompt"><p>A teacher simulates two populations in which the proportions of books
+with illustrations are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.42</mn><annotation encoding="application/x-tex">0.42</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.36</mn><annotation encoding="application/x-tex">0.36</annotation></semantics></math>.
+For each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+independent repetitions, students draw a fresh random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+books from each population and construct a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval for the first proportion minus the second. Of these
+intervals,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>178</mn><annotation encoding="application/x-tex">178</annotation></semantics></math>
+contain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>.
+How should students report this result?</p></div>
+<div data-field="hint"><p>Calculate the proportion of intervals that capture the known
+population difference. Is the number of captures fixed before the
+simulation?</p></div>
+<div data-field="solution"><p><strong>A.</strong> The target is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.42</mn><mo>−</mo><mn>0.36</mn><mo>=</mo><mn>0.06</mn></mrow><annotation encoding="application/x-tex">0.42-0.36=0.06</annotation></semantics></math>.
+The observed capture rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>178</mn><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.89</mn></mrow><annotation encoding="application/x-tex">178/200=0.89</annotation></semantics></math>.
+That leaves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22</mn><annotation encoding="application/x-tex">22</annotation></semantics></math>
+misses. A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+procedure aims to capture the true gap in approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of repetitions over the long run. Random variation in a batch of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+can readily account for this small discrepancy.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The observed coverage is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>89</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">89\%</annotation></semantics></math>,
+consistent with the approximate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+long-run target.</p></div>
+<div data-field="option-B"><p>The method failed because exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+intervals should have captured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>.</p></div>
+<div data-field="option-C"><p>The remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22</mn><annotation encoding="application/x-tex">22</annotation></semantics></math>
+intervals show that the population difference changed on those
+repetitions.</p></div>
+<div data-field="option-D"><p>The simulation shows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>89</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">89\%</annotation></semantics></math>
+of the observed sample differences were exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-008">
+<div data-field="prompt"><p>Independent random samples from two large schools estimate the
+proportions of students who walk to school. Separate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+intervals are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5218</mn><mo>,</mo><mn>0.6582</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.5218,0.6582)</annotation></semantics></math>
+for North and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.4108</mn><mo>,</mo><mn>0.5492</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.4108,0.5492)</annotation></semantics></math>
+for South. A valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval for North minus South is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0128</mn><mo>,</mo><mn>0.2072</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0128,0.2072)</annotation></semantics></math>.
+A reporter sees the overlap between the first two intervals. Which
+conclusion should the reporter draw?</p></div>
+<div data-field="hint"><p>Which of the three intervals estimates the parameter that would equal
+zero if the population rates agreed?</p></div>
+<div data-field="solution"><p><strong>C.</strong> The separate intervals overlap from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5218</mn><annotation encoding="application/x-tex">0.5218</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5492</mn><annotation encoding="application/x-tex">0.5492</annotation></semantics></math>.
+The question concerns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">p_N-p_S</annotation></semantics></math>,
+so use its own interval. Its lower endpoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0128</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0.0128&gt;0</annotation></semantics></math>.
+The data support a higher walking rate in North. The two-sample
+procedure combines the estimated variances before taking the square
+root. Subtracting the outer endpoints of the separate intervals gives a
+different margin.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>There is insufficient evidence of a difference because the individual
+intervals overlap.</p></div>
+<div data-field="option-B"><p>There is a difference because neither individual interval contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</p></div>
+<div data-field="option-C"><p>The interval for the difference supports a higher population walking
+rate in North despite the overlap.</p></div>
+<div data-field="option-D"><p>The gap must exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math>
+percentage points because that is the midpoint of the interval for the
+difference.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T311-009">
+<div data-field="prompt"><p><strong>Accessible performances.</strong> A festival network audits
+last year’s performances. It draws independent simple random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+plays and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+concerts from two large lists. Of these,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>272</mn><annotation encoding="application/x-tex">272</annotation></semantics></math>
+plays and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>236</mn><annotation encoding="application/x-tex">236</annotation></semantics></math>
+concerts offered live captions. A valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval for the difference in the proportions offering live
+captions, plays minus concerts, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0236</mn><mo>,</mo><mn>0.1564</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0236,0.1564)</annotation></semantics></math>.</p>
+<p><strong>(a)</strong> Calculate the point estimate. Interpret the
+interval in context.</p>
+<p><strong>(b)</strong> The director claims that the two population
+rates were equal. A sponsor claims that the rate for plays was more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+percentage points higher. Assess each claim using the interval.</p>
+<p><strong>(c)</strong> A report will present the difference in the
+opposite order. Give the interval for concerts minus plays. Explain
+whether the evidence about equality changes.</p>
+<p><strong>(d)</strong> A journalist writes, “There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+chance that the true gap lies in the interval we calculated.” Correct
+the statement by describing what
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence means here.</p></div>
+<div data-field="hint"><p>Keep the sign attached to the group named first. Mark both benchmarks
+on a number line, then imagine repeating the entire audit.</p></div>
+<div data-field="solution"><p><strong>(a)</strong> The sample proportions are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>272</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">272/400=0.68</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>236</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.59</mn></mrow><annotation encoding="application/x-tex">236/400=0.59</annotation></semantics></math>.
+The estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.68</mn><mo>−</mo><mn>0.59</mn><mo>=</mo><mn>0.09</mn></mrow><annotation encoding="application/x-tex">0.68-0.59=0.09</annotation></semantics></math>.
+We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that among all performances in the network last year, the
+proportion offering live captions was between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.36</mn><annotation encoding="application/x-tex">2.36</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15.64</mn><annotation encoding="application/x-tex">15.64</annotation></semantics></math>
+percentage points higher for plays than for concerts.</p>
+<p><strong>(b)</strong> Equality would require a difference of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+The entire interval is positive, providing convincing evidence against
+equality and in favour of a higher rate for plays. The sponsor needs the
+gap to exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>.
+That value lies inside the interval, which also includes smaller gaps.
+The estimate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.09</mn><annotation encoding="application/x-tex">0.09</annotation></semantics></math>
+alone does not establish the sponsor’s claim.</p>
+<p><strong>(c)</strong> Negate the upper endpoint first, then the lower
+endpoint. The new interval is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.1564</mn><mo>,</mo><mi>−</mi><mn>0.0236</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.1564,-0.0236)</annotation></semantics></math>.
+It still excludes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+The negative values express the same conclusion, a lower captioning rate
+for concerts.</p>
+<p><strong>(d)</strong> The actual difference for last year’s
+performances is fixed. This particular interval either contains it or
+misses it. If we repeatedly took independent random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+plays and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+concerts from those same lists and applied the same method each time,
+approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+of the resulting intervals would contain the true difference in
+captioning proportions.</p></div>
+<div data-field="rubric"><p><strong>Self-check (10 points).</strong> Give 3 for (a), one for the
+estimate, one for the confidence level and population context and one
+for correctly ordered percentage-point bounds. Give 3 for (b), one for
+assessing equality using zero, one for identifying the sponsor’s
+threshold and one for justifying why the evidence falls short. Give 2
+for (c), one for the reflected interval and one for the unchanged
+conclusion. Give 2 for (d), one for distinguishing fixed coverage of
+this interval from repeated sampling and one for describing the long-run
+capture rate with both sample sizes.</p></div>
+</article>
+</template><noscript><div class="original-nojs"><ol>
+<li><strong>Question 1</strong><p>A transit agency takes independent random samples of weekday trips on
+the Blue and Gold lines. A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval for the difference in the proportions of all weekday
+trips that arrived on time last month, Blue minus Gold, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.084</mn><mo>,</mo><mi>−</mi><mn>0.016</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.084,-0.016)</annotation></semantics></math>.
+Which interpretation is correct?</p>
+<div><strong>A.</strong> <p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that Blue’s on-time rate for all weekday trips last month was
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points higher than Gold’s.</p></div>
+<div><strong>B.</strong> <p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.6</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1.6\%</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">8.4\%</annotation></semantics></math>
+of all Blue weekday trips last month arrived late.</p></div>
+<div><strong>C.</strong> <p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that Blue’s on-time rate for all weekday trips last month was
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points lower than Gold’s.</p></div>
+<div><strong>D.</strong> <p>We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that the observed on-time rate in the Blue sample was
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points lower than in the Gold sample.</p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> Both endpoints are negative, so the on-time
+proportion for Blue is lower. The magnitude of the gap ranges from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.016</mn><annotation encoding="application/x-tex">0.016</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.084</mn><annotation encoding="application/x-tex">0.084</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.6</mn><annotation encoding="application/x-tex">1.6</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.4</mn><annotation encoding="application/x-tex">8.4</annotation></semantics></math>
+percentage points. The interval estimates the difference for all weekday
+trips on those lines last month. The sample difference is already known
+once the records are collected.</p>
+</details></li>
+<li><strong>Question 2</strong><p>A botanist independently samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+plants from one large greenhouse and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>240</mn><annotation encoding="application/x-tex">240</annotation></semantics></math>
+from another. She constructs a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval for the difference in the proportions of all plants
+currently in bloom. All conditions hold. What does the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+describe?</p>
+<div><strong>A.</strong> <p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of plants in each greenhouse are in bloom.</p></div>
+<div><strong>B.</strong> <p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of intervals made by repeating this sampling and calculation with the
+same sample sizes would contain the true difference in bloom
+proportions.</p></div>
+<div><strong>C.</strong> <p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of future sample differences from these greenhouses will lie in this
+particular interval.</p></div>
+<div><strong>D.</strong> <p>There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+probability that the already calculated interval contains the true
+difference.</p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> Each repetition uses a fresh sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+plants from the first greenhouse and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>240</mn><annotation encoding="application/x-tex">240</annotation></semantics></math>
+from the second. The samples and endpoints vary. The population
+difference stays fixed. In many repetitions, approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of the resulting intervals would include that difference. The interval
+already calculated either covers it or misses it.</p>
+</details></li>
+<li><strong>Question 3</strong><p>A college estimates the difference in the proportions of first-year
+and returning students who use its food co-op. A valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval for first-year minus returning is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.018</mn><mo>,</mo><mn>0.072</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.018,0.072)</annotation></semantics></math>.
+A student argues that the midpoint settles which group has the higher
+population rate. What does the interval support?</p>
+<div><strong>A.</strong> <p>First-year students have the higher population rate because the
+midpoint is positive.</p></div>
+<div><strong>B.</strong> <p>The two population rates are equal because the interval contains
+zero.</p></div>
+<div><strong>C.</strong> <p>Returning students have the higher population rate because the lower
+endpoint is negative.</p></div>
+<div><strong>D.</strong> <p>The interval gives insufficient evidence that the population rates
+differ.</p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> The midpoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.018</mn><mo>+</mo><mn>0.072</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>=</mo><mn>0.027</mn></mrow><annotation encoding="application/x-tex">(-0.018+0.072)/2=0.027</annotation></semantics></math>.
+The sample rate was higher for first-year students, but the interval
+also contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and negative differences. The data do not provide convincing evidence of
+a difference in the two population rates. Exact equality remains
+possible alongside unequal rates.</p>
+</details></li>
+<li><strong>Question 4</strong><p>An independent audit gives a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.024</mn><mo>,</mo><mn>0.096</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.024,0.096)</annotation></semantics></math>
+for the difference in the proportions of all parcels delivered the next
+day by firms A and B, A minus B. A store will switch to A only if the
+evidence supports a lead of more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points. Which statement is supported by the interval?</p>
+<div><strong>A.</strong> <p>A has a higher rate, but the evidence does not establish a lead
+greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points.</p></div>
+<div><strong>B.</strong> <p>A’s lead exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points because the midpoint exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.</p></div>
+<div><strong>C.</strong> <p>A’s lead is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+percentage points because the lower endpoint is below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.</p></div>
+<div><strong>D.</strong> <p>There is insufficient evidence that A has a higher rate at all.</p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> Every value in the interval exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+so the interval supports a higher next-day rate for A. The proposed
+threshold is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.
+The interval includes gaps as small as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.03</mn><annotation encoding="application/x-tex">0.03</annotation></semantics></math>
+as well as gaps larger than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>.
+Even though the midpoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.060</mn><annotation encoding="application/x-tex">0.060</annotation></semantics></math>,
+the evidence is insufficient to establish the required lead.</p>
+</details></li>
+<li><strong>Question 5</strong><p>A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval for the difference in the proportions of registered
+voters who voted early in two towns, Lake minus Hill, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.124</mn><mo>,</mo><mi>−</mi><mn>0.036</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.124,-0.036)</annotation></semantics></math>.
+An editor wants to report Hill minus Lake. Which revision preserves both
+the evidence and the confidence level?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.124</mn><mo>,</mo><mi>−</mi><mn>0.036</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.124,-0.036)</annotation></semantics></math>,
+with a higher early-voting rate in Lake.</p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.036,0.124)</annotation></semantics></math>,
+with a higher early-voting rate in Hill.</p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.036,0.124)</annotation></semantics></math>,
+with a higher early-voting rate in Lake.</p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.036,0.124)</annotation></semantics></math>,
+with no convincing evidence of a difference.</p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>p</mi><mi>L</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">D=p_L-p_H</annotation></semantics></math>.
+The new parameter is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">-D</annotation></semantics></math>.
+Negating both endpoints reverses their order, giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.036</mn><mo>,</mo><mn>0.124</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.036,0.124)</annotation></semantics></math>.
+The original upper endpoint becomes the new lower one. Every plausible
+difference in this order is positive, so both descriptions support a
+higher early-voting rate in Hill.</p>
+</details></li>
+<li><strong>Question 6</strong><p>A recycling audit compares the proportions of bins containing glass
+in two districts, East minus West. The same samples give a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0026</mn><mo>,</mo><mn>0.0974</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0026,0.0974)</annotation></semantics></math>
+and a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.0064</mn><mo>,</mo><mn>0.1064</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.0064,0.1064)</annotation></semantics></math>.
+Both are valid. What explains the different conclusions about whether
+the population rates differ?</p>
+<div><strong>A.</strong> <p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval establishes equality because it contains zero.</p></div>
+<div><strong>B.</strong> <p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval gives stronger evidence of a positive gap because its upper
+endpoint is higher.</p></div>
+<div><strong>C.</strong> <p>The sample rates must have changed to move the lower endpoint below
+zero.</p></div>
+<div><strong>D.</strong> <p>The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+interval supports a difference. The larger margin at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+makes zero plausible.</p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> Both intervals are centred at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0500</mn><annotation encoding="application/x-tex">0.0500</annotation></semantics></math>.
+The higher confidence level uses a larger critical value, expanding the
+margin from about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0474</mn><annotation encoding="application/x-tex">0.0474</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0564</mn><annotation encoding="application/x-tex">0.0564</annotation></semantics></math>.
+The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+interval excludes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and supports a higher rate in East. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+so at that level the evidence is insufficient to conclude the rates
+differ.</p>
+</details></li>
+<li><strong>Question 7</strong><p>A teacher simulates two populations in which the proportions of books
+with illustrations are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.42</mn><annotation encoding="application/x-tex">0.42</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.36</mn><annotation encoding="application/x-tex">0.36</annotation></semantics></math>.
+For each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+independent repetitions, students draw a fresh random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+books from each population and construct a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+confidence interval for the first proportion minus the second. Of these
+intervals,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>178</mn><annotation encoding="application/x-tex">178</annotation></semantics></math>
+contain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>.
+How should students report this result?</p>
+<div><strong>A.</strong> <p>The observed coverage is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>89</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">89\%</annotation></semantics></math>,
+consistent with the approximate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+long-run target.</p></div>
+<div><strong>B.</strong> <p>The method failed because exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+intervals should have captured
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>.</p></div>
+<div><strong>C.</strong> <p>The remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22</mn><annotation encoding="application/x-tex">22</annotation></semantics></math>
+intervals show that the population difference changed on those
+repetitions.</p></div>
+<div><strong>D.</strong> <p>The simulation shows that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>89</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">89\%</annotation></semantics></math>
+of the observed sample differences were exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>.</p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> The target is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.42</mn><mo>−</mo><mn>0.36</mn><mo>=</mo><mn>0.06</mn></mrow><annotation encoding="application/x-tex">0.42-0.36=0.06</annotation></semantics></math>.
+The observed capture rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>178</mn><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.89</mn></mrow><annotation encoding="application/x-tex">178/200=0.89</annotation></semantics></math>.
+That leaves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22</mn><annotation encoding="application/x-tex">22</annotation></semantics></math>
+misses. A
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+procedure aims to capture the true gap in approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">90\%</annotation></semantics></math>
+of repetitions over the long run. Random variation in a batch of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+can readily account for this small discrepancy.</p>
+</details></li>
+<li><strong>Question 8</strong><p>Independent random samples from two large schools estimate the
+proportions of students who walk to school. Separate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+intervals are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.5218</mn><mo>,</mo><mn>0.6582</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.5218,0.6582)</annotation></semantics></math>
+for North and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.4108</mn><mo>,</mo><mn>0.5492</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.4108,0.5492)</annotation></semantics></math>
+for South. A valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+interval for North minus South is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0128</mn><mo>,</mo><mn>0.2072</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0128,0.2072)</annotation></semantics></math>.
+A reporter sees the overlap between the first two intervals. Which
+conclusion should the reporter draw?</p>
+<div><strong>A.</strong> <p>There is insufficient evidence of a difference because the individual
+intervals overlap.</p></div>
+<div><strong>B.</strong> <p>There is a difference because neither individual interval contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</p></div>
+<div><strong>C.</strong> <p>The interval for the difference supports a higher population walking
+rate in North despite the overlap.</p></div>
+<div><strong>D.</strong> <p>The gap must exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math>
+percentage points because that is the midpoint of the interval for the
+difference.</p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> The separate intervals overlap from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5218</mn><annotation encoding="application/x-tex">0.5218</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5492</mn><annotation encoding="application/x-tex">0.5492</annotation></semantics></math>.
+The question concerns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">p_N-p_S</annotation></semantics></math>,
+so use its own interval. Its lower endpoint is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0128</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">0.0128&gt;0</annotation></semantics></math>.
+The data support a higher walking rate in North. The two-sample
+procedure combines the estimated variances before taking the square
+root. Subtracting the outer endpoints of the separate intervals gives a
+different margin.</p>
+</details></li>
+<li><strong>Question 9</strong><p><strong>Accessible performances.</strong> A festival network audits
+last year’s performances. It draws independent simple random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+plays and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+concerts from two large lists. Of these,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>272</mn><annotation encoding="application/x-tex">272</annotation></semantics></math>
+plays and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>236</mn><annotation encoding="application/x-tex">236</annotation></semantics></math>
+concerts offered live captions. A valid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence interval for the difference in the proportions offering live
+captions, plays minus concerts, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.0236</mn><mo>,</mo><mn>0.1564</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.0236,0.1564)</annotation></semantics></math>.</p>
+<p><strong>(a)</strong> Calculate the point estimate. Interpret the
+interval in context.</p>
+<p><strong>(b)</strong> The director claims that the two population
+rates were equal. A sponsor claims that the rate for plays was more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+percentage points higher. Assess each claim using the interval.</p>
+<p><strong>(c)</strong> A report will present the difference in the
+opposite order. Give the interval for concerts minus plays. Explain
+whether the evidence about equality changes.</p>
+<p><strong>(d)</strong> A journalist writes, “There is a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+chance that the true gap lies in the interval we calculated.” Correct
+the statement by describing what
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confidence means here.</p>
+<details><summary>Show solution</summary><p><strong>(a)</strong> The sample proportions are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>272</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.68</mn></mrow><annotation encoding="application/x-tex">272/400=0.68</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>236</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.59</mn></mrow><annotation encoding="application/x-tex">236/400=0.59</annotation></semantics></math>.
+The estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.68</mn><mo>−</mo><mn>0.59</mn><mo>=</mo><mn>0.09</mn></mrow><annotation encoding="application/x-tex">0.68-0.59=0.09</annotation></semantics></math>.
+We are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+confident that among all performances in the network last year, the
+proportion offering live captions was between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2.36</mn><annotation encoding="application/x-tex">2.36</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15.64</mn><annotation encoding="application/x-tex">15.64</annotation></semantics></math>
+percentage points higher for plays than for concerts.</p>
+<p><strong>(b)</strong> Equality would require a difference of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+The entire interval is positive, providing convincing evidence against
+equality and in favour of a higher rate for plays. The sponsor needs the
+gap to exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>.
+That value lies inside the interval, which also includes smaller gaps.
+The estimate of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.09</mn><annotation encoding="application/x-tex">0.09</annotation></semantics></math>
+alone does not establish the sponsor’s claim.</p>
+<p><strong>(c)</strong> Negate the upper endpoint first, then the lower
+endpoint. The new interval is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>0.1564</mn><mo>,</mo><mi>−</mi><mn>0.0236</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-0.1564,-0.0236)</annotation></semantics></math>.
+It still excludes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+The negative values express the same conclusion, a lower captioning rate
+for concerts.</p>
+<p><strong>(d)</strong> The actual difference for last year’s
+performances is fixed. This particular interval either contains it or
+misses it. If we repeatedly took independent random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+plays and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+concerts from those same lists and applied the same method each time,
+approximately
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math>
+of the resulting intervals would contain the true difference in
+captioning proportions.</p>
+<p><strong>Self-check (10 points).</strong> Give 3 for (a), one for the
+estimate, one for the confidence level and population context and one
+for correctly ordered percentage-point bounds. Give 3 for (b), one for
+assessing equality using zero, one for identifying the sponsor’s
+threshold and one for justifying why the evidence falls short. Give 2
+for (c), one for the reflected interval and one for the unchanged
+conclusion. Give 2 for (d), one for distinguishing fixed coverage of
+this interval from repeated sampling and one for describing the long-run
+capture rate with both sample sizes.</p>
+</details></li>
+</ol></div></noscript></section>
+<details class="lesson-sources">
+<summary>
+Sources
+</summary>
+<p>
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=109">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 104–105. The investigations and questions are original teaching examples.
+</p>
+</details>
+<template class="u3-formulae">
+<p><span class="u3-c311num"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math></span> <span class="u3-c311neg"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">-11</annotation></semantics></math></span> <span class="u3-c311pct"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">11\%</annotation></semantics></math></span> <span class="u3-c311positive"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>11</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(11,\ 22)</annotation></semantics></math></span> <span class="u3-c311mixed"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>11</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-11,\ 22)</annotation></semantics></math></span> <span class="u3-c311negative"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>11</mn><mo>,</mo><mspace width="0.222em"></mspace><mo>−</mo><mn>22</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-11,\ -22)</annotation></semantics></math></span> <span class="u3-c311greater"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&gt;</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">p_H-p_R&gt;11</annotation></semantics></math></span> <span class="u3-c311less"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&lt;</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">p_H-p_R&lt;11</annotation></semantics></math></span> <span class="u3-c311different"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>≠</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">p_H-p_R\ne11</annotation></semantics></math></span> <span class="u3-c311greaterzero"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_R-p_H&lt;0</annotation></semantics></math></span> <span class="u3-c311lesszero"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_R-p_H&gt;0</annotation></semantics></math></span> <span class="u3-c311differentzero"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_R-p_H\ne0</annotation></semantics></math></span> <span class="u3-c311greaterreverse"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&lt;</mo><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">p_R-p_H&lt;-11</annotation></semantics></math></span> <span class="u3-c311lessreverse"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&gt;</mo><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">p_R-p_H&gt;-11</annotation></semantics></math></span> <span class="u3-c311differentreverse"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>≠</mo><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">p_R-p_H\ne-11</annotation></semantics></math></span> <span class="u3-c311truth"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">p_H-p_R=0.08</annotation></semantics></math></span></p>
+</template>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../../Unit%201/Shared/assets/data.js"></script>
+<script src="../../Unit%201/Shared/assets/site.js"></script>
+<script src="../../Unit%201/Topic%201.1/assets/foundations.js"></script>
+<script src="../../Unit%201/Topic%201.3/assets/categorical-tables.js"></script>
+<script src="../../Unit%201/Topic%201.4/assets/categorical-charts.js"></script>
+<script src="../../Unit%201/Shared/assets/foundations-data.js"></script>
+<script src="../../Unit%201/Topic%201.2/assets/variables.js"></script>
+<script src="../../site/assets/navigation.js"></script>
+<script src="../../site/assets/student-presentation.js" defer=""></script>
+<script src="../../Problem%20Bank/assets/catalog.js"></script>
+<script src="../../Problem%20Bank/assets/practice.js"></script>
+<script src="../../Problem%20Bank/assets/original-practice.js"></script>
+<script src="../../Unit%201/Topic%201.7/assets/summary17.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18-math.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19-math.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19.js"></script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/study110.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/study110\.css(?:\?.*)?$/, 'study110.js');
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/sampling111.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/sampling111\.css(?:\?.*)?$/, 'sampling111.js');
+  script.defer = true;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/bias112.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/bias112\.css(?:\?.*)?$/,'bias112.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/experiment113.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/experiment113\.css(?:\?.*)?$/,'experiment113.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>(function(){const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(x=>x.href.includes('/cafe21.css'));if(!css)return;const s=document.createElement('script');s.src=css.href.replace(/cafe21\.css(?:\?.*)?$/,'cafe21.js');s.defer=true;document.body.appendChild(s)})();</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/relative22.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/relative22\.css(?:\?.*)?$/,'relative22.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sim23.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sim23\.css(?:\?.*)?$/,'sim23.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/intro24.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/intro24\.css(?:\?.*)?$/,'intro24.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/disjoint25.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/disjoint25\.css(?:\?.*)?$/,'disjoint25.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/condition26.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/condition26\.css(?:\?.*)?$/,'condition26.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const root=document.querySelector('[data-event27],[data-cards27]');
+ if(!root)return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/event27.css'));
+ if(!css)return;
+ const s=document.createElement('script');
+ s.src=new URL('event27.js',css.href).href;
+ s.defer=true;document.body.appendChild(s);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-random28]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/random28.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('random28.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector("[data-expected29]")) return;
+  const css = Array.from(document.styleSheets).find(sheet => sheet.href && /\/expected29\.css(?:\?.*)?$/.test(sheet.href));
+  if (!css) return;
+  const script = document.createElement("script");
+  script.src = new URL("expected29.js", css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-b210-sim]')) return;
+  const css = Array.from(document.styleSheets).find(s => s.href && s.href.includes('/binomial210.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('binomial210.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('[data-normal211]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/normal211.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('normal211.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ if(!document.querySelector("[data-sampling212]"))return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sampling212.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  const lab = document.querySelector('.u3lab');
+  if (!lab) return;
+  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+  const source = name => styles.find(s => s.href.includes('/' + name + '.css'));
+  const shared = source('sampling3'), original = source('sampling212');
+  if (!shared || !original) return;
+  // Ordered classic scripts work without imports, CDNs or an additional build step.
+  const lesson = {
+    timers: '../../Topic 3.1/assets/estimators31.js',
+    proportions: '../../Topic 3.2/assets/proportions32.js',
+    interval: '../../Topic 3.3/assets/interval33.js',
+    claim: '../../Topic 3.4/assets/claims34.js',
+    setup: '../../Topic 3.5/assets/setup35.js',
+    null: '../../Topic 3.6/assets/pvalues36.js',
+    test: '../../Topic 3.7/assets/test37.js',
+    errors: '../../Topic 3.8/assets/power38.js',
+    difference: '../../Topic 3.9/assets/difference39.js',
+    twointerval: '../../Topic 3.10/assets/interval310.js',
+    claims: '../../Topic 3.11/assets/claims311.js',
+    pooled: '../../Topic 3.12/assets/pooled312.js'
+  }[lab.dataset.lab];
+  if (!lesson) return;
+  for (const url of [new URL('sampling212.js', original.href),
+                     new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = url.href;
+    document.body.append(script);
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lichunubc\.github\.io\/ap_statistics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Topic%203.10/topic-3-10.html" class="pagination-link" aria-label="Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Topic%203.12/topic-3-12.html" class="pagination-link" aria-label="Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions">
+        <span class="nav-page-text"><span class="chapter-title">Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Maple Hill School · Chun Li</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AP Statistics · Interactive course book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

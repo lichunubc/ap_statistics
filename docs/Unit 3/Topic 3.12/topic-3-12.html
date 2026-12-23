@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions – AP Statistics: Learning from Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../Unit%204/unit-4.html" rel="next">
+<link href="../Topic%203.11/topic-3-11.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../Unit%201/Shared/assets/site.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.1/assets/foundations.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.3/assets/categorical-tables.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.4/assets/categorical-charts.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.2/assets/variables.css">
+<link rel="stylesheet" href="../../site/assets/navigation.css">
+<link rel="stylesheet" href="../../site/assets/student-presentation.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/practice.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/original-practice.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.7/assets/summary17.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.8/assets/box18.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.9/assets/compare19.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.10/assets/study110.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.11/assets/sampling111.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.12/assets/bias112.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.13/assets/experiment113.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.1/assets/cafe21.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.2/assets/relative22.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.3/assets/sim23.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.4/assets/intro24.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.5/assets/disjoint25.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.6/assets/condition26.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.7/assets/event27.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.8/assets/random28.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.9/assets/expected29.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.10/assets/binomial210.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.11/assets/normal211.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.12/assets/sampling212.css">
+<link rel="stylesheet" href="../Shared/assets/sampling3.css">
+<link rel="stylesheet" href="../Topic%203.3/assets/interval33.css">
+<link rel="stylesheet" href="../Topic%203.4/assets/claims34.css">
+<link rel="stylesheet" href="../Topic%203.5/assets/setup35.css">
+<link rel="stylesheet" href="../Topic%203.6/assets/pvalues36.css">
+<link rel="stylesheet" href="../Topic%203.7/assets/test37.css">
+<link rel="stylesheet" href="../Topic%203.8/assets/power38.css">
+<link rel="stylesheet" href="../Topic%203.9/assets/difference39.css">
+<link rel="stylesheet" href="../Topic%203.10/assets/interval310.css">
+<link rel="stylesheet" href="../Topic%203.11/assets/claims311.css">
+<link rel="stylesheet" href="assets/pooled312.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-12.html"><span class="chapter-title">Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../..">Maple Hill School</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%201/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 1: Exploring One-Variable Data and Collecting Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.1/topic-1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.1 Introducing Statistics: What Can We Learn from Data?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.2/topic-1-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.2 Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.3/topic-1-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.3 Tabular Representation and Summary Statistics for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.4/topic-1-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.4 Graphical Representations for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.5/topic-1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.5 Graphical Representations for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.6/topic-1-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.6 Descriptions for One Quantitative Variable Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.7/topic-1-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.7 Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.8/topic-1-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.8 Graphical Representations of Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.9/topic-1-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.9 Comparisons of the Distributions for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.10/topic-1-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.10 The Investigative Question Revisited and Data Collection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.11/topic-1-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.11 Random Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.12/topic-1-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.12 Potential Problems with Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.13/topic-1-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.13 Experimental Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Shared/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practice and solutions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%202/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 2: Probability, Random Variables, and Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.1/topic-2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.1 Tabular and Graphical Representations for the Distributions of Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.2/topic-2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.2 Summary Statistics for Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.3/topic-2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.3 Estimating Probabilities Using Simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.4/topic-2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.4 Introduction to Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.5/topic-2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.5 Mutually Exclusive Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.6/topic-2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.6 Conditional Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.7/topic-2-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.7 Independent Events and Unions of Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.8/topic-2-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.8 Introduction to Random Variables and Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.9/topic-2-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.9 Parameters of Random Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.10/topic-2-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.10 The Binomial Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.11/topic-2-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.12/topic-2-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.12 Sampling Distributions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 3: Inference for Categorical Data: Proportions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.1/topic-3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.1 Estimators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.2/topic-3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.2 Sampling Distributions for Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.3/topic-3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.3 Constructing a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.4/topic-3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.4 Justifying a Claim Based on a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.5/topic-3-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.5 Setting Up a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.6/topic-3-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.6 p-Values</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.7/topic-3-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.7 Carrying Out a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.8/topic-3-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.8 Potential Errors When Performing Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.9/topic-3-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.10/topic-3-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.11/topic-3-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="topic-3-12.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%204/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 4: Inference for Quantitative Data: Means</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%205/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 5: Regression Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Problem%20Bank/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problem Bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources and study resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#plan312" id="toc-plan312" class="nav-link active" data-scroll-target="#plan312">Choose the question before opening the audit</a></li>
+  <li><a href="#parameters312" id="toc-parameters312" class="nav-link" data-scroll-target="#parameters312">Name the populations and fix the order</a></li>
+  <li><a href="#pool312" id="toc-pool312" class="nav-link" data-scroll-target="#pool312">Worked example · One rate under the null</a></li>
+  <li><a href="#counts312" id="toc-counts312" class="nav-link" data-scroll-target="#counts312">Worked example · The same total, two different decisions</a></li>
+  <li><a href="#maps312" id="toc-maps312" class="nav-link" data-scroll-target="#maps312">Worked example · A randomized experiment</a></li>
+  <li><a href="#practice312" id="toc-practice312" class="nav-link" data-scroll-target="#practice312">Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-12.html"><span class="chapter-title">Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Harbour’s manager asks, “Are long waits <strong>more common at Harbour</strong>?” A reporter asks, “Do the two centres <strong>differ</strong>?” They can use the same records. Would the same surprising results count as evidence for both questions?</p>
+<section id="plan312" class="level2">
+<h2 class="anchored" data-anchor-id="plan312">Choose the question before opening the audit</h2>
+<p>A long wait means <strong>more than six minutes</strong>. Return to the two visitor centres from <a href="../Topic%203.10/topic-3-10.html#audit310">Topic 3.10</a>. Imagine planning that audit before seeing the counts. A study should have one question chosen in advance. Each menu choice represents a separate possible plan.</p>
+<ol type="1">
+<li>Choose the manager’s question. Predict the sign of the difference that would favour the claim. Choose <strong>Swap order</strong>. Explain why the inequality changes while the question stays the same.</li>
+<li><strong>Open results</strong>. Suppose both centres have the same long-wait rate. Should the best estimate of that common rate be halfway between the sample rates or closer to one of them?</li>
+<li>Choose <strong>Check the plan</strong>. Compare the two bars with the common rate. Which numbers do you need for the normal approximation?</li>
+<li>Try <strong>Ten at each centre</strong> and <strong>Right at the boundary</strong>. In which study can you use a normal model for the test? Look for a reason to change your prediction.</li>
+</ol>
+<div class="u3lab interactive" data-lab="pooled">
+<div class="u3-live" hidden="">
+  <div class="u3-controls">
+    <label>Study
+      <select data-study="">
+        <option value="audit">Original audit</option>
+        <option value="sparse">Ten at each centre</option>
+        <option value="boundary">Right at the boundary</option>
+        <option value="fraction">Small Ridge file</option>
+        <option value="voluntary">Volunteer reports</option>
+        <option value="maps">Museum maps</option>
+      </select>
+    </label>
+    <label>Research question
+      <select data-question="">
+        <option value="greater">Harbour higher?</option>
+        <option value="less">Harbour lower?</option>
+        <option value="different">Different rates?</option>
+      </select>
+    </label>
+  </div>
+  <p data-description=""></p>
+  <div class="u3-panel p312-plan" data-plan="" aria-live="polite"></div>
+  <div class="u3-actions">
+    <button type="button" data-open="" class="primary" aria-controls="observed312" aria-expanded="false">Open results</button>
+    <button type="button" data-swap="" aria-pressed="false">Swap order</button>
+    <button type="button" data-reset="">Reset</button>
+  </div>
+  <div data-evidence="" id="observed312" hidden="">
+    <div class="u3-panel">
+      <strong data-outcome=""></strong>
+      <div data-rates=""></div>
+      <div class="p312-axis" aria-hidden="true"></div>
+      <p data-prompt="" class="u3-note"></p>
+      <button type="button" data-check="" class="primary" aria-expanded="false" aria-controls="pooled312">Check the plan</button>
+    </div>
+    <div data-report="" id="pooled312" aria-live="polite" hidden="">
+      <div class="u3-panel">
+        <div data-pool=""></div>
+        
+<table class="compact-table caption-top">
+<caption>Expected counts under equal rates</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Group</th>
+<th data-quarto-table-cell-role="th" scope="col" data-yes="">Long</th>
+<th data-quarto-table-cell-role="th" scope="col">Other</th>
+</tr>
+</thead>
+<tbody data-cells="">
+</tbody>
+</table>
+
+      </div>
+      <div data-reasons=""></div>
+      <p class="p312-verdict" data-verdict=""></p>
+    </div>
+  </div>
+</div>
+<div class="u3-paper">
+<p><strong>On paper.</strong> Compare two possible studies. In the first, there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> long waits out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits at Harbour and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math> at Ridge. In the second, there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math> out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>, respectively. For each study, divide the total number of long waits by the total number of visits. Use this common rate to predict the number of long waits in each group. Which study has at least ten expected successes and failures at both centres?</p>
+</div>
+</div>
+<details class="solution">
+<summary>
+What should I notice?
+</summary>
+<p>A higher rate at Harbour means a <strong>positive</strong> Harbour minus Ridge difference or a <strong>negative</strong> Ridge minus Harbour difference. A difference in either direction would answer the reporter’s question.</p>
+<p>In the original audit, Harbour contributed more visits. Its rate gets more weight in the estimate of the common rate. The two studies with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math> long waits in total have different sample sizes. In the first, the smaller group expects fewer than ten long waits. In the second, both groups expect exactly ten.</p>
+</details>
+</section>
+<section id="parameters312" class="level2">
+<h2 class="anchored" data-anchor-id="parameters312">Name the populations and fix the order</h2>
+<p>Use a <strong>two-sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test for a difference between population proportions</strong> to investigate a claim about the rates of a binary outcome in two independent groups. If the goal is to estimate how large the difference is, use the <a href="../Topic%203.10/topic-3-10.html#target310">two-sample interval</a>.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>H</mi></msub><annotation encoding="application/x-tex">p_H</annotation></semantics></math> be the proportion of <strong>all Harbour visits during the audit period</strong> with a wait over six minutes. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>R</mi></msub><annotation encoding="application/x-tex">p_R</annotation></semantics></math> the same way for <strong>all Ridge visits</strong> during that period. Take Harbour minus Ridge. The parameter is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">p_H-p_R</annotation></semantics></math>. The sample difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>H</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\hat p_H-\hat p_R</annotation></semantics></math> is the evidence we will collect.</p>
+<p>The null hypothesis specifies equal rates, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>=</mo><msub><mi>p</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">H_0:p_H=p_R</annotation></semantics></math>. In difference form, the same hypothesis is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_0:p_H-p_R=0.
+</annotation></semantics></math></p>
+<p>Choose the alternative that matches the research question.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question about the long-wait rate</th>
+<th style="text-align: left;">Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Higher at Harbour?</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_H-p_R&gt;0</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lower at Harbour?</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_H-p_R&lt;0</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Different at the two centres?</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_H-p_R\ne 0</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check your plan.</strong> A study predicts a higher rate at Harbour but the observed difference is negative. Should the analyst switch to a lower-tailed test?</p>
+<details class="solution">
+<summary>
+Explain your choice
+</summary>
+<p>No.&nbsp;A negative difference runs against the original prediction. Changing the direction after seeing the data would let the analyst choose whichever tail favours the observed result. Keep the original plan. Reversing the subtraction order is legitimate if both the sign of the statistic and the inequality change together.</p>
+</details>
+</section>
+<section id="pool312" class="level2">
+<h2 class="anchored" data-anchor-id="pool312">Worked example · One rate under the null</h2>
+<p>The auditors took independent simple random samples without replacement. They found <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math> long waits in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> Harbour visits and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math> Ridge visits. Can we use the proposed test?</p>
+<p><strong>Randomization.</strong> Each centre used a random sample, and the selections were independent. If the same people had been measured twice, we would need to account for pairing.</p>
+<p><strong>Sampling fractions.</strong> The files contain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">100{,}000</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">60{,}000</annotation></semantics></math> visits. For sampling without replacement, check the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math> condition separately.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>≤</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>,</mo><mn>000</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+200\le 0.10(100{,}000),
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo>≤</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>60</mn><mo>,</mo><mn>000</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+150\le 0.10(60{,}000).
+</annotation></semantics></math></p>
+<p>Both pass. Observations within each sample can be treated as approximately independent.</p>
+<p><strong>Normal approximation.</strong> Under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mn>0</mn></msub><annotation encoding="application/x-tex">H_0</annotation></semantics></math>, there is a single unknown long-wait rate. Estimate it by combining the successes and combining the sample sizes. The <strong>pooled proportion</strong> is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><msub><mi>n</mi><mn>2</mn></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat p_c=\frac{x_1+x_2}{n_1+n_2}
+=\frac{n_1\hat p_1+n_2\hat p_2}{n_1+n_2}.
+</annotation></semantics></math></p>
+<p>For these visits,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mn>42</mn><mo>+</mo><mn>18</mn></mrow><mrow><mn>200</mn><mo>+</mo><mn>150</mn></mrow></mfrac><mo>=</mo><mfrac><mn>60</mn><mn>350</mn></mfrac><mo>≈</mo><mn>0.1714</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat p_c=\frac{42+18}{200+150}
+=\frac{60}{350}\approx0.1714.
+</annotation></semantics></math></p>
+<p>A simple average of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.21</mn><annotation encoding="application/x-tex">0.21</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.12</mn><annotation encoding="application/x-tex">0.12</annotation></semantics></math> would be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.165</mn><annotation encoding="application/x-tex">0.165</annotation></semantics></math>. That gives equal weight to the two centres. Pooling gives equal weight to each sampled visit, so the result lies closer to Harbour’s rate.</p>
+<p>If both centres share that rate, how many long waits and other visits should each sample contain? Use the unrounded pooled proportion.</p>
+<p>For example, Harbour expects <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>≈</mo><mn>34.29</mn></mrow><annotation encoding="application/x-tex">200\hat p_c\approx34.29</annotation></semantics></math> long waits. The rest of its visits have shorter waits, so we expect <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>165.71</mn></mrow><annotation encoding="application/x-tex">200(1-\hat p_c)\approx165.71</annotation></semantics></math> other visits. Repeat with Ridge’s sample size.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sample</th>
+<th style="text-align: right;">Expected long</th>
+<th style="text-align: right;">Expected other</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Harbour</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>34.29</mn><annotation encoding="application/x-tex">34.29</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>165.71</mn><annotation encoding="application/x-tex">165.71</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25.71</mn><annotation encoding="application/x-tex">25.71</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>124.29</mn><annotation encoding="application/x-tex">124.29</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>All four expected counts are at least ten. The data meet the conditions for the proposed two-sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test. We still need to measure how unusual the observed difference is before reaching a conclusion.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Which numbers belong in the check?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a <strong>confidence interval</strong>, use the observed successes and failures in each group. For a <strong>test of equal rates</strong>, use the four expected counts under the null.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+n_1\hat p_c,\quad n_1(1-\hat p_c),
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mn>2</mn></msub><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>n</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n_2\hat p_c,\quad n_2(1-\hat p_c).
+</annotation></semantics></math></p>
+<p>Keep the observed rates separate when computing the sample difference. Subtracting the pooled rate from itself would erase the evidence.</p>
+</div>
+</div>
+</section>
+<section id="counts312" class="level2">
+<h2 class="anchored" data-anchor-id="counts312">Worked example · The same total, two different decisions</h2>
+<p>Both studies use independent random samples from the large files above. Each has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math> long waits altogether. Predict which normal approximations are reasonable.</p>
+<p><strong>Study A.</strong> Harbour has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> long waits out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits and Ridge has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>.</p>
+<details class="solution">
+<summary>
+Check the expected counts
+</summary>
+<p>The pooled rate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>350</mn></mrow><annotation encoding="application/x-tex">20/350</annotation></semantics></math>. Harbour expects about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11.43</mn><annotation encoding="application/x-tex">11.43</annotation></semantics></math> long waits and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>188.57</mn><annotation encoding="application/x-tex">188.57</annotation></semantics></math> other visits. Ridge expects only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8.57</mn><annotation encoding="application/x-tex">8.57</annotation></semantics></math> long waits and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>141.43</mn><annotation encoding="application/x-tex">141.43</annotation></semantics></math> other visits. The pooled count condition fails at Ridge. The interval’s observed-count check would pass because the observed counts are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>190</mn><annotation encoding="application/x-tex">190</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>.</p>
+</details>
+<p><strong>Study B.</strong> Harbour has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> long waits out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> visits and Ridge has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math> out of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>.</p>
+<details class="solution">
+<summary>
+Does the eight rule out a test?
+</summary>
+<p>The pooled rate is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">20/400=0.05</annotation></semantics></math>. Each centre expects <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo stretchy="false" form="prefix">(</mo><mn>0.05</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">200(0.05)=10</annotation></semantics></math> long waits and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>190</mn><annotation encoding="application/x-tex">190</annotation></semantics></math> other visits. Exactly ten qualifies. A test of equal rates meets the count condition even though the interval’s observed-count check fails at Ridge. These checks answer different questions.</p>
+</details>
+</section>
+<section id="maps312" class="level2">
+<h2 class="anchored" data-anchor-id="maps312">Worked example · A randomized experiment</h2>
+<p>A museum randomly assigns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> volunteers to try one of two maps, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math> per group. Before collecting data, staff predict that the new map makes it more likely that a visitor will find the exit in under two minutes. In the new-map group, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>64</mn><annotation encoding="application/x-tex">64</annotation></semantics></math> succeed. In the old-map group, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math> succeed.</p>
+<p><strong>Set up the test.</strong> State the parameters, method and hypotheses. Verify the conditions. Which check changes here?</p>
+<details class="solution">
+<summary>
+Compare your setup with a full response
+</summary>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>N</mi></msub><annotation encoding="application/x-tex">p_N</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>O</mi></msub><annotation encoding="application/x-tex">p_O</annotation></semantics></math> be the proportions of people like these volunteers who would find the exit in under two minutes with the new and old maps, respectively. Use a two-sample <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test for a difference in population proportions.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+H_0:p_N-p_O=0,\quad H_a:p_N-p_O&gt;0.
+</annotation></semantics></math></p>
+<p>The museum randomly assigned the maps. A randomized experiment does not require the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math> sampling check. The pooled estimate is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mn>64</mn><mo>+</mo><mn>48</mn></mrow><mrow><mn>100</mn><mo>+</mo><mn>100</mn></mrow></mfrac><mo>=</mo><mn>0.56</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\hat p_c=\frac{64+48}{100+100}=0.56.
+</annotation></semantics></math></p>
+<p>Each group expects <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>56</mn><annotation encoding="application/x-tex">56</annotation></semantics></math> successes and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>44</mn><annotation encoding="application/x-tex">44</annotation></semantics></math> failures under the null. All four counts reach ten. Random assignment supports a causal comparison for these volunteers. They were not randomly sampled from all museum visitors, which limits generalization.</p>
+</details>
+</section>
+<section id="practice312" class="level2">
+<h2 class="anchored" data-anchor-id="practice312">Practice</h2>
+<section class="original-practice" data-original-practice="3.12" data-bank-url="../../Problem%20Bank/original/unit-3/topic-3-12.json">
+<p class="original-loading">Loading practice…</p>
+<template data-practice-rich="" data-bank-revision="1.0">
+<article data-practice-id="MHS-U3-T312-001">
+<div data-field="prompt"><p>A music service independently samples accounts from its two large
+paid plans, Basic and Plus. For each account the service records whether
+its owner downloaded a playlist last week. The service wants evidence
+that the proportions differ between plans. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>B</mi></msub><annotation encoding="application/x-tex">p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>P</mi></msub><annotation encoding="application/x-tex">p_P</annotation></semantics></math>
+be the download proportions for all accounts on the respective plans
+last week. Assuming conditions are met, which procedure and target
+fit?</p></div>
+<div data-field="hint"><p>Identify both the response for one account and the purpose of the
+study. Does the service seek a single rate, an estimate of the gap or a
+test of equality?</p></div>
+<div data-field="solution"><p><strong>A.</strong> Each account has a yes-or-no outcome. The two
+independent samples provide evidence about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>B</mi></msub><mo>−</mo><msub><mi>p</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">p_B-p_P</annotation></semantics></math>,
+the difference in the proportions of all Basic and Plus accounts whose
+owners downloaded a playlist last week. The question asks for evidence
+against equality, so use a two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for a difference between population proportions.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>A two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>B</mi></msub><mo>−</mo><msub><mi>p</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">p_B-p_P</annotation></semantics></math>
+with a null difference of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</p></div>
+<div data-field="option-B"><p>A one-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of whether half of all accounts with downloads are on Basic.</p></div>
+<div data-field="option-C"><p>A two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>P</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat p_B-\hat p_P=0</annotation></semantics></math>.</p></div>
+<div data-field="option-D"><p>A test for a difference in the mean number of playlists downloaded
+per account.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-002">
+<div data-field="prompt"><p>Before any records are sampled, a manufacturer asks whether the
+proportion of cracked tiles is lower at the new plant than at the old
+plant. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>O</mi></msub><annotation encoding="application/x-tex">p_O</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>N</mi></msub><annotation encoding="application/x-tex">p_N</annotation></semantics></math>
+denote the proportions of all tiles made last month that were cracked at
+the old and new plants, respectively. The analyst writes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0\colon p_O-p_N=0</annotation></semantics></math>.
+Which alternative matches the question in that order?</p></div>
+<div data-field="hint"><p>Try an example with a smaller cracking rate at the new plant. What
+sign does old minus new have?</p></div>
+<div data-field="solution"><p><strong>D.</strong> The claim says
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>N</mi></msub><mo>&lt;</mo><msub><mi>p</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">p_N&lt;p_O</annotation></semantics></math>.
+Subtracting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>N</mi></msub><annotation encoding="application/x-tex">p_N</annotation></semantics></math>
+from both sides gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">0&lt;p_O-p_N</annotation></semantics></math>.
+For example, if the old rate were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>
+and the new rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.04</mn><annotation encoding="application/x-tex">0.04</annotation></semantics></math>,
+old minus new would be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.02</mn><annotation encoding="application/x-tex">0.02</annotation></semantics></math>.
+The alternative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N&gt;0</annotation></semantics></math>.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N&lt;0</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N\ne0</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>O</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon \hat p_O-\hat p_N&gt;0</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N&gt;0</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-003">
+<div data-field="prompt"><p>A publisher plans to check whether the proportions of pages
+containing a colour image differ in two large textbook series. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>A</mi></msub><annotation encoding="application/x-tex">p_A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>B</mi></msub><annotation encoding="application/x-tex">p_B</annotation></semantics></math>
+denote those proportions among all pages of series A and series B.
+Independent random samples give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub><mo>=</mo><mn>0.38</mn></mrow><annotation encoding="application/x-tex">\hat p_A=0.38</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>=</mo><mn>0.44</mn></mrow><annotation encoding="application/x-tex">\hat p_B=0.44</annotation></semantics></math>.
+Which hypotheses match the original research question?</p></div>
+<div data-field="hint"><p>Would the publisher have been interested in a difference in the
+opposite direction?</p></div>
+<div data-field="solution"><p><strong>B.</strong> Equality of the page proportions is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A=p_B</annotation></semantics></math>.
+The publisher asked about a difference in either direction, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>≠</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A\ne p_B</annotation></semantics></math>.
+The observed gap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.38</mn><mo>−</mo><mn>0.44</mn><mo>=</mo><mi>−</mi><mn>0.06</mn></mrow><annotation encoding="application/x-tex">0.38-0.44=-0.06</annotation></semantics></math>
+does not justify changing the question after inspecting the samples.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A=p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>&lt;</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A&lt;p_B</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A=p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>≠</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A\ne p_B</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>−</mo><msub><mi>p</mi><mi>B</mi></msub><mo>=</mo><mi>−</mi><mn>0.06</mn></mrow><annotation encoding="application/x-tex">H_0\colon p_A-p_B=-0.06</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>−</mo><msub><mi>p</mi><mi>B</mi></msub><mo>≠</mo><mi>−</mi><mn>0.06</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_A-p_B\ne-0.06</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>≠</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A\ne p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A=p_B</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-004">
+<div data-field="prompt"><p>Each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+randomly selected musicians tries two microphone settings in random
+order. After each trial the musician reports whether the recording
+sounds clear. A technician proposes the usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+to compare the proportions reporting clear sound. Even if all expected
+counts are large, what issue remains?</p></div>
+<div data-field="hint"><p>Count the number of distinct musicians and the number of responses.
+Who supplied the two ratings?</p></div>
+<div data-field="solution"><p><strong>C.</strong> Every musician contributes one response under
+each setting. A musician’s listening preferences could affect both
+answers. Random order helps control order effects, but the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>360</mn><annotation encoding="application/x-tex">360</annotation></semantics></math>
+responses come in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+matched pairs. The usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for independent groups does not account for this dependence.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>Equal sample sizes prevent a two-sample comparison.</p></div>
+<div data-field="option-B"><p>A yes-or-no rating must be replaced by a numerical score to compare
+proportions.</p></div>
+<div data-field="option-C"><p>The same musicians rate both settings, so the two sets of responses
+are paired.</p></div>
+<div data-field="option-D"><p>Randomizing the order guarantees independent groups, so there is no
+issue.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-005">
+<div data-field="prompt"><p>Two large cinemas independently sample ticket sales. At the first,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+tickets were bought at the door. At the second,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>320</mn><annotation encoding="application/x-tex">320</annotation></semantics></math>
+were bought at the door. The second cinema discovers that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math>
+additional sales <strong>already in its sample</strong> were actually
+door purchases. For a test of equal population proportions, what pooled
+estimate should the analyst use after the correction?</p></div>
+<div data-field="hint"><p>Decide which numerator changes and whether any tickets have been
+added to the sample.</p></div>
+<div data-field="solution"><p><strong>D.</strong> The corrected count at the second cinema is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">48+16=64</annotation></semantics></math>.
+Its sample size stays at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>320</mn><annotation encoding="application/x-tex">320</annotation></semantics></math>.
+Under equal population proportions, estimate one common rate using all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>64</mn><mo>=</mo><mn>76</mn></mrow><annotation encoding="application/x-tex">12+64=76</annotation></semantics></math>
+door purchases across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>+</mo><mn>320</mn><mo>=</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">80+320=400</annotation></semantics></math>
+ticket sales. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>76</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.19</mn></mrow><annotation encoding="application/x-tex">\hat p_c=76/400=0.19</annotation></semantics></math>.
+The larger sample contributes more tickets to that rate.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.150</mn><annotation encoding="application/x-tex">0.150</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.175</mn><annotation encoding="application/x-tex">0.175</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>76</mn><mi>/</mi><mn>416</mn></mrow><annotation encoding="application/x-tex">76/416</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.190</mn><annotation encoding="application/x-tex">0.190</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-006">
+<div data-field="prompt"><p>A conductor randomly assigns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+volunteers to practise a rhythm using one of two recordings. In the
+first group,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+reproduce it correctly. In the second,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32</mn><annotation encoding="application/x-tex">32</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+do. Which assessment of the conditions for a two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of equal success proportions is correct?</p></div>
+<div data-field="hint"><p>Compute one success rate under the null. Use each group size to
+predict its number of successes and failures.</p></div>
+<div data-field="solution"><p><strong>C.</strong> Random assignment meets the design condition. A
+randomized experiment does not require a sampling-fraction check. The
+combined estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>40</mn><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">\hat p_c=40/200=0.20</annotation></semantics></math>.
+The first group has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo stretchy="false" form="prefix">(</mo><mn>0.20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">60(0.20)=12</annotation></semantics></math>
+expected successes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math>
+expected failures. The second has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>140</mn><mo stretchy="false" form="prefix">(</mo><mn>0.20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">140(0.20)=28</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>112</mn><annotation encoding="application/x-tex">112</annotation></semantics></math>.
+All four reach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>,
+even though the first group observed only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+successes.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The normality check fails because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+observed successes is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.</p></div>
+<div data-field="option-B"><p>A population of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math>
+volunteers must be identified before the test can proceed.</p></div>
+<div data-field="option-C"><p>Random assignment meets the design condition, and all four counts
+expected under the null are at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.</p></div>
+<div data-field="option-D"><p>The test requires equal group sizes so that each group expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+successes.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-007">
+<div data-field="prompt"><p>Two print shops independently select simple random samples without
+replacement from yesterday’s orders. Shop A samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}000</annotation></semantics></math>
+orders, of which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+used recycled paper. Shop B samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">1{,}300</annotation></semantics></math>
+orders, of which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math>
+used recycled paper. Which check prevents the usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for a difference in the proportions using recycled paper?</p></div>
+<div data-field="hint"><p>Find the largest permitted sample from each order list separately.
+Check whether equality with the limit is allowed.</p></div>
+<div data-field="solution"><p><strong>B.</strong> Each sample is random and the shops sampled
+independently. The limits are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>000</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">0.10(1{,}000)=100</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>300</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>130</mn></mrow><annotation encoding="application/x-tex">0.10(1{,}300)=130</annotation></semantics></math>.
+A meets its limit exactly, while B exceeds its limit by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.
+The pooled rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mi>/</mi><mn>240</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">72/240=0.30</annotation></semantics></math>,
+giving expected counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>98</mn><annotation encoding="application/x-tex">98</annotation></semantics></math>.
+Only the sampling fraction at B causes difficulty.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>Only A fails because its sample is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of its orders.</p></div>
+<div data-field="option-B"><p>Only B fails because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of its orders.</p></div>
+<div data-field="option-C"><p>The normality check fails because both observed proportions are the
+same.</p></div>
+<div data-field="option-D"><p>Neither shop fails because both samples are random.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-008">
+<div data-field="prompt"><p>A nursery randomly assigns independent seedlings to two treatments.
+Under A,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math>
+survive. Under B,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>160</mn><annotation encoding="application/x-tex">160</annotation></semantics></math>
+survive. A student says the usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of equal survival rates must meet the normality condition because each
+group has at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+observed survivors and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+observed losses. Which response is correct?</p></div>
+<div data-field="hint"><p>Use the combined proportion of losses to predict how many seedlings
+the smaller group would lose under equal survival rates.</p></div>
+<div data-field="solution"><p><strong>A.</strong> There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+survivors among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+seedlings, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">\hat p_c=0.90</annotation></semantics></math>.
+Under the null, the expected numbers of survivors and losses are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+in A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>144</mn><annotation encoding="application/x-tex">144</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math>
+in B. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+expected losses in A fall below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.
+The student checked the observed counts used for an interval. The test
+requires expected counts based on a common rate.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The test’s condition fails because A has only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+expected losses.</p></div>
+<div data-field="option-B"><p>The test’s condition holds because each group has exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+observed losses.</p></div>
+<div data-field="option-C"><p>The test’s condition fails because B has only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+expected losses.</p></div>
+<div data-field="option-D"><p>The test’s condition holds because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+total losses allow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+expected losses per group.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T312-009">
+<div data-field="prompt"><p><strong>Ferry cancellations.</strong> Before examining the records, a
+planner asks whether a higher proportion of scheduled departures were
+cancelled last year on the Island route than on the Mainland route. From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>750</mn><annotation encoding="application/x-tex">750</annotation></semantics></math>
+scheduled Island departures and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">5{,}000</annotation></semantics></math>
+scheduled Mainland departures, the planner selects independent simple
+random samples without replacement. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>75</mn><annotation encoding="application/x-tex">75</annotation></semantics></math>
+sampled Island departures,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+were cancelled. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>225</mn><annotation encoding="application/x-tex">225</annotation></semantics></math>
+sampled Mainland departures,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+were cancelled.</p>
+<p><strong>(a)</strong> Define both population parameters in context.
+Identify an appropriate test and write the hypotheses using Island minus
+Mainland.</p>
+<p><strong>(b)</strong> Assess the randomization and sampling-fraction
+conditions.</p>
+<p><strong>(c)</strong> Explain why a common rate is used for the
+normality check. Calculate it, find all four expected counts and decide
+whether the conditions are met. Stop before calculating a test
+statistic.</p>
+<p><strong>(d)</strong> One sampled Mainland departure marked as
+cancelled actually sailed. The sample sizes stay the same. Reassess the
+normality condition and explain whether this correction should change
+the alternative hypothesis.</p></div>
+<div data-field="hint"><p>Pooling combines the counts from both samples. Keep the fraction
+exact until you compare the smallest expected count with the cutoff.</p></div>
+<div data-field="solution"><p><strong>(a)</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>I</mi></msub><annotation encoding="application/x-tex">p_I</annotation></semantics></math>
+be the proportion of all scheduled Island departures last year that were
+cancelled, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>M</mi></msub><annotation encoding="application/x-tex">p_M</annotation></semantics></math>
+be the corresponding proportion for Mainland. Use a two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for a difference between population proportions. The hypotheses are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>I</mi></msub><mo>−</mo><msub><mi>p</mi><mi>M</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0\colon p_I-p_M=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>I</mi></msub><mo>−</mo><msub><mi>p</mi><mi>M</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_I-p_M&gt;0</annotation></semantics></math>.</p>
+<p><strong>(b)</strong> The planner took independent simple random
+samples. On Island,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mi>/</mi><mn>750</mn><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">75/750=0.10</annotation></semantics></math>,
+exactly the allowed maximum. On Mainland,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>225</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.045</mn></mrow><annotation encoding="application/x-tex">225/5{,}000=0.045</annotation></semantics></math>.
+Both sampling fractions are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.10</mn><annotation encoding="application/x-tex">0.10</annotation></semantics></math>.</p>
+<p><strong>(c)</strong> Under the null, both routes have the same
+cancellation proportion, so the combined records estimate that common
+rate. The estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>40</mn><mi>/</mi><mn>300</mn><mo>=</mo><mn>2</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">\hat p_c=40/300=2/15</annotation></semantics></math>.
+Island expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>15</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">75(2/15)=10</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">75-10=65</annotation></semantics></math>
+departures that sailed. Mainland expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>225</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>15</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">225(2/15)=30</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>225</mn><mo>−</mo><mn>30</mn><mo>=</mo><mn>195</mn></mrow><annotation encoding="application/x-tex">225-30=195</annotation></semantics></math>
+sailings. Every expected count is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>,
+so the conditions hold.</p>
+<p><strong>(d)</strong> The corrected Mainland count is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>24</mn><annotation encoding="application/x-tex">24</annotation></semantics></math>.
+The common estimate becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39</mn><mi>/</mi><mn>300</mn><mo>=</mo><mn>0.13</mn></mrow><annotation encoding="application/x-tex">39/300=0.13</annotation></semantics></math>.
+Island now expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo stretchy="false" form="prefix">(</mo><mn>0.13</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>9.75</mn></mrow><annotation encoding="application/x-tex">75(0.13)=9.75</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>65.25</mn><annotation encoding="application/x-tex">65.25</annotation></semantics></math>
+sailings. Mainland expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>29.25</mn><annotation encoding="application/x-tex">29.25</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>195.75</mn><annotation encoding="application/x-tex">195.75</annotation></semantics></math>
+sailings. Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.75</mn><mo>&lt;</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">9.75&lt;10</annotation></semantics></math>,
+the usual normal approximation fails the check. Rounding to a whole
+departure would conceal the failure. The alternative remains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>I</mi></msub><mo>−</mo><msub><mi>p</mi><mi>M</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_I-p_M&gt;0</annotation></semantics></math>
+because the planner specified the direction before examining the
+records.</p></div>
+<div data-field="rubric"><p><strong>Self-check (10 points).</strong> Give 3 for (a), one for both
+parameters in context, one for the two-sample procedure and one for the
+ordered hypotheses. Give 2 for (b), one for the sampling design and one
+for both fractions. Give 3 for (c), one for the common-rate explanation
+and calculation, one for all four counts and one for the justified
+decision. Give 2 for (d), one for the corrected expected count and its
+consequence and one for explaining why the direction stays fixed.</p></div>
+</article>
+</template><noscript><div class="original-nojs"><ol>
+<li><strong>Question 1</strong><p>A music service independently samples accounts from its two large
+paid plans, Basic and Plus. For each account the service records whether
+its owner downloaded a playlist last week. The service wants evidence
+that the proportions differ between plans. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>B</mi></msub><annotation encoding="application/x-tex">p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>P</mi></msub><annotation encoding="application/x-tex">p_P</annotation></semantics></math>
+be the download proportions for all accounts on the respective plans
+last week. Assuming conditions are met, which procedure and target
+fit?</p>
+<div><strong>A.</strong> <p>A two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>B</mi></msub><mo>−</mo><msub><mi>p</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">p_B-p_P</annotation></semantics></math>
+with a null difference of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</p></div>
+<div><strong>B.</strong> <p>A one-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of whether half of all accounts with downloads are on Basic.</p></div>
+<div><strong>C.</strong> <p>A two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of whether
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>P</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\hat p_B-\hat p_P=0</annotation></semantics></math>.</p></div>
+<div><strong>D.</strong> <p>A test for a difference in the mean number of playlists downloaded
+per account.</p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> Each account has a yes-or-no outcome. The two
+independent samples provide evidence about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>B</mi></msub><mo>−</mo><msub><mi>p</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">p_B-p_P</annotation></semantics></math>,
+the difference in the proportions of all Basic and Plus accounts whose
+owners downloaded a playlist last week. The question asks for evidence
+against equality, so use a two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for a difference between population proportions.</p>
+</details></li>
+<li><strong>Question 2</strong><p>Before any records are sampled, a manufacturer asks whether the
+proportion of cracked tiles is lower at the new plant than at the old
+plant. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>O</mi></msub><annotation encoding="application/x-tex">p_O</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>N</mi></msub><annotation encoding="application/x-tex">p_N</annotation></semantics></math>
+denote the proportions of all tiles made last month that were cracked at
+the old and new plants, respectively. The analyst writes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0\colon p_O-p_N=0</annotation></semantics></math>.
+Which alternative matches the question in that order?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N&lt;0</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N\ne0</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>O</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon \hat p_O-\hat p_N&gt;0</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N&gt;0</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> The claim says
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>N</mi></msub><mo>&lt;</mo><msub><mi>p</mi><mi>O</mi></msub></mrow><annotation encoding="application/x-tex">p_N&lt;p_O</annotation></semantics></math>.
+Subtracting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>N</mi></msub><annotation encoding="application/x-tex">p_N</annotation></semantics></math>
+from both sides gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub></mrow><annotation encoding="application/x-tex">0&lt;p_O-p_N</annotation></semantics></math>.
+For example, if the old rate were
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>
+and the new rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.04</mn><annotation encoding="application/x-tex">0.04</annotation></semantics></math>,
+old minus new would be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.02</mn><annotation encoding="application/x-tex">0.02</annotation></semantics></math>.
+The alternative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_O-p_N&gt;0</annotation></semantics></math>.</p>
+</details></li>
+<li><strong>Question 3</strong><p>A publisher plans to check whether the proportions of pages
+containing a colour image differ in two large textbook series. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>A</mi></msub><annotation encoding="application/x-tex">p_A</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>B</mi></msub><annotation encoding="application/x-tex">p_B</annotation></semantics></math>
+denote those proportions among all pages of series A and series B.
+Independent random samples give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub><mo>=</mo><mn>0.38</mn></mrow><annotation encoding="application/x-tex">\hat p_A=0.38</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub><mo>=</mo><mn>0.44</mn></mrow><annotation encoding="application/x-tex">\hat p_B=0.44</annotation></semantics></math>.
+Which hypotheses match the original research question?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A=p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>&lt;</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A&lt;p_B</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A=p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>≠</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A\ne p_B</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>−</mo><msub><mi>p</mi><mi>B</mi></msub><mo>=</mo><mi>−</mi><mn>0.06</mn></mrow><annotation encoding="application/x-tex">H_0\colon p_A-p_B=-0.06</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>−</mo><msub><mi>p</mi><mi>B</mi></msub><mo>≠</mo><mi>−</mi><mn>0.06</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_A-p_B\ne-0.06</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>≠</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A\ne p_B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A=p_B</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> Equality of the page proportions is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_0\colon p_A=p_B</annotation></semantics></math>.
+The publisher asked about a difference in either direction, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>A</mi></msub><mo>≠</mo><msub><mi>p</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">H_a\colon p_A\ne p_B</annotation></semantics></math>.
+The observed gap
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.38</mn><mo>−</mo><mn>0.44</mn><mo>=</mo><mi>−</mi><mn>0.06</mn></mrow><annotation encoding="application/x-tex">0.38-0.44=-0.06</annotation></semantics></math>
+does not justify changing the question after inspecting the samples.</p>
+</details></li>
+<li><strong>Question 4</strong><p>Each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+randomly selected musicians tries two microphone settings in random
+order. After each trial the musician reports whether the recording
+sounds clear. A technician proposes the usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+to compare the proportions reporting clear sound. Even if all expected
+counts are large, what issue remains?</p>
+<div><strong>A.</strong> <p>Equal sample sizes prevent a two-sample comparison.</p></div>
+<div><strong>B.</strong> <p>A yes-or-no rating must be replaced by a numerical score to compare
+proportions.</p></div>
+<div><strong>C.</strong> <p>The same musicians rate both settings, so the two sets of responses
+are paired.</p></div>
+<div><strong>D.</strong> <p>Randomizing the order guarantees independent groups, so there is no
+issue.</p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> Every musician contributes one response under
+each setting. A musician’s listening preferences could affect both
+answers. Random order helps control order effects, but the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>360</mn><annotation encoding="application/x-tex">360</annotation></semantics></math>
+responses come in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+matched pairs. The usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for independent groups does not account for this dependence.</p>
+</details></li>
+<li><strong>Question 5</strong><p>Two large cinemas independently sample ticket sales. At the first,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+tickets were bought at the door. At the second,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>320</mn><annotation encoding="application/x-tex">320</annotation></semantics></math>
+were bought at the door. The second cinema discovers that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math>
+additional sales <strong>already in its sample</strong> were actually
+door purchases. For a test of equal population proportions, what pooled
+estimate should the analyst use after the correction?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.150</mn><annotation encoding="application/x-tex">0.150</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.175</mn><annotation encoding="application/x-tex">0.175</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>76</mn><mi>/</mi><mn>416</mn></mrow><annotation encoding="application/x-tex">76/416</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.190</mn><annotation encoding="application/x-tex">0.190</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> The corrected count at the second cinema is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>64</mn></mrow><annotation encoding="application/x-tex">48+16=64</annotation></semantics></math>.
+Its sample size stays at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>320</mn><annotation encoding="application/x-tex">320</annotation></semantics></math>.
+Under equal population proportions, estimate one common rate using all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>+</mo><mn>64</mn><mo>=</mo><mn>76</mn></mrow><annotation encoding="application/x-tex">12+64=76</annotation></semantics></math>
+door purchases across
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mo>+</mo><mn>320</mn><mo>=</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">80+320=400</annotation></semantics></math>
+ticket sales. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>76</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.19</mn></mrow><annotation encoding="application/x-tex">\hat p_c=76/400=0.19</annotation></semantics></math>.
+The larger sample contributes more tickets to that rate.</p>
+</details></li>
+<li><strong>Question 6</strong><p>A conductor randomly assigns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+volunteers to practise a rhythm using one of two recordings. In the
+first group,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+reproduce it correctly. In the second,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32</mn><annotation encoding="application/x-tex">32</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+do. Which assessment of the conditions for a two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of equal success proportions is correct?</p>
+<div><strong>A.</strong> <p>The normality check fails because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+observed successes is less than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.</p></div>
+<div><strong>B.</strong> <p>A population of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math>
+volunteers must be identified before the test can proceed.</p></div>
+<div><strong>C.</strong> <p>Random assignment meets the design condition, and all four counts
+expected under the null are at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.</p></div>
+<div><strong>D.</strong> <p>The test requires equal group sizes so that each group expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+successes.</p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> Random assignment meets the design condition. A
+randomized experiment does not require a sampling-fraction check. The
+combined estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>40</mn><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">\hat p_c=40/200=0.20</annotation></semantics></math>.
+The first group has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo stretchy="false" form="prefix">(</mo><mn>0.20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">60(0.20)=12</annotation></semantics></math>
+expected successes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>48</mn><annotation encoding="application/x-tex">48</annotation></semantics></math>
+expected failures. The second has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>140</mn><mo stretchy="false" form="prefix">(</mo><mn>0.20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>28</mn></mrow><annotation encoding="application/x-tex">140(0.20)=28</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>112</mn><annotation encoding="application/x-tex">112</annotation></semantics></math>.
+All four reach
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>,
+even though the first group observed only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>
+successes.</p>
+</details></li>
+<li><strong>Question 7</strong><p>Two print shops independently select simple random samples without
+replacement from yesterday’s orders. Shop A samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}000</annotation></semantics></math>
+orders, of which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+used recycled paper. Shop B samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">1{,}300</annotation></semantics></math>
+orders, of which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math>
+used recycled paper. Which check prevents the usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for a difference in the proportions using recycled paper?</p>
+<div><strong>A.</strong> <p>Only A fails because its sample is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of its orders.</p></div>
+<div><strong>B.</strong> <p>Only B fails because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of its orders.</p></div>
+<div><strong>C.</strong> <p>The normality check fails because both observed proportions are the
+same.</p></div>
+<div><strong>D.</strong> <p>Neither shop fails because both samples are random.</p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> Each sample is random and the shops sampled
+independently. The limits are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>000</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">0.10(1{,}000)=100</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>300</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>130</mn></mrow><annotation encoding="application/x-tex">0.10(1{,}300)=130</annotation></semantics></math>.
+A meets its limit exactly, while B exceeds its limit by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.
+The pooled rate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn><mi>/</mi><mn>240</mn><mo>=</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">72/240=0.30</annotation></semantics></math>,
+giving expected counts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>70</mn><annotation encoding="application/x-tex">70</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>98</mn><annotation encoding="application/x-tex">98</annotation></semantics></math>.
+Only the sampling fraction at B causes difficulty.</p>
+</details></li>
+<li><strong>Question 8</strong><p>A nursery randomly assigns independent seedlings to two treatments.
+Under A,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math>
+survive. Under B,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>160</mn><annotation encoding="application/x-tex">160</annotation></semantics></math>
+survive. A student says the usual two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+of equal survival rates must meet the normality condition because each
+group has at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+observed survivors and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+observed losses. Which response is correct?</p>
+<div><strong>A.</strong> <p>The test’s condition fails because A has only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+expected losses.</p></div>
+<div><strong>B.</strong> <p>The test’s condition holds because each group has exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+observed losses.</p></div>
+<div><strong>C.</strong> <p>The test’s condition fails because B has only
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+expected losses.</p></div>
+<div><strong>D.</strong> <p>The test’s condition holds because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>20</mn><annotation encoding="application/x-tex">20</annotation></semantics></math>
+total losses allow
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+expected losses per group.</p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> There are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>180</mn><annotation encoding="application/x-tex">180</annotation></semantics></math>
+survivors among
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+seedlings, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">\hat p_c=0.90</annotation></semantics></math>.
+Under the null, the expected numbers of survivors and losses are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+in A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>144</mn><annotation encoding="application/x-tex">144</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math>
+in B. The
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>
+expected losses in A fall below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.
+The student checked the observed counts used for an interval. The test
+requires expected counts based on a common rate.</p>
+</details></li>
+<li><strong>Question 9</strong><p><strong>Ferry cancellations.</strong> Before examining the records, a
+planner asks whether a higher proportion of scheduled departures were
+cancelled last year on the Island route than on the Mainland route. From
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>750</mn><annotation encoding="application/x-tex">750</annotation></semantics></math>
+scheduled Island departures and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">5{,}000</annotation></semantics></math>
+scheduled Mainland departures, the planner selects independent simple
+random samples without replacement. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>75</mn><annotation encoding="application/x-tex">75</annotation></semantics></math>
+sampled Island departures,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+were cancelled. Of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>225</mn><annotation encoding="application/x-tex">225</annotation></semantics></math>
+sampled Mainland departures,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>
+were cancelled.</p>
+<p><strong>(a)</strong> Define both population parameters in context.
+Identify an appropriate test and write the hypotheses using Island minus
+Mainland.</p>
+<p><strong>(b)</strong> Assess the randomization and sampling-fraction
+conditions.</p>
+<p><strong>(c)</strong> Explain why a common rate is used for the
+normality check. Calculate it, find all four expected counts and decide
+whether the conditions are met. Stop before calculating a test
+statistic.</p>
+<p><strong>(d)</strong> One sampled Mainland departure marked as
+cancelled actually sailed. The sample sizes stay the same. Reassess the
+normality condition and explain whether this correction should change
+the alternative hypothesis.</p>
+<details><summary>Show solution</summary><p><strong>(a)</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>I</mi></msub><annotation encoding="application/x-tex">p_I</annotation></semantics></math>
+be the proportion of all scheduled Island departures last year that were
+cancelled, and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>M</mi></msub><annotation encoding="application/x-tex">p_M</annotation></semantics></math>
+be the corresponding proportion for Mainland. Use a two-sample
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>-test
+for a difference between population proportions. The hypotheses are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>I</mi></msub><mo>−</mo><msub><mi>p</mi><mi>M</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0\colon p_I-p_M=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>I</mi></msub><mo>−</mo><msub><mi>p</mi><mi>M</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a\colon p_I-p_M&gt;0</annotation></semantics></math>.</p>
+<p><strong>(b)</strong> The planner took independent simple random
+samples. On Island,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mi>/</mi><mn>750</mn><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">75/750=0.10</annotation></semantics></math>,
+exactly the allowed maximum. On Mainland,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>225</mn><mi>/</mi><mn>5</mn><mo>,</mo><mn>000</mn><mo>=</mo><mn>0.045</mn></mrow><annotation encoding="application/x-tex">225/5{,}000=0.045</annotation></semantics></math>.
+Both sampling fractions are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.10</mn><annotation encoding="application/x-tex">0.10</annotation></semantics></math>.</p>
+<p><strong>(c)</strong> Under the null, both routes have the same
+cancellation proportion, so the combined records estimate that common
+rate. The estimate is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mn>40</mn><mi>/</mi><mn>300</mn><mo>=</mo><mn>2</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">\hat p_c=40/300=2/15</annotation></semantics></math>.
+Island expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>15</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">75(2/15)=10</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>65</mn></mrow><annotation encoding="application/x-tex">75-10=65</annotation></semantics></math>
+departures that sailed. Mainland expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>225</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>15</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">225(2/15)=30</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>225</mn><mo>−</mo><mn>30</mn><mo>=</mo><mn>195</mn></mrow><annotation encoding="application/x-tex">225-30=195</annotation></semantics></math>
+sailings. Every expected count is at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>,
+so the conditions hold.</p>
+<p><strong>(d)</strong> The corrected Mainland count is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>24</mn><annotation encoding="application/x-tex">24</annotation></semantics></math>.
+The common estimate becomes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>39</mn><mi>/</mi><mn>300</mn><mo>=</mo><mn>0.13</mn></mrow><annotation encoding="application/x-tex">39/300=0.13</annotation></semantics></math>.
+Island now expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>75</mn><mo stretchy="false" form="prefix">(</mo><mn>0.13</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>9.75</mn></mrow><annotation encoding="application/x-tex">75(0.13)=9.75</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>65.25</mn><annotation encoding="application/x-tex">65.25</annotation></semantics></math>
+sailings. Mainland expects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>29.25</mn><annotation encoding="application/x-tex">29.25</annotation></semantics></math>
+cancellations and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>195.75</mn><annotation encoding="application/x-tex">195.75</annotation></semantics></math>
+sailings. Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.75</mn><mo>&lt;</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">9.75&lt;10</annotation></semantics></math>,
+the usual normal approximation fails the check. Rounding to a whole
+departure would conceal the failure. The alternative remains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>I</mi></msub><mo>−</mo><msub><mi>p</mi><mi>M</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_I-p_M&gt;0</annotation></semantics></math>
+because the planner specified the direction before examining the
+records.</p>
+<p><strong>Self-check (10 points).</strong> Give 3 for (a), one for both
+parameters in context, one for the two-sample procedure and one for the
+ordered hypotheses. Give 2 for (b), one for the sampling design and one
+for both fractions. Give 3 for (c), one for the common-rate explanation
+and calculation, one for all four counts and one for the justified
+decision. Give 2 for (d), one for the corrected expected count and its
+consequence and one for explaining why the direction stays fixed.</p>
+</details></li>
+</ol></div></noscript></section>
+<details class="lesson-sources">
+<summary>
+Sources
+</summary>
+<p>
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=111">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 106–107. The original audits and map study extend Topic 3.10.
+</p>
+</details>
+<template class="u3-formulae">
+<p><span class="u3-p312num"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math></span> <span class="u3-p312rate"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>11</mn><mn>22</mn></mfrac><mo>≈</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">\frac{11}{22}\approx33</annotation></semantics></math></span> <span class="u3-p312pool"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mfrac><mn>11</mn><mn>22</mn></mfrac><mo>≈</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">\hat p_c=\frac{11}{22}\approx33</annotation></semantics></math></span> <span class="u3-p312exact"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mo>=</mo><mfrac><mn>11</mn><mn>22</mn></mfrac><mo>=</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">\hat p_c=\frac{11}{22}=33</annotation></semantics></math></span> <span class="u3-p312le"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>≤</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">11\le22</annotation></semantics></math></span> <span class="u3-p312gt"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>&gt;</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">11&gt;22</annotation></semantics></math></span> <span class="u3-p312pct"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">11\%</annotation></semantics></math></span> <span class="u3-p312HRnull"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:p_H-p_R=0</annotation></semantics></math></span> <span class="u3-p312HRhigher"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_H-p_R&gt;0</annotation></semantics></math></span> <span class="u3-p312HRlower"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_H-p_R&lt;0</annotation></semantics></math></span> <span class="u3-p312HRdifferent"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>H</mi></msub><mo>−</mo><msub><mi>p</mi><mi>R</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_H-p_R\ne 0</annotation></semantics></math></span> <span class="u3-p312RHnull"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:p_R-p_H=0</annotation></semantics></math></span> <span class="u3-p312RHhigher"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_R-p_H&gt;0</annotation></semantics></math></span> <span class="u3-p312RHlower"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_R-p_H&lt;0</annotation></semantics></math></span> <span class="u3-p312RHdifferent"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>R</mi></msub><mo>−</mo><msub><mi>p</mi><mi>H</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_R-p_H\ne 0</annotation></semantics></math></span> <span class="u3-p312NOnull"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:p_N-p_O=0</annotation></semantics></math></span> <span class="u3-p312NOhigher"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_N-p_O&gt;0</annotation></semantics></math></span> <span class="u3-p312NOlower"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_N-p_O&lt;0</annotation></semantics></math></span> <span class="u3-p312NOdifferent"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>N</mi></msub><mo>−</mo><msub><mi>p</mi><mi>O</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_N-p_O\ne 0</annotation></semantics></math></span> <span class="u3-p312ONnull"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mn>0</mn></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_0:p_O-p_N=0</annotation></semantics></math></span> <span class="u3-p312ONhigher"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_O-p_N&gt;0</annotation></semantics></math></span> <span class="u3-p312ONlower"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_O-p_N&lt;0</annotation></semantics></math></span> <span class="u3-p312ONdifferent"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>a</mi></msub><mo>:</mo><msub><mi>p</mi><mi>O</mi></msub><mo>−</mo><msub><mi>p</mi><mi>N</mi></msub><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H_a:p_O-p_N\ne 0</annotation></semantics></math></span></p>
+</template>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../../Unit%201/Shared/assets/data.js"></script>
+<script src="../../Unit%201/Shared/assets/site.js"></script>
+<script src="../../Unit%201/Topic%201.1/assets/foundations.js"></script>
+<script src="../../Unit%201/Topic%201.3/assets/categorical-tables.js"></script>
+<script src="../../Unit%201/Topic%201.4/assets/categorical-charts.js"></script>
+<script src="../../Unit%201/Shared/assets/foundations-data.js"></script>
+<script src="../../Unit%201/Topic%201.2/assets/variables.js"></script>
+<script src="../../site/assets/navigation.js"></script>
+<script src="../../site/assets/student-presentation.js" defer=""></script>
+<script src="../../Problem%20Bank/assets/catalog.js"></script>
+<script src="../../Problem%20Bank/assets/practice.js"></script>
+<script src="../../Problem%20Bank/assets/original-practice.js"></script>
+<script src="../../Unit%201/Topic%201.7/assets/summary17.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18-math.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19-math.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19.js"></script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/study110.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/study110\.css(?:\?.*)?$/, 'study110.js');
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/sampling111.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/sampling111\.css(?:\?.*)?$/, 'sampling111.js');
+  script.defer = true;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/bias112.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/bias112\.css(?:\?.*)?$/,'bias112.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/experiment113.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/experiment113\.css(?:\?.*)?$/,'experiment113.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>(function(){const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(x=>x.href.includes('/cafe21.css'));if(!css)return;const s=document.createElement('script');s.src=css.href.replace(/cafe21\.css(?:\?.*)?$/,'cafe21.js');s.defer=true;document.body.appendChild(s)})();</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/relative22.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/relative22\.css(?:\?.*)?$/,'relative22.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sim23.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sim23\.css(?:\?.*)?$/,'sim23.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/intro24.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/intro24\.css(?:\?.*)?$/,'intro24.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/disjoint25.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/disjoint25\.css(?:\?.*)?$/,'disjoint25.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/condition26.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/condition26\.css(?:\?.*)?$/,'condition26.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const root=document.querySelector('[data-event27],[data-cards27]');
+ if(!root)return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/event27.css'));
+ if(!css)return;
+ const s=document.createElement('script');
+ s.src=new URL('event27.js',css.href).href;
+ s.defer=true;document.body.appendChild(s);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-random28]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/random28.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('random28.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector("[data-expected29]")) return;
+  const css = Array.from(document.styleSheets).find(sheet => sheet.href && /\/expected29\.css(?:\?.*)?$/.test(sheet.href));
+  if (!css) return;
+  const script = document.createElement("script");
+  script.src = new URL("expected29.js", css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-b210-sim]')) return;
+  const css = Array.from(document.styleSheets).find(s => s.href && s.href.includes('/binomial210.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('binomial210.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('[data-normal211]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/normal211.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('normal211.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ if(!document.querySelector("[data-sampling212]"))return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sampling212.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  const lab = document.querySelector('.u3lab');
+  if (!lab) return;
+  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+  const source = name => styles.find(s => s.href.includes('/' + name + '.css'));
+  const shared = source('sampling3'), original = source('sampling212');
+  if (!shared || !original) return;
+  // Ordered classic scripts work without imports, CDNs or an additional build step.
+  const lesson = {
+    timers: '../../Topic 3.1/assets/estimators31.js',
+    proportions: '../../Topic 3.2/assets/proportions32.js',
+    interval: '../../Topic 3.3/assets/interval33.js',
+    claim: '../../Topic 3.4/assets/claims34.js',
+    setup: '../../Topic 3.5/assets/setup35.js',
+    null: '../../Topic 3.6/assets/pvalues36.js',
+    test: '../../Topic 3.7/assets/test37.js',
+    errors: '../../Topic 3.8/assets/power38.js',
+    difference: '../../Topic 3.9/assets/difference39.js',
+    twointerval: '../../Topic 3.10/assets/interval310.js',
+    claims: '../../Topic 3.11/assets/claims311.js',
+    pooled: '../../Topic 3.12/assets/pooled312.js'
+  }[lab.dataset.lab];
+  if (!lesson) return;
+  for (const url of [new URL('sampling212.js', original.href),
+                     new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = url.href;
+    document.body.append(script);
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lichunubc\.github\.io\/ap_statistics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Topic%203.11/topic-3-11.html" class="pagination-link" aria-label="Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../Unit%204/unit-4.html" class="pagination-link" aria-label="Unit 4: Inference for Quantitative Data: Means">
+        <span class="nav-page-text">Unit 4: Inference for Quantitative Data: Means</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Maple Hill School · Chun Li</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AP Statistics · Interactive course book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
