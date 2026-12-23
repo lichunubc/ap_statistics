@@ -109,6 +109,8 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="Topic%203.6/assets/pvalues36.css">
 <link rel="stylesheet" href="Topic%203.7/assets/test37.css">
 <link rel="stylesheet" href="Topic%203.8/assets/power38.css">
+<link rel="stylesheet" href="Topic%203.9/assets/difference39.css">
+<link rel="stylesheet" href="Topic%203.10/assets/interval310.css">
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -352,6 +354,16 @@ ul.task-list li input[type="checkbox"] {
   <a href="Topic%203.8/topic-3-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.8 Potential Errors When Performing Tests</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="Topic%203.9/topic-3-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="Topic%203.10/topic-3-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -406,7 +418,7 @@ ul.task-list li input[type="checkbox"] {
 
 <p><a href="../index.html">← All units</a></p>
 <div class="chapter-lead">
-<p><strong>How much can one sample tell us?</strong> Return to the visitor centre from <a href="../Unit%202/Topic%202.12/topic-2-12.html#build212">Topic 2.12</a>. A manager wants to know how long visitors wait and how often a wait exceeds six minutes. The same records can answer both questions, but each calls for a different statistic.</p>
+<p><strong>How much can one sample tell us?</strong> Return to the visitor centre from <a href="../Unit%202/Topic%202.12/topic-2-12.html#build212">Topic 2.12</a>. A manager wants to know how long visitors wait and how often a wait exceeds six minutes. The same records can answer both questions, but each calls for a different statistic. Then a second centre joins the study. How precisely can we estimate the gap between their long-wait rates?</p>
 </div>
 <section id="choose-a-topic" class="level2">
 <h2 class="anchored" data-anchor-id="choose-a-topic">Choose a topic</h2>
@@ -450,6 +462,16 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Topic 3.8 Potential Errors When Performing Tests</strong></p>
 <p>Identify which decisions lead to mistakes. Compare two sampling distributions to see how sample size and the significance level affect power.</p>
 <p><a href="Topic%203.8/topic-3-8.html">Open Topic 3.8 →</a></p>
+</div>
+<div class="route-card">
+<p><strong>Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</strong></p>
+<p>Draw a sample from each of two visitor centres. Predict how reversing the comparison or enlarging just one sample will change the distribution of the differences.</p>
+<p><a href="Topic%203.9/topic-3-9.html">Open Topic 3.9 →</a></p>
+</div>
+<div class="route-card">
+<p><strong>Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</strong></p>
+<p>Use two audits to estimate the gap in long-wait rates. Check four observed counts and investigate what determines the width of the interval.</p>
+<p><a href="Topic%203.10/topic-3-10.html">Open Topic 3.10 →</a></p>
 </div>
 </div>
 
@@ -639,7 +661,9 @@ ul.task-list li input[type="checkbox"] {
     setup: '../../Topic 3.5/assets/setup35.js',
     null: '../../Topic 3.6/assets/pvalues36.js',
     test: '../../Topic 3.7/assets/test37.js',
-    errors: '../../Topic 3.8/assets/power38.js'
+    errors: '../../Topic 3.8/assets/power38.js',
+    difference: '../../Topic 3.9/assets/difference39.js',
+    twointerval: '../../Topic 3.10/assets/interval310.js'
   }[lab.dataset.lab];
   if (!lesson) return;
   for (const url of [new URL('sampling212.js', original.href),

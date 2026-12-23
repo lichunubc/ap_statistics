@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.9",
+  "title": "Sampling Distributions for the Difference Between Sample Proportions",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T39-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "3.2"
+      ],
+      "tags": [
+        "order of subtraction",
+        "centre",
+        "percentage points"
+      ],
+      "objectives": [
+        "3.9.A",
+        "3.9.C"
+      ],
+      "essential_knowledge": [
+        "3.9.A.1",
+        "3.9.C.1"
+      ],
+      "prompt": "On route E, $23\\%$ of all bus trips arrive early. On route W, $31\\%$ arrive early. A planner repeatedly draws independent random samples of $150$ trips from E and $100$ from W. For each pair, the planner records $\\hat p_E-\\hat p_W$. What should the average recorded difference approach?",
+      "hint": "Write the two population rates in the order of subtraction. Would changing the number of trips sampled change either rate?",
+      "solution": "**C.** The sample proportions have means $0.23$ and $0.31$. The mean of their difference is $0.23-0.31=-0.08$. Over many pairs of samples, the early-arrival rate for E will average eight percentage points below that for W. The different sample sizes affect the spread.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.08$",
+          "feedback": "This reverses the two routes. The route with the lower rate comes first."
+        },
+        {
+          "label": "B",
+          "text": "$0.27$",
+          "feedback": "This averages the two rates. The statistic subtracts them."
+        },
+        {
+          "label": "C",
+          "text": "$-0.08$"
+        },
+        {
+          "label": "D",
+          "text": "$0.54$",
+          "feedback": "Adding the two population rates answers a different question."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T39-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "2.9",
+        "3.2"
+      ],
+      "tags": [
+        "independent samples",
+        "variance",
+        "standard deviation"
+      ],
+      "objectives": [
+        "3.9.A"
+      ],
+      "essential_knowledge": [
+        "3.9.A.1"
+      ],
+      "prompt": "Two large production lines stamp different patterns on tiles. The proportions stamped with a star are $0.30$ and $0.10$. An inspector makes $100$ independent random draws with replacement from each line’s output. The two samples are independent. Which is closest to the standard deviation of the difference in sample proportions?",
+      "hint": "Find one variance per line. What operation combines those variances when you subtract independent quantities?",
+      "solution": "**A.** For the first line the variance is $0.30(0.70)/100=0.0021$. For the second it is $0.10(0.90)/100=0.0009$. Since the samples are independent, both contribute variation to the difference. Take $\\sqrt{0.0021+0.0009}\\approx0.0548$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0548$"
+        },
+        {
+          "label": "B",
+          "text": "$0.0030$",
+          "feedback": "This is the variance of the difference. Take its square root."
+        },
+        {
+          "label": "C",
+          "text": "$0.0346$",
+          "feedback": "The minus sign changes the centre. Squaring the coefficient of the second proportion gives positive one in the variance."
+        },
+        {
+          "label": "D",
+          "text": "$0.0758$",
+          "feedback": "This adds the two standard deviations. Add the variances first."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T39-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "1.11"
+      ],
+      "tags": [
+        "randomization",
+        "paired responses",
+        "independence"
+      ],
+      "objectives": [
+        "3.9.B"
+      ],
+      "essential_knowledge": [
+        "3.9.B.1",
+        "3.9.B.1.i"
+      ],
+      "prompt": "A theatre surveys a simple random sample of $300$ of its $12{,}000$ subscribers. Each person says whether they would attend a morning show and whether they would attend a late show. Which feature prevents the analyst from assuming the usual independent-samples formula applies to $\\hat p_{\\mathrm{morning}}-\\hat p_{\\mathrm{late}}$?",
+      "hint": "Trace one subscriber’s answers. How many of the two proportions does this person help determine?",
+      "solution": "**D.** Each subscriber supplies both answers. Someone who enjoys live theatre may favour both shows. Another person may have time for only one. The two sample proportions can therefore be related. A random sample of people does not by itself produce two independent samples of responses.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The two sample sizes are equal.",
+          "feedback": "Equal sample sizes are allowed when the two samples are independent."
+        },
+        {
+          "label": "B",
+          "text": "The survey includes more than $10\\%$ of subscribers.",
+          "feedback": "Three hundred of twelve thousand is only two and a half percent."
+        },
+        {
+          "label": "C",
+          "text": "Some subscribers might answer yes to both questions, so the two proportions must sum to $1$.",
+          "feedback": "The questions allow both yes and both no. Their proportions need not sum to one."
+        },
+        {
+          "label": "D",
+          "text": "The two responses are paired within each subscriber."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T39-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "3.2"
+      ],
+      "tags": [
+        "sampling without replacement",
+        "10% condition",
+        "separate populations"
+      ],
+      "objectives": [
+        "3.9.B"
+      ],
+      "essential_knowledge": [
+        "3.9.B.1",
+        "3.9.B.1.i",
+        "3.9.B.1.ii"
+      ],
+      "prompt": "A garden club selects independent simple random samples without replacement from two seed catalogues. It selects $80$ of $800$ entries in A and $60$ of $500$ entries in B. Which assessment of the $10\\%$ condition is correct?",
+      "hint": "Check the sampling fraction in each catalogue separately. A sample of exactly one tenth is allowed.",
+      "solution": "**B.** For A, $80/800=0.10$, which meets the condition at equality. For B, $60/500=0.12$, so the sample is too large for the usual independence approximation under this rule. A sample of at most $50$ entries from B would meet the rule.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Both samples meet it because both were selected at random.",
+          "feedback": "Random selection and the sampling fraction are separate checks."
+        },
+        {
+          "label": "B",
+          "text": "A meets it and B fails it."
+        },
+        {
+          "label": "C",
+          "text": "Both fail it because each sample must be strictly smaller than one tenth of its catalogue.",
+          "feedback": "The rule includes equality. Check the fraction in A again."
+        },
+        {
+          "label": "D",
+          "text": "Both meet it because each sample is smaller than $10\\%$ of the combined $1{,}300$ entries.",
+          "feedback": "Each sample draws from its own catalogue. The total number of entries is the wrong denominator."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T39-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "1.13",
+        "3.2"
+      ],
+      "tags": [
+        "random assignment",
+        "expected failures",
+        "normal approximation"
+      ],
+      "objectives": [
+        "3.9.B"
+      ],
+      "essential_knowledge": [
+        "3.9.B.2",
+        "3.9.B.3"
+      ],
+      "prompt": "A researcher randomly assigns $200$ volunteers to two ways of learning a knot, $100$ per method. For planning, suppose the true success rates are $0.91$ for video and $0.78$ for print. Which assessment of the normal approximation for the difference in sample proportions is correct?",
+      "hint": "Count both successes and failures expected under each rate. How were the methods assigned?",
+      "solution": "**B.** Random assignment addresses the design requirement for this experiment. Under the model, video gives $91$ expected successes and $9$ expected failures. Print gives $78$ and $22$. The normal approximation requires all four expected counts to be at least $10$. The video group falls short on failures.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The approximation is justified because both groups have at least $10$ expected successes.",
+          "feedback": "Expected failures also matter when a success rate is high."
+        },
+        {
+          "label": "B",
+          "text": "Random assignment is adequate, but the video group has too few expected failures."
+        },
+        {
+          "label": "C",
+          "text": "The approximation is justified because the two groups together have $31$ expected failures.",
+          "feedback": "Combining groups can hide a sparse outcome in one group."
+        },
+        {
+          "label": "D",
+          "text": "The only problem is that each group exceeds $10\\%$ of the volunteers.",
+          "feedback": "The ten percent sampling rule is for sampling without replacement from a population. The experiment randomly assigns treatments."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T39-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "2.11",
+        "3.2"
+      ],
+      "tags": [
+        "reversal",
+        "normal probability",
+        "standardization"
+      ],
+      "objectives": [
+        "3.9.A",
+        "3.9.B",
+        "3.9.C"
+      ],
+      "essential_knowledge": [
+        "3.9.A.1",
+        "3.9.B.3",
+        "3.9.C.1"
+      ],
+      "prompt": "In two orchards, $40\\%$ of apples from A and $32\\%$ from B are large. A computer draws independent random samples with replacement, $100$ apples from A and $150$ from B. Using a normal approximation, what is the probability that B has the higher sample proportion of large apples?",
+      "hint": "Define the difference as A minus B. Mark its population mean and the point where the sample ordering reverses.",
+      "solution": "**D.** The expected counts are $40,60$ in A and $48,102$ in B. All meet the large-count rule. For $D=\\hat p_A-\\hat p_B$, the mean is $0.08$. Its variance is $0.40(0.60)/100$ plus $0.32(0.68)/150$, so its standard deviation is about $0.06205$. B leads when $D<0$. Standardizing gives $z\\approx-1.2892$. The left-tail area is about $0.0987$. In roughly one pair of samples in ten, B would appear to lead.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.9013$",
+          "feedback": "That is the approximate area where A leads. Check the direction of the requested reversal."
+        },
+        {
+          "label": "B",
+          "text": "$0.5000$",
+          "feedback": "The sample proportions vary around different population proportions. A tie is away from the centre."
+        },
+        {
+          "label": "C",
+          "text": "$0.1973$",
+          "feedback": "Doubling includes an equally extreme result in the opposite direction. Only a lead for B counts."
+        },
+        {
+          "label": "D",
+          "text": "$0.0987$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T39-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "2.12",
+        "3.2"
+      ],
+      "tags": [
+        "sampling variability",
+        "standard deviation",
+        "percentage points"
+      ],
+      "objectives": [
+        "3.9.C"
+      ],
+      "essential_knowledge": [
+        "3.9.C.1"
+      ],
+      "prompt": "An analyst simulates independent pairs of samples of fixed sizes from two cities. Each time, she subtracts the sample proportion cycling to school in South from the corresponding proportion in North. The sampling distribution has mean $0.06$ and standard deviation $0.045$. What does $0.045$ describe?",
+      "hint": "Identify what one point in the simulated distribution represents. What quantity stays fixed across samples?",
+      "solution": "**A.** Each point represents a difference between two sample proportions. These differences typically vary from their mean of $0.06$ by about $0.045$, or $4.5$ percentage points. The population proportions stay fixed as the two samples change.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The typical distance of the sample difference from the six-percentage-point population gap is about $4.5$ percentage points."
+        },
+        {
+          "label": "B",
+          "text": "The true gap between the two cities changes by about $4.5$ percentage points from sample to sample.",
+          "feedback": "A change of sample changes the statistic. Both population proportions stay fixed."
+        },
+        {
+          "label": "C",
+          "text": "Each city’s sample proportion typically differs from its own population proportion by $4.5$ percentage points.",
+          "feedback": "The standard deviation given is for a difference. Each city contributes its own variability."
+        },
+        {
+          "label": "D",
+          "text": "About $4.5\\%$ of the sample pairs give a negative difference.",
+          "feedback": "A standard deviation measures spread. A probability of a negative difference requires information about the distribution below zero."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T39-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "3.2"
+      ],
+      "tags": [
+        "allocation",
+        "precision",
+        "sampling variability"
+      ],
+      "objectives": [
+        "3.9.A",
+        "3.9.C"
+      ],
+      "essential_knowledge": [
+        "3.9.A.1",
+        "3.9.C.1"
+      ],
+      "prompt": "Half of each of two museums’ members have visited this year. A planner will take independent random samples with replacement to estimate the difference in visit rates. She has budgeted for $100$ draws from A and $400$ draws from B. She receives funding for $100$ more draws. Which allocation gives the smallest standard deviation among those listed?",
+      "hint": "The numerator in each variance is $0.25$. Compare the decrease from adding draws to a small sample with the decrease from adding them to a large sample.",
+      "solution": "**C.** For the three designs the mean difference stays at zero. The variance is $0.25/n_A+0.25/n_B$. Adding all $100$ draws to A gives sizes $200,400$ and a standard deviation of about $0.0433$. Splitting them equally gives $150,450$ and about $0.0471$. Adding them all to B gives $100,500$ and about $0.0548$. Increasing the smaller sample reduces the larger source of variation most.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Put all $100$ in B.",
+          "feedback": "Increasing an already large denominator does relatively little to reduce the variance."
+        },
+        {
+          "label": "B",
+          "text": "Put $50$ in each museum.",
+          "feedback": "Sharing the additional draws equally leaves the final sample sizes farther apart than another option."
+        },
+        {
+          "label": "C",
+          "text": "Put all $100$ in A."
+        },
+        {
+          "label": "D",
+          "text": "All three allocations give the same standard deviation because all use $600$ draws.",
+          "feedback": "The two reciprocals of the sample sizes determine the variance. Their sum depends on the allocation."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T39-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.9",
+      "secondary_topics": [
+        "2.11",
+        "2.12",
+        "3.2"
+      ],
+      "tags": [
+        "repeated sampling",
+        "normal approximation",
+        "upper tail",
+        "design change"
+      ],
+      "objectives": [
+        "3.9.A",
+        "3.9.B",
+        "3.9.C"
+      ],
+      "essential_knowledge": [
+        "3.9.A.1",
+        "3.9.B.1",
+        "3.9.B.1.i",
+        "3.9.B.1.ii",
+        "3.9.B.3",
+        "3.9.C.1"
+      ],
+      "prompt": "**Finding rare recordings.** A music archive has $20{,}000$ concert recordings and $25{,}000$ studio recordings. Catalogue records show that $30\\%$ of the concert recordings and $22\\%$ of the studio recordings include a rare instrument. A curator takes independent simple random samples without replacement of $200$ concert recordings and $250$ studio recordings. Let $D=\\hat p_C-\\hat p_S$ use the sample proportions that include the instrument.\n\n**(a)** Justify the use of an approximately normal model for $D$. Show the numerical checks.\n\n**(b)** Find the mean and approximate standard deviation of $D$. Interpret each in context.\n\n**(c)** Use the normal model to estimate the probability that the concert sample leads the studio sample by at least $15$ percentage points. Interpret this probability.\n\n**(d)** Suppose the curator instead samples $800$ concert and $1{,}000$ studio recordings in the same way. Without calculating a new probability, explain how this changes the probability in part (c).",
+      "hint": "For the event in part (c), compare a gap of $0.15$ with the mean gap. In part (d), track the change in each variance term before taking a square root.",
+      "solution": "**(a)** The samples are independent simple random samples. Each sampling fraction is $1\\%$, below $10\\%$, so treating the observations within each sample as approximately independent is reasonable. Concert recordings have expected counts of $60$ with the instrument and $140$ without. Studio recordings have $55$ with and $195$ without. All four are at least $10$.\n\n**(b)** The mean is $0.30-0.22=0.08$. Over many pairs of such samples, the concert proportion would average eight percentage points above the studio proportion. The variance contributions are $0.30(0.70)/200=0.00105$ and $0.22(0.78)/250=0.0006864$. Their sum gives a standard deviation of $\\sqrt{0.0017364}\\approx0.04167$. Sample gaps typically differ from the population gap by about $4.17$ percentage points.\n\n**(c)** The event is $D\\ge0.15$. Its boundary is about $(0.15-0.08)/0.04167\\approx1.68$ standard deviations above the mean. The upper-tail probability is about $0.0465$. In repeated sampling, roughly $4.65\\%$ of sample pairs would show a concert lead of at least $15$ percentage points.\n\n**(d)** Both sampling fractions become $4\\%$ and the expected counts increase. Quadrupling both sample sizes divides each variance by four, halving the standard deviation. The centre remains $0.08$. The boundary $0.15$ is now twice as many standard deviations above the centre, so the upper-tail probability decreases.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Give 3 for (a), one each for the design, both sampling fractions and all four expected counts. Give 3 for (b), one for each calculation and one for both interpretations. Give 2 for (c), one for the standardized upper tail and one for the contextual probability. Give 2 for (d), one for explaining the change in spread and one for relating it to the fixed centre and smaller upper tail."
+    }
+  ]
+}

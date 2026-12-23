@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions – AP Statistics: Learning from Data</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../Topic%203.10/topic-3-10.html" rel="next">
+<link href="../Topic%203.8/topic-3-8.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+
+<link href="../../site_libs/bootstrap/bootstrap-e53237b84a97d2d9b9e5a54dc68c3644.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../Unit%201/Shared/assets/site.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.1/assets/foundations.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.3/assets/categorical-tables.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.4/assets/categorical-charts.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.2/assets/variables.css">
+<link rel="stylesheet" href="../../site/assets/navigation.css">
+<link rel="stylesheet" href="../../site/assets/student-presentation.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/practice.css">
+<link rel="stylesheet" href="../../Problem%20Bank/assets/original-practice.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.7/assets/summary17.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.8/assets/box18.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.9/assets/compare19.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.10/assets/study110.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.11/assets/sampling111.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.12/assets/bias112.css">
+<link rel="stylesheet" href="../../Unit%201/Topic%201.13/assets/experiment113.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.1/assets/cafe21.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.2/assets/relative22.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.3/assets/sim23.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.4/assets/intro24.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.5/assets/disjoint25.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.6/assets/condition26.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.7/assets/event27.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.8/assets/random28.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.9/assets/expected29.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.10/assets/binomial210.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.11/assets/normal211.css">
+<link rel="stylesheet" href="../../Unit%202/Topic%202.12/assets/sampling212.css">
+<link rel="stylesheet" href="../Shared/assets/sampling3.css">
+<link rel="stylesheet" href="../Topic%203.3/assets/interval33.css">
+<link rel="stylesheet" href="../Topic%203.4/assets/claims34.css">
+<link rel="stylesheet" href="../Topic%203.5/assets/setup35.css">
+<link rel="stylesheet" href="../Topic%203.6/assets/pvalues36.css">
+<link rel="stylesheet" href="../Topic%203.7/assets/test37.css">
+<link rel="stylesheet" href="../Topic%203.8/assets/power38.css">
+<link rel="stylesheet" href="assets/difference39.css">
+<link rel="stylesheet" href="../Topic%203.10/assets/interval310.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-9.html"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../..">Maple Hill School</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%201/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 1: Exploring One-Variable Data and Collecting Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.1/topic-1-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.1 Introducing Statistics: What Can We Learn from Data?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.2/topic-1-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.2 Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.3/topic-1-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.3 Tabular Representation and Summary Statistics for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.4/topic-1-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.4 Graphical Representations for One Categorical Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.5/topic-1-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.5 Graphical Representations for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.6/topic-1-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.6 Descriptions for One Quantitative Variable Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.7/topic-1-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.7 Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.8/topic-1-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.8 Graphical Representations of Summary Statistics for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.9/topic-1-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.9 Comparisons of the Distributions for One Quantitative Variable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.10/topic-1-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.10 The Investigative Question Revisited and Data Collection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.11/topic-1-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.11 Random Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.12/topic-1-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.12 Potential Problems with Sampling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Topic%201.13/topic-1-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 1.13 Experimental Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%201/Shared/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Practice and solutions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../Unit%202/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 2: Probability, Random Variables, and Probability Distributions</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.1/topic-2-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.1 Tabular and Graphical Representations for the Distributions of Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.2/topic-2-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.2 Summary Statistics for Two Categorical Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.3/topic-2-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.3 Estimating Probabilities Using Simulation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.4/topic-2-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.4 Introduction to Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.5/topic-2-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.5 Mutually Exclusive Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.6/topic-2-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.6 Conditional Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.7/topic-2-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.7 Independent Events and Unions of Events</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.8/topic-2-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.8 Introduction to Random Variables and Probability Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.9/topic-2-9.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.9 Parameters of Random Variables</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.10/topic-2-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.10 The Binomial Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.11/topic-2-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.11 The Normal Distribution</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%202/Topic%202.12/topic-2-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 2.12 Sampling Distributions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 3: Inference for Categorical Data: Proportions</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.1/topic-3-1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.1 Estimators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.2/topic-3-2.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.2 Sampling Distributions for Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.3/topic-3-3.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.3 Constructing a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.4/topic-3-4.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.4 Justifying a Claim Based on a Confidence Interval for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.5/topic-3-5.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.5 Setting Up a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.6/topic-3-6.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.6 p-Values</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.7/topic-3-7.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.7 Carrying Out a Test for a Population Proportion</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.8/topic-3-8.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.8 Potential Errors When Performing Tests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="topic-3-9.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Topic%203.10/topic-3-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%204/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 4: Inference for Quantitative Data: Means</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Unit%205/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Unit 5: Regression Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Problem%20Bank/practice.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Problem Bank</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resources.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sources and study resources</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#difference39" id="toc-difference39" class="nav-link active" data-scroll-target="#difference39">Two samples, one difference</a></li>
+  <li><a href="#model39" id="toc-model39" class="nav-link" data-scroll-target="#model39">Why subtract means and add variances?</a></li>
+  <li><a href="#conditions39" id="toc-conditions39" class="nav-link" data-scroll-target="#conditions39">Can we use a normal curve?</a></li>
+  <li><a href="#probability39" id="toc-probability39" class="nav-link" data-scroll-target="#probability39">Worked example · Could the sample reverse the ranking?</a></li>
+  <li><a href="#practice39" id="toc-practice39" class="nav-link" data-scroll-target="#practice39">Practice</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../unit-3.html">Unit 3: Inference for Categorical Data: Proportions</a></li><li class="breadcrumb-item"><a href="topic-3-9.html"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Harbour and Ridge are two visitor centres. A <strong>long wait</strong> lasts more than six minutes. Imagine that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">20\%</annotation></semantics></math> of all Harbour visits and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">12\%</annotation></semantics></math> of all Ridge visits involve a long wait. <strong>Could a random audit put Harbour’s long-wait rate below Ridge’s?</strong></p>
+<section id="difference39" class="level2">
+<h2 class="anchored" data-anchor-id="difference39">Two samples, one difference</h2>
+<p>In <a href="../../Unit%202/Topic%202.12/topic-2-12.html#compare212">Topic 2.12</a>, each sample contributed one mean. In <a href="../Topic%203.2/topic-3-2.html#build32">Topic 3.2</a>, we counted long waits to get one proportion. Now each repetition needs <strong>two independent samples</strong>. Take the Harbour proportion minus the Ridge proportion and record one difference.</p>
+<p>Suppose you see <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math> long waits in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> Harbour visits and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math> Ridge visits. Which centre had the higher <strong>sample rate</strong>? What sign should the difference have?</p>
+<details class="solution">
+<summary>
+Check the order of subtraction
+</summary>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>36</mn><mn>200</mn></mfrac><mo>−</mo><mfrac><mn>30</mn><mn>150</mn></mfrac><mo>=</mo><mn>0.18</mn><mo>−</mo><mn>0.20</mn><mo>=</mo><mi>−</mi><mn>0.02</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{36}{200}-\frac{30}{150}=0.18-0.20=-0.02.
+</annotation></semantics></math></p>
+<p>Harbour had more long waits in its larger sample, yet its sample rate was <strong>two percentage points lower</strong>. A negative difference is possible even though Harbour’s population rate is higher.</p>
+</details>
+<p><strong>Predict first.</strong> Where will the differences cluster? How often will the difference be negative? Try the investigation with the two hypothetical populations. Each draw is random <strong>with replacement</strong>.</p>
+<ol type="1">
+<li>Choose <strong>Draw one</strong>. Reconstruct the difference from the two counts. Add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math> sample pairs and find the share below zero.</li>
+<li>Choose <strong>Reverse order</strong>. What happened to the mean, spread and signs of the differences? Return to Harbour first and <strong>Show model</strong>.</li>
+<li>Increase only Harbour’s sample size to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>. Predict the new centre and spread before adding another <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">2{,}000</annotation></semantics></math> pairs. Then change Ridge’s rate to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.05</mn><annotation encoding="application/x-tex">0.05</annotation></semantics></math>. Which expected count prevents the normal curve from appearing?</li>
+</ol>
+<div class="u3lab interactive" data-lab="difference">
+<div class="u3-live" hidden="">
+  <div class="d39-design">
+    <div><strong>Harbour</strong>
+      <label>Population rate
+        <select data-p1="" aria-label="Harbour population rate">
+          <option value="0.05">0.05</option><option value="0.12">0.12</option>
+          <option value="0.20" selected="">0.20</option><option value="0.50">0.50</option><option value="0.95">0.95</option>
+        </select>
+      </label>
+      <label>Sample size
+        <select data-n1="" aria-label="Harbour sample size">
+          <option>50</option><option>100</option><option>150</option><option selected="">200</option><option>400</option>
+        </select>
+      </label>
+    </div>
+    <div><strong>Ridge</strong>
+      <label>Population rate
+        <select data-p2="" aria-label="Ridge population rate">
+          <option value="0.05">0.05</option><option value="0.12" selected="">0.12</option>
+          <option value="0.20">0.20</option><option value="0.50">0.50</option><option value="0.95">0.95</option>
+        </select>
+      </label>
+      <label>Sample size
+        <select data-n2="" aria-label="Ridge sample size">
+          <option>50</option><option>100</option><option selected="">150</option><option>200</option><option>400</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-add="1">Draw one</button>
+    <button type="button" data-add="2000">Add 2,000</button>
+    <button type="button" data-swap="" aria-pressed="false">Reverse order</button>
+    <button type="button" data-reset="">Reset</button>
+  </div>
+  <div class="u3-status" data-status="" role="status"></div>
+  <div data-latest="" hidden="">
+    <div class="u3-meta"><span>Harbour <span data-x1=""></span></span><span>Ridge <span data-x2=""></span></span></div>
+    <div class="u3-meta"><strong>Latest difference</strong><span data-difference=""></span></div>
+  </div>
+  <div data-plot=""></div>
+  <div class="u3-actions">
+    <button type="button" data-model="" aria-controls="theory39" aria-expanded="false">Show model</button>
+  </div>
+  <div data-theory="" id="theory39" hidden="">
+    <div class="u3-meta"><span data-mu=""></span><span data-sd=""></span></div>
+    <div data-counts="" role="status"></div>
+  </div>
+  <p class="u3-note">A change to a population rate or sample size clears the graph. Reversing the order reuses the same samples. Reset restores the original study.</p>
+</div>
+<div class="u3-paper">
+<p><strong>On paper.</strong> Here are four possible audits. Use the original sample sizes. Plot the four Harbour minus Ridge differences and mark their mean. Reflect the dots across zero. What stayed the same?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Audit</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">C</th>
+<th style="text-align: right;">D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Harbour long waits</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>36</mn><annotation encoding="application/x-tex">36</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>40</mn><annotation encoding="application/x-tex">40</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>42</mn><annotation encoding="application/x-tex">42</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ridge long waits</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>30</mn><annotation encoding="application/x-tex">30</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>The differences are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.02</mn></mrow><annotation encoding="application/x-tex">-0.02</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.09</mn><annotation encoding="application/x-tex">0.09</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.17</mn><annotation encoding="application/x-tex">0.17</annotation></semantics></math>. Their mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>. Reflection changes the mean to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">-0.08</annotation></semantics></math> and preserves the spread.</p>
+</div>
+</div>
+<details class="solution">
+<summary>
+Compare your observations with the model
+</summary>
+<p>The simulated differences should cluster near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>. A small share, roughly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2\%</annotation></semantics></math>, should fall below zero. Reversing the order changes each sign and reflects the graph around zero. Ties remain ties. The standard deviation stays the same.</p>
+<p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math> Harbour visits, the mean is still <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>, but the standard deviation falls from about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0388</mn><annotation encoding="application/x-tex">0.0388</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0332</mn><annotation encoding="application/x-tex">0.0332</annotation></semantics></math>. Adding repetitions alone gives a more stable picture of the same sampling distribution.</p>
+<p>At Ridge’s new rate, we expect only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo stretchy="false" form="prefix">(</mo><mn>0.05</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>7.5</mn></mrow><annotation encoding="application/x-tex">150(0.05)=7.5</annotation></semantics></math> long waits, fewer than ten. The simulation still works. Increase Ridge’s sample size to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math> to bring the expected count to exactly ten.</p>
+</details>
+</section>
+<section id="model39" class="level2">
+<h2 class="anchored" data-anchor-id="model39">Why subtract means and add variances?</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>1</mn></msub><annotation encoding="application/x-tex">p_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mn>2</mn></msub><annotation encoding="application/x-tex">p_2</annotation></semantics></math> be the population proportions of long waits at Harbour and Ridge, respectively. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><annotation encoding="application/x-tex">\hat p_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><annotation encoding="application/x-tex">\hat p_2</annotation></semantics></math> be their sample proportions. The statistic</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">
+D=\hat p_1-\hat p_2
+</annotation></semantics></math></p>
+<p>estimates the population difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">p_1-p_2</annotation></semantics></math>. Its <strong>sampling distribution</strong> describes all possible values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> and their probabilities over repeated samples of the two specified sizes.</p>
+<p>Each sample proportion is unbiased for its own population proportion. Subtracting the two expectations gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><msub><mi>μ</mi><mi>D</mi></msub><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub></mrow></menclose><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\boxed{\mu_D=p_1-p_2}.
+</annotation></semantics></math></p>
+<p>Imagine the Harbour result moves two points above its mean and the Ridge result moves two points below its mean. Both shifts make <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> larger. When the sample proportions are independent, both sources of variation contribute to the spread.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{Var}(D)
+=\operatorname{Var}(\hat p_1)+(-1)^2\operatorname{Var}(\hat p_2).
+</annotation></semantics></math></p>
+<p>For independent observations within and between samples,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><msub><mi>σ</mi><mi>D</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>n</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mrow><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><msub><mi>n</mi><mn>2</mn></msub></mfrac></mrow></msqrt></mrow></menclose><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\boxed{\sigma_D=\sqrt{\frac{p_1(1-p_1)}{n_1}
++\frac{p_2(1-p_2)}{n_2}}}.
+</annotation></semantics></math></p>
+<p><strong>Worked example · Two centres.</strong> For the original settings,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>D</mi></msub><mo>=</mo><mn>0.20</mn><mo>−</mo><mn>0.12</mn><mo>=</mo><mn>0.08</mn><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\mu_D=0.20-0.12=0.08,
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>D</mi></msub><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>0.20</mn><mo stretchy="false" form="prefix">(</mo><mn>0.80</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>200</mn></mfrac><mo>+</mo><mfrac><mrow><mn>0.12</mn><mo stretchy="false" form="prefix">(</mo><mn>0.88</mn><mo stretchy="false" form="postfix">)</mo></mrow><mn>150</mn></mfrac></mrow></msqrt></mrow><annotation encoding="application/x-tex">
+\sigma_D=\sqrt{\frac{0.20(0.80)}{200}+
+\frac{0.12(0.88)}{150}}
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><msqrt><mrow><mn>0.0008</mn><mo>+</mo><mn>0.000704</mn></mrow></msqrt><mo>≈</mo><mn>0.0388</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+=\sqrt{0.0008+0.000704}\approx0.0388.
+</annotation></semantics></math></p>
+<p>Over many such audits, Harbour’s sample long-wait rate will average <strong>eight percentage points higher</strong> than Ridge’s. The sample differences typically vary by about <strong>3.88 percentage points</strong> around that population difference.</p>
+<p><strong>Try it.</strong> To halve the standard deviation, would it be enough to quadruple Harbour’s sample size alone?</p>
+<details class="solution">
+<summary>
+Look at the two contributions separately
+</summary>
+<p>Quadrupling Harbour’s sample size divides the first variance term by four. The second term stays at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.000704</mn><annotation encoding="application/x-tex">0.000704</annotation></semantics></math>. In fact, even an enormous Harbour sample would leave a standard deviation of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>0.000704</mn></msqrt><mo>≈</mo><mn>0.0265</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.000704}\approx0.0265</annotation></semantics></math>, more than half the original spread.</p>
+<p>Quadrupling <strong>both</strong> sample sizes divides the entire variance by four. Taking the square root halves the standard deviation.</p>
+</details>
+</section>
+<section id="conditions39" class="level2">
+<h2 class="anchored" data-anchor-id="conditions39">Can we use a normal curve?</h2>
+<p>Now imagine the centres take independent simple random samples <strong>without replacement</strong> from two visit lists for the same reporting period. Harbour has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">100{,}000</annotation></semantics></math> visits and Ridge has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">60{,}000</annotation></semantics></math>. Keep the two original population rates and sample sizes.</p>
+<p><strong>1. Check how the groups were formed.</strong> Each centre uses a random sample and selects it independently of the other centre. If the same travellers evaluated both centres in matched pairs, we could not assume their two responses were independent.</p>
+<p><strong>2. Check each sampling fraction.</strong> For sampling without replacement, each sample may use at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math> of <strong>its own</strong> population for the usual independence approximation.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>≤</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mo>,</mo><mn>000</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+200\le 0.10(100{,}000)
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo>≤</mo><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>60</mn><mo>,</mo><mn>000</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+150\le 0.10(60{,}000)
+</annotation></semantics></math></p>
+<p>Both pass, so the preceding standard deviation is a good approximation here.</p>
+<p><strong>What changes in an experiment?</strong> If a researcher compares two queue designs, check that the researcher randomly assigns the experimental units to the treatments. A randomized experiment does not require the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math> sampling check. We still need to assess the shape before using a normal curve.</p>
+<p><strong>3. Check four expected counts.</strong> To justify an approximately normal sampling distribution, require at least ten expected successes and ten expected failures <strong>in each group</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Centre</th>
+<th style="text-align: right;">Long waits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">n_i p_i</annotation></semantics></math></th>
+<th style="text-align: right;">Other waits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n_i(1-p_i)</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Harbour</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo stretchy="false" form="prefix">(</mo><mn>0.20</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">200(0.20)=40</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo stretchy="false" form="prefix">(</mo><mn>0.80</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>160</mn></mrow><annotation encoding="application/x-tex">200(0.80)=160</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">150(0.12)=18</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo stretchy="false" form="prefix">(</mo><mn>0.88</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>132</mn></mrow><annotation encoding="application/x-tex">150(0.88)=132</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>All four expected counts reach ten. A normal model for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> is reasonable. The calculation uses the <strong>given population proportions</strong>.</p>
+<details class="solution">
+<summary>
+Could a large group make up for a small group?
+</summary>
+<p>Suppose Ridge sampled only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math> visits. Its expected number of long waits would be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo stretchy="false" form="prefix">(</mo><mn>0.12</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">50(0.12)=6</annotation></semantics></math>. Even if Harbour sampled thousands, Ridge would still fail the expected-count check. The formulas for centre and spread remain useful, but we would hesitate to use a normal tail area.</p>
+</details>
+</section>
+<section id="probability39" class="level2">
+<h2 class="anchored" data-anchor-id="probability39">Worked example · Could the sample reverse the ranking?</h2>
+<p>Use the two original lists and sampling plan above. What is the probability that Harbour’s <strong>sample</strong> long-wait rate is lower than Ridge’s, even though the Harbour <strong>population</strong> rate is higher?</p>
+<p><strong>Translate first.</strong> In Harbour minus Ridge order we want <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&lt;0</annotation></semantics></math>. The condition checks justify a normal approximation centred at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math> with standard deviation approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0388</mn><annotation encoding="application/x-tex">0.0388</annotation></semantics></math>.</p>
+<p><strong>Standardize the boundary.</strong> Using the unrounded standard deviation,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>0</mn><mo>−</mo><mn>0.08</mn></mrow><msqrt><mn>0.001504</mn></msqrt></mfrac><mo>≈</mo><mi>−</mi><mn>2.0628</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+z=\frac{0-0.08}{\sqrt{0.001504}}\approx-2.0628.
+</annotation></semantics></math></p>
+<p><strong>Find the area and interpret it.</strong> For a standard normal variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>&lt;</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Z</mi><mo>&lt;</mo><mi>−</mi><mn>2.0628</mn><mo stretchy="false" form="postfix">)</mo><mo>≈</mo><mn>0.0196</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+P(D&lt;0)\approx P(Z&lt;-2.0628)\approx0.0196.
+</annotation></semantics></math></p>
+<p>The normal model predicts that in about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2\%</annotation></semantics></math> of repeated audits of these sizes, Harbour would have the smaller sample long-wait rate. The underlying rates remain fixed. The simulation uses discrete counts, so its share below zero can differ slightly from the continuous approximation even after many repetitions.</p>
+<p><strong>One last check.</strong> If the report uses Ridge minus Harbour instead, should the answer become about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>98</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">98\%</annotation></semantics></math>?</p>
+<details class="solution">
+<summary>
+Keep the event fixed
+</summary>
+<p>The mean becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">-0.08</annotation></semantics></math>. A lower Harbour sample rate now means the Ridge minus Harbour difference is <strong>positive</strong>. The probability is the right-tail area above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2.0628</mn></mrow><annotation encoding="application/x-tex">z=2.0628</annotation></semantics></math>, still about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0196</mn><annotation encoding="application/x-tex">0.0196</annotation></semantics></math>. Changing the order changes both the sign of the estimate and the direction of the inequality.</p>
+</details>
+<p>What if we know only the two sample counts? In <a href="../Topic%203.10/topic-3-10.html">Topic 3.10</a>, we use the samples to estimate the unknown difference between the two population rates.</p>
+</section>
+<section id="practice39" class="level2">
+<h2 class="anchored" data-anchor-id="practice39">Practice</h2>
+<section class="original-practice" data-original-practice="3.9" data-bank-url="../../Problem%20Bank/original/unit-3/topic-3-9.json">
+<p class="original-loading">Loading practice…</p>
+<template data-practice-rich="" data-bank-revision="1.0">
+<article data-practice-id="MHS-U3-T39-001">
+<div data-field="prompt"><p>On route E,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">23\%</annotation></semantics></math>
+of all bus trips arrive early. On route W,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">31\%</annotation></semantics></math>
+arrive early. A planner repeatedly draws independent random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+trips from E and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+from W. For each pair, the planner records
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>E</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\hat p_E-\hat p_W</annotation></semantics></math>.
+What should the average recorded difference approach?</p></div>
+<div data-field="hint"><p>Write the two population rates in the order of subtraction. Would
+changing the number of trips sampled change either rate?</p></div>
+<div data-field="solution"><p><strong>C.</strong> The sample proportions have means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.23</mn><annotation encoding="application/x-tex">0.23</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.31</mn><annotation encoding="application/x-tex">0.31</annotation></semantics></math>.
+The mean of their difference is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.23</mn><mo>−</mo><mn>0.31</mn><mo>=</mo><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.23-0.31=-0.08</annotation></semantics></math>.
+Over many pairs of samples, the early-arrival rate for E will average
+eight percentage points below that for W. The different sample sizes
+affect the spread.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.27</mn><annotation encoding="application/x-tex">0.27</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">-0.08</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.54</mn><annotation encoding="application/x-tex">0.54</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-002">
+<div data-field="prompt"><p>Two large production lines stamp different patterns on tiles. The
+proportions stamped with a star are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.10</mn><annotation encoding="application/x-tex">0.10</annotation></semantics></math>.
+An inspector makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+independent random draws with replacement from each line’s output. The
+two samples are independent. Which is closest to the standard deviation
+of the difference in sample proportions?</p></div>
+<div data-field="hint"><p>Find one variance per line. What operation combines those variances
+when you subtract independent quantities?</p></div>
+<div data-field="solution"><p><strong>A.</strong> For the first line the variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo stretchy="false" form="prefix">(</mo><mn>0.70</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn><mo>=</mo><mn>0.0021</mn></mrow><annotation encoding="application/x-tex">0.30(0.70)/100=0.0021</annotation></semantics></math>.
+For the second it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0.90</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn><mo>=</mo><mn>0.0009</mn></mrow><annotation encoding="application/x-tex">0.10(0.90)/100=0.0009</annotation></semantics></math>.
+Since the samples are independent, both contribute variation to the
+difference. Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>0.0021</mn><mo>+</mo><mn>0.0009</mn></mrow></msqrt><mo>≈</mo><mn>0.0548</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.0021+0.0009}\approx0.0548</annotation></semantics></math>.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0548</mn><annotation encoding="application/x-tex">0.0548</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0030</mn><annotation encoding="application/x-tex">0.0030</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0346</mn><annotation encoding="application/x-tex">0.0346</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0758</mn><annotation encoding="application/x-tex">0.0758</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-003">
+<div data-field="prompt"><p>A theatre surveys a simple random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>300</mn><annotation encoding="application/x-tex">300</annotation></semantics></math>
+of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">12{,}000</annotation></semantics></math>
+subscribers. Each person says whether they would attend a morning show
+and whether they would attend a late show. Which feature prevents the
+analyst from assuming the usual independent-samples formula applies to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat p_{\mathrm{morning}}-\hat p_{\mathrm{late}}</annotation></semantics></math>?</p></div>
+<div data-field="hint"><p>Trace one subscriber’s answers. How many of the two proportions does
+this person help determine?</p></div>
+<div data-field="solution"><p><strong>D.</strong> Each subscriber supplies both answers. Someone
+who enjoys live theatre may favour both shows. Another person may have
+time for only one. The two sample proportions can therefore be related.
+A random sample of people does not by itself produce two independent
+samples of responses.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The two sample sizes are equal.</p></div>
+<div data-field="option-B"><p>The survey includes more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of subscribers.</p></div>
+<div data-field="option-C"><p>Some subscribers might answer yes to both questions, so the two
+proportions must sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p></div>
+<div data-field="option-D"><p>The two responses are paired within each subscriber.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-004">
+<div data-field="prompt"><p>A garden club selects independent simple random samples without
+replacement from two seed catalogues. It selects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>800</mn><annotation encoding="application/x-tex">800</annotation></semantics></math>
+entries in A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>500</mn><annotation encoding="application/x-tex">500</annotation></semantics></math>
+entries in B. Which assessment of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+condition is correct?</p></div>
+<div data-field="hint"><p>Check the sampling fraction in each catalogue separately. A sample of
+exactly one tenth is allowed.</p></div>
+<div data-field="solution"><p><strong>B.</strong> For A,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi>/</mi><mn>800</mn><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">80/800=0.10</annotation></semantics></math>,
+which meets the condition at equality. For B,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>/</mi><mn>500</mn><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">60/500=0.12</annotation></semantics></math>,
+so the sample is too large for the usual independence approximation
+under this rule. A sample of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>
+entries from B would meet the rule.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>Both samples meet it because both were selected at random.</p></div>
+<div data-field="option-B"><p>A meets it and B fails it.</p></div>
+<div data-field="option-C"><p>Both fail it because each sample must be strictly smaller than one
+tenth of its catalogue.</p></div>
+<div data-field="option-D"><p>Both meet it because each sample is smaller than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of the combined
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">1{,}300</annotation></semantics></math>
+entries.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-005">
+<div data-field="prompt"><p>A researcher randomly assigns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+volunteers to two ways of learning a knot,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+per method. For planning, suppose the true success rates are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.91</mn><annotation encoding="application/x-tex">0.91</annotation></semantics></math>
+for video and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.78</mn><annotation encoding="application/x-tex">0.78</annotation></semantics></math>
+for print. Which assessment of the normal approximation for the
+difference in sample proportions is correct?</p></div>
+<div data-field="hint"><p>Count both successes and failures expected under each rate. How were
+the methods assigned?</p></div>
+<div data-field="solution"><p><strong>B.</strong> Random assignment addresses the design
+requirement for this experiment. Under the model, video gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>91</mn><annotation encoding="application/x-tex">91</annotation></semantics></math>
+expected successes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>
+expected failures. Print gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>78</mn><annotation encoding="application/x-tex">78</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22</mn><annotation encoding="application/x-tex">22</annotation></semantics></math>.
+The normal approximation requires all four expected counts to be at
+least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.
+The video group falls short on failures.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The approximation is justified because both groups have at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+expected successes.</p></div>
+<div data-field="option-B"><p>Random assignment is adequate, but the video group has too few
+expected failures.</p></div>
+<div data-field="option-C"><p>The approximation is justified because the two groups together have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>31</mn><annotation encoding="application/x-tex">31</annotation></semantics></math>
+expected failures.</p></div>
+<div data-field="option-D"><p>The only problem is that each group exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of the volunteers.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-006">
+<div data-field="prompt"><p>In two orchards,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">40\%</annotation></semantics></math>
+of apples from A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">32\%</annotation></semantics></math>
+from B are large. A computer draws independent random samples with
+replacement,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+apples from A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+from B. Using a normal approximation, what is the probability that B has
+the higher sample proportion of large apples?</p></div>
+<div data-field="hint"><p>Define the difference as A minus B. Mark its population mean and the
+point where the sample ordering reverses.</p></div>
+<div data-field="solution"><p><strong>D.</strong> The expected counts are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>,</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">40,60</annotation></semantics></math>
+in A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>,</mo><mn>102</mn></mrow><annotation encoding="application/x-tex">48,102</annotation></semantics></math>
+in B. All meet the large-count rule. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">D=\hat p_A-\hat p_B</annotation></semantics></math>,
+the mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>.
+Its variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.40</mn><mo stretchy="false" form="prefix">(</mo><mn>0.60</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">0.40(0.60)/100</annotation></semantics></math>
+plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.32</mn><mo stretchy="false" form="prefix">(</mo><mn>0.68</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>150</mn></mrow><annotation encoding="application/x-tex">0.32(0.68)/150</annotation></semantics></math>,
+so its standard deviation is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06205</mn><annotation encoding="application/x-tex">0.06205</annotation></semantics></math>.
+B leads when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&lt;0</annotation></semantics></math>.
+Standardizing gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≈</mo><mi>−</mi><mn>1.2892</mn></mrow><annotation encoding="application/x-tex">z\approx-1.2892</annotation></semantics></math>.
+The left-tail area is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0987</mn><annotation encoding="application/x-tex">0.0987</annotation></semantics></math>.
+In roughly one pair of samples in ten, B would appear to lead.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9013</mn><annotation encoding="application/x-tex">0.9013</annotation></semantics></math></p></div>
+<div data-field="option-B"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5000</mn><annotation encoding="application/x-tex">0.5000</annotation></semantics></math></p></div>
+<div data-field="option-C"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1973</mn><annotation encoding="application/x-tex">0.1973</annotation></semantics></math></p></div>
+<div data-field="option-D"><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0987</mn><annotation encoding="application/x-tex">0.0987</annotation></semantics></math></p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-007">
+<div data-field="prompt"><p>An analyst simulates independent pairs of samples of fixed sizes from
+two cities. Each time, she subtracts the sample proportion cycling to
+school in South from the corresponding proportion in North. The sampling
+distribution has mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>
+and standard deviation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.045</mn><annotation encoding="application/x-tex">0.045</annotation></semantics></math>.
+What does
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.045</mn><annotation encoding="application/x-tex">0.045</annotation></semantics></math>
+describe?</p></div>
+<div data-field="hint"><p>Identify what one point in the simulated distribution represents.
+What quantity stays fixed across samples?</p></div>
+<div data-field="solution"><p><strong>A.</strong> Each point represents a difference between two
+sample proportions. These differences typically vary from their mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>
+by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.045</mn><annotation encoding="application/x-tex">0.045</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points. The population proportions stay fixed as the two
+samples change.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>The typical distance of the sample difference from the
+six-percentage-point population gap is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points.</p></div>
+<div data-field="option-B"><p>The true gap between the two cities changes by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points from sample to sample.</p></div>
+<div data-field="option-C"><p>Each city’s sample proportion typically differs from its own
+population proportion by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points.</p></div>
+<div data-field="option-D"><p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4.5\%</annotation></semantics></math>
+of the sample pairs give a negative difference.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-008">
+<div data-field="prompt"><p>Half of each of two museums’ members have visited this year. A
+planner will take independent random samples with replacement to
+estimate the difference in visit rates. She has budgeted for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+draws from A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+draws from B. She receives funding for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+more draws. Which allocation gives the smallest standard deviation among
+those listed?</p></div>
+<div data-field="hint"><p>The numerator in each variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.25</mn><annotation encoding="application/x-tex">0.25</annotation></semantics></math>.
+Compare the decrease from adding draws to a small sample with the
+decrease from adding them to a large sample.</p></div>
+<div data-field="solution"><p><strong>C.</strong> For the three designs the mean difference stays
+at zero. The variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mi>/</mi><msub><mi>n</mi><mi>A</mi></msub><mo>+</mo><mn>0.25</mn><mi>/</mi><msub><mi>n</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">0.25/n_A+0.25/n_B</annotation></semantics></math>.
+Adding all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+draws to A gives sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>,</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">200,400</annotation></semantics></math>
+and a standard deviation of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0433</mn><annotation encoding="application/x-tex">0.0433</annotation></semantics></math>.
+Splitting them equally gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo>,</mo><mn>450</mn></mrow><annotation encoding="application/x-tex">150,450</annotation></semantics></math>
+and about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0471</mn><annotation encoding="application/x-tex">0.0471</annotation></semantics></math>.
+Adding them all to B gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">100,500</annotation></semantics></math>
+and about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0548</mn><annotation encoding="application/x-tex">0.0548</annotation></semantics></math>.
+Increasing the smaller sample reduces the larger source of variation
+most.</p></div>
+<div data-field="rubric"></div>
+<div data-field="option-A"><p>Put all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+in B.</p></div>
+<div data-field="option-B"><p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>
+in each museum.</p></div>
+<div data-field="option-C"><p>Put all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+in A.</p></div>
+<div data-field="option-D"><p>All three allocations give the same standard deviation because all
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>600</mn><annotation encoding="application/x-tex">600</annotation></semantics></math>
+draws.</p></div>
+</article>
+<article data-practice-id="MHS-U3-T39-009">
+<div data-field="prompt"><p><strong>Finding rare recordings.</strong> A music archive has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">20{,}000</annotation></semantics></math>
+concert recordings and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">25{,}000</annotation></semantics></math>
+studio recordings. Catalogue records show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30\%</annotation></semantics></math>
+of the concert recordings and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">22\%</annotation></semantics></math>
+of the studio recordings include a rare instrument. A curator takes
+independent simple random samples without replacement of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+concert recordings and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>250</mn><annotation encoding="application/x-tex">250</annotation></semantics></math>
+studio recordings. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>C</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">D=\hat p_C-\hat p_S</annotation></semantics></math>
+use the sample proportions that include the instrument.</p>
+<p><strong>(a)</strong> Justify the use of an approximately normal model
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Show the numerical checks.</p>
+<p><strong>(b)</strong> Find the mean and approximate standard deviation
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Interpret each in context.</p>
+<p><strong>(c)</strong> Use the normal model to estimate the probability
+that the concert sample leads the studio sample by at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+percentage points. Interpret this probability.</p>
+<p><strong>(d)</strong> Suppose the curator instead samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>800</mn><annotation encoding="application/x-tex">800</annotation></semantics></math>
+concert and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}000</annotation></semantics></math>
+studio recordings in the same way. Without calculating a new
+probability, explain how this changes the probability in part (c).</p></div>
+<div data-field="hint"><p>For the event in part (c), compare a gap of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.15</mn><annotation encoding="application/x-tex">0.15</annotation></semantics></math>
+with the mean gap. In part (d), track the change in each variance term
+before taking a square root.</p></div>
+<div data-field="solution"><p><strong>(a)</strong> The samples are independent simple random
+samples. Each sampling fraction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1\%</annotation></semantics></math>,
+below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>,
+so treating the observations within each sample as approximately
+independent is reasonable. Concert recordings have expected counts of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+with the instrument and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+without. Studio recordings have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>55</mn><annotation encoding="application/x-tex">55</annotation></semantics></math>
+with and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>195</mn><annotation encoding="application/x-tex">195</annotation></semantics></math>
+without. All four are at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.</p>
+<p><strong>(b)</strong> The mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo>−</mo><mn>0.22</mn><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.30-0.22=0.08</annotation></semantics></math>.
+Over many pairs of such samples, the concert proportion would average
+eight percentage points above the studio proportion. The variance
+contributions are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo stretchy="false" form="prefix">(</mo><mn>0.70</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.00105</mn></mrow><annotation encoding="application/x-tex">0.30(0.70)/200=0.00105</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.22</mn><mo stretchy="false" form="prefix">(</mo><mn>0.78</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>250</mn><mo>=</mo><mn>0.0006864</mn></mrow><annotation encoding="application/x-tex">0.22(0.78)/250=0.0006864</annotation></semantics></math>.
+Their sum gives a standard deviation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>0.0017364</mn></msqrt><mo>≈</mo><mn>0.04167</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.0017364}\approx0.04167</annotation></semantics></math>.
+Sample gaps typically differ from the population gap by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.17</mn><annotation encoding="application/x-tex">4.17</annotation></semantics></math>
+percentage points.</p>
+<p><strong>(c)</strong> The event is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">D\ge0.15</annotation></semantics></math>.
+Its boundary is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.15</mn><mo>−</mo><mn>0.08</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.04167</mn><mo>≈</mo><mn>1.68</mn></mrow><annotation encoding="application/x-tex">(0.15-0.08)/0.04167\approx1.68</annotation></semantics></math>
+standard deviations above the mean. The upper-tail probability is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0465</mn><annotation encoding="application/x-tex">0.0465</annotation></semantics></math>.
+In repeated sampling, roughly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.65</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4.65\%</annotation></semantics></math>
+of sample pairs would show a concert lead of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+percentage points.</p>
+<p><strong>(d)</strong> Both sampling fractions become
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4\%</annotation></semantics></math>
+and the expected counts increase. Quadrupling both sample sizes divides
+each variance by four, halving the standard deviation. The centre
+remains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>.
+The boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.15</mn><annotation encoding="application/x-tex">0.15</annotation></semantics></math>
+is now twice as many standard deviations above the centre, so the
+upper-tail probability decreases.</p></div>
+<div data-field="rubric"><p><strong>Self-check (10 points).</strong> Give 3 for (a), one each for
+the design, both sampling fractions and all four expected counts. Give 3
+for (b), one for each calculation and one for both interpretations. Give
+2 for (c), one for the standardized upper tail and one for the
+contextual probability. Give 2 for (d), one for explaining the change in
+spread and one for relating it to the fixed centre and smaller upper
+tail.</p></div>
+</article>
+</template><noscript><div class="original-nojs"><ol>
+<li><strong>Question 1</strong><p>On route E,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>23</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">23\%</annotation></semantics></math>
+of all bus trips arrive early. On route W,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">31\%</annotation></semantics></math>
+arrive early. A planner repeatedly draws independent random samples of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+trips from E and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+from W. For each pair, the planner records
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>E</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>W</mi></msub></mrow><annotation encoding="application/x-tex">\hat p_E-\hat p_W</annotation></semantics></math>.
+What should the average recorded difference approach?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.27</mn><annotation encoding="application/x-tex">0.27</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">-0.08</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.54</mn><annotation encoding="application/x-tex">0.54</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> The sample proportions have means
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.23</mn><annotation encoding="application/x-tex">0.23</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.31</mn><annotation encoding="application/x-tex">0.31</annotation></semantics></math>.
+The mean of their difference is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.23</mn><mo>−</mo><mn>0.31</mn><mo>=</mo><mi>−</mi><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.23-0.31=-0.08</annotation></semantics></math>.
+Over many pairs of samples, the early-arrival rate for E will average
+eight percentage points below that for W. The different sample sizes
+affect the spread.</p>
+</details></li>
+<li><strong>Question 2</strong><p>Two large production lines stamp different patterns on tiles. The
+proportions stamped with a star are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.30</mn><annotation encoding="application/x-tex">0.30</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.10</mn><annotation encoding="application/x-tex">0.10</annotation></semantics></math>.
+An inspector makes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+independent random draws with replacement from each line’s output. The
+two samples are independent. Which is closest to the standard deviation
+of the difference in sample proportions?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0548</mn><annotation encoding="application/x-tex">0.0548</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0030</mn><annotation encoding="application/x-tex">0.0030</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0346</mn><annotation encoding="application/x-tex">0.0346</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0758</mn><annotation encoding="application/x-tex">0.0758</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> For the first line the variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo stretchy="false" form="prefix">(</mo><mn>0.70</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn><mo>=</mo><mn>0.0021</mn></mrow><annotation encoding="application/x-tex">0.30(0.70)/100=0.0021</annotation></semantics></math>.
+For the second it is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.10</mn><mo stretchy="false" form="prefix">(</mo><mn>0.90</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn><mo>=</mo><mn>0.0009</mn></mrow><annotation encoding="application/x-tex">0.10(0.90)/100=0.0009</annotation></semantics></math>.
+Since the samples are independent, both contribute variation to the
+difference. Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>0.0021</mn><mo>+</mo><mn>0.0009</mn></mrow></msqrt><mo>≈</mo><mn>0.0548</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.0021+0.0009}\approx0.0548</annotation></semantics></math>.</p>
+</details></li>
+<li><strong>Question 3</strong><p>A theatre surveys a simple random sample of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>300</mn><annotation encoding="application/x-tex">300</annotation></semantics></math>
+of its
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">12{,}000</annotation></semantics></math>
+subscribers. Each person says whether they would attend a morning show
+and whether they would attend a late show. Which feature prevents the
+analyst from assuming the usual independent-samples formula applies to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\hat p_{\mathrm{morning}}-\hat p_{\mathrm{late}}</annotation></semantics></math>?</p>
+<div><strong>A.</strong> <p>The two sample sizes are equal.</p></div>
+<div><strong>B.</strong> <p>The survey includes more than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of subscribers.</p></div>
+<div><strong>C.</strong> <p>Some subscribers might answer yes to both questions, so the two
+proportions must sum to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</p></div>
+<div><strong>D.</strong> <p>The two responses are paired within each subscriber.</p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> Each subscriber supplies both answers. Someone
+who enjoys live theatre may favour both shows. Another person may have
+time for only one. The two sample proportions can therefore be related.
+A random sample of people does not by itself produce two independent
+samples of responses.</p>
+</details></li>
+<li><strong>Question 4</strong><p>A garden club selects independent simple random samples without
+replacement from two seed catalogues. It selects
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>800</mn><annotation encoding="application/x-tex">800</annotation></semantics></math>
+entries in A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>500</mn><annotation encoding="application/x-tex">500</annotation></semantics></math>
+entries in B. Which assessment of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+condition is correct?</p>
+<div><strong>A.</strong> <p>Both samples meet it because both were selected at random.</p></div>
+<div><strong>B.</strong> <p>A meets it and B fails it.</p></div>
+<div><strong>C.</strong> <p>Both fail it because each sample must be strictly smaller than one
+tenth of its catalogue.</p></div>
+<div><strong>D.</strong> <p>Both meet it because each sample is smaller than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of the combined
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">1{,}300</annotation></semantics></math>
+entries.</p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> For A,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn><mi>/</mi><mn>800</mn><mo>=</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">80/800=0.10</annotation></semantics></math>,
+which meets the condition at equality. For B,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>/</mi><mn>500</mn><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">60/500=0.12</annotation></semantics></math>,
+so the sample is too large for the usual independence approximation
+under this rule. A sample of at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>
+entries from B would meet the rule.</p>
+</details></li>
+<li><strong>Question 5</strong><p>A researcher randomly assigns
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+volunteers to two ways of learning a knot,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+per method. For planning, suppose the true success rates are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.91</mn><annotation encoding="application/x-tex">0.91</annotation></semantics></math>
+for video and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.78</mn><annotation encoding="application/x-tex">0.78</annotation></semantics></math>
+for print. Which assessment of the normal approximation for the
+difference in sample proportions is correct?</p>
+<div><strong>A.</strong> <p>The approximation is justified because both groups have at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>
+expected successes.</p></div>
+<div><strong>B.</strong> <p>Random assignment is adequate, but the video group has too few
+expected failures.</p></div>
+<div><strong>C.</strong> <p>The approximation is justified because the two groups together have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>31</mn><annotation encoding="application/x-tex">31</annotation></semantics></math>
+expected failures.</p></div>
+<div><strong>D.</strong> <p>The only problem is that each group exceeds
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>
+of the volunteers.</p></div>
+<details><summary>Show solution</summary><p><strong>B.</strong> Random assignment addresses the design
+requirement for this experiment. Under the model, video gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>91</mn><annotation encoding="application/x-tex">91</annotation></semantics></math>
+expected successes and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math>
+expected failures. Print gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>78</mn><annotation encoding="application/x-tex">78</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>22</mn><annotation encoding="application/x-tex">22</annotation></semantics></math>.
+The normal approximation requires all four expected counts to be at
+least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.
+The video group falls short on failures.</p>
+</details></li>
+<li><strong>Question 6</strong><p>In two orchards,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">40\%</annotation></semantics></math>
+of apples from A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">32\%</annotation></semantics></math>
+from B are large. A computer draws independent random samples with
+replacement,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+apples from A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>150</mn><annotation encoding="application/x-tex">150</annotation></semantics></math>
+from B. Using a normal approximation, what is the probability that B has
+the higher sample proportion of large apples?</p>
+<div><strong>A.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.9013</mn><annotation encoding="application/x-tex">0.9013</annotation></semantics></math></p></div>
+<div><strong>B.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5000</mn><annotation encoding="application/x-tex">0.5000</annotation></semantics></math></p></div>
+<div><strong>C.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1973</mn><annotation encoding="application/x-tex">0.1973</annotation></semantics></math></p></div>
+<div><strong>D.</strong> <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0987</mn><annotation encoding="application/x-tex">0.0987</annotation></semantics></math></p></div>
+<details><summary>Show solution</summary><p><strong>D.</strong> The expected counts are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>40</mn><mo>,</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">40,60</annotation></semantics></math>
+in A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>,</mo><mn>102</mn></mrow><annotation encoding="application/x-tex">48,102</annotation></semantics></math>
+in B. All meet the large-count rule. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>A</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">D=\hat p_A-\hat p_B</annotation></semantics></math>,
+the mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>.
+Its variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.40</mn><mo stretchy="false" form="prefix">(</mo><mn>0.60</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>100</mn></mrow><annotation encoding="application/x-tex">0.40(0.60)/100</annotation></semantics></math>
+plus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.32</mn><mo stretchy="false" form="prefix">(</mo><mn>0.68</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>150</mn></mrow><annotation encoding="application/x-tex">0.32(0.68)/150</annotation></semantics></math>,
+so its standard deviation is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06205</mn><annotation encoding="application/x-tex">0.06205</annotation></semantics></math>.
+B leads when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&lt;0</annotation></semantics></math>.
+Standardizing gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≈</mo><mi>−</mi><mn>1.2892</mn></mrow><annotation encoding="application/x-tex">z\approx-1.2892</annotation></semantics></math>.
+The left-tail area is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0987</mn><annotation encoding="application/x-tex">0.0987</annotation></semantics></math>.
+In roughly one pair of samples in ten, B would appear to lead.</p>
+</details></li>
+<li><strong>Question 7</strong><p>An analyst simulates independent pairs of samples of fixed sizes from
+two cities. Each time, she subtracts the sample proportion cycling to
+school in South from the corresponding proportion in North. The sampling
+distribution has mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>
+and standard deviation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.045</mn><annotation encoding="application/x-tex">0.045</annotation></semantics></math>.
+What does
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.045</mn><annotation encoding="application/x-tex">0.045</annotation></semantics></math>
+describe?</p>
+<div><strong>A.</strong> <p>The typical distance of the sample difference from the
+six-percentage-point population gap is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points.</p></div>
+<div><strong>B.</strong> <p>The true gap between the two cities changes by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points from sample to sample.</p></div>
+<div><strong>C.</strong> <p>Each city’s sample proportion typically differs from its own
+population proportion by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points.</p></div>
+<div><strong>D.</strong> <p>About
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4.5\%</annotation></semantics></math>
+of the sample pairs give a negative difference.</p></div>
+<details><summary>Show solution</summary><p><strong>A.</strong> Each point represents a difference between two
+sample proportions. These differences typically vary from their mean of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.06</mn><annotation encoding="application/x-tex">0.06</annotation></semantics></math>
+by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.045</mn><annotation encoding="application/x-tex">0.045</annotation></semantics></math>,
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.5</mn><annotation encoding="application/x-tex">4.5</annotation></semantics></math>
+percentage points. The population proportions stay fixed as the two
+samples change.</p>
+</details></li>
+<li><strong>Question 8</strong><p>Half of each of two museums’ members have visited this year. A
+planner will take independent random samples with replacement to
+estimate the difference in visit rates. She has budgeted for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+draws from A and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>400</mn><annotation encoding="application/x-tex">400</annotation></semantics></math>
+draws from B. She receives funding for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+more draws. Which allocation gives the smallest standard deviation among
+those listed?</p>
+<div><strong>A.</strong> <p>Put all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+in B.</p></div>
+<div><strong>B.</strong> <p>Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>50</mn><annotation encoding="application/x-tex">50</annotation></semantics></math>
+in each museum.</p></div>
+<div><strong>C.</strong> <p>Put all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+in A.</p></div>
+<div><strong>D.</strong> <p>All three allocations give the same standard deviation because all
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>600</mn><annotation encoding="application/x-tex">600</annotation></semantics></math>
+draws.</p></div>
+<details><summary>Show solution</summary><p><strong>C.</strong> For the three designs the mean difference stays
+at zero. The variance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mi>/</mi><msub><mi>n</mi><mi>A</mi></msub><mo>+</mo><mn>0.25</mn><mi>/</mi><msub><mi>n</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">0.25/n_A+0.25/n_B</annotation></semantics></math>.
+Adding all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+draws to A gives sizes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mo>,</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">200,400</annotation></semantics></math>
+and a standard deviation of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0433</mn><annotation encoding="application/x-tex">0.0433</annotation></semantics></math>.
+Splitting them equally gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mo>,</mo><mn>450</mn></mrow><annotation encoding="application/x-tex">150,450</annotation></semantics></math>
+and about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0471</mn><annotation encoding="application/x-tex">0.0471</annotation></semantics></math>.
+Adding them all to B gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>,</mo><mn>500</mn></mrow><annotation encoding="application/x-tex">100,500</annotation></semantics></math>
+and about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0548</mn><annotation encoding="application/x-tex">0.0548</annotation></semantics></math>.
+Increasing the smaller sample reduces the larger source of variation
+most.</p>
+</details></li>
+<li><strong>Question 9</strong><p><strong>Finding rare recordings.</strong> A music archive has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">20{,}000</annotation></semantics></math>
+concert recordings and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">25{,}000</annotation></semantics></math>
+studio recordings. Catalogue records show that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">30\%</annotation></semantics></math>
+of the concert recordings and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">22\%</annotation></semantics></math>
+of the studio recordings include a rare instrument. A curator takes
+independent simple random samples without replacement of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>200</mn><annotation encoding="application/x-tex">200</annotation></semantics></math>
+concert recordings and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>250</mn><annotation encoding="application/x-tex">250</annotation></semantics></math>
+studio recordings. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>C</mi></msub><mo>−</mo><msub><mover><mi>p</mi><mo accent="true">̂</mo></mover><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">D=\hat p_C-\hat p_S</annotation></semantics></math>
+use the sample proportions that include the instrument.</p>
+<p><strong>(a)</strong> Justify the use of an approximately normal model
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Show the numerical checks.</p>
+<p><strong>(b)</strong> Find the mean and approximate standard deviation
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>.
+Interpret each in context.</p>
+<p><strong>(c)</strong> Use the normal model to estimate the probability
+that the concert sample leads the studio sample by at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+percentage points. Interpret this probability.</p>
+<p><strong>(d)</strong> Suppose the curator instead samples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>800</mn><annotation encoding="application/x-tex">800</annotation></semantics></math>
+concert and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>000</mn></mrow><annotation encoding="application/x-tex">1{,}000</annotation></semantics></math>
+studio recordings in the same way. Without calculating a new
+probability, explain how this changes the probability in part (c).</p>
+<details><summary>Show solution</summary><p><strong>(a)</strong> The samples are independent simple random
+samples. Each sampling fraction is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1\%</annotation></semantics></math>,
+below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">10\%</annotation></semantics></math>,
+so treating the observations within each sample as approximately
+independent is reasonable. Concert recordings have expected counts of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>60</mn><annotation encoding="application/x-tex">60</annotation></semantics></math>
+with the instrument and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>140</mn><annotation encoding="application/x-tex">140</annotation></semantics></math>
+without. Studio recordings have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>55</mn><annotation encoding="application/x-tex">55</annotation></semantics></math>
+with and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>195</mn><annotation encoding="application/x-tex">195</annotation></semantics></math>
+without. All four are at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>.</p>
+<p><strong>(b)</strong> The mean is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo>−</mo><mn>0.22</mn><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.30-0.22=0.08</annotation></semantics></math>.
+Over many pairs of such samples, the concert proportion would average
+eight percentage points above the studio proportion. The variance
+contributions are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn><mo stretchy="false" form="prefix">(</mo><mn>0.70</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>200</mn><mo>=</mo><mn>0.00105</mn></mrow><annotation encoding="application/x-tex">0.30(0.70)/200=0.00105</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.22</mn><mo stretchy="false" form="prefix">(</mo><mn>0.78</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>250</mn><mo>=</mo><mn>0.0006864</mn></mrow><annotation encoding="application/x-tex">0.22(0.78)/250=0.0006864</annotation></semantics></math>.
+Their sum gives a standard deviation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>0.0017364</mn></msqrt><mo>≈</mo><mn>0.04167</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.0017364}\approx0.04167</annotation></semantics></math>.
+Sample gaps typically differ from the population gap by about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4.17</mn><annotation encoding="application/x-tex">4.17</annotation></semantics></math>
+percentage points.</p>
+<p><strong>(c)</strong> The event is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">D\ge0.15</annotation></semantics></math>.
+Its boundary is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0.15</mn><mo>−</mo><mn>0.08</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>0.04167</mn><mo>≈</mo><mn>1.68</mn></mrow><annotation encoding="application/x-tex">(0.15-0.08)/0.04167\approx1.68</annotation></semantics></math>
+standard deviations above the mean. The upper-tail probability is about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0465</mn><annotation encoding="application/x-tex">0.0465</annotation></semantics></math>.
+In repeated sampling, roughly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.65</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4.65\%</annotation></semantics></math>
+of sample pairs would show a concert lead of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math>
+percentage points.</p>
+<p><strong>(d)</strong> Both sampling fractions become
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">4\%</annotation></semantics></math>
+and the expected counts increase. Quadrupling both sample sizes divides
+each variance by four, halving the standard deviation. The centre
+remains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.08</mn><annotation encoding="application/x-tex">0.08</annotation></semantics></math>.
+The boundary
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.15</mn><annotation encoding="application/x-tex">0.15</annotation></semantics></math>
+is now twice as many standard deviations above the centre, so the
+upper-tail probability decreases.</p>
+<p><strong>Self-check (10 points).</strong> Give 3 for (a), one each for
+the design, both sampling fractions and all four expected counts. Give 3
+for (b), one for each calculation and one for both interpretations. Give
+2 for (c), one for the standardized upper tail and one for the
+contextual probability. Give 2 for (d), one for explaining the change in
+spread and one for relating it to the fixed centre and smaller upper
+tail.</p>
+</details></li>
+</ol></div></noscript></section>
+<details class="lesson-sources">
+<summary>
+Sources
+</summary>
+<p>
+College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=105">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 100–101. The two visitor centres and their audit results are original teaching examples.
+</p>
+</details>
+<template class="u3-formulae">
+<p><span class="u3-d39num"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math></span> <span class="u3-d39neg"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">-11</annotation></semantics></math></span> <span class="u3-d39percent"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">11\%</annotation></semantics></math></span> <span class="u3-d39rate"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>11</mn><mn>22</mn></mfrac><mo>≈</mo><mn>33</mn></mrow><annotation encoding="application/x-tex">\frac{11}{22}\approx33</annotation></semantics></math></span> <span class="u3-d39mu"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>D</mi></msub><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">\mu_D=11</annotation></semantics></math></span> <span class="u3-d39muneg"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>D</mi></msub><mo>=</mo><mi>−</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">\mu_D=-11</annotation></semantics></math></span> <span class="u3-d39sd"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi>D</mi></msub><mo>≈</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">\sigma_D\approx11</annotation></semantics></math></span></p>
+</template>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../../Unit%201/Shared/assets/data.js"></script>
+<script src="../../Unit%201/Shared/assets/site.js"></script>
+<script src="../../Unit%201/Topic%201.1/assets/foundations.js"></script>
+<script src="../../Unit%201/Topic%201.3/assets/categorical-tables.js"></script>
+<script src="../../Unit%201/Topic%201.4/assets/categorical-charts.js"></script>
+<script src="../../Unit%201/Shared/assets/foundations-data.js"></script>
+<script src="../../Unit%201/Topic%201.2/assets/variables.js"></script>
+<script src="../../site/assets/navigation.js"></script>
+<script src="../../site/assets/student-presentation.js" defer=""></script>
+<script src="../../Problem%20Bank/assets/catalog.js"></script>
+<script src="../../Problem%20Bank/assets/practice.js"></script>
+<script src="../../Problem%20Bank/assets/original-practice.js"></script>
+<script src="../../Unit%201/Topic%201.7/assets/summary17.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18-math.js"></script>
+<script src="../../Unit%201/Topic%201.8/assets/box18.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19-math.js"></script>
+<script src="../../Unit%201/Topic%201.9/assets/compare19.js"></script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/study110.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/study110\.css(?:\?.*)?$/, 'study110.js');
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(el => el.href.includes('/sampling111.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = css.href.replace(/sampling111\.css(?:\?.*)?$/, 'sampling111.js');
+  script.defer = true;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/bias112.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/bias112\.css(?:\?.*)?$/,'bias112.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/experiment113.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/experiment113\.css(?:\?.*)?$/,'experiment113.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>(function(){const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(x=>x.href.includes('/cafe21.css'));if(!css)return;const s=document.createElement('script');s.src=css.href.replace(/cafe21\.css(?:\?.*)?$/,'cafe21.js');s.defer=true;document.body.appendChild(s)})();</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/relative22.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/relative22\.css(?:\?.*)?$/,'relative22.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sim23.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sim23\.css(?:\?.*)?$/,'sim23.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/intro24.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/intro24\.css(?:\?.*)?$/,'intro24.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/disjoint25.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/disjoint25\.css(?:\?.*)?$/,'disjoint25.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/condition26.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/condition26\.css(?:\?.*)?$/,'condition26.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ const root=document.querySelector('[data-event27],[data-cards27]');
+ if(!root)return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/event27.css'));
+ if(!css)return;
+ const s=document.createElement('script');
+ s.src=new URL('event27.js',css.href).href;
+ s.defer=true;document.body.appendChild(s);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-random28]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/random28.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('random28.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector("[data-expected29]")) return;
+  const css = Array.from(document.styleSheets).find(sheet => sheet.href && /\/expected29\.css(?:\?.*)?$/.test(sheet.href));
+  if (!css) return;
+  const script = document.createElement("script");
+  script.src = new URL("expected29.js", css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  if (!document.querySelector('[data-b210-sim]')) return;
+  const css = Array.from(document.styleSheets).find(s => s.href && s.href.includes('/binomial210.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('binomial210.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function () {
+  if (!document.querySelector('[data-normal211]')) return;
+  const css = Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
+    .find(link => link.href.includes('/normal211.css'));
+  if (!css) return;
+  const script = document.createElement('script');
+  script.src = new URL('normal211.js', css.href).href;
+  document.body.appendChild(script);
+})();
+</script>
+<script>
+(function(){
+ if(!document.querySelector("[data-sampling212]"))return;
+ const css=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).find(e=>e.href.includes('/sampling212.css'));
+ if(!css)return;
+ const script=document.createElement('script');
+ script.src=css.href.replace(/sampling212\.css(?:\?.*)?$/,'sampling212.js');
+ script.defer=true;document.body.appendChild(script);
+})();
+</script>
+<script>
+(() => {
+  const lab = document.querySelector('.u3lab');
+  if (!lab) return;
+  const styles = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+  const source = name => styles.find(s => s.href.includes('/' + name + '.css'));
+  const shared = source('sampling3'), original = source('sampling212');
+  if (!shared || !original) return;
+  // Ordered classic scripts work without imports, CDNs or an additional build step.
+  const lesson = {
+    timers: '../../Topic 3.1/assets/estimators31.js',
+    proportions: '../../Topic 3.2/assets/proportions32.js',
+    interval: '../../Topic 3.3/assets/interval33.js',
+    claim: '../../Topic 3.4/assets/claims34.js',
+    setup: '../../Topic 3.5/assets/setup35.js',
+    null: '../../Topic 3.6/assets/pvalues36.js',
+    test: '../../Topic 3.7/assets/test37.js',
+    errors: '../../Topic 3.8/assets/power38.js',
+    difference: '../../Topic 3.9/assets/difference39.js',
+    twointerval: '../../Topic 3.10/assets/interval310.js'
+  }[lab.dataset.lab];
+  if (!lesson) return;
+  for (const url of [new URL('sampling212.js', original.href),
+                     new URL('sampling3.js', shared.href), new URL(lesson, shared.href)]) {
+    const script = document.createElement('script');
+    script.async = false;
+    script.src = url.href;
+    document.body.append(script);
+  }
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/lichunubc\.github\.io\/ap_statistics\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Topic%203.8/topic-3-8.html" class="pagination-link" aria-label="Topic 3.8 Potential Errors When Performing Tests">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Topic 3.8 Potential Errors When Performing Tests</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Topic%203.10/topic-3-10.html" class="pagination-link" aria-label="Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions">
+        <span class="nav-page-text"><span class="chapter-title">Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Maple Hill School · Chun Li</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>AP Statistics · Interactive course book</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
