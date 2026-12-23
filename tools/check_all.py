@@ -77,6 +77,10 @@ CHECKS = [
     'Unit 3/Topic 3.10/tests/check_interval310.py',
     'site/tests/check_two_sample_practice.py',
     'site/tests/check_two_sample_browser.py',
+    'Unit 3/Topic 3.11/tests/check_claims311.py',
+    'Unit 3/Topic 3.12/tests/check_pooled312.py',
+    'site/tests/check_claims_setup_practice.py',
+    'site/tests/check_claims_setup_browser.py',
 ]
 
 

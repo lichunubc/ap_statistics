@@ -83,4 +83,18 @@ Use two audits to estimate the gap in long-wait rates. Check four observed count
 
 [Open Topic 3.10 →](<Topic 3.10/topic-3-10.qmd>)
 :::
+::: {.route-card}
+**Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions**
+
+Does a higher long-wait rate justify funding a second desk? Check two claims against the same interval, then simulate repeated audits to investigate confidence.
+
+[Open Topic 3.11 →](<Topic 3.11/topic-3-11.qmd>)
+:::
+::: {.route-card}
+**Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions**
+
+Choose a research question before opening the results. Pool two samples under equal rates and check the four expected counts.
+
+[Open Topic 3.12 →](<Topic 3.12/topic-3-12.qmd>)
+:::
 :::

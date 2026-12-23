@@ -1,8 +1,12 @@
 # AP Statistics course roadmap
 
+## December 22, 2026 — Evaluating claims and planning a two-sample test
+
+Topics 3.11 and 3.12 use the visitor-centre audit to check claims about a gap, investigate confidence through repeated sampling and plan a two-sample test with pooled expected counts. Each chapter includes eight multiple-choice questions and one written investigation with solutions.
+
 ## December 21, 2026 — Comparing two proportions
 
-Topics 3.9 and 3.10 compare long-wait rates at two visitor centres. Students simulate differences of independent sample proportions, then use two new samples to estimate the gap. The lessons include 16 original multiple-choice questions and two written investigations with solutions.
+[Topics 3.9 and 3.10](https://github.com/lichunubc/ap_statistics/actions/runs/51270561562) compare long-wait rates at two visitor centres. Students simulate differences of independent sample proportions, then use two new samples to estimate the gap. The lessons include 16 original multiple-choice questions and two written investigations with solutions.
 
 ## December 21, 2026 — One-proportion tests, errors and power
 

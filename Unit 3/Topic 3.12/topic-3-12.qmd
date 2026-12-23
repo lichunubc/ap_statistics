@@ -1,0 +1,253 @@
+# Topic 3.12 Setting Up a Test for the Difference Between Two Population Proportions
+
+Harbour's manager asks, “Are long waits **more common at Harbour**?” A reporter asks, “Do the two centres **differ**?” They can use the same records. Would the same surprising results count as evidence for both questions?
+
+## Choose the question before opening the audit {#plan312}
+
+A long wait means **more than six minutes**. Return to the two visitor centres from [Topic 3.10](<../Topic 3.10/topic-3-10.qmd#audit310>). Imagine planning that audit before seeing the counts. A study should have one question chosen in advance. Each menu choice represents a separate possible plan.
+
+1. Choose the manager's question. Predict the sign of the difference that would favour the claim. Choose **Swap order**. Explain why the inequality changes while the question stays the same.
+2. **Open results**. Suppose both centres have the same long-wait rate. Should the best estimate of that common rate be halfway between the sample rates or closer to one of them?
+3. Choose **Check the plan**. Compare the two bars with the common rate. Which numbers do you need for the normal approximation?
+4. Try **Ten at each centre** and **Right at the boundary**. In which study can you use a normal model for the test? Look for a reason to change your prediction.
+
+:::: {.u3lab .interactive data-lab="pooled"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Study
+      <select data-study>
+        <option value="audit">Original audit</option>
+        <option value="sparse">Ten at each centre</option>
+        <option value="boundary">Right at the boundary</option>
+        <option value="fraction">Small Ridge file</option>
+        <option value="voluntary">Volunteer reports</option>
+        <option value="maps">Museum maps</option>
+      </select>
+    </label>
+    <label>Research question
+      <select data-question>
+        <option value="greater">Harbour higher?</option>
+        <option value="less">Harbour lower?</option>
+        <option value="different">Different rates?</option>
+      </select>
+    </label>
+  </div>
+  <p data-description></p>
+  <div class="u3-panel p312-plan" data-plan aria-live="polite"></div>
+  <div class="u3-actions">
+    <button type="button" data-open class="primary" aria-controls="observed312" aria-expanded="false">Open results</button>
+    <button type="button" data-swap aria-pressed="false">Swap order</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div data-evidence id="observed312" hidden>
+    <div class="u3-panel">
+      <strong data-outcome></strong>
+      <div data-rates></div>
+      <div class="p312-axis" aria-hidden="true"></div>
+      <p data-prompt class="u3-note"></p>
+      <button type="button" data-check class="primary" aria-expanded="false" aria-controls="pooled312">Check the plan</button>
+    </div>
+    <div data-report id="pooled312" aria-live="polite" hidden>
+      <div class="u3-panel">
+        <div data-pool></div>
+        <table class="compact-table">
+          <caption>Expected counts under equal rates</caption>
+          <thead><tr><th scope="col">Group</th><th scope="col" data-yes>Long</th><th scope="col">Other</th></tr></thead>
+          <tbody data-cells></tbody>
+        </table>
+      </div>
+      <div data-reasons></div>
+      <p class="p312-verdict" data-verdict></p>
+    </div>
+  </div>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Compare two possible studies. In the first, there are $10$ long waits out of $200$ visits at Harbour and $10$ out of $150$ at Ridge. In the second, there are $12$ out of $200$ and $8$ out of $200$, respectively. For each study, divide the total number of long waits by the total number of visits. Use this common rate to predict the number of long waits in each group. Which study has at least ten expected successes and failures at both centres?
+:::
+::::
+
+<details class="solution">
+<summary>What should I notice?</summary>
+
+A higher rate at Harbour means a **positive** Harbour minus Ridge difference or a **negative** Ridge minus Harbour difference. A difference in either direction would answer the reporter's question.
+
+In the original audit, Harbour contributed more visits. Its rate gets more weight in the estimate of the common rate. The two studies with $20$ long waits in total have different sample sizes. In the first, the smaller group expects fewer than ten long waits. In the second, both groups expect exactly ten.
+
+</details>
+
+## Name the populations and fix the order {#parameters312}
+
+Use a **two-sample $z$-test for a difference between population proportions** to investigate a claim about the rates of a binary outcome in two independent groups. If the goal is to estimate how large the difference is, use the [two-sample interval](<../Topic 3.10/topic-3-10.qmd#target310>).
+
+Let $p_H$ be the proportion of **all Harbour visits during the audit period** with a wait over six minutes. Define $p_R$ the same way for **all Ridge visits** during that period. Take Harbour minus Ridge. The parameter is $p_H-p_R$. The sample difference $\hat p_H-\hat p_R$ is the evidence we will collect.
+
+The null hypothesis specifies equal rates, $H_0:p_H=p_R$. In difference form, the same hypothesis is
+
+$$
+H_0:p_H-p_R=0.
+$$
+
+Choose the alternative that matches the research question.
+
+| Question about the long-wait rate | Alternative |
+|:--|:--|
+| Higher at Harbour? | $H_a:p_H-p_R>0$ |
+| Lower at Harbour? | $H_a:p_H-p_R<0$ |
+| Different at the two centres? | $H_a:p_H-p_R\ne 0$ |
+
+**Check your plan.** A study predicts a higher rate at Harbour but the observed difference is negative. Should the analyst switch to a lower-tailed test?
+
+<details class="solution">
+<summary>Explain your choice</summary>
+
+No. A negative difference runs against the original prediction. Changing the direction after seeing the data would let the analyst choose whichever tail favours the observed result. Keep the original plan. Reversing the subtraction order is legitimate if both the sign of the statistic and the inequality change together.
+
+</details>
+
+## Worked example · One rate under the null {#pool312}
+
+The auditors took independent simple random samples without replacement. They found $42$ long waits in $200$ Harbour visits and $18$ in $150$ Ridge visits. Can we use the proposed test?
+
+**Randomization.** Each centre used a random sample, and the selections were independent. If the same people had been measured twice, we would need to account for pairing.
+
+**Sampling fractions.** The files contain $100{,}000$ and $60{,}000$ visits. For sampling without replacement, check the $10\%$ condition separately.
+
+$$
+200\le 0.10(100{,}000),
+$$
+$$
+150\le 0.10(60{,}000).
+$$
+
+Both pass. Observations within each sample can be treated as approximately independent.
+
+**Normal approximation.** Under $H_0$, there is a single unknown long-wait rate. Estimate it by combining the successes and combining the sample sizes. The **pooled proportion** is
+
+$$
+\hat p_c=\frac{x_1+x_2}{n_1+n_2}
+=\frac{n_1\hat p_1+n_2\hat p_2}{n_1+n_2}.
+$$
+
+For these visits,
+
+$$
+\hat p_c=\frac{42+18}{200+150}
+=\frac{60}{350}\approx0.1714.
+$$
+
+A simple average of $0.21$ and $0.12$ would be $0.165$. That gives equal weight to the two centres. Pooling gives equal weight to each sampled visit, so the result lies closer to Harbour's rate.
+
+If both centres share that rate, how many long waits and other visits should each sample contain? Use the unrounded pooled proportion.
+
+For example, Harbour expects $200\hat p_c\approx34.29$ long waits. The rest of its visits have shorter waits, so we expect $200(1-\hat p_c)\approx165.71$ other visits. Repeat with Ridge's sample size.
+
+| Sample | Expected long | Expected other |
+|:--|--:|--:|
+| Harbour | $34.29$ | $165.71$ |
+| Ridge | $25.71$ | $124.29$ |
+
+All four expected counts are at least ten. The data meet the conditions for the proposed two-sample $z$-test. We still need to measure how unusual the observed difference is before reaching a conclusion.
+
+::: {.callout-tip}
+## Which numbers belong in the check?
+
+For a **confidence interval**, use the observed successes and failures in each group. For a **test of equal rates**, use the four expected counts under the null.
+
+$$
+n_1\hat p_c,\quad n_1(1-\hat p_c),
+$$
+$$
+n_2\hat p_c,\quad n_2(1-\hat p_c).
+$$
+
+Keep the observed rates separate when computing the sample difference. Subtracting the pooled rate from itself would erase the evidence.
+:::
+
+## Worked example · The same total, two different decisions {#counts312}
+
+Both studies use independent random samples from the large files above. Each has $20$ long waits altogether. Predict which normal approximations are reasonable.
+
+**Study A.** Harbour has $10$ long waits out of $200$ visits and Ridge has $10$ out of $150$.
+
+<details class="solution">
+<summary>Check the expected counts</summary>
+
+The pooled rate is $20/350$. Harbour expects about $11.43$ long waits and $188.57$ other visits. Ridge expects only $8.57$ long waits and $141.43$ other visits. The pooled count condition fails at Ridge. The interval's observed-count check would pass because the observed counts are $10$, $190$, $10$ and $140$.
+
+</details>
+
+**Study B.** Harbour has $12$ long waits out of $200$ visits and Ridge has $8$ out of $200$.
+
+<details class="solution">
+<summary>Does the eight rule out a test?</summary>
+
+The pooled rate is $20/400=0.05$. Each centre expects $200(0.05)=10$ long waits and $190$ other visits. Exactly ten qualifies. A test of equal rates meets the count condition even though the interval's observed-count check fails at Ridge. These checks answer different questions.
+
+</details>
+
+## Worked example · A randomized experiment {#maps312}
+
+A museum randomly assigns $200$ volunteers to try one of two maps, $100$ per group. Before collecting data, staff predict that the new map makes it more likely that a visitor will find the exit in under two minutes. In the new-map group, $64$ succeed. In the old-map group, $48$ succeed.
+
+**Set up the test.** State the parameters, method and hypotheses. Verify the conditions. Which check changes here?
+
+<details class="solution">
+<summary>Compare your setup with a full response</summary>
+
+Let $p_N$ and $p_O$ be the proportions of people like these volunteers who would find the exit in under two minutes with the new and old maps, respectively. Use a two-sample $z$-test for a difference in population proportions.
+
+$$
+H_0:p_N-p_O=0,\quad H_a:p_N-p_O>0.
+$$
+
+The museum randomly assigned the maps. A randomized experiment does not require the $10\%$ sampling check. The pooled estimate is
+
+$$
+\hat p_c=\frac{64+48}{100+100}=0.56.
+$$
+
+Each group expects $56$ successes and $44$ failures under the null. All four counts reach ten. Random assignment supports a causal comparison for these volunteers. They were not randomly sampled from all museum visitors, which limits generalization.
+
+</details>
+
+## Practice {#practice312}
+
+::: {.original-practice-host data-original-practice="3.12"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=111">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 106–107. The original audits and map study extend Topic 3.10.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-p312num}
+[$\frac{11}{22}\approx33$]{.u3-p312rate}
+[$\hat p_c=\frac{11}{22}\approx33$]{.u3-p312pool}
+[$\hat p_c=\frac{11}{22}=33$]{.u3-p312exact}
+[$11\le22$]{.u3-p312le}
+[$11>22$]{.u3-p312gt}
+[$11\%$]{.u3-p312pct}
+[$H_0:p_H-p_R=0$]{.u3-p312HRnull}
+[$H_a:p_H-p_R>0$]{.u3-p312HRhigher}
+[$H_a:p_H-p_R<0$]{.u3-p312HRlower}
+[$H_a:p_H-p_R\ne 0$]{.u3-p312HRdifferent}
+[$H_0:p_R-p_H=0$]{.u3-p312RHnull}
+[$H_a:p_R-p_H>0$]{.u3-p312RHhigher}
+[$H_a:p_R-p_H<0$]{.u3-p312RHlower}
+[$H_a:p_R-p_H\ne 0$]{.u3-p312RHdifferent}
+[$H_0:p_N-p_O=0$]{.u3-p312NOnull}
+[$H_a:p_N-p_O>0$]{.u3-p312NOhigher}
+[$H_a:p_N-p_O<0$]{.u3-p312NOlower}
+[$H_a:p_N-p_O\ne 0$]{.u3-p312NOdifferent}
+[$H_0:p_O-p_N=0$]{.u3-p312ONnull}
+[$H_a:p_O-p_N>0$]{.u3-p312ONhigher}
+[$H_a:p_O-p_N<0$]{.u3-p312ONlower}
+[$H_a:p_O-p_N\ne 0$]{.u3-p312ONdifferent}
+
+~~~{=html}
+</template>
+~~~

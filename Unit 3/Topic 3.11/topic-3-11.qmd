@@ -1,0 +1,228 @@
+# Topic 3.11 Justifying a Claim Based on a Confidence Interval for the Difference Between Two Population Proportions
+
+Harbour wants funding for a second service desk. The manager says, “Our long-wait rate is higher than Ridge's.” A funding rule requires evidence that the rate is **more than five percentage points higher**.
+
+**Could the same audit support the manager's statement and still fall short of the funding rule?** Sketch a number line and mark the two gaps you would need to check.
+
+## Which claims survive the audit? {#claims311}
+
+In [Topic 3.10](<../Topic 3.10/topic-3-10.qmd#audit310>), the auditors took independent simple random samples of visits. A long wait lasted **more than six minutes**. Harbour had $42$ long waits among $200$ visits. Ridge had $18$ among $150$.
+
+Write $p_H$ and $p_R$ for the proportions of **all visits** during this reporting period with a long wait at Harbour and Ridge, respectively. The observed difference was
+
+$$
+\hat p_H-\hat p_R=0.21-0.12=0.09.
+$$
+
+1. At $95\%$ confidence, locate the entire interval relative to zero. Predict the answer before choosing **Check claim**.
+2. Change the target to $5$ percentage points. Find one value inside the interval that would qualify for funding and another that would not.
+3. Choose **Swap order**. Predict how the inequality must change to describe the same funding rule. Does the evidence change?
+4. Reset, then choose $99\%$ confidence. Which new possibility appears? Try **Different from** with a target of zero.
+
+:::: {.u3lab .interactive data-lab="claims"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <strong>Claim about Harbour minus Ridge</strong>
+  <div class="u3-controls">
+    <label>Comparison
+      <select data-direction>
+        <option value="greater" selected>Greater than</option>
+        <option value="less">Less than</option>
+        <option value="different">Different from</option>
+      </select>
+    </label>
+    <label>Target in points
+      <select data-cut>
+        <option value="0" selected>0</option><option value="2">2</option>
+        <option value="5">5</option><option value="18">18</option>
+      </select>
+    </label>
+    <label>Confidence level
+      <select data-level>
+        <option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option>
+      </select>
+    </label>
+  </div>
+  <div class="u3-panel">
+    <div class="c311-heading" aria-live="polite" aria-atomic="true">
+      <strong data-order></strong>
+      <span data-claim></span>
+    </div>
+    <div data-plot></div>
+    <div class="c311-key"><span>● Estimate</span><span class="c311-refkey">Target</span></div>
+    <div class="c311-heading"><span data-confidence></span><span data-ends></span></div>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-decide>Check claim</button>
+    <button type="button" data-swap aria-pressed="false">Swap order</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div data-feedback class="u3-check" role="status" hidden></div>
+  <p class="u3-note">Each point means one percentage point. Swapping changes how the same claim is written and plotted. The menus keep the original order.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Draw the $95\%$ interval $(0.0132,0.1668)$. Mark $0$ and $0.05$. Reflect the whole drawing across zero, including both marks. Then draw the $99\%$ interval $(-0.0109,0.1909)$ in the original order. Which intervals include zero?
+:::
+::::
+
+<details class="solution">
+<summary>Worked example · What can the manager report?</summary>
+
+The $95\%$ interval $(0.0132,0.1668)$ lies entirely above zero. There is convincing evidence that a larger proportion of Harbour visits than Ridge visits involved a long wait during the reporting period.
+
+For funding, the claim is $p_H-p_R>0.05$. A gap of $0.07$ would qualify and a gap of $0.03$ would fall short. Both are inside the interval. The audit therefore provides **insufficient evidence** that Harbour meets the funding rule, even though the observed gap was nine percentage points.
+
+In Ridge minus Harbour order the interval is $(-0.1668,-0.0132)$. The same claim becomes $p_R-p_H<-0.05$. The target is still inside, so the funding conclusion stays the same.
+
+At $99\%$ confidence, $(-0.0109,0.1909)$ includes zero. At this level we lack convincing evidence of a difference. Equal population rates are one plausible explanation. Unequal rates are also plausible.
+
+</details>
+
+## Whose proportions do the endpoints describe? {#meaning311}
+
+**Interpret the original interval.** We are $95\%$ confident that during the reporting period, the proportion of all visits involving waits longer than six minutes was between $1.32$ and $16.68$ percentage points higher at Harbour than at Ridge.
+
+This statement names the two populations, the outcome, the direction and the units. The sample difference is known. The population difference is fixed but unknown, and our interval could miss it.
+
+**Why percentage points?** Subtracting $12\%$ from $21\%$ gives a gap of **nine percentage points**. A relative increase uses a different calculation, $(0.21-0.12)/0.12=0.75$, or $75\%$. The interval estimates a difference in proportions.
+
+### Use both endpoints
+
+Let $\Delta=p_1-p_2$ and let $L$ and $U$ be the lower and upper confidence limits. For a proposed value $c$, decide which values in the interval would satisfy the claim.
+
+| Claim | When does the interval give convincing evidence? |
+|:--|:--|
+| $\Delta>c$ | The lower limit is above the target, $L>c$. |
+| $\Delta<c$ | The upper limit is below the target, $U<c$. |
+| $\Delta\ne c$ | The target falls outside the interval, on either side. |
+
+If $L\le c\le U$, the data at this confidence level leave $c$ plausible. Including zero does **not** establish equal rates. If the target appears to match an endpoint after rounding, check the unrounded limits.
+
+**Try it.** A colleague reads “Harbour's rate is higher” as “visiting Harbour causes a longer wait.” Is that justified?
+
+<details class="solution">
+<summary>Check the design</summary>
+
+The random samples allow a comparison of the two centres' visits in this period. Visitors were never randomly assigned to a centre. Differences in arrival times or service needs could help explain the gap. Also, the outcome measures how often waits exceed six minutes. It gives no direct estimate of the mean waiting time.
+
+</details>
+
+## What does the confidence level promise? {#coverage311}
+
+Imagine a study in which we can check the answer. Return to the [hypothetical populations from Topic 3.9](<../Topic 3.9/topic-3-9.qmd#difference39>). Harbour's rate is $0.20$ and Ridge's is $0.12$. Every repetition draws independent random samples **with replacement**, $200$ visits from Harbour and $150$ from Ridge.
+
+1. Draw one pair of samples. What would you have to know to decide if its interval succeeded?
+2. Add $100$ pairs. Before revealing the true gap, predict which intervals will miss. Turn on **Show true gap**.
+3. Add $2{,}000$ more pairs. Compare the share of captures with the confidence level. Should they match exactly?
+4. Use the same samples at $90\%$ and $99\%$. Can an interval that captured the gap at $90\%$ miss it when widened to $99\%$?
+
+:::: {.u3lab .interactive data-lab="coverage311"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls u3-options">
+    <label>Confidence level
+      <select data-level>
+        <option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option>
+      </select>
+    </label>
+    <label><input type="checkbox" data-reveal>Show true gap</label>
+  </div>
+  <div class="u3-actions">
+    <button class="primary" type="button" data-add="1">Draw one pair</button>
+    <button type="button" data-add="100">Add 100</button>
+    <button type="button" data-add="2000">Add 2,000</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div data-summary role="status" aria-atomic="true"></div>
+  <div class="u3-panel" data-results hidden>
+    <strong data-heading></strong>
+    <div data-plot></div>
+    <div data-key class="c311-key"></div>
+    <details>
+      <summary>Counts and limits</summary>
+      <div class="u3-freq" tabindex="0" role="region" aria-label="Most recent intervals and long-wait counts">
+        <table class="compact-table">
+          <thead><tr><th scope="col">Long waits<br>H / R</th><th scope="col">Interval</th><th scope="col">Hit?</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+  <p class="u3-note">The graph shows up to 20 recent intervals, newest at the bottom. The summary counts all intervals built. A pair is skipped if any observed count is below ten. Changing the confidence level reuses all sample pairs.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Three pairs of samples produced the following $95\%$ intervals. Mark the fixed population difference on all three and count captures.
+
+| Long waits at Harbour and Ridge | Interval |
+|:--|:--|
+| $42$ and $18$ | $(0.0132,0.1668)$ |
+| $34$ and $24$ | $(-0.0684,0.0884)$ |
+| $30$ and $28$ | $(-0.1163,0.0429)$ |
+:::
+::::
+
+<details class="solution">
+<summary>Which intervals capture the true difference?</summary>
+
+The parameter in the simulation is $0.20-0.12=0.08$. An interval captures it if the interval reaches the fixed line at $0.08$. In the paper example, the first two intervals contain $0.08$. The third ends below $0.08$ and misses.
+
+The second interval contains **both** $0$ and $0.08$. It captured the true difference yet failed to give convincing evidence that the population rates differ. Capturing a parameter and ruling out zero answer separate questions.
+
+For a given sample pair, a higher confidence level increases the margin of error without moving the midpoint. An interval that already captured the difference keeps it. Some misses may become captures.
+
+</details>
+
+**Interpret the confidence level.** If we repeatedly drew independent random samples of these same sizes from the same two populations and constructed intervals by this method, approximately $95\%$ of the $95\%$ intervals would contain the true difference in long-wait proportions.
+
+The simulation reports captures among pairs meeting the four observed-count checks. Random variation, the normal approximation and this screening can all affect the observed share. The $95\%$ describes the procedure's long-run performance. Once we compute one interval, its endpoints and the population gap are fixed. That interval either captured the gap or missed it.
+
+## Worked example · Did the new map help? {#maps311}
+
+In the [museum experiment](<../Topic 3.10/topic-3-10.qmd#experiment310>), volunteers were randomly assigned one of two maps. Success meant finding the exit in under two minutes. The $90\%$ interval for the success proportion using the new map minus that using the old map was $(0.0460,0.2740)$.
+
+**The designer claims the new map helps. The director wants an improvement of more than ten percentage points.** Interpret the interval and evaluate each claim.
+
+<details class="solution">
+<summary>Separate the direction from the size of the improvement</summary>
+
+We are $90\%$ confident that for people like these volunteers, the proportion who would find the exit in under two minutes using the new map is between $4.60$ and $27.40$ percentage points higher than with the old map.
+
+Since $0.0460>0$, the entire interval favours the new map. Random assignment supports a causal conclusion for the participants. But $0.10$ lies inside the interval, so the evidence is insufficient to conclude that the improvement exceeds ten percentage points. The volunteers were not a random sample of all museum visitors, which limits generalization.
+
+</details>
+
+## Practice {#practice311}
+
+::: {.original-practice-host data-original-practice="3.11"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=109">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 104–105. The investigations and questions are original teaching examples.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-c311num}
+[$-11$]{.u3-c311neg}
+[$11\%$]{.u3-c311pct}
+[$(11,\ 22)$]{.u3-c311positive}
+[$(-11,\ 22)$]{.u3-c311mixed}
+[$(-11,\ -22)$]{.u3-c311negative}
+[$p_H-p_R>11$]{.u3-c311greater}
+[$p_H-p_R<11$]{.u3-c311less}
+[$p_H-p_R\ne11$]{.u3-c311different}
+[$p_R-p_H<0$]{.u3-c311greaterzero}
+[$p_R-p_H>0$]{.u3-c311lesszero}
+[$p_R-p_H\ne0$]{.u3-c311differentzero}
+[$p_R-p_H<-11$]{.u3-c311greaterreverse}
+[$p_R-p_H>-11$]{.u3-c311lessreverse}
+[$p_R-p_H\ne-11$]{.u3-c311differentreverse}
+[$p_H-p_R=0.08$]{.u3-c311truth}
+
+~~~{=html}
+</template>
+~~~

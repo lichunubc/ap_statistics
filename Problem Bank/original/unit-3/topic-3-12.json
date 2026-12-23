@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.12",
+  "title": "Setting Up a Test for the Difference Between Two Population Proportions",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T312-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "3.5",
+        "3.10"
+      ],
+      "tags": [
+        "method selection",
+        "parameter",
+        "binary response"
+      ],
+      "objectives": [
+        "3.12.A"
+      ],
+      "essential_knowledge": [
+        "3.12.A.1",
+        "3.12.A.2"
+      ],
+      "prompt": "A music service independently samples accounts from its two large paid plans, Basic and Plus. For each account the service records whether its owner downloaded a playlist last week. The service wants evidence that the proportions differ between plans. Let $p_B$ and $p_P$ be the download proportions for all accounts on the respective plans last week. Assuming conditions are met, which procedure and target fit?",
+      "hint": "Identify both the response for one account and the purpose of the study. Does the service seek a single rate, an estimate of the gap or a test of equality?",
+      "solution": "**A.** Each account has a yes-or-no outcome. The two independent samples provide evidence about $p_B-p_P$, the difference in the proportions of all Basic and Plus accounts whose owners downloaded a playlist last week. The question asks for evidence against equality, so use a two-sample $z$-test for a difference between population proportions.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "A two-sample $z$-test for $p_B-p_P$ with a null difference of $0$."
+        },
+        {
+          "label": "B",
+          "text": "A one-sample $z$-test of whether half of all accounts with downloads are on Basic.",
+          "feedback": "This changes the denominator. The study compares download rates within each plan."
+        },
+        {
+          "label": "C",
+          "text": "A two-sample $z$-test of whether $\\hat p_B-\\hat p_P=0$.",
+          "feedback": "The observed sample difference is known. A statistical hypothesis concerns the unknown population difference."
+        },
+        {
+          "label": "D",
+          "text": "A test for a difference in the mean number of playlists downloaded per account.",
+          "feedback": "The service recorded whether the owner downloaded any playlist. It did not count downloads."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T312-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "3.5",
+        "3.9"
+      ],
+      "tags": [
+        "hypotheses",
+        "one-sided alternative",
+        "order"
+      ],
+      "objectives": [
+        "3.12.A",
+        "3.12.B"
+      ],
+      "essential_knowledge": [
+        "3.12.A.2",
+        "3.12.B.1"
+      ],
+      "prompt": "Before any records are sampled, a manufacturer asks whether the proportion of cracked tiles is lower at the new plant than at the old plant. Let $p_O$ and $p_N$ denote the proportions of all tiles made last month that were cracked at the old and new plants, respectively. The analyst writes $H_0\\colon p_O-p_N=0$. Which alternative matches the question in that order?",
+      "hint": "Try an example with a smaller cracking rate at the new plant. What sign does old minus new have?",
+      "solution": "**D.** The claim says $p_N<p_O$. Subtracting $p_N$ from both sides gives $0<p_O-p_N$. For example, if the old rate were $0.06$ and the new rate $0.04$, old minus new would be $0.02$. The alternative is $H_a\\colon p_O-p_N>0$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$H_a\\colon p_O-p_N<0$",
+          "feedback": "A negative old-minus-new difference puts the old plant’s cracking rate below the new plant’s rate."
+        },
+        {
+          "label": "B",
+          "text": "$H_a\\colon p_O-p_N\\ne0$",
+          "feedback": "This would include a higher cracking rate at the new plant. The question specifies a direction."
+        },
+        {
+          "label": "C",
+          "text": "$H_a\\colon \\hat p_O-\\hat p_N>0$",
+          "feedback": "Hypotheses describe population rates. The hats indicate sample rates."
+        },
+        {
+          "label": "D",
+          "text": "$H_a\\colon p_O-p_N>0$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T312-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "3.5",
+        "3.6"
+      ],
+      "tags": [
+        "two-sided alternative",
+        "planning",
+        "hypotheses"
+      ],
+      "objectives": [
+        "3.12.A",
+        "3.12.B"
+      ],
+      "essential_knowledge": [
+        "3.12.A.2",
+        "3.12.B.1"
+      ],
+      "prompt": "A publisher plans to check whether the proportions of pages containing a colour image differ in two large textbook series. Let $p_A$ and $p_B$ denote those proportions among all pages of series A and series B. Independent random samples give $\\hat p_A=0.38$ and $\\hat p_B=0.44$. Which hypotheses match the original research question?",
+      "hint": "Would the publisher have been interested in a difference in the opposite direction?",
+      "solution": "**B.** Equality of the page proportions is $H_0\\colon p_A=p_B$. The publisher asked about a difference in either direction, so $H_a\\colon p_A\\ne p_B$. The observed gap $0.38-0.44=-0.06$ does not justify changing the question after inspecting the samples.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$H_0\\colon p_A=p_B$ and $H_a\\colon p_A<p_B$",
+          "feedback": "The observed difference is negative, but a positive difference also would have addressed the question posed before sampling."
+        },
+        {
+          "label": "B",
+          "text": "$H_0\\colon p_A=p_B$ and $H_a\\colon p_A\\ne p_B$"
+        },
+        {
+          "label": "C",
+          "text": "$H_0\\colon p_A-p_B=-0.06$ and $H_a\\colon p_A-p_B\\ne-0.06$",
+          "feedback": "The observed gap is the result of sampling. The no-difference benchmark is zero."
+        },
+        {
+          "label": "D",
+          "text": "$H_0\\colon p_A\\ne p_B$ and $H_a\\colon p_A=p_B$",
+          "feedback": "The null for this procedure expresses a common population proportion."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T312-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "1.13",
+        "3.9"
+      ],
+      "tags": [
+        "paired responses",
+        "independence",
+        "randomization"
+      ],
+      "objectives": [
+        "3.12.A",
+        "3.12.C"
+      ],
+      "essential_knowledge": [
+        "3.12.A.1",
+        "3.12.C.1",
+        "3.12.C.1.i"
+      ],
+      "prompt": "Each of $180$ randomly selected musicians tries two microphone settings in random order. After each trial the musician reports whether the recording sounds clear. A technician proposes the usual two-sample $z$-test to compare the proportions reporting clear sound. Even if all expected counts are large, what issue remains?",
+      "hint": "Count the number of distinct musicians and the number of responses. Who supplied the two ratings?",
+      "solution": "**C.** Every musician contributes one response under each setting. A musician’s listening preferences could affect both answers. Random order helps control order effects, but the $360$ responses come in $180$ matched pairs. The usual two-sample $z$-test for independent groups does not account for this dependence.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Equal sample sizes prevent a two-sample comparison.",
+          "feedback": "Independent groups may have equal sizes. The source of the responses matters here."
+        },
+        {
+          "label": "B",
+          "text": "A yes-or-no rating must be replaced by a numerical score to compare proportions.",
+          "feedback": "A binary rating is exactly the kind of response that defines a proportion."
+        },
+        {
+          "label": "C",
+          "text": "The same musicians rate both settings, so the two sets of responses are paired."
+        },
+        {
+          "label": "D",
+          "text": "Randomizing the order guarantees independent groups, so there is no issue.",
+          "feedback": "Randomizing the sequence keeps both responses from each person together."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T312-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "3.5",
+        "3.10"
+      ],
+      "tags": [
+        "pooled proportion",
+        "unequal sample sizes",
+        "null model"
+      ],
+      "objectives": [
+        "3.12.B",
+        "3.12.C"
+      ],
+      "essential_knowledge": [
+        "3.12.B.1",
+        "3.12.C.1",
+        "3.12.C.1.iii"
+      ],
+      "prompt": "Two large cinemas independently sample ticket sales. At the first, $12$ of $80$ tickets were bought at the door. At the second, $48$ of $320$ were bought at the door. The second cinema discovers that $16$ additional sales **already in its sample** were actually door purchases. For a test of equal population proportions, what pooled estimate should the analyst use after the correction?",
+      "hint": "Decide which numerator changes and whether any tickets have been added to the sample.",
+      "solution": "**D.** The corrected count at the second cinema is $48+16=64$. Its sample size stays at $320$. Under equal population proportions, estimate one common rate using all $12+64=76$ door purchases across $80+320=400$ ticket sales. Thus $\\hat p_c=76/400=0.19$. The larger sample contributes more tickets to that rate.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.150$",
+          "feedback": "This was the common rate before the second cinema corrected its count."
+        },
+        {
+          "label": "B",
+          "text": "$0.175$",
+          "feedback": "The arithmetic mean of the two corrected rates gives equal weight to cinemas of unequal sample sizes."
+        },
+        {
+          "label": "C",
+          "text": "$76/416$",
+          "feedback": "The reclassified tickets were already counted in the second sample. Its denominator stays the same."
+        },
+        {
+          "label": "D",
+          "text": "$0.190$"
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T312-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "1.13",
+        "3.10"
+      ],
+      "tags": [
+        "random assignment",
+        "observed counts",
+        "pooled expected counts"
+      ],
+      "objectives": [
+        "3.12.C"
+      ],
+      "essential_knowledge": [
+        "3.12.C.1",
+        "3.12.C.1.i",
+        "3.12.C.1.ii",
+        "3.12.C.1.iii"
+      ],
+      "prompt": "A conductor randomly assigns $200$ volunteers to practise a rhythm using one of two recordings. In the first group, $8$ of $60$ reproduce it correctly. In the second, $32$ of $140$ do. Which assessment of the conditions for a two-sample $z$-test of equal success proportions is correct?",
+      "hint": "Compute one success rate under the null. Use each group size to predict its number of successes and failures.",
+      "solution": "**C.** Random assignment meets the design condition. A randomized experiment does not require a sampling-fraction check. The combined estimate is $\\hat p_c=40/200=0.20$. The first group has $60(0.20)=12$ expected successes and $48$ expected failures. The second has $140(0.20)=28$ and $112$. All four reach $10$, even though the first group observed only $8$ successes.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The normality check fails because $8$ observed successes is less than $10$.",
+          "feedback": "Use counts expected under the common null rate for this test. The interval procedure uses observed counts."
+        },
+        {
+          "label": "B",
+          "text": "A population of at least $2{,}000$ volunteers must be identified before the test can proceed.",
+          "feedback": "The groups come from random assignment in an experiment. The sampling-fraction condition concerns sampling without replacement."
+        },
+        {
+          "label": "C",
+          "text": "Random assignment meets the design condition, and all four counts expected under the null are at least $10$."
+        },
+        {
+          "label": "D",
+          "text": "The test requires equal group sizes so that each group expects $20$ successes.",
+          "feedback": "A common rate can produce different expected counts in groups of different sizes."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T312-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "1.11",
+        "3.9"
+      ],
+      "tags": [
+        "sampling fractions",
+        "independent samples",
+        "10% condition"
+      ],
+      "objectives": [
+        "3.12.C"
+      ],
+      "essential_knowledge": [
+        "3.12.C.1",
+        "3.12.C.1.i",
+        "3.12.C.1.ii",
+        "3.12.C.1.iii"
+      ],
+      "prompt": "Two print shops independently select simple random samples without replacement from yesterday’s orders. Shop A samples $100$ of $1{,}000$ orders, of which $30$ used recycled paper. Shop B samples $140$ of $1{,}300$ orders, of which $42$ used recycled paper. Which check prevents the usual two-sample $z$-test for a difference in the proportions using recycled paper?",
+      "hint": "Find the largest permitted sample from each order list separately. Check whether equality with the limit is allowed.",
+      "solution": "**B.** Each sample is random and the shops sampled independently. The limits are $0.10(1{,}000)=100$ and $0.10(1{,}300)=130$. A meets its limit exactly, while B exceeds its limit by $10$. The pooled rate is $72/240=0.30$, giving expected counts $30$, $70$, $42$ and $98$. Only the sampling fraction at B causes difficulty.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Only A fails because its sample is exactly $10\\%$ of its orders.",
+          "feedback": "The rule permits equality. Check the size of B’s sample against its own limit."
+        },
+        {
+          "label": "B",
+          "text": "Only B fails because $140$ exceeds $10\\%$ of its orders."
+        },
+        {
+          "label": "C",
+          "text": "The normality check fails because both observed proportions are the same.",
+          "feedback": "The normality check concerns the four expected counts. Equal observed proportions are possible under the null."
+        },
+        {
+          "label": "D",
+          "text": "Neither shop fails because both samples are random.",
+          "feedback": "Random selection alone does not address the size of a sample drawn without replacement."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T312-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "3.9",
+        "3.10"
+      ],
+      "tags": [
+        "expected failures",
+        "pooled proportion",
+        "interval versus test"
+      ],
+      "objectives": [
+        "3.12.C"
+      ],
+      "essential_knowledge": [
+        "3.12.C.1",
+        "3.12.C.1.iii"
+      ],
+      "prompt": "A nursery randomly assigns independent seedlings to two treatments. Under A, $30$ of $40$ survive. Under B, $150$ of $160$ survive. A student says the usual two-sample $z$-test of equal survival rates must meet the normality condition because each group has at least $10$ observed survivors and $10$ observed losses. Which response is correct?",
+      "hint": "Use the combined proportion of losses to predict how many seedlings the smaller group would lose under equal survival rates.",
+      "solution": "**A.** There are $180$ survivors among $200$ seedlings, so $\\hat p_c=0.90$. Under the null, the expected numbers of survivors and losses are $36$ and $4$ in A and $144$ and $16$ in B. The $4$ expected losses in A fall below $10$. The student checked the observed counts used for an interval. The test requires expected counts based on a common rate.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The test’s condition fails because A has only $4$ expected losses."
+        },
+        {
+          "label": "B",
+          "text": "The test’s condition holds because each group has exactly $10$ observed losses.",
+          "feedback": "The observed counts are relevant for an interval, but the test checks expected counts under equality."
+        },
+        {
+          "label": "C",
+          "text": "The test’s condition fails because B has only $4$ expected losses.",
+          "feedback": "B is the larger group. Apply the pooled loss rate to its own group size."
+        },
+        {
+          "label": "D",
+          "text": "The test’s condition holds because $20$ total losses allow $10$ expected losses per group.",
+          "feedback": "Under a common rate, expected losses are proportional to group size. The groups have unequal sizes."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T312-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.12",
+      "secondary_topics": [
+        "3.5",
+        "3.10"
+      ],
+      "tags": [
+        "parameters",
+        "one-sided alternative",
+        "pooled counts",
+        "boundary"
+      ],
+      "objectives": [
+        "3.12.A",
+        "3.12.B",
+        "3.12.C"
+      ],
+      "essential_knowledge": [
+        "3.12.A.1",
+        "3.12.A.2",
+        "3.12.B.1",
+        "3.12.C.1",
+        "3.12.C.1.i",
+        "3.12.C.1.ii",
+        "3.12.C.1.iii"
+      ],
+      "prompt": "**Ferry cancellations.** Before examining the records, a planner asks whether a higher proportion of scheduled departures were cancelled last year on the Island route than on the Mainland route. From $750$ scheduled Island departures and $5{,}000$ scheduled Mainland departures, the planner selects independent simple random samples without replacement. Of $75$ sampled Island departures, $15$ were cancelled. Of $225$ sampled Mainland departures, $25$ were cancelled.\n\n**(a)** Define both population parameters in context. Identify an appropriate test and write the hypotheses using Island minus Mainland.\n\n**(b)** Assess the randomization and sampling-fraction conditions.\n\n**(c)** Explain why a common rate is used for the normality check. Calculate it, find all four expected counts and decide whether the conditions are met. Stop before calculating a test statistic.\n\n**(d)** One sampled Mainland departure marked as cancelled actually sailed. The sample sizes stay the same. Reassess the normality condition and explain whether this correction should change the alternative hypothesis.",
+      "hint": "Pooling combines the counts from both samples. Keep the fraction exact until you compare the smallest expected count with the cutoff.",
+      "solution": "**(a)** Let $p_I$ be the proportion of all scheduled Island departures last year that were cancelled, and let $p_M$ be the corresponding proportion for Mainland. Use a two-sample $z$-test for a difference between population proportions. The hypotheses are $H_0\\colon p_I-p_M=0$ and $H_a\\colon p_I-p_M>0$.\n\n**(b)** The planner took independent simple random samples. On Island, $75/750=0.10$, exactly the allowed maximum. On Mainland, $225/5{,}000=0.045$. Both sampling fractions are at most $0.10$.\n\n**(c)** Under the null, both routes have the same cancellation proportion, so the combined records estimate that common rate. The estimate is $\\hat p_c=40/300=2/15$. Island expects $75(2/15)=10$ cancellations and $75-10=65$ departures that sailed. Mainland expects $225(2/15)=30$ cancellations and $225-30=195$ sailings. Every expected count is at least $10$, so the conditions hold.\n\n**(d)** The corrected Mainland count is $24$. The common estimate becomes $39/300=0.13$. Island now expects $75(0.13)=9.75$ cancellations and $65.25$ sailings. Mainland expects $29.25$ cancellations and $195.75$ sailings. Because $9.75<10$, the usual normal approximation fails the check. Rounding to a whole departure would conceal the failure. The alternative remains $p_I-p_M>0$ because the planner specified the direction before examining the records.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Give 3 for (a), one for both parameters in context, one for the two-sample procedure and one for the ordered hypotheses. Give 2 for (b), one for the sampling design and one for both fractions. Give 3 for (c), one for the common-rate explanation and calculation, one for all four counts and one for the justified decision. Give 2 for (d), one for the corrected expected count and its consequence and one for explaining why the direction stays fixed."
+    }
+  ]
+}
