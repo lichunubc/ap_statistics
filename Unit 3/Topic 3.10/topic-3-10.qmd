@@ -1,0 +1,233 @@
+# Topic 3.10 Constructing a Confidence Interval for the Difference Between Two Population Proportions
+
+Harbour recorded $42$ long waits in its audit. Ridge recorded $18$. A manager subtracts the two counts and reports a gap of $24$ visits. A colleague objects that Harbour checked more visits.
+
+**How would you compare the centres fairly?** Decide which two numbers you would divide at each centre. Then predict how much the resulting difference might vary from one pair of samples to the next.
+
+## How wide should the interval be? {#audit310}
+
+A long wait lasts **more than six minutes**. For this reporting period, auditors independently selected a simple random sample of visits without replacement at each centre.
+
+| Centre | All visits | Sampled | Long waits |
+|:--|--:|--:|--:|
+| Harbour | $100{,}000$ | $200$ | $42$ |
+| Ridge | $60{,}000$ | $150$ | $18$ |
+
+The rates $0.20$ and $0.12$ in [Topic 3.9](<../Topic 3.9/topic-3-9.qmd#difference39>) were hypothetical model inputs. Both population rates in this audit are **unknown**. Even a sample proportion that matches a model input is still an estimate.
+
+1. Start with **Harbour minus Ridge**. Calculate the difference in sample proportions. Check your answer against the dot, then choose **Build interval**.
+2. Predict what will happen to the dot and the endpoints when you **Swap order**. Try it twice.
+3. Change the confidence level to $99\%$. Which part of the interval changes? Return to $95\%$ and choose **Double both samples**. Does the margin of error fall by half?
+4. Try the remaining studies. In each case, identify what prevents the team from using this procedure.
+
+:::: {.u3lab .interactive data-lab="twointerval"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="u3-controls">
+    <label>Study
+      <select data-design>
+        <option value="audit">Original audit</option>
+        <option value="double">Double both samples</option>
+        <option value="voluntary">Volunteer reports</option>
+        <option value="fraction">Small Ridge file</option>
+        <option value="sparse">Few long waits</option>
+      </select>
+    </label>
+    <label>Confidence level
+      <select data-level>
+        <option value="90">90%</option>
+        <option value="95" selected>95%</option>
+        <option value="99">99%</option>
+      </select>
+    </label>
+  </div>
+  <p data-description></p>
+  <div class="i310-groups" data-samples></div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-build aria-expanded="false" aria-controls="work310">Build interval</button>
+    <button type="button" data-swap aria-pressed="false">Swap order</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div class="u3-panel i310-plot">
+    <div class="i310-label" aria-live="polite" aria-atomic="true"><strong data-order></strong> <span data-estimate></span></div>
+    <div class="i310-scale" aria-hidden="true">
+      <div class="i310-zero"></div>
+      <div class="i310-line"></div>
+      <div class="i310-range" data-range hidden></div>
+      <div class="i310-dot" data-dot></div>
+      <div class="i310-axis"></div>
+    </div>
+    <div class="i310-caption">Difference in proportions</div>
+    <div id="work310" aria-live="polite" aria-atomic="true">
+      <div data-checks hidden></div>
+      <div data-result hidden>
+        <div class="i310-stats">
+          <span data-se></span>
+          <span data-critical></span>
+          <span data-margin></span>
+        </div>
+        <div class="i310-label"><strong data-confidence></strong><span data-ends></span></div>
+      </div>
+    </div>
+  </div>
+  <p class="u3-note">The dot shows the sample difference. The vertical dashed line marks equal proportions. Each study represents a separate possible audit.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** The original $95\%$ interval is $(0.0132,0.1668)$. Find its midpoint and half-width. Sketch the interval for Ridge minus Harbour. Compare the original with $(0.0357,0.1443)$, the $95\%$ interval for hypothetical samples with $84$ long waits in $400$ Harbour visits and $36$ in $300$ Ridge visits.
+:::
+::::
+
+<details class="solution">
+<summary>What moved, and why?</summary>
+
+Harbour's sample rate is $0.21$ and Ridge's is $0.12$. The difference is $0.09$, or **nine percentage points**. Reversing the order moves the dot to $-0.09$. The original $95\%$ interval $(0.0132,0.1668)$ becomes $(-0.1668,-0.0132)$. The endpoints change signs **and switch places**.
+
+Higher confidence stretches the interval around the same dot. At $99\%$, the original interval becomes $(-0.0109,0.1909)$. Doubling both sample sizes while keeping the observed rates and confidence level fixed multiplies the margin by $1/\sqrt{2}\approx0.707$. The larger samples give a $95\%$ interval of $(0.0357,0.1443)$.
+
+Volunteers can select themselves into the study. The small Ridge file puts too large a share of its visits in the sample. The final audit has only nine long waits at Ridge. Each study still gives a sample difference, but each fails a different condition for the interval.
+
+</details>
+
+## Choose the procedure and the order {#target310}
+
+Let $p_H$ and $p_R$ be the proportions of **all visits** during this period that involved waits longer than six minutes at Harbour and Ridge, respectively. The parameter is $p_H-p_R$. Its sign tells us which centre has the higher rate.
+
+We have two independent samples, one yes-or-no outcome per visit and a request to estimate a difference. Use a **two-sample $z$-interval for a difference between population proportions**. Keep the subtraction in the same order for the parameter and its point estimate.
+
+$$
+\hat p_H-\hat p_R=\frac{42}{200}-\frac{18}{150}=0.09.
+$$
+
+**What if the manager combined the records?** The proportion $60/350$ would describe long waits in the combined sample. Once the centre labels are gone, we cannot use that one number to recover the difference.
+
+## Check both groups {#conditions310}
+
+**Randomization.** The auditors used two independent random samples. For an experiment, look for random assignment to the two treatments. Measurements on the same visitors before and after a change would be paired and require a different analysis.
+
+**Sampling fraction.** For sampling without replacement, each sample must contain at most $10\%$ of its own population to treat observations within that sample as approximately independent.
+
+$$
+200\le 10{,}000,\qquad 150\le 6{,}000.
+$$
+
+If Ridge had only $1{,}200$ visits in its file, the limit would be $120$. Harbour's larger population could not compensate for this. A randomized experiment does not need this sampling-fraction check.
+
+**Normal approximation.** In [Topic 3.9](<../Topic 3.9/topic-3-9.qmd#conditions39>) we had population rates for computing expected counts. Here we check the **observed** successes and failures in each sample. All four must be at least $10$.
+
+| Centre | Long waits | Other waits |
+|:--|--:|--:|
+| Harbour | $42$ | $200-42=158$ |
+| Ridge | $18$ | $150-18=132$ |
+
+All four counts pass. Even exactly $10$ would qualify. A total of $51$ long waits split as $42$ and $9$ would fail because the smaller count is below $10$.
+
+## Worked example · Build the audit interval {#calculate310}
+
+**1. Estimate the sampling variability.** In the standard deviation formula from Topic 3.9, replace each unknown population proportion with its **own** sample proportion. This gives the unpooled standard error.
+
+$$
+\mathrm{SE}=
+\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}
++\frac{\hat p_2(1-\hat p_2)}{n_2}}.
+$$
+
+Why add when we are subtracting? A high Harbour result or a low Ridge result can push the difference upward. Both independent samples contribute variation. We add the **variances** and take the square root.
+
+$$
+\mathrm{SE}=\sqrt{\frac{0.21(0.79)}{200}
++\frac{0.12(0.88)}{150}}.
+$$
+
+This gives $\mathrm{SE}\approx0.03916$, about $3.92$ percentage points of typical variation in the sample difference.
+
+**2. Find the margin of error.** As in [Topic 3.3](<../Topic 3.3/topic-3-3.qmd#calculate33>), choose the critical value enclosing the desired central area under a standard normal curve.
+
+| Confidence | $90\%$ | $95\%$ | $99\%$ |
+|:--|--:|--:|--:|
+| $z^*$ | $1.645$ | $1.960$ | $2.576$ |
+
+For $95\%$ confidence, using the unrounded standard error gives
+
+$$
+\mathrm{ME}=z^*\mathrm{SE}
+\approx1.96(0.03916)\approx0.07675.
+$$
+
+**3. Place the endpoints.** Move one margin of error in each direction from the signed estimate. Carry the unrounded values until the final step.
+
+$$
+(\hat p_1-\hat p_2)\pm z^*\mathrm{SE}
+$$
+
+$$
+0.09\pm0.076753\ldots\approx(0.0132,0.1668).
+$$
+
+We are $95\%$ confident that the proportion of visits with a long wait at Harbour is between $1.32$ and $16.68$ percentage points higher than at Ridge during this period.
+
+**Check your reasoning.** A student used the interval width as the margin of error. How would you detect that mistake from the endpoints alone?
+
+<details class="solution">
+<summary>Recover the centre and the margin</summary>
+
+The midpoint of the displayed endpoints is $(0.0132+0.1668)/2=0.09$. The margin is half their distance, $(0.1668-0.0132)/2=0.0768$. The slight difference from $0.07675$ comes from rounding the endpoints. Using the full width would count the margin twice.
+
+</details>
+
+## Worked example · A randomized experiment {#experiment310}
+
+A museum randomly assigns $200$ volunteers in equal groups to try one of two maps. Of the $100$ given a new map, $64$ find the exit in under two minutes. Of the $100$ given the old map, $48$ do. Construct a $90\%$ interval for the difference in success proportions, **new minus old**. Which check changes from the audit?
+
+<details class="solution">
+<summary>Follow the assignment, then check all four counts</summary>
+
+Let $p_N-p_O$ represent the difference in the proportions of participants like these who would find the exit in under two minutes using the new map versus the old one. Use a two-sample $z$-interval for the difference.
+
+The museum randomly assigned the maps, so the randomization condition is met. The $10\%$ sampling condition is unnecessary for this experiment. The observed counts are $64$ successes and $36$ failures with the new map, and $48$ successes and $52$ failures with the old one. All four are at least $10$.
+
+The estimate is $0.64-0.48=0.16$. Compute each group's contribution separately.
+
+$$
+\mathrm{SE}=\sqrt{\frac{0.64(0.36)}{100}
++\frac{0.48(0.52)}{100}}.
+$$
+
+The standard error is about $0.06928$. With $z^*=1.645$, the margin is about $0.11397$. The interval is
+
+$$
+0.16\pm0.11397\approx(0.0460,0.2740).
+$$
+
+Random assignment supports a causal comparison for the participants. The volunteers were not selected randomly from all museum visitors, so generalizing to all visitors requires caution.
+
+</details>
+
+## Practice {#practice310}
+
+::: {.original-practice-host data-original-practice="3.10"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=107">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 102–103. The audits and map experiment are original teaching examples.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-i310num}
+[$-11$]{.u3-i310neg}
+[$11\%$]{.u3-i310pct}
+[$\frac{11}{22}=33$]{.u3-i310prop}
+[$11\le22$]{.u3-i310le}
+[$11>22$]{.u3-i310gt}
+[$z^*=11$]{.u3-i310critical}
+[$\mathrm{SE}\approx11$]{.u3-i310se}
+[$\mathrm{ME}\approx11$]{.u3-i310margin}
+[$(11,\ 22)$]{.u3-i310posends}
+[$(-11,\ 22)$]{.u3-i310mixedends}
+[$(-11,\ -22)$]{.u3-i310negends}
+
+~~~{=html}
+</template>
+~~~

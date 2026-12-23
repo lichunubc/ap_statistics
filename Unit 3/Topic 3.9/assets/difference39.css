@@ -1,0 +1,37 @@
+/* Signed sampling differences use the shared Unit 3 controls and chart. */
+.d39-design {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem
+}
+.d39-design>div {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
+  column-gap:.55rem;row-gap:.3rem;align-items:end
+}
+.d39-design strong {grid-column:1/-1;color:#07565a}
+.d39-design label {min-width:0;font-size:.92em}
+.u3lab[data-lab=difference] .u3-chart {margin-right:1.4rem;margin-left:3.6rem}
+.u3lab[data-lab=difference] .compact-table {width:100%}
+.u3lab[data-lab=difference] [data-latest] {color:#07565a}
+.u3lab[data-lab=difference] [data-theory]>.u3-meta {font-size:1em}
+.u3lab[data-lab=difference] .u3-bar {fill:#2b8a8e}
+.d39-axis,.d39-key {text-align:center;color:#354f5e;font-size:.85em}
+.d39-axis {font-weight:650}
+.d39-key {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.15rem .8rem;margin:.3rem 0 .55rem}
+.d39-key span::before {
+  content:"";display:inline-block;margin-right:.35rem;width:1.1rem;
+  vertical-align:middle;border-top:2px solid #193c4b
+}
+.d39-key .d39-normal::before {border-color:#582680}
+.d39-key .d39-target::before {border-top:2px dashed #863b18}
+.d39-line {
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:.2rem;
+  padding:.25rem 0;border-bottom:1px solid #c4d8d8
+}
+.d39-line span:not(:first-child) {text-align:right}
+.d39-line .d39-low {color:#873314;text-decoration:underline;text-decoration-thickness:2px}
+@media(max-width:510px) {
+  .u3lab[data-lab=difference] .u3-chart {margin-left:2.85rem;margin-right:1.15rem;font-size:.71rem}
+  .u3lab[data-lab=difference] .u3-actions button {padding-inline:.35rem}
+  .d39-design {gap:.45rem}
+  .d39-design label {font-size:.86em}
+  .d39-key {font-size:.8em}
+}

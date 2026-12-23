@@ -19,7 +19,7 @@ with sync_playwright() as pw:
  page=browser.new_page(viewport=dict(width=390,height=860),reduced_motion='reduce')
  page.on('pageerror',lambda e:errors.append(str(e)))
  page.set_default_timeout(6000)
- for t in [f'1.{i}' for i in range(1,14)]+[f'2.{i}' for i in range(1,7)]+['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8']:
+ for t in [f'1.{i}' for i in range(1,14)]+[f'2.{i}' for i in range(1,7)]+['3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10']:
   suffix='topic-'+t.replace('.','-')
   path=base+'/'+quote('Unit %s/Topic %s/%s.html'%(t[0],t,suffix),safe='/')
   page.goto(path)
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     return {answers,written,wrong,feedback};
    }""",qs)
    totals.update(result)
-   if t in ['1.9','2.1','2.2','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8']:
+   if t in ['1.9','2.1','2.2','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10']:
     page.evaluate("window.print=()=>window.dispatchEvent(new Event('beforeprint'))")
     for label,with_key in [('Print questions only',False),('Print with solutions',True)]:
      page.get_by_role('button',name=label,exact=True).click()

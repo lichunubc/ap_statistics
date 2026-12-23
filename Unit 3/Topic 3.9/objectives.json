@@ -1,0 +1,39 @@
+{
+  "topic": "3.9",
+  "title": "Sampling Distributions for the Difference Between Sample Proportions",
+  "official_title": "Sampling Distributions for the Difference Between Sample Proportions",
+  "curriculum": "College Board AP Statistics CED effective Fall 2026",
+  "source": "https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=105",
+  "ced_printed_pages": [100, 101],
+  "pdf_zero_index_pages": [104, 105],
+  "learning_objectives": ["3.9.A", "3.9.B", "3.9.C"],
+  "essential_knowledge": [
+    "3.9.A.1",
+    "3.9.B.1",
+    "3.9.B.1.i",
+    "3.9.B.1.ii",
+    "3.9.B.2",
+    "3.9.B.3",
+    "3.9.C.1"
+  ],
+  "skills": ["3.D", "4.E", "4.D"],
+  "coverage": [
+    {
+      "section": "#difference39",
+      "ids": ["3.9.A.1", "3.9.B.3", "3.9.C.1"]
+    },
+    {
+      "section": "#model39",
+      "ids": ["3.9.A.1", "3.9.C.1"]
+    },
+    {
+      "section": "#conditions39",
+      "ids": ["3.9.B.1", "3.9.B.1.i", "3.9.B.1.ii", "3.9.B.2", "3.9.B.3"]
+    },
+    {
+      "section": "#probability39",
+      "ids": ["3.9.A.1", "3.9.B.3", "3.9.C.1"]
+    }
+  ],
+  "rights": "Original lesson, examples and practice. The two visitor centres are fictional extensions of the Topic 2.12 classroom investigation."
+}

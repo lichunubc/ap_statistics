@@ -73,6 +73,10 @@ CHECKS = [
     'Unit 3/Topic 3.8/tests/check_power38.py',
     'site/tests/check_inference_practice.py',
     'site/tests/check_decisions_browser.py',
+    'Unit 3/Topic 3.9/tests/check_difference39.py',
+    'Unit 3/Topic 3.10/tests/check_interval310.py',
+    'site/tests/check_two_sample_practice.py',
+    'site/tests/check_two_sample_browser.py',
 ]
 
 

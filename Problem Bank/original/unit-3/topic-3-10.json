@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "bank_id": "mhs-ap-statistics-original",
+  "topic": "3.10",
+  "title": "Constructing a Confidence Interval for the Difference Between Two Population Proportions",
+  "rights": "Original public practice for Maple Hill School.",
+  "revision": 1,
+  "items": [
+    {
+      "id": "MHS-U3-T310-001",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.3",
+        "3.9"
+      ],
+      "tags": [
+        "parameter",
+        "two-sample z-interval",
+        "direction"
+      ],
+      "objectives": [
+        "3.10.A"
+      ],
+      "essential_knowledge": [
+        "3.10.A.1",
+        "3.10.A.2"
+      ],
+      "prompt": "A newspaper wants to estimate how much higher or lower the proportion of adults who commute by train is in East County than in West County. It takes independent random samples from the two counties. Let $p_E$ and $p_W$ be the proportions of all adults who commute by train in the respective counties. Assuming conditions hold, which method and target match the request?",
+      "hint": "Identify the unknown quantity before selecting a method. Does the editor want a combined rate, a difference or a decision about a claim?",
+      "solution": "**D.** The wording puts East first. The parameter is $p_E-p_W$, the difference in train-commuting proportions for all adults in East and West Counties. The two independent samples provide an estimate $\\hat p_E-\\hat p_W$. A two-sample $z$-interval estimates the unknown population difference.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "A one-sample $z$-interval for the proportion of commuters across both counties combined.",
+          "feedback": "Combining the counties loses the contrast the editor asked for."
+        },
+        {
+          "label": "B",
+          "text": "A two-sample $z$-interval to estimate $\\hat p_E-\\hat p_W$.",
+          "feedback": "The two sample proportions are known after sampling. The interval targets a population quantity."
+        },
+        {
+          "label": "C",
+          "text": "A test of whether $p_E=p_W$.",
+          "feedback": "A test of equality addresses evidence against one claim. The editor wants an estimate of the size and direction of the gap."
+        },
+        {
+          "label": "D",
+          "text": "A two-sample $z$-interval to estimate $p_E-p_W$."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T310-002",
+      "type": "mc",
+      "difficulty": "Foundation",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.9"
+      ],
+      "tags": [
+        "point estimate",
+        "unequal sample sizes",
+        "percentage points"
+      ],
+      "objectives": [
+        "3.10.A",
+        "3.10.C"
+      ],
+      "essential_knowledge": [
+        "3.10.A.2",
+        "3.10.C.1"
+      ],
+      "prompt": "A random sample of $150$ online orders has $60$ gift purchases. An independent random sample of $200$ in-store orders also has $60$ gift purchases. What is the point estimate of the difference in the proportions of all orders that are gifts, online minus in-store?",
+      "hint": "The numerators agree. Do the denominators agree?",
+      "solution": "**B.** The online sample proportion is $60/150=0.40$. The in-store sample proportion is $60/200=0.30$. The estimated difference is $0.40-0.30=0.10$, a lead of ten percentage points for online orders.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0$",
+          "feedback": "Equal counts can represent different shares when the samples differ in size."
+        },
+        {
+          "label": "B",
+          "text": "$0.10$"
+        },
+        {
+          "label": "C",
+          "text": "$-0.10$",
+          "feedback": "The online rate is higher and comes first in the subtraction."
+        },
+        {
+          "label": "D",
+          "text": "$0.343$",
+          "feedback": "This divides the combined gift count by the combined number of orders. The question asks for a difference."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T310-003",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "1.13",
+        "3.9"
+      ],
+      "tags": [
+        "randomized experiment",
+        "10% condition",
+        "observed counts"
+      ],
+      "objectives": [
+        "3.10.B"
+      ],
+      "essential_knowledge": [
+        "3.10.B.1",
+        "3.10.B.1.i",
+        "3.10.B.1.ii",
+        "3.10.B.1.iii"
+      ],
+      "prompt": "An instructor randomly assigns $120$ students to two practice routines, $60$ per group. On a later quiz, $42$ students in the first group and $50$ in the second meet the goal. Students work independently. Which statement correctly checks the conditions for a two-sample $z$-interval comparing the success proportions?",
+      "hint": "Distinguish random assignment from sampling a fraction of a population. Count how many students missed the goal in each group.",
+      "solution": "**A.** Random assignment permits the treatment comparison. The $10\\%$ sampling condition does not apply to this assignment. The observed counts are $42$ successes and $18$ failures in the first group and $50$ successes and $10$ failures in the second. Exactly $10$ meets the cutoff. The design alone gives no basis for generalizing to all students elsewhere.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The conditions hold. The routines were randomly assigned and all four observed counts are at least $10$."
+        },
+        {
+          "label": "B",
+          "text": "The interval fails because each group contains half the students in the experiment.",
+          "feedback": "A treatment group’s share of the experimental units is different from a sampling fraction."
+        },
+        {
+          "label": "C",
+          "text": "The interval fails because exactly $10$ students in the second group missed the goal.",
+          "feedback": "The minimum count is inclusive."
+        },
+        {
+          "label": "D",
+          "text": "The interval fails because the two groups must be independent random samples from separate schools.",
+          "feedback": "Random assignment is an appropriate design for comparing two treatments."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T310-004",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.3",
+        "3.9"
+      ],
+      "tags": [
+        "observed failures",
+        "expected counts",
+        "conditions"
+      ],
+      "objectives": [
+        "3.10.B"
+      ],
+      "essential_knowledge": [
+        "3.10.B.1",
+        "3.10.B.1.i",
+        "3.10.B.1.ii",
+        "3.10.B.1.iii"
+      ],
+      "prompt": "A park manager randomly samples $100$ of $1{,}000$ trail passes and independently samples $150$ of $3{,}000$ lake passes, both without replacement. Of those sampled, $92$ trail passes and $126$ lake passes were used. Last year’s usage rates were $85\\%$ and $80\\%$. Which fact prevents using the usual two-sample $z$-interval for this year’s difference in usage proportions?",
+      "hint": "Check all four counts from this year’s data. The comparison uses the observed number of unused passes in each sample.",
+      "solution": "**D.** The sampling fractions are $100/1{,}000=0.10$ and $150/3{,}000=0.05$, both allowed. This year’s counts are $92$ used and $8$ unused for trail passes and $126$ used and $24$ unused for lake passes. The trail sample has fewer than $10$ unused passes. Last year’s rates cannot replace the observed counts for this interval.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "The trail sample contains exactly $10\\%$ of the trail passes.",
+          "feedback": "Equality meets the sampling-fraction rule."
+        },
+        {
+          "label": "B",
+          "text": "The two samples have different sizes.",
+          "feedback": "Each group has its own denominator. Equal sample sizes are unnecessary."
+        },
+        {
+          "label": "C",
+          "text": "This year’s sample proportions differ from last year’s rates.",
+          "feedback": "The large-count check for an interval uses the current samples. Agreement with last year is unnecessary."
+        },
+        {
+          "label": "D",
+          "text": "Only $8$ sampled trail passes were unused."
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "MHS-U3-T310-005",
+      "type": "mc",
+      "difficulty": "Developing",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.9"
+      ],
+      "tags": [
+        "unpooled standard error",
+        "independent variances"
+      ],
+      "objectives": [
+        "3.10.C",
+        "3.10.D"
+      ],
+      "essential_knowledge": [
+        "3.10.C.1",
+        "3.10.D.1"
+      ],
+      "prompt": "In independent random samples of subscribers, $84$ of $120$ digital subscribers and $90$ of $200$ print subscribers renew. All interval conditions hold. Which value is closest to the estimated standard error of the difference in renewal proportions?",
+      "hint": "Keep the two renewal rates separate when estimating the two variance contributions.",
+      "solution": "**C.** The sample proportions are $0.70$ and $0.45$. Estimate each variance separately. The first is $0.70(0.30)/120=0.00175$ and the second is $0.45(0.55)/200=0.0012375$. The estimated standard error is $\\sqrt{0.0029875}\\approx0.0547$. The interval allows the two population rates to differ.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$0.0030$",
+          "feedback": "This is the sum of estimated variances. A standard error requires a square root."
+        },
+        {
+          "label": "B",
+          "text": "$0.0575$",
+          "feedback": "This uses a combined renewal rate for both groups. An interval uses the two separate sample rates."
+        },
+        {
+          "label": "C",
+          "text": "$0.0547$"
+        },
+        {
+          "label": "D",
+          "text": "$0.0770$",
+          "feedback": "Combine the estimated variances before taking the square root. Adding standard errors directly gives too much spread."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T310-006",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.3",
+        "3.9"
+      ],
+      "tags": [
+        "interval endpoints",
+        "critical value",
+        "margin of error"
+      ],
+      "objectives": [
+        "3.10.A",
+        "3.10.C",
+        "3.10.D"
+      ],
+      "essential_knowledge": [
+        "3.10.A.1",
+        "3.10.C.1",
+        "3.10.C.2",
+        "3.10.D.1",
+        "3.10.D.2"
+      ],
+      "prompt": "In independent random samples of members at two gyms, $64$ of $100$ members at Oak and $72$ of $150$ members at Pine attend a weekly class. All conditions hold. Which is closest to a $95\\%$ confidence interval for the difference in attendance proportions, Oak minus Pine? Use $z^*=1.960$.",
+      "hint": "Find the signed estimate first. Then distinguish one estimated standard error from the margin of error.",
+      "solution": "**A.** The estimate is $0.64-0.48=0.16$. The estimated variances are $0.64(0.36)/100=0.002304$ and $0.48(0.52)/150=0.001664$. Thus $SE=\\sqrt{0.003968}\\approx0.06299$. Multiplying by $1.960$ gives a margin of about $0.12346$. Subtracting and adding this margin to $0.16$ gives approximately $(0.0365,0.2835)$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "$(0.0365,0.2835)$"
+        },
+        {
+          "label": "B",
+          "text": "$(-0.2835,-0.0365)$",
+          "feedback": "This interval is centred on Pine minus Oak. Check the requested order."
+        },
+        {
+          "label": "C",
+          "text": "$(0.0970,0.2230)$",
+          "feedback": "These endpoints use only one standard error on either side of the estimate."
+        },
+        {
+          "label": "D",
+          "text": "$(0.0564,0.2636)$",
+          "feedback": "These endpoints use the critical value for a central ninety percent interval."
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "MHS-U3-T310-007",
+      "type": "mc",
+      "difficulty": "Application",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.3",
+        "3.9"
+      ],
+      "tags": [
+        "reverse order",
+        "midpoint",
+        "half-width"
+      ],
+      "objectives": [
+        "3.10.A",
+        "3.10.C",
+        "3.10.D"
+      ],
+      "essential_knowledge": [
+        "3.10.A.2",
+        "3.10.C.1",
+        "3.10.C.2",
+        "3.10.D.1",
+        "3.10.D.2"
+      ],
+      "prompt": "A transit survey gives the interval $(-0.02,0.14)$ for the difference in the proportions of all riders who use a monthly pass, Green Line minus Blue Line. The report needs Blue minus Green using the same data and confidence level. What are the new point estimate and margin of error?",
+      "hint": "Locate the midpoint and half-width of the old interval. Which of those changes when every value is reflected across zero?",
+      "solution": "**C.** The midpoint is $(-0.02+0.14)/2=0.06$. Reversing the difference gives an estimate of $-0.06$. The margin is half the distance between the endpoints, $0.16/2=0.08$. The variance contributions still add and the critical value is unchanged. The reflected interval is $(-0.14,0.02)$.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "Estimate $0.06$, margin $0.08$.",
+          "feedback": "This keeps the original direction. The midpoint changes sign."
+        },
+        {
+          "label": "B",
+          "text": "Estimate $-0.06$, margin $0.16$.",
+          "feedback": "The distance between the two endpoints is twice the margin of error."
+        },
+        {
+          "label": "C",
+          "text": "Estimate $-0.06$, margin $0.08$."
+        },
+        {
+          "label": "D",
+          "text": "Estimate $-0.08$, margin $0.06$.",
+          "feedback": "The half-width gives the margin. The midpoint gives the estimate before reversal."
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "MHS-U3-T310-008",
+      "type": "mc",
+      "difficulty": "Challenge",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.3",
+        "3.9"
+      ],
+      "tags": [
+        "precision",
+        "confidence level",
+        "sample size"
+      ],
+      "objectives": [
+        "3.10.C",
+        "3.10.D"
+      ],
+      "essential_knowledge": [
+        "3.10.C.2",
+        "3.10.D.1",
+        "3.10.D.2"
+      ],
+      "prompt": "Researchers compare the proportions of households with gardens in two regions. They replace a $95\\%$ interval with a $99\\%$ interval based on twice as many households in each region. The two sample proportions stay exactly the same and all conditions hold. Use critical values $1.960$ and $2.576$. What happens to the new margin of error?",
+      "hint": "Work out two multipliers. One comes from the critical value and the other from the square root of the sum of the variances.",
+      "solution": "**B.** Doubling both denominators halves each variance term, so the new standard error is $1/\\sqrt{2}$ times the original. The new critical value is $2.576/1.960$ times the original. Multiplying these factors gives a margin ratio of about $0.929$. The gain in precision from the larger samples slightly outweighs the increase due to higher confidence.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "options": [
+        {
+          "label": "A",
+          "text": "It is about $0.707$ times the original margin.",
+          "feedback": "This accounts for the doubled sample sizes alone. The critical value also changes."
+        },
+        {
+          "label": "B",
+          "text": "It is about $0.929$ times the original margin."
+        },
+        {
+          "label": "C",
+          "text": "It is about $1.314$ times the original margin.",
+          "feedback": "This is the ratio of critical values alone. Larger samples reduce the standard error."
+        },
+        {
+          "label": "D",
+          "text": "It is about $0.657$ times the original margin.",
+          "feedback": "Doubling both sample sizes halves each variance contribution. Take the square root to find the standard error multiplier."
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "MHS-U3-T310-009",
+      "type": "written",
+      "difficulty": "Application",
+      "primary_topic": "3.10",
+      "secondary_topics": [
+        "3.3",
+        "3.9"
+      ],
+      "tags": [
+        "interval construction",
+        "observed counts",
+        "unpooled standard error",
+        "confidence level"
+      ],
+      "objectives": [
+        "3.10.A",
+        "3.10.B",
+        "3.10.C",
+        "3.10.D"
+      ],
+      "essential_knowledge": [
+        "3.10.A.1",
+        "3.10.A.2",
+        "3.10.B.1",
+        "3.10.B.1.i",
+        "3.10.B.1.ii",
+        "3.10.B.1.iii",
+        "3.10.C.1",
+        "3.10.C.2",
+        "3.10.D.1",
+        "3.10.D.2"
+      ],
+      "prompt": "**The repair café.** A network of repair cafés logged $5{,}000$ appliance repairs and $4{,}000$ bicycle repairs last year. A coordinator draws independent simple random samples without replacement. Of $250$ appliance repairs, $90$ required a new part. Of $200$ bicycle repairs, $56$ required a new part. The coordinator wants to estimate the difference between the two proportions of repairs that required a new part, appliance minus bicycle.\n\n**(a)** Define the parameter in context and name an appropriate interval procedure.\n\n**(b)** Verify the conditions for the procedure.\n\n**(c)** Construct a $90\\%$ confidence interval using $z^*=1.645$. Show the point estimate, estimated standard error and margin of error.\n\n**(d)** A colleague proposes using the combined rate $146/450$ for both groups to estimate the standard error. Explain why that would change the procedure. Using the appropriate standard error, find the margin of error for a $95\\%$ interval with $z^*=1.960$ and explain what happens to the centre.",
+      "hint": "Track one numerator and one denominator per type of repair. Only one ingredient of the margin changes when the confidence level changes for the same data.",
+      "solution": "**(a)** Let $p_A$ and $p_B$ be the proportions of all of the network’s appliance and bicycle repairs last year, respectively, that required a new part. Estimate $p_A-p_B$ with a two-sample $z$-interval for a difference between population proportions.\n\n**(b)** The two samples are independent simple random samples. The sampling fractions are $250/5{,}000=0.05$ and $200/4{,}000=0.05$, both at most $0.10$. The observed counts with and without new parts are $90$ and $160$ for appliances and $56$ and $144$ for bicycles. All four are at least $10$.\n\n**(c)** The appliance rate is $90/250=0.36$ and the bicycle rate is $56/200=0.28$. The point estimate is $0.08$. The estimated variances are $0.36(0.64)/250=0.0009216$ and $0.28(0.72)/200=0.001008$. Their sum gives $SE=\\sqrt{0.0019296}\\approx0.04393$. The margin of error is about $1.645(0.04393)\\approx0.07226$. Using unrounded values, the interval is approximately $(0.0077,0.1523)$.\n\n**(d)** The combined rate would estimate a common population proportion. The interval allows the two rates to differ, so estimate each variance with its own sample proportion. Keeping this standard error and using $1.960$ gives a margin of about $0.0861$. The interval grows wider around the same point estimate of $0.08$ because the observed rates have not changed.",
+      "rights": "original",
+      "provenance": "Maple Hill School original teaching practice, December 2026",
+      "rubric": "**Self-check (10 points).** Give 2 for (a), one for the ordered parameter in context and one for the procedure. Give 3 for (b), one each for the design, both sampling fractions and all four observed counts. Give 3 for (c), one for the point estimate, one for the separate variance contributions and standard error, and one for the margin and endpoints. Give 2 for (d), one for explaining why the rates stay separate and one for the new margin and unchanged centre."
+    }
+  ]
+}

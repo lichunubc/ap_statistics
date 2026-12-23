@@ -1,8 +1,12 @@
 # AP Statistics course roadmap
 
+## December 21, 2026 — Comparing two proportions
+
+Topics 3.9 and 3.10 compare long-wait rates at two visitor centres. Students simulate differences of independent sample proportions, then use two new samples to estimate the gap. The lessons include 16 original multiple-choice questions and two written investigations with solutions.
+
 ## December 21, 2026 — One-proportion tests, errors and power
 
-Topics 3.7 and 3.8 complete the visitor-centre test, compare potential errors and investigate the power of alternative designs. Each chapter adds eight multiple-choice problems and one written investigation with solutions.
+[Topics 3.7 and 3.8](https://github.com/lichunubc/ap_statistics/actions/runs/50917830617) complete the visitor-centre test, compare potential errors and investigate the power of alternative designs. Each chapter adds eight multiple-choice problems and one written investigation with solutions.
 
 ## December 21, 2026 — Setting up tests and interpreting p-values
 

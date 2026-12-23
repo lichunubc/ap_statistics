@@ -1,0 +1,251 @@
+# Topic 3.9 Sampling Distributions for the Difference Between Sample Proportions
+
+Harbour and Ridge are two visitor centres. A **long wait** lasts more than six minutes. Imagine that $20\%$ of all Harbour visits and $12\%$ of all Ridge visits involve a long wait. **Could a random audit put Harbour's long-wait rate below Ridge's?**
+
+## Two samples, one difference {#difference39}
+
+In [Topic 2.12](<../../Unit 2/Topic 2.12/topic-2-12.qmd#compare212>), each sample contributed one mean. In [Topic 3.2](<../Topic 3.2/topic-3-2.qmd#build32>), we counted long waits to get one proportion. Now each repetition needs **two independent samples**. Take the Harbour proportion minus the Ridge proportion and record one difference.
+
+Suppose you see $36$ long waits in $200$ Harbour visits and $30$ in $150$ Ridge visits. Which centre had the higher **sample rate**? What sign should the difference have?
+
+<details class="solution">
+<summary>Check the order of subtraction</summary>
+
+$$
+\frac{36}{200}-\frac{30}{150}=0.18-0.20=-0.02.
+$$
+
+Harbour had more long waits in its larger sample, yet its sample rate was **two percentage points lower**. A negative difference is possible even though Harbour's population rate is higher.
+
+</details>
+
+**Predict first.** Where will the differences cluster? How often will the difference be negative? Try the investigation with the two hypothetical populations. Each draw is random **with replacement**.
+
+1. Choose **Draw one**. Reconstruct the difference from the two counts. Add $2{,}000$ sample pairs and find the share below zero.
+2. Choose **Reverse order**. What happened to the mean, spread and signs of the differences? Return to Harbour first and **Show model**.
+3. Increase only Harbour's sample size to $400$. Predict the new centre and spread before adding another $2{,}000$ pairs. Then change Ridge's rate to $0.05$. Which expected count prevents the normal curve from appearing?
+
+:::: {.u3lab .interactive data-lab="difference"}
+~~~{=html}
+<div class="u3-live" hidden>
+  <div class="d39-design">
+    <div><strong>Harbour</strong>
+      <label>Population rate
+        <select data-p1 aria-label="Harbour population rate">
+          <option value="0.05">0.05</option><option value="0.12">0.12</option>
+          <option value="0.20" selected>0.20</option><option value="0.50">0.50</option><option value="0.95">0.95</option>
+        </select>
+      </label>
+      <label>Sample size
+        <select data-n1 aria-label="Harbour sample size">
+          <option>50</option><option>100</option><option>150</option><option selected>200</option><option>400</option>
+        </select>
+      </label>
+    </div>
+    <div><strong>Ridge</strong>
+      <label>Population rate
+        <select data-p2 aria-label="Ridge population rate">
+          <option value="0.05">0.05</option><option value="0.12" selected>0.12</option>
+          <option value="0.20">0.20</option><option value="0.50">0.50</option><option value="0.95">0.95</option>
+        </select>
+      </label>
+      <label>Sample size
+        <select data-n2 aria-label="Ridge sample size">
+          <option>50</option><option>100</option><option selected>150</option><option>200</option><option>400</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="u3-actions">
+    <button type="button" class="primary" data-add="1">Draw one</button>
+    <button type="button" data-add="2000">Add 2,000</button>
+    <button type="button" data-swap aria-pressed="false">Reverse order</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div class="u3-status" data-status role="status"></div>
+  <div data-latest hidden>
+    <div class="u3-meta"><span>Harbour <span data-x1></span></span><span>Ridge <span data-x2></span></span></div>
+    <div class="u3-meta"><strong>Latest difference</strong><span data-difference></span></div>
+  </div>
+  <div data-plot></div>
+  <div class="u3-actions">
+    <button type="button" data-model aria-controls="theory39" aria-expanded="false">Show model</button>
+  </div>
+  <div data-theory id="theory39" hidden>
+    <div class="u3-meta"><span data-mu></span><span data-sd></span></div>
+    <div data-counts role="status"></div>
+  </div>
+  <p class="u3-note">A change to a population rate or sample size clears the graph. Reversing the order reuses the same samples. Reset restores the original study.</p>
+</div>
+~~~
+
+::: {.u3-paper}
+**On paper.** Here are four possible audits. Use the original sample sizes. Plot the four Harbour minus Ridge differences and mark their mean. Reflect the dots across zero. What stayed the same?
+
+| Audit | A | B | C | D |
+|:--|--:|--:|--:|--:|
+| Harbour long waits | $36$ | $40$ | $42$ | $50$ |
+| Ridge long waits | $30$ | $18$ | $18$ | $12$ |
+
+The differences are $-0.02$, $0.08$, $0.09$ and $0.17$. Their mean is $0.08$. Reflection changes the mean to $-0.08$ and preserves the spread.
+:::
+::::
+
+<details class="solution">
+<summary>Compare your observations with the model</summary>
+
+The simulated differences should cluster near $0.08$. A small share, roughly $2\%$, should fall below zero. Reversing the order changes each sign and reflects the graph around zero. Ties remain ties. The standard deviation stays the same.
+
+With $400$ Harbour visits, the mean is still $0.08$, but the standard deviation falls from about $0.0388$ to $0.0332$. Adding repetitions alone gives a more stable picture of the same sampling distribution.
+
+At Ridge's new rate, we expect only $150(0.05)=7.5$ long waits, fewer than ten. The simulation still works. Increase Ridge's sample size to $200$ to bring the expected count to exactly ten.
+
+</details>
+
+## Why subtract means and add variances? {#model39}
+
+Let $p_1$ and $p_2$ be the population proportions of long waits at Harbour and Ridge, respectively. Let $\hat p_1$ and $\hat p_2$ be their sample proportions. The statistic
+
+$$
+D=\hat p_1-\hat p_2
+$$
+
+estimates the population difference $p_1-p_2$. Its **sampling distribution** describes all possible values of $D$ and their probabilities over repeated samples of the two specified sizes.
+
+Each sample proportion is unbiased for its own population proportion. Subtracting the two expectations gives
+
+$$
+\boxed{\mu_D=p_1-p_2}.
+$$
+
+Imagine the Harbour result moves two points above its mean and the Ridge result moves two points below its mean. Both shifts make $D$ larger. When the sample proportions are independent, both sources of variation contribute to the spread.
+
+$$
+\operatorname{Var}(D)
+=\operatorname{Var}(\hat p_1)+(-1)^2\operatorname{Var}(\hat p_2).
+$$
+
+For independent observations within and between samples,
+
+$$
+\boxed{\sigma_D=\sqrt{\frac{p_1(1-p_1)}{n_1}
++\frac{p_2(1-p_2)}{n_2}}}.
+$$
+
+**Worked example · Two centres.** For the original settings,
+
+$$
+\mu_D=0.20-0.12=0.08,
+$$
+
+$$
+\sigma_D=\sqrt{\frac{0.20(0.80)}{200}+
+\frac{0.12(0.88)}{150}}
+$$
+
+$$
+=\sqrt{0.0008+0.000704}\approx0.0388.
+$$
+
+Over many such audits, Harbour's sample long-wait rate will average **eight percentage points higher** than Ridge's. The sample differences typically vary by about **3.88 percentage points** around that population difference.
+
+**Try it.** To halve the standard deviation, would it be enough to quadruple Harbour's sample size alone?
+
+<details class="solution">
+<summary>Look at the two contributions separately</summary>
+
+Quadrupling Harbour's sample size divides the first variance term by four. The second term stays at $0.000704$. In fact, even an enormous Harbour sample would leave a standard deviation of about $\sqrt{0.000704}\approx0.0265$, more than half the original spread.
+
+Quadrupling **both** sample sizes divides the entire variance by four. Taking the square root halves the standard deviation.
+
+</details>
+
+## Can we use a normal curve? {#conditions39}
+
+Now imagine the centres take independent simple random samples **without replacement** from two visit lists for the same reporting period. Harbour has $100{,}000$ visits and Ridge has $60{,}000$. Keep the two original population rates and sample sizes.
+
+**1. Check how the groups were formed.** Each centre uses a random sample and selects it independently of the other centre. If the same travellers evaluated both centres in matched pairs, we could not assume their two responses were independent.
+
+**2. Check each sampling fraction.** For sampling without replacement, each sample may use at most $10\%$ of **its own** population for the usual independence approximation.
+
+$$
+200\le 0.10(100{,}000)
+$$
+
+$$
+150\le 0.10(60{,}000)
+$$
+
+Both pass, so the preceding standard deviation is a good approximation here.
+
+**What changes in an experiment?** If a researcher compares two queue designs, check that the researcher randomly assigns the experimental units to the treatments. A randomized experiment does not require the $10\%$ sampling check. We still need to assess the shape before using a normal curve.
+
+**3. Check four expected counts.** To justify an approximately normal sampling distribution, require at least ten expected successes and ten expected failures **in each group**.
+
+| Centre | Long waits $n_i p_i$ | Other waits $n_i(1-p_i)$ |
+|:--|--:|--:|
+| Harbour | $200(0.20)=40$ | $200(0.80)=160$ |
+| Ridge | $150(0.12)=18$ | $150(0.88)=132$ |
+
+All four expected counts reach ten. A normal model for $D$ is reasonable. The calculation uses the **given population proportions**.
+
+<details class="solution">
+<summary>Could a large group make up for a small group?</summary>
+
+Suppose Ridge sampled only $50$ visits. Its expected number of long waits would be $50(0.12)=6$. Even if Harbour sampled thousands, Ridge would still fail the expected-count check. The formulas for centre and spread remain useful, but we would hesitate to use a normal tail area.
+
+</details>
+
+## Worked example · Could the sample reverse the ranking? {#probability39}
+
+Use the two original lists and sampling plan above. What is the probability that Harbour's **sample** long-wait rate is lower than Ridge's, even though the Harbour **population** rate is higher?
+
+**Translate first.** In Harbour minus Ridge order we want $D<0$. The condition checks justify a normal approximation centred at $0.08$ with standard deviation approximately $0.0388$.
+
+**Standardize the boundary.** Using the unrounded standard deviation,
+
+$$
+z=\frac{0-0.08}{\sqrt{0.001504}}\approx-2.0628.
+$$
+
+**Find the area and interpret it.** For a standard normal variable $Z$,
+
+$$
+P(D<0)\approx P(Z<-2.0628)\approx0.0196.
+$$
+
+The normal model predicts that in about $2\%$ of repeated audits of these sizes, Harbour would have the smaller sample long-wait rate. The underlying rates remain fixed. The simulation uses discrete counts, so its share below zero can differ slightly from the continuous approximation even after many repetitions.
+
+**One last check.** If the report uses Ridge minus Harbour instead, should the answer become about $98\%$?
+
+<details class="solution">
+<summary>Keep the event fixed</summary>
+
+The mean becomes $-0.08$. A lower Harbour sample rate now means the Ridge minus Harbour difference is **positive**. The probability is the right-tail area above $z=2.0628$, still about $0.0196$. Changing the order changes both the sign of the estimate and the direction of the inequality.
+
+</details>
+
+What if we know only the two sample counts? In [Topic 3.10](<../Topic 3.10/topic-3-10.qmd>), we use the samples to estimate the unknown difference between the two population rates.
+
+## Practice {#practice39}
+
+::: {.original-practice-host data-original-practice="3.9"}
+:::
+
+<details class="lesson-sources"><summary>Sources</summary><p>College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf#page=105">AP Statistics Course and Exam Description</a>, effective Fall 2026, printed pages 100–101. The two visitor centres and their audit results are original teaching examples.</p></details>
+
+~~~{=html}
+<template class="u3-formulae">
+~~~
+
+[$11$]{.u3-d39num}
+[$-11$]{.u3-d39neg}
+[$11\%$]{.u3-d39percent}
+[$\frac{11}{22}\approx33$]{.u3-d39rate}
+[$\mu_D=11$]{.u3-d39mu}
+[$\mu_D=-11$]{.u3-d39muneg}
+[$\sigma_D\approx11$]{.u3-d39sd}
+
+~~~{=html}
+</template>
+~~~
